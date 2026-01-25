@@ -1,6 +1,8 @@
+from __future__ import annotations
+
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -21,7 +23,7 @@ T = TypeVar("T", bound="MemoryResponseDto")
 class MemoryResponseDto:
     """
     Attributes:
-        assets (list['AssetResponseDto']):
+        assets (list[AssetResponseDto]):
         created_at (datetime.datetime):
         data (OnThisDayDto):
         id (str):
@@ -30,25 +32,25 @@ class MemoryResponseDto:
         owner_id (str):
         type_ (MemoryType):
         updated_at (datetime.datetime):
-        deleted_at (Union[Unset, datetime.datetime]):
-        hide_at (Union[Unset, datetime.datetime]):
-        seen_at (Union[Unset, datetime.datetime]):
-        show_at (Union[Unset, datetime.datetime]):
+        deleted_at (datetime.datetime | Unset):
+        hide_at (datetime.datetime | Unset):
+        seen_at (datetime.datetime | Unset):
+        show_at (datetime.datetime | Unset):
     """
 
-    assets: list["AssetResponseDto"]
+    assets: list[AssetResponseDto]
     created_at: datetime.datetime
-    data: "OnThisDayDto"
+    data: OnThisDayDto
     id: str
     is_saved: bool
     memory_at: datetime.datetime
     owner_id: str
     type_: MemoryType
     updated_at: datetime.datetime
-    deleted_at: Union[Unset, datetime.datetime] = UNSET
-    hide_at: Union[Unset, datetime.datetime] = UNSET
-    seen_at: Union[Unset, datetime.datetime] = UNSET
-    show_at: Union[Unset, datetime.datetime] = UNSET
+    deleted_at: datetime.datetime | Unset = UNSET
+    hide_at: datetime.datetime | Unset = UNSET
+    seen_at: datetime.datetime | Unset = UNSET
+    show_at: datetime.datetime | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -73,19 +75,19 @@ class MemoryResponseDto:
 
         updated_at = self.updated_at.isoformat()
 
-        deleted_at: Union[Unset, str] = UNSET
+        deleted_at: str | Unset = UNSET
         if not isinstance(self.deleted_at, Unset):
             deleted_at = self.deleted_at.isoformat()
 
-        hide_at: Union[Unset, str] = UNSET
+        hide_at: str | Unset = UNSET
         if not isinstance(self.hide_at, Unset):
             hide_at = self.hide_at.isoformat()
 
-        seen_at: Union[Unset, str] = UNSET
+        seen_at: str | Unset = UNSET
         if not isinstance(self.seen_at, Unset):
             seen_at = self.seen_at.isoformat()
 
-        show_at: Union[Unset, str] = UNSET
+        show_at: str | Unset = UNSET
         if not isinstance(self.show_at, Unset):
             show_at = self.show_at.isoformat()
 
@@ -145,28 +147,28 @@ class MemoryResponseDto:
         updated_at = isoparse(d.pop("updatedAt"))
 
         _deleted_at = d.pop("deletedAt", UNSET)
-        deleted_at: Union[Unset, datetime.datetime]
+        deleted_at: datetime.datetime | Unset
         if isinstance(_deleted_at, Unset):
             deleted_at = UNSET
         else:
             deleted_at = isoparse(_deleted_at)
 
         _hide_at = d.pop("hideAt", UNSET)
-        hide_at: Union[Unset, datetime.datetime]
+        hide_at: datetime.datetime | Unset
         if isinstance(_hide_at, Unset):
             hide_at = UNSET
         else:
             hide_at = isoparse(_hide_at)
 
         _seen_at = d.pop("seenAt", UNSET)
-        seen_at: Union[Unset, datetime.datetime]
+        seen_at: datetime.datetime | Unset
         if isinstance(_seen_at, Unset):
             seen_at = UNSET
         else:
             seen_at = isoparse(_seen_at)
 
         _show_at = d.pop("showAt", UNSET)
-        show_at: Union[Unset, datetime.datetime]
+        show_at: datetime.datetime | Unset
         if isinstance(_show_at, Unset):
             show_at = UNSET
         else:

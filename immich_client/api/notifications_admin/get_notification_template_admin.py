@@ -1,5 +1,6 @@
 from http import HTTPStatus
-from typing import Any, Optional, Union
+from typing import Any
+from urllib.parse import quote
 
 import httpx
 
@@ -19,7 +20,9 @@ def _get_kwargs(
 
     _kwargs: dict[str, Any] = {
         "method": "post",
-        "url": f"/admin/notifications/templates/{name}",
+        "url": "/admin/notifications/templates/{name}".format(
+            name=quote(str(name), safe=""),
+        ),
     }
 
     _kwargs["json"] = body.to_dict()
@@ -30,9 +33,7 @@ def _get_kwargs(
     return _kwargs
 
 
-def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[TemplateResponseDto]:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> TemplateResponseDto | None:
     if response.status_code == 200:
         response_200 = TemplateResponseDto.from_dict(response.json())
 
@@ -44,9 +45,7 @@ def _parse_response(
         return None
 
 
-def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[TemplateResponseDto]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[TemplateResponseDto]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -61,7 +60,10 @@ def sync_detailed(
     client: AuthenticatedClient,
     body: TemplateDto,
 ) -> Response[TemplateResponseDto]:
-    """
+    """Render email template
+
+     Retrieve a preview of the provided email template.
+
     Args:
         name (str):
         body (TemplateDto):
@@ -91,8 +93,11 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: TemplateDto,
-) -> Optional[TemplateResponseDto]:
-    """
+) -> TemplateResponseDto | None:
+    """Render email template
+
+     Retrieve a preview of the provided email template.
+
     Args:
         name (str):
         body (TemplateDto):
@@ -118,7 +123,10 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     body: TemplateDto,
 ) -> Response[TemplateResponseDto]:
-    """
+    """Render email template
+
+     Retrieve a preview of the provided email template.
+
     Args:
         name (str):
         body (TemplateDto):
@@ -146,8 +154,11 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: TemplateDto,
-) -> Optional[TemplateResponseDto]:
-    """
+) -> TemplateResponseDto | None:
+    """Render email template
+
+     Retrieve a preview of the provided email template.
+
     Args:
         name (str):
         body (TemplateDto):

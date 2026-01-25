@@ -1,5 +1,5 @@
 from http import HTTPStatus
-from typing import Any, Optional, Union
+from typing import Any
 
 import httpx
 
@@ -18,9 +18,7 @@ def _get_kwargs() -> dict[str, Any]:
     return _kwargs
 
 
-def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[OnboardingResponseDto]:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> OnboardingResponseDto | None:
     if response.status_code == 200:
         response_200 = OnboardingResponseDto.from_dict(response.json())
 
@@ -33,7 +31,7 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx.Response
 ) -> Response[OnboardingResponseDto]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -47,7 +45,9 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[OnboardingResponseDto]:
-    """This endpoint requires the `userOnboarding.read` permission.
+    """Retrieve user onboarding
+
+     Retrieve the onboarding status of the current user.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -69,8 +69,10 @@ def sync_detailed(
 def sync(
     *,
     client: AuthenticatedClient,
-) -> Optional[OnboardingResponseDto]:
-    """This endpoint requires the `userOnboarding.read` permission.
+) -> OnboardingResponseDto | None:
+    """Retrieve user onboarding
+
+     Retrieve the onboarding status of the current user.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -89,7 +91,9 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[OnboardingResponseDto]:
-    """This endpoint requires the `userOnboarding.read` permission.
+    """Retrieve user onboarding
+
+     Retrieve the onboarding status of the current user.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -109,8 +113,10 @@ async def asyncio_detailed(
 async def asyncio(
     *,
     client: AuthenticatedClient,
-) -> Optional[OnboardingResponseDto]:
-    """This endpoint requires the `userOnboarding.read` permission.
+) -> OnboardingResponseDto | None:
+    """Retrieve user onboarding
+
+     Retrieve the onboarding status of the current user.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

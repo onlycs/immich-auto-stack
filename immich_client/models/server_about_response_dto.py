@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -16,47 +18,47 @@ class ServerAboutResponseDto:
         licensed (bool):
         version (str):
         version_url (str):
-        build (Union[Unset, str]):
-        build_image (Union[Unset, str]):
-        build_image_url (Union[Unset, str]):
-        build_url (Union[Unset, str]):
-        exiftool (Union[Unset, str]):
-        ffmpeg (Union[Unset, str]):
-        imagemagick (Union[Unset, str]):
-        libvips (Union[Unset, str]):
-        nodejs (Union[Unset, str]):
-        repository (Union[Unset, str]):
-        repository_url (Union[Unset, str]):
-        source_commit (Union[Unset, str]):
-        source_ref (Union[Unset, str]):
-        source_url (Union[Unset, str]):
-        third_party_bug_feature_url (Union[Unset, str]):
-        third_party_documentation_url (Union[Unset, str]):
-        third_party_source_url (Union[Unset, str]):
-        third_party_support_url (Union[Unset, str]):
+        build (str | Unset):
+        build_image (str | Unset):
+        build_image_url (str | Unset):
+        build_url (str | Unset):
+        exiftool (str | Unset):
+        ffmpeg (str | Unset):
+        imagemagick (str | Unset):
+        libvips (str | Unset):
+        nodejs (str | Unset):
+        repository (str | Unset):
+        repository_url (str | Unset):
+        source_commit (str | Unset):
+        source_ref (str | Unset):
+        source_url (str | Unset):
+        third_party_bug_feature_url (str | Unset):
+        third_party_documentation_url (str | Unset):
+        third_party_source_url (str | Unset):
+        third_party_support_url (str | Unset):
     """
 
     licensed: bool
     version: str
     version_url: str
-    build: Union[Unset, str] = UNSET
-    build_image: Union[Unset, str] = UNSET
-    build_image_url: Union[Unset, str] = UNSET
-    build_url: Union[Unset, str] = UNSET
-    exiftool: Union[Unset, str] = UNSET
-    ffmpeg: Union[Unset, str] = UNSET
-    imagemagick: Union[Unset, str] = UNSET
-    libvips: Union[Unset, str] = UNSET
-    nodejs: Union[Unset, str] = UNSET
-    repository: Union[Unset, str] = UNSET
-    repository_url: Union[Unset, str] = UNSET
-    source_commit: Union[Unset, str] = UNSET
-    source_ref: Union[Unset, str] = UNSET
-    source_url: Union[Unset, str] = UNSET
-    third_party_bug_feature_url: Union[Unset, str] = UNSET
-    third_party_documentation_url: Union[Unset, str] = UNSET
-    third_party_source_url: Union[Unset, str] = UNSET
-    third_party_support_url: Union[Unset, str] = UNSET
+    build: str | Unset = UNSET
+    build_image: str | Unset = UNSET
+    build_image_url: str | Unset = UNSET
+    build_url: str | Unset = UNSET
+    exiftool: str | Unset = UNSET
+    ffmpeg: str | Unset = UNSET
+    imagemagick: str | Unset = UNSET
+    libvips: str | Unset = UNSET
+    nodejs: str | Unset = UNSET
+    repository: str | Unset = UNSET
+    repository_url: str | Unset = UNSET
+    source_commit: str | Unset = UNSET
+    source_ref: str | Unset = UNSET
+    source_url: str | Unset = UNSET
+    third_party_bug_feature_url: str | Unset = UNSET
+    third_party_documentation_url: str | Unset = UNSET
+    third_party_source_url: str | Unset = UNSET
+    third_party_support_url: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:

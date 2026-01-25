@@ -1,5 +1,5 @@
 from http import HTTPStatus
-from typing import Any, Optional, Union
+from typing import Any
 
 import httpx
 
@@ -29,9 +29,7 @@ def _get_kwargs(
     return _kwargs
 
 
-def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[StackResponseDto]:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> StackResponseDto | None:
     if response.status_code == 201:
         response_201 = StackResponseDto.from_dict(response.json())
 
@@ -43,9 +41,7 @@ def _parse_response(
         return None
 
 
-def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[StackResponseDto]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[StackResponseDto]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -59,7 +55,11 @@ def sync_detailed(
     client: AuthenticatedClient,
     body: StackCreateDto,
 ) -> Response[StackResponseDto]:
-    """This endpoint requires the `stack.create` permission.
+    """Create a stack
+
+     Create a new stack by providing a name and a list of asset IDs to include in the stack. If any of
+    the provided asset IDs are primary assets of an existing stack, the existing stack will be merged
+    into the newly created stack.
 
     Args:
         body (StackCreateDto):
@@ -87,8 +87,12 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: StackCreateDto,
-) -> Optional[StackResponseDto]:
-    """This endpoint requires the `stack.create` permission.
+) -> StackResponseDto | None:
+    """Create a stack
+
+     Create a new stack by providing a name and a list of asset IDs to include in the stack. If any of
+    the provided asset IDs are primary assets of an existing stack, the existing stack will be merged
+    into the newly created stack.
 
     Args:
         body (StackCreateDto):
@@ -112,7 +116,11 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     body: StackCreateDto,
 ) -> Response[StackResponseDto]:
-    """This endpoint requires the `stack.create` permission.
+    """Create a stack
+
+     Create a new stack by providing a name and a list of asset IDs to include in the stack. If any of
+    the provided asset IDs are primary assets of an existing stack, the existing stack will be merged
+    into the newly created stack.
 
     Args:
         body (StackCreateDto):
@@ -138,8 +146,12 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: StackCreateDto,
-) -> Optional[StackResponseDto]:
-    """This endpoint requires the `stack.create` permission.
+) -> StackResponseDto | None:
+    """Create a stack
+
+     Create a new stack by providing a name and a list of asset IDs to include in the stack. If any of
+    the provided asset IDs are primary assets of an existing stack, the existing stack will be merged
+    into the newly created stack.
 
     Args:
         body (StackCreateDto):

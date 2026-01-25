@@ -1,5 +1,5 @@
 from http import HTTPStatus
-from typing import Any, Optional, Union
+from typing import Any
 
 import httpx
 
@@ -11,7 +11,7 @@ from ...types import UNSET, Response, Unset
 
 def _get_kwargs(
     *,
-    count: Union[Unset, float] = UNSET,
+    count: float | Unset = UNSET,
 ) -> dict[str, Any]:
     params: dict[str, Any] = {}
 
@@ -28,9 +28,7 @@ def _get_kwargs(
     return _kwargs
 
 
-def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[list["AssetResponseDto"]]:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> list[AssetResponseDto] | None:
     if response.status_code == 200:
         response_200 = []
         _response_200 = response.json()
@@ -48,8 +46,8 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[list["AssetResponseDto"]]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[list[AssetResponseDto]]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -61,19 +59,21 @@ def _build_response(
 def sync_detailed(
     *,
     client: AuthenticatedClient,
-    count: Union[Unset, float] = UNSET,
-) -> Response[list["AssetResponseDto"]]:
-    """This property was deprecated in v1.116.0. This endpoint requires the `asset.read` permission.
+    count: float | Unset = UNSET,
+) -> Response[list[AssetResponseDto]]:
+    """Get random assets
+
+     Retrieve a specified number of random assets for the authenticated user.
 
     Args:
-        count (Union[Unset, float]):
+        count (float | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[list['AssetResponseDto']]
+        Response[list[AssetResponseDto]]
     """
 
     kwargs = _get_kwargs(
@@ -90,19 +90,21 @@ def sync_detailed(
 def sync(
     *,
     client: AuthenticatedClient,
-    count: Union[Unset, float] = UNSET,
-) -> Optional[list["AssetResponseDto"]]:
-    """This property was deprecated in v1.116.0. This endpoint requires the `asset.read` permission.
+    count: float | Unset = UNSET,
+) -> list[AssetResponseDto] | None:
+    """Get random assets
+
+     Retrieve a specified number of random assets for the authenticated user.
 
     Args:
-        count (Union[Unset, float]):
+        count (float | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        list['AssetResponseDto']
+        list[AssetResponseDto]
     """
 
     return sync_detailed(
@@ -114,19 +116,21 @@ def sync(
 async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
-    count: Union[Unset, float] = UNSET,
-) -> Response[list["AssetResponseDto"]]:
-    """This property was deprecated in v1.116.0. This endpoint requires the `asset.read` permission.
+    count: float | Unset = UNSET,
+) -> Response[list[AssetResponseDto]]:
+    """Get random assets
+
+     Retrieve a specified number of random assets for the authenticated user.
 
     Args:
-        count (Union[Unset, float]):
+        count (float | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[list['AssetResponseDto']]
+        Response[list[AssetResponseDto]]
     """
 
     kwargs = _get_kwargs(
@@ -141,19 +145,21 @@ async def asyncio_detailed(
 async def asyncio(
     *,
     client: AuthenticatedClient,
-    count: Union[Unset, float] = UNSET,
-) -> Optional[list["AssetResponseDto"]]:
-    """This property was deprecated in v1.116.0. This endpoint requires the `asset.read` permission.
+    count: float | Unset = UNSET,
+) -> list[AssetResponseDto] | None:
+    """Get random assets
+
+     Retrieve a specified number of random assets for the authenticated user.
 
     Args:
-        count (Union[Unset, float]):
+        count (float | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        list['AssetResponseDto']
+        list[AssetResponseDto]
     """
 
     return (

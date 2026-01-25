@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -16,17 +18,17 @@ class AlbumUserAddDto:
     """
     Attributes:
         user_id (UUID):
-        role (Union[Unset, AlbumUserRole]):  Default: AlbumUserRole.EDITOR.
+        role (AlbumUserRole | Unset):  Default: AlbumUserRole.EDITOR.
     """
 
     user_id: UUID
-    role: Union[Unset, AlbumUserRole] = AlbumUserRole.EDITOR
+    role: AlbumUserRole | Unset = AlbumUserRole.EDITOR
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         user_id = str(self.user_id)
 
-        role: Union[Unset, str] = UNSET
+        role: str | Unset = UNSET
         if not isinstance(self.role, Unset):
             role = self.role.value
 
@@ -48,7 +50,7 @@ class AlbumUserAddDto:
         user_id = UUID(d.pop("userId"))
 
         _role = d.pop("role", UNSET)
-        role: Union[Unset, AlbumUserRole]
+        role: AlbumUserRole | Unset
         if isinstance(_role, Unset):
             role = UNSET
         else:

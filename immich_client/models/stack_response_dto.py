@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
 from typing import TYPE_CHECKING, Any, TypeVar
 
@@ -15,12 +17,12 @@ T = TypeVar("T", bound="StackResponseDto")
 class StackResponseDto:
     """
     Attributes:
-        assets (list['AssetResponseDto']):
+        assets (list[AssetResponseDto]):
         id (str):
         primary_asset_id (str):
     """
 
-    assets: list["AssetResponseDto"]
+    assets: list[AssetResponseDto]
     id: str
     primary_asset_id: str
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)

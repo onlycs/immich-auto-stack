@@ -1,5 +1,5 @@
 from http import HTTPStatus
-from typing import Any, Optional, Union
+from typing import Any
 
 import httpx
 
@@ -13,8 +13,8 @@ from ...types import UNSET, Response, Unset
 def _get_kwargs(
     *,
     body: DownloadInfoDto,
-    key: Union[Unset, str] = UNSET,
-    slug: Union[Unset, str] = UNSET,
+    key: str | Unset = UNSET,
+    slug: str | Unset = UNSET,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
 
@@ -40,9 +40,7 @@ def _get_kwargs(
     return _kwargs
 
 
-def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[DownloadResponseDto]:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> DownloadResponseDto | None:
     if response.status_code == 201:
         response_201 = DownloadResponseDto.from_dict(response.json())
 
@@ -54,9 +52,7 @@ def _parse_response(
         return None
 
 
-def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[DownloadResponseDto]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[DownloadResponseDto]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -69,14 +65,17 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     body: DownloadInfoDto,
-    key: Union[Unset, str] = UNSET,
-    slug: Union[Unset, str] = UNSET,
+    key: str | Unset = UNSET,
+    slug: str | Unset = UNSET,
 ) -> Response[DownloadResponseDto]:
-    """This endpoint requires the `asset.download` permission.
+    """Retrieve download information
+
+     Retrieve information about how to request a download for the specified assets or album. The response
+    includes groups of assets that can be downloaded together.
 
     Args:
-        key (Union[Unset, str]):
-        slug (Union[Unset, str]):
+        key (str | Unset):
+        slug (str | Unset):
         body (DownloadInfoDto):
 
     Raises:
@@ -104,14 +103,17 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: DownloadInfoDto,
-    key: Union[Unset, str] = UNSET,
-    slug: Union[Unset, str] = UNSET,
-) -> Optional[DownloadResponseDto]:
-    """This endpoint requires the `asset.download` permission.
+    key: str | Unset = UNSET,
+    slug: str | Unset = UNSET,
+) -> DownloadResponseDto | None:
+    """Retrieve download information
+
+     Retrieve information about how to request a download for the specified assets or album. The response
+    includes groups of assets that can be downloaded together.
 
     Args:
-        key (Union[Unset, str]):
-        slug (Union[Unset, str]):
+        key (str | Unset):
+        slug (str | Unset):
         body (DownloadInfoDto):
 
     Raises:
@@ -134,14 +136,17 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     body: DownloadInfoDto,
-    key: Union[Unset, str] = UNSET,
-    slug: Union[Unset, str] = UNSET,
+    key: str | Unset = UNSET,
+    slug: str | Unset = UNSET,
 ) -> Response[DownloadResponseDto]:
-    """This endpoint requires the `asset.download` permission.
+    """Retrieve download information
+
+     Retrieve information about how to request a download for the specified assets or album. The response
+    includes groups of assets that can be downloaded together.
 
     Args:
-        key (Union[Unset, str]):
-        slug (Union[Unset, str]):
+        key (str | Unset):
+        slug (str | Unset):
         body (DownloadInfoDto):
 
     Raises:
@@ -167,14 +172,17 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: DownloadInfoDto,
-    key: Union[Unset, str] = UNSET,
-    slug: Union[Unset, str] = UNSET,
-) -> Optional[DownloadResponseDto]:
-    """This endpoint requires the `asset.download` permission.
+    key: str | Unset = UNSET,
+    slug: str | Unset = UNSET,
+) -> DownloadResponseDto | None:
+    """Retrieve download information
+
+     Retrieve information about how to request a download for the specified assets or album. The response
+    includes groups of assets that can be downloaded together.
 
     Args:
-        key (Union[Unset, str]):
-        slug (Union[Unset, str]):
+        key (str | Unset):
+        slug (str | Unset):
         body (DownloadInfoDto):
 
     Raises:

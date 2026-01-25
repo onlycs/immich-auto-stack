@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -17,16 +19,16 @@ class SearchAssetResponseDto:
     """
     Attributes:
         count (int):
-        facets (list['SearchFacetResponseDto']):
-        items (list['AssetResponseDto']):
-        next_page (Union[None, str]):
+        facets (list[SearchFacetResponseDto]):
+        items (list[AssetResponseDto]):
+        next_page (None | str):
         total (int):
     """
 
     count: int
-    facets: list["SearchFacetResponseDto"]
-    items: list["AssetResponseDto"]
-    next_page: Union[None, str]
+    facets: list[SearchFacetResponseDto]
+    items: list[AssetResponseDto]
+    next_page: None | str
     total: int
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -43,7 +45,7 @@ class SearchAssetResponseDto:
             items_item = items_item_data.to_dict()
             items.append(items_item)
 
-        next_page: Union[None, str]
+        next_page: None | str
         next_page = self.next_page
 
         total = self.total
@@ -84,10 +86,10 @@ class SearchAssetResponseDto:
 
             items.append(items_item)
 
-        def _parse_next_page(data: object) -> Union[None, str]:
+        def _parse_next_page(data: object) -> None | str:
             if data is None:
                 return data
-            return cast(Union[None, str], data)
+            return cast(None | str, data)
 
         next_page = _parse_next_page(d.pop("nextPage"))
 

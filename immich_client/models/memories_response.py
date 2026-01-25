@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
 from typing import Any, TypeVar
 
@@ -11,19 +13,24 @@ T = TypeVar("T", bound="MemoriesResponse")
 class MemoriesResponse:
     """
     Attributes:
+        duration (int):  Default: 5.
         enabled (bool):  Default: True.
     """
 
+    duration: int = 5
     enabled: bool = True
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        duration = self.duration
+
         enabled = self.enabled
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
+                "duration": duration,
                 "enabled": enabled,
             }
         )
@@ -33,9 +40,12 @@ class MemoriesResponse:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
+        duration = d.pop("duration")
+
         enabled = d.pop("enabled")
 
         memories_response = cls(
+            duration=duration,
             enabled=enabled,
         )
 

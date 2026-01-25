@@ -1,5 +1,5 @@
 from http import HTTPStatus
-from typing import Any, Optional, Union
+from typing import Any
 
 import httpx
 
@@ -29,9 +29,7 @@ def _get_kwargs(
     return _kwargs
 
 
-def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[list["AssetResponseDto"]]:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> list[AssetResponseDto] | None:
     if response.status_code == 200:
         response_200 = []
         _response_200 = response.json()
@@ -49,8 +47,8 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[list["AssetResponseDto"]]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[list[AssetResponseDto]]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -63,8 +61,10 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     body: RandomSearchDto,
-) -> Response[list["AssetResponseDto"]]:
-    """This endpoint requires the `asset.read` permission.
+) -> Response[list[AssetResponseDto]]:
+    """Search random assets
+
+     Retrieve a random selection of assets based on the provided criteria.
 
     Args:
         body (RandomSearchDto):
@@ -74,7 +74,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[list['AssetResponseDto']]
+        Response[list[AssetResponseDto]]
     """
 
     kwargs = _get_kwargs(
@@ -92,8 +92,10 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: RandomSearchDto,
-) -> Optional[list["AssetResponseDto"]]:
-    """This endpoint requires the `asset.read` permission.
+) -> list[AssetResponseDto] | None:
+    """Search random assets
+
+     Retrieve a random selection of assets based on the provided criteria.
 
     Args:
         body (RandomSearchDto):
@@ -103,7 +105,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        list['AssetResponseDto']
+        list[AssetResponseDto]
     """
 
     return sync_detailed(
@@ -116,8 +118,10 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     body: RandomSearchDto,
-) -> Response[list["AssetResponseDto"]]:
-    """This endpoint requires the `asset.read` permission.
+) -> Response[list[AssetResponseDto]]:
+    """Search random assets
+
+     Retrieve a random selection of assets based on the provided criteria.
 
     Args:
         body (RandomSearchDto):
@@ -127,7 +131,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[list['AssetResponseDto']]
+        Response[list[AssetResponseDto]]
     """
 
     kwargs = _get_kwargs(
@@ -143,8 +147,10 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: RandomSearchDto,
-) -> Optional[list["AssetResponseDto"]]:
-    """This endpoint requires the `asset.read` permission.
+) -> list[AssetResponseDto] | None:
+    """Search random assets
+
+     Retrieve a random selection of assets based on the provided criteria.
 
     Args:
         body (RandomSearchDto):
@@ -154,7 +160,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        list['AssetResponseDto']
+        list[AssetResponseDto]
     """
 
     return (

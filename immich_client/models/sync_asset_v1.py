@@ -1,6 +1,8 @@
+from __future__ import annotations
+
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -17,37 +19,37 @@ class SyncAssetV1:
     """
     Attributes:
         checksum (str):
-        deleted_at (Union[None, datetime.datetime]):
-        duration (Union[None, str]):
-        file_created_at (Union[None, datetime.datetime]):
-        file_modified_at (Union[None, datetime.datetime]):
+        deleted_at (datetime.datetime | None):
+        duration (None | str):
+        file_created_at (datetime.datetime | None):
+        file_modified_at (datetime.datetime | None):
         id (str):
         is_favorite (bool):
-        library_id (Union[None, str]):
-        live_photo_video_id (Union[None, str]):
-        local_date_time (Union[None, datetime.datetime]):
+        library_id (None | str):
+        live_photo_video_id (None | str):
+        local_date_time (datetime.datetime | None):
         original_file_name (str):
         owner_id (str):
-        stack_id (Union[None, str]):
-        thumbhash (Union[None, str]):
+        stack_id (None | str):
+        thumbhash (None | str):
         type_ (AssetTypeEnum):
         visibility (AssetVisibility):
     """
 
     checksum: str
-    deleted_at: Union[None, datetime.datetime]
-    duration: Union[None, str]
-    file_created_at: Union[None, datetime.datetime]
-    file_modified_at: Union[None, datetime.datetime]
+    deleted_at: datetime.datetime | None
+    duration: None | str
+    file_created_at: datetime.datetime | None
+    file_modified_at: datetime.datetime | None
     id: str
     is_favorite: bool
-    library_id: Union[None, str]
-    live_photo_video_id: Union[None, str]
-    local_date_time: Union[None, datetime.datetime]
+    library_id: None | str
+    live_photo_video_id: None | str
+    local_date_time: datetime.datetime | None
     original_file_name: str
     owner_id: str
-    stack_id: Union[None, str]
-    thumbhash: Union[None, str]
+    stack_id: None | str
+    thumbhash: None | str
     type_: AssetTypeEnum
     visibility: AssetVisibility
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -55,22 +57,22 @@ class SyncAssetV1:
     def to_dict(self) -> dict[str, Any]:
         checksum = self.checksum
 
-        deleted_at: Union[None, str]
+        deleted_at: None | str
         if isinstance(self.deleted_at, datetime.datetime):
             deleted_at = self.deleted_at.isoformat()
         else:
             deleted_at = self.deleted_at
 
-        duration: Union[None, str]
+        duration: None | str
         duration = self.duration
 
-        file_created_at: Union[None, str]
+        file_created_at: None | str
         if isinstance(self.file_created_at, datetime.datetime):
             file_created_at = self.file_created_at.isoformat()
         else:
             file_created_at = self.file_created_at
 
-        file_modified_at: Union[None, str]
+        file_modified_at: None | str
         if isinstance(self.file_modified_at, datetime.datetime):
             file_modified_at = self.file_modified_at.isoformat()
         else:
@@ -80,13 +82,13 @@ class SyncAssetV1:
 
         is_favorite = self.is_favorite
 
-        library_id: Union[None, str]
+        library_id: None | str
         library_id = self.library_id
 
-        live_photo_video_id: Union[None, str]
+        live_photo_video_id: None | str
         live_photo_video_id = self.live_photo_video_id
 
-        local_date_time: Union[None, str]
+        local_date_time: None | str
         if isinstance(self.local_date_time, datetime.datetime):
             local_date_time = self.local_date_time.isoformat()
         else:
@@ -96,10 +98,10 @@ class SyncAssetV1:
 
         owner_id = self.owner_id
 
-        stack_id: Union[None, str]
+        stack_id: None | str
         stack_id = self.stack_id
 
-        thumbhash: Union[None, str]
+        thumbhash: None | str
         thumbhash = self.thumbhash
 
         type_ = self.type_.value
@@ -136,7 +138,7 @@ class SyncAssetV1:
         d = dict(src_dict)
         checksum = d.pop("checksum")
 
-        def _parse_deleted_at(data: object) -> Union[None, datetime.datetime]:
+        def _parse_deleted_at(data: object) -> datetime.datetime | None:
             if data is None:
                 return data
             try:
@@ -145,20 +147,20 @@ class SyncAssetV1:
                 deleted_at_type_0 = isoparse(data)
 
                 return deleted_at_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, datetime.datetime], data)
+            return cast(datetime.datetime | None, data)
 
         deleted_at = _parse_deleted_at(d.pop("deletedAt"))
 
-        def _parse_duration(data: object) -> Union[None, str]:
+        def _parse_duration(data: object) -> None | str:
             if data is None:
                 return data
-            return cast(Union[None, str], data)
+            return cast(None | str, data)
 
         duration = _parse_duration(d.pop("duration"))
 
-        def _parse_file_created_at(data: object) -> Union[None, datetime.datetime]:
+        def _parse_file_created_at(data: object) -> datetime.datetime | None:
             if data is None:
                 return data
             try:
@@ -167,13 +169,13 @@ class SyncAssetV1:
                 file_created_at_type_0 = isoparse(data)
 
                 return file_created_at_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, datetime.datetime], data)
+            return cast(datetime.datetime | None, data)
 
         file_created_at = _parse_file_created_at(d.pop("fileCreatedAt"))
 
-        def _parse_file_modified_at(data: object) -> Union[None, datetime.datetime]:
+        def _parse_file_modified_at(data: object) -> datetime.datetime | None:
             if data is None:
                 return data
             try:
@@ -182,9 +184,9 @@ class SyncAssetV1:
                 file_modified_at_type_0 = isoparse(data)
 
                 return file_modified_at_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, datetime.datetime], data)
+            return cast(datetime.datetime | None, data)
 
         file_modified_at = _parse_file_modified_at(d.pop("fileModifiedAt"))
 
@@ -192,21 +194,21 @@ class SyncAssetV1:
 
         is_favorite = d.pop("isFavorite")
 
-        def _parse_library_id(data: object) -> Union[None, str]:
+        def _parse_library_id(data: object) -> None | str:
             if data is None:
                 return data
-            return cast(Union[None, str], data)
+            return cast(None | str, data)
 
         library_id = _parse_library_id(d.pop("libraryId"))
 
-        def _parse_live_photo_video_id(data: object) -> Union[None, str]:
+        def _parse_live_photo_video_id(data: object) -> None | str:
             if data is None:
                 return data
-            return cast(Union[None, str], data)
+            return cast(None | str, data)
 
         live_photo_video_id = _parse_live_photo_video_id(d.pop("livePhotoVideoId"))
 
-        def _parse_local_date_time(data: object) -> Union[None, datetime.datetime]:
+        def _parse_local_date_time(data: object) -> datetime.datetime | None:
             if data is None:
                 return data
             try:
@@ -215,9 +217,9 @@ class SyncAssetV1:
                 local_date_time_type_0 = isoparse(data)
 
                 return local_date_time_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, datetime.datetime], data)
+            return cast(datetime.datetime | None, data)
 
         local_date_time = _parse_local_date_time(d.pop("localDateTime"))
 
@@ -225,17 +227,17 @@ class SyncAssetV1:
 
         owner_id = d.pop("ownerId")
 
-        def _parse_stack_id(data: object) -> Union[None, str]:
+        def _parse_stack_id(data: object) -> None | str:
             if data is None:
                 return data
-            return cast(Union[None, str], data)
+            return cast(None | str, data)
 
         stack_id = _parse_stack_id(d.pop("stackId"))
 
-        def _parse_thumbhash(data: object) -> Union[None, str]:
+        def _parse_thumbhash(data: object) -> None | str:
             if data is None:
                 return data
-            return cast(Union[None, str], data)
+            return cast(None | str, data)
 
         thumbhash = _parse_thumbhash(d.pop("thumbhash"))
 

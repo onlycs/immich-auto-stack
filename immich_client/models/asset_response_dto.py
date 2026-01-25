@@ -1,6 +1,8 @@
+from __future__ import annotations
+
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -51,23 +53,23 @@ class AssetResponseDto:
         original_file_name (str):
         original_path (str):
         owner_id (str):
-        thumbhash (Union[None, str]):
+        thumbhash (None | str):
         type_ (AssetTypeEnum):
         updated_at (datetime.datetime): The UTC timestamp when the asset record was last updated in the database. This
             is automatically maintained by the database and reflects when any field in the asset was last modified. Example:
             2024-01-16T12:45:30.000Z.
         visibility (AssetVisibility):
-        duplicate_id (Union[None, Unset, str]):
-        exif_info (Union[Unset, ExifResponseDto]):
-        library_id (Union[None, Unset, str]): This property was deprecated in v1.106.0
-        live_photo_video_id (Union[None, Unset, str]):
-        original_mime_type (Union[Unset, str]):
-        owner (Union[Unset, UserResponseDto]):
-        people (Union[Unset, list['PersonWithFacesResponseDto']]):
-        resized (Union[Unset, bool]): This property was deprecated in v1.113.0
-        stack (Union['AssetStackResponseDto', None, Unset]):
-        tags (Union[Unset, list['TagResponseDto']]):
-        unassigned_faces (Union[Unset, list['AssetFaceWithoutPersonResponseDto']]):
+        duplicate_id (None | str | Unset):
+        exif_info (ExifResponseDto | Unset):
+        library_id (None | str | Unset):
+        live_photo_video_id (None | str | Unset):
+        original_mime_type (str | Unset):
+        owner (UserResponseDto | Unset):
+        people (list[PersonWithFacesResponseDto] | Unset):
+        resized (bool | Unset):
+        stack (AssetStackResponseDto | None | Unset):
+        tags (list[TagResponseDto] | Unset):
+        unassigned_faces (list[AssetFaceWithoutPersonResponseDto] | Unset):
     """
 
     checksum: str
@@ -87,21 +89,21 @@ class AssetResponseDto:
     original_file_name: str
     original_path: str
     owner_id: str
-    thumbhash: Union[None, str]
+    thumbhash: None | str
     type_: AssetTypeEnum
     updated_at: datetime.datetime
     visibility: AssetVisibility
-    duplicate_id: Union[None, Unset, str] = UNSET
-    exif_info: Union[Unset, "ExifResponseDto"] = UNSET
-    library_id: Union[None, Unset, str] = UNSET
-    live_photo_video_id: Union[None, Unset, str] = UNSET
-    original_mime_type: Union[Unset, str] = UNSET
-    owner: Union[Unset, "UserResponseDto"] = UNSET
-    people: Union[Unset, list["PersonWithFacesResponseDto"]] = UNSET
-    resized: Union[Unset, bool] = UNSET
-    stack: Union["AssetStackResponseDto", None, Unset] = UNSET
-    tags: Union[Unset, list["TagResponseDto"]] = UNSET
-    unassigned_faces: Union[Unset, list["AssetFaceWithoutPersonResponseDto"]] = UNSET
+    duplicate_id: None | str | Unset = UNSET
+    exif_info: ExifResponseDto | Unset = UNSET
+    library_id: None | str | Unset = UNSET
+    live_photo_video_id: None | str | Unset = UNSET
+    original_mime_type: str | Unset = UNSET
+    owner: UserResponseDto | Unset = UNSET
+    people: list[PersonWithFacesResponseDto] | Unset = UNSET
+    resized: bool | Unset = UNSET
+    stack: AssetStackResponseDto | None | Unset = UNSET
+    tags: list[TagResponseDto] | Unset = UNSET
+    unassigned_faces: list[AssetFaceWithoutPersonResponseDto] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -141,7 +143,7 @@ class AssetResponseDto:
 
         owner_id = self.owner_id
 
-        thumbhash: Union[None, str]
+        thumbhash: None | str
         thumbhash = self.thumbhash
 
         type_ = self.type_.value
@@ -150,23 +152,23 @@ class AssetResponseDto:
 
         visibility = self.visibility.value
 
-        duplicate_id: Union[None, Unset, str]
+        duplicate_id: None | str | Unset
         if isinstance(self.duplicate_id, Unset):
             duplicate_id = UNSET
         else:
             duplicate_id = self.duplicate_id
 
-        exif_info: Union[Unset, dict[str, Any]] = UNSET
+        exif_info: dict[str, Any] | Unset = UNSET
         if not isinstance(self.exif_info, Unset):
             exif_info = self.exif_info.to_dict()
 
-        library_id: Union[None, Unset, str]
+        library_id: None | str | Unset
         if isinstance(self.library_id, Unset):
             library_id = UNSET
         else:
             library_id = self.library_id
 
-        live_photo_video_id: Union[None, Unset, str]
+        live_photo_video_id: None | str | Unset
         if isinstance(self.live_photo_video_id, Unset):
             live_photo_video_id = UNSET
         else:
@@ -174,11 +176,11 @@ class AssetResponseDto:
 
         original_mime_type = self.original_mime_type
 
-        owner: Union[Unset, dict[str, Any]] = UNSET
+        owner: dict[str, Any] | Unset = UNSET
         if not isinstance(self.owner, Unset):
             owner = self.owner.to_dict()
 
-        people: Union[Unset, list[dict[str, Any]]] = UNSET
+        people: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.people, Unset):
             people = []
             for people_item_data in self.people:
@@ -187,7 +189,7 @@ class AssetResponseDto:
 
         resized = self.resized
 
-        stack: Union[None, Unset, dict[str, Any]]
+        stack: dict[str, Any] | None | Unset
         if isinstance(self.stack, Unset):
             stack = UNSET
         elif isinstance(self.stack, AssetStackResponseDto):
@@ -195,14 +197,14 @@ class AssetResponseDto:
         else:
             stack = self.stack
 
-        tags: Union[Unset, list[dict[str, Any]]] = UNSET
+        tags: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.tags, Unset):
             tags = []
             for tags_item_data in self.tags:
                 tags_item = tags_item_data.to_dict()
                 tags.append(tags_item)
 
-        unassigned_faces: Union[Unset, list[dict[str, Any]]] = UNSET
+        unassigned_faces: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.unassigned_faces, Unset):
             unassigned_faces = []
             for unassigned_faces_item_data in self.unassigned_faces:
@@ -273,7 +275,7 @@ class AssetResponseDto:
         d = dict(src_dict)
         checksum = d.pop("checksum")
 
-        created_at = isoparse(d["fileCreatedAt"])
+        created_at = isoparse(d.pop("createdAt"))
 
         device_asset_id = d.pop("deviceAssetId")
 
@@ -305,10 +307,10 @@ class AssetResponseDto:
 
         owner_id = d.pop("ownerId")
 
-        def _parse_thumbhash(data: object) -> Union[None, str]:
+        def _parse_thumbhash(data: object) -> None | str:
             if data is None:
                 return data
-            return cast(Union[None, str], data)
+            return cast(None | str, data)
 
         thumbhash = _parse_thumbhash(d.pop("thumbhash"))
 
@@ -318,59 +320,61 @@ class AssetResponseDto:
 
         visibility = AssetVisibility(d.pop("visibility"))
 
-        def _parse_duplicate_id(data: object) -> Union[None, Unset, str]:
+        def _parse_duplicate_id(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         duplicate_id = _parse_duplicate_id(d.pop("duplicateId", UNSET))
 
         _exif_info = d.pop("exifInfo", UNSET)
-        exif_info: Union[Unset, ExifResponseDto]
+        exif_info: ExifResponseDto | Unset
         if isinstance(_exif_info, Unset):
             exif_info = UNSET
         else:
             exif_info = ExifResponseDto.from_dict(_exif_info)
 
-        def _parse_library_id(data: object) -> Union[None, Unset, str]:
+        def _parse_library_id(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         library_id = _parse_library_id(d.pop("libraryId", UNSET))
 
-        def _parse_live_photo_video_id(data: object) -> Union[None, Unset, str]:
+        def _parse_live_photo_video_id(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         live_photo_video_id = _parse_live_photo_video_id(d.pop("livePhotoVideoId", UNSET))
 
         original_mime_type = d.pop("originalMimeType", UNSET)
 
         _owner = d.pop("owner", UNSET)
-        owner: Union[Unset, UserResponseDto]
+        owner: UserResponseDto | Unset
         if isinstance(_owner, Unset):
             owner = UNSET
         else:
             owner = UserResponseDto.from_dict(_owner)
 
-        people = []
         _people = d.pop("people", UNSET)
-        for people_item_data in _people or []:
-            people_item = PersonWithFacesResponseDto.from_dict(people_item_data)
+        people: list[PersonWithFacesResponseDto] | Unset = UNSET
+        if _people is not UNSET:
+            people = []
+            for people_item_data in _people:
+                people_item = PersonWithFacesResponseDto.from_dict(people_item_data)
 
-            people.append(people_item)
+                people.append(people_item)
 
         resized = d.pop("resized", UNSET)
 
-        def _parse_stack(data: object) -> Union["AssetStackResponseDto", None, Unset]:
+        def _parse_stack(data: object) -> AssetStackResponseDto | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -381,25 +385,29 @@ class AssetResponseDto:
                 stack_type_1 = AssetStackResponseDto.from_dict(data)
 
                 return stack_type_1
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union["AssetStackResponseDto", None, Unset], data)
+            return cast(AssetStackResponseDto | None | Unset, data)
 
         stack = _parse_stack(d.pop("stack", UNSET))
 
-        tags = []
         _tags = d.pop("tags", UNSET)
-        for tags_item_data in _tags or []:
-            tags_item = TagResponseDto.from_dict(tags_item_data)
+        tags: list[TagResponseDto] | Unset = UNSET
+        if _tags is not UNSET:
+            tags = []
+            for tags_item_data in _tags:
+                tags_item = TagResponseDto.from_dict(tags_item_data)
 
-            tags.append(tags_item)
+                tags.append(tags_item)
 
-        unassigned_faces = []
         _unassigned_faces = d.pop("unassignedFaces", UNSET)
-        for unassigned_faces_item_data in _unassigned_faces or []:
-            unassigned_faces_item = AssetFaceWithoutPersonResponseDto.from_dict(unassigned_faces_item_data)
+        unassigned_faces: list[AssetFaceWithoutPersonResponseDto] | Unset = UNSET
+        if _unassigned_faces is not UNSET:
+            unassigned_faces = []
+            for unassigned_faces_item_data in _unassigned_faces:
+                unassigned_faces_item = AssetFaceWithoutPersonResponseDto.from_dict(unassigned_faces_item_data)
 
-            unassigned_faces.append(unassigned_faces_item)
+                unassigned_faces.append(unassigned_faces_item)
 
         asset_response_dto = cls(
             checksum=checksum,

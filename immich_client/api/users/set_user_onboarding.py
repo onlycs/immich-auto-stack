@@ -1,5 +1,5 @@
 from http import HTTPStatus
-from typing import Any, Optional, Union
+from typing import Any
 
 import httpx
 
@@ -29,9 +29,7 @@ def _get_kwargs(
     return _kwargs
 
 
-def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[OnboardingResponseDto]:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> OnboardingResponseDto | None:
     if response.status_code == 200:
         response_200 = OnboardingResponseDto.from_dict(response.json())
 
@@ -44,7 +42,7 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx.Response
 ) -> Response[OnboardingResponseDto]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -59,7 +57,9 @@ def sync_detailed(
     client: AuthenticatedClient,
     body: OnboardingDto,
 ) -> Response[OnboardingResponseDto]:
-    """This endpoint requires the `userOnboarding.update` permission.
+    """Update user onboarding
+
+     Update the onboarding status of the current user.
 
     Args:
         body (OnboardingDto):
@@ -87,8 +87,10 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: OnboardingDto,
-) -> Optional[OnboardingResponseDto]:
-    """This endpoint requires the `userOnboarding.update` permission.
+) -> OnboardingResponseDto | None:
+    """Update user onboarding
+
+     Update the onboarding status of the current user.
 
     Args:
         body (OnboardingDto):
@@ -112,7 +114,9 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     body: OnboardingDto,
 ) -> Response[OnboardingResponseDto]:
-    """This endpoint requires the `userOnboarding.update` permission.
+    """Update user onboarding
+
+     Update the onboarding status of the current user.
 
     Args:
         body (OnboardingDto):
@@ -138,8 +142,10 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: OnboardingDto,
-) -> Optional[OnboardingResponseDto]:
-    """This endpoint requires the `userOnboarding.update` permission.
+) -> OnboardingResponseDto | None:
+    """Update user onboarding
+
+     Update the onboarding status of the current user.
 
     Args:
         body (OnboardingDto):

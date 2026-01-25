@@ -1,5 +1,5 @@
 from http import HTTPStatus
-from typing import Any, Optional, Union
+from typing import Any
 from uuid import UUID
 
 import httpx
@@ -31,8 +31,8 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[list["AssetFaceResponseDto"]]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> list[AssetFaceResponseDto] | None:
     if response.status_code == 200:
         response_200 = []
         _response_200 = response.json()
@@ -50,8 +50,8 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[list["AssetFaceResponseDto"]]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[list[AssetFaceResponseDto]]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -64,8 +64,10 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     id: UUID,
-) -> Response[list["AssetFaceResponseDto"]]:
-    """This endpoint requires the `face.read` permission.
+) -> Response[list[AssetFaceResponseDto]]:
+    """Retrieve faces for asset
+
+     Retrieve all faces belonging to an asset.
 
     Args:
         id (UUID):
@@ -75,7 +77,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[list['AssetFaceResponseDto']]
+        Response[list[AssetFaceResponseDto]]
     """
 
     kwargs = _get_kwargs(
@@ -93,8 +95,10 @@ def sync(
     *,
     client: AuthenticatedClient,
     id: UUID,
-) -> Optional[list["AssetFaceResponseDto"]]:
-    """This endpoint requires the `face.read` permission.
+) -> list[AssetFaceResponseDto] | None:
+    """Retrieve faces for asset
+
+     Retrieve all faces belonging to an asset.
 
     Args:
         id (UUID):
@@ -104,7 +108,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        list['AssetFaceResponseDto']
+        list[AssetFaceResponseDto]
     """
 
     return sync_detailed(
@@ -117,8 +121,10 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     id: UUID,
-) -> Response[list["AssetFaceResponseDto"]]:
-    """This endpoint requires the `face.read` permission.
+) -> Response[list[AssetFaceResponseDto]]:
+    """Retrieve faces for asset
+
+     Retrieve all faces belonging to an asset.
 
     Args:
         id (UUID):
@@ -128,7 +134,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[list['AssetFaceResponseDto']]
+        Response[list[AssetFaceResponseDto]]
     """
 
     kwargs = _get_kwargs(
@@ -144,8 +150,10 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     id: UUID,
-) -> Optional[list["AssetFaceResponseDto"]]:
-    """This endpoint requires the `face.read` permission.
+) -> list[AssetFaceResponseDto] | None:
+    """Retrieve faces for asset
+
+     Retrieve all faces belonging to an asset.
 
     Args:
         id (UUID):
@@ -155,7 +163,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        list['AssetFaceResponseDto']
+        list[AssetFaceResponseDto]
     """
 
     return (

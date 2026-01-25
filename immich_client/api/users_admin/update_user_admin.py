@@ -1,5 +1,6 @@
 from http import HTTPStatus
-from typing import Any, Optional, Union
+from typing import Any
+from urllib.parse import quote
 from uuid import UUID
 
 import httpx
@@ -20,7 +21,9 @@ def _get_kwargs(
 
     _kwargs: dict[str, Any] = {
         "method": "put",
-        "url": f"/admin/users/{id}",
+        "url": "/admin/users/{id}".format(
+            id=quote(str(id), safe=""),
+        ),
     }
 
     _kwargs["json"] = body.to_dict()
@@ -31,9 +34,7 @@ def _get_kwargs(
     return _kwargs
 
 
-def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[UserAdminResponseDto]:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> UserAdminResponseDto | None:
     if response.status_code == 200:
         response_200 = UserAdminResponseDto.from_dict(response.json())
 
@@ -46,7 +47,7 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx.Response
 ) -> Response[UserAdminResponseDto]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -62,7 +63,9 @@ def sync_detailed(
     client: AuthenticatedClient,
     body: UserAdminUpdateDto,
 ) -> Response[UserAdminResponseDto]:
-    """This endpoint is an admin-only route, and requires the `adminUser.update` permission.
+    """Update a user
+
+     Update an existing user.
 
     Args:
         id (UUID):
@@ -93,8 +96,10 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: UserAdminUpdateDto,
-) -> Optional[UserAdminResponseDto]:
-    """This endpoint is an admin-only route, and requires the `adminUser.update` permission.
+) -> UserAdminResponseDto | None:
+    """Update a user
+
+     Update an existing user.
 
     Args:
         id (UUID):
@@ -121,7 +126,9 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     body: UserAdminUpdateDto,
 ) -> Response[UserAdminResponseDto]:
-    """This endpoint is an admin-only route, and requires the `adminUser.update` permission.
+    """Update a user
+
+     Update an existing user.
 
     Args:
         id (UUID):
@@ -150,8 +157,10 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: UserAdminUpdateDto,
-) -> Optional[UserAdminResponseDto]:
-    """This endpoint is an admin-only route, and requires the `adminUser.update` permission.
+) -> UserAdminResponseDto | None:
+    """Update a user
+
+     Update an existing user.
 
     Args:
         id (UUID):

@@ -1,5 +1,5 @@
 from http import HTTPStatus
-from typing import Any, Optional, Union
+from typing import Any
 
 import httpx
 
@@ -18,9 +18,7 @@ def _get_kwargs() -> dict[str, Any]:
     return _kwargs
 
 
-def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[APIKeyResponseDto]:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> APIKeyResponseDto | None:
     if response.status_code == 200:
         response_200 = APIKeyResponseDto.from_dict(response.json())
 
@@ -32,9 +30,7 @@ def _parse_response(
         return None
 
 
-def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[APIKeyResponseDto]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[APIKeyResponseDto]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -47,7 +43,10 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[APIKeyResponseDto]:
-    """
+    """Retrieve the current API key
+
+     Retrieve the API key that is used to access this endpoint.
+
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
@@ -68,8 +67,11 @@ def sync_detailed(
 def sync(
     *,
     client: AuthenticatedClient,
-) -> Optional[APIKeyResponseDto]:
-    """
+) -> APIKeyResponseDto | None:
+    """Retrieve the current API key
+
+     Retrieve the API key that is used to access this endpoint.
+
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
@@ -87,7 +89,10 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[APIKeyResponseDto]:
-    """
+    """Retrieve the current API key
+
+     Retrieve the API key that is used to access this endpoint.
+
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
@@ -106,8 +111,11 @@ async def asyncio_detailed(
 async def asyncio(
     *,
     client: AuthenticatedClient,
-) -> Optional[APIKeyResponseDto]:
-    """
+) -> APIKeyResponseDto | None:
+    """Retrieve the current API key
+
+     Retrieve the API key that is used to access this endpoint.
+
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.

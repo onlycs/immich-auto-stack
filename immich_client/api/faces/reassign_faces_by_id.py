@@ -1,5 +1,6 @@
 from http import HTTPStatus
-from typing import Any, Optional, Union
+from typing import Any
+from urllib.parse import quote
 from uuid import UUID
 
 import httpx
@@ -20,7 +21,9 @@ def _get_kwargs(
 
     _kwargs: dict[str, Any] = {
         "method": "put",
-        "url": f"/faces/{id}",
+        "url": "/faces/{id}".format(
+            id=quote(str(id), safe=""),
+        ),
     }
 
     _kwargs["json"] = body.to_dict()
@@ -31,9 +34,7 @@ def _get_kwargs(
     return _kwargs
 
 
-def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[PersonResponseDto]:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> PersonResponseDto | None:
     if response.status_code == 200:
         response_200 = PersonResponseDto.from_dict(response.json())
 
@@ -45,9 +46,7 @@ def _parse_response(
         return None
 
 
-def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[PersonResponseDto]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[PersonResponseDto]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -62,7 +61,9 @@ def sync_detailed(
     client: AuthenticatedClient,
     body: FaceDto,
 ) -> Response[PersonResponseDto]:
-    """This endpoint requires the `face.update` permission.
+    """Re-assign a face to another person
+
+     Re-assign the face provided in the body to the person identified by the id in the path parameter.
 
     Args:
         id (UUID):
@@ -93,8 +94,10 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: FaceDto,
-) -> Optional[PersonResponseDto]:
-    """This endpoint requires the `face.update` permission.
+) -> PersonResponseDto | None:
+    """Re-assign a face to another person
+
+     Re-assign the face provided in the body to the person identified by the id in the path parameter.
 
     Args:
         id (UUID):
@@ -121,7 +124,9 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     body: FaceDto,
 ) -> Response[PersonResponseDto]:
-    """This endpoint requires the `face.update` permission.
+    """Re-assign a face to another person
+
+     Re-assign the face provided in the body to the person identified by the id in the path parameter.
 
     Args:
         id (UUID):
@@ -150,8 +155,10 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: FaceDto,
-) -> Optional[PersonResponseDto]:
-    """This endpoint requires the `face.update` permission.
+) -> PersonResponseDto | None:
+    """Re-assign a face to another person
+
+     Re-assign the face provided in the body to the person identified by the id in the path parameter.
 
     Args:
         id (UUID):

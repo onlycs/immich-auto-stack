@@ -1,6 +1,8 @@
+from __future__ import annotations
+
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -18,103 +20,105 @@ T = TypeVar("T", bound="SmartSearchDto")
 class SmartSearchDto:
     """
     Attributes:
-        album_ids (Union[Unset, list[UUID]]):
-        city (Union[None, Unset, str]):
-        country (Union[None, Unset, str]):
-        created_after (Union[Unset, datetime.datetime]):
-        created_before (Union[Unset, datetime.datetime]):
-        device_id (Union[Unset, str]):
-        is_encoded (Union[Unset, bool]):
-        is_favorite (Union[Unset, bool]):
-        is_motion (Union[Unset, bool]):
-        is_not_in_album (Union[Unset, bool]):
-        is_offline (Union[Unset, bool]):
-        language (Union[Unset, str]):
-        lens_model (Union[None, Unset, str]):
-        library_id (Union[None, UUID, Unset]):
-        make (Union[Unset, str]):
-        model (Union[None, Unset, str]):
-        page (Union[Unset, float]):
-        person_ids (Union[Unset, list[UUID]]):
-        query (Union[Unset, str]):
-        query_asset_id (Union[Unset, UUID]):
-        rating (Union[Unset, float]):
-        size (Union[Unset, float]):
-        state (Union[None, Unset, str]):
-        tag_ids (Union[None, Unset, list[UUID]]):
-        taken_after (Union[Unset, datetime.datetime]):
-        taken_before (Union[Unset, datetime.datetime]):
-        trashed_after (Union[Unset, datetime.datetime]):
-        trashed_before (Union[Unset, datetime.datetime]):
-        type_ (Union[Unset, AssetTypeEnum]):
-        updated_after (Union[Unset, datetime.datetime]):
-        updated_before (Union[Unset, datetime.datetime]):
-        visibility (Union[Unset, AssetVisibility]):
-        with_deleted (Union[Unset, bool]):
-        with_exif (Union[Unset, bool]):
+        album_ids (list[UUID] | Unset):
+        city (None | str | Unset):
+        country (None | str | Unset):
+        created_after (datetime.datetime | Unset):
+        created_before (datetime.datetime | Unset):
+        device_id (str | Unset):
+        is_encoded (bool | Unset):
+        is_favorite (bool | Unset):
+        is_motion (bool | Unset):
+        is_not_in_album (bool | Unset):
+        is_offline (bool | Unset):
+        language (str | Unset):
+        lens_model (None | str | Unset):
+        library_id (None | Unset | UUID):
+        make (str | Unset):
+        model (None | str | Unset):
+        ocr (str | Unset):
+        page (float | Unset):
+        person_ids (list[UUID] | Unset):
+        query (str | Unset):
+        query_asset_id (UUID | Unset):
+        rating (float | Unset):
+        size (float | Unset):
+        state (None | str | Unset):
+        tag_ids (list[UUID] | None | Unset):
+        taken_after (datetime.datetime | Unset):
+        taken_before (datetime.datetime | Unset):
+        trashed_after (datetime.datetime | Unset):
+        trashed_before (datetime.datetime | Unset):
+        type_ (AssetTypeEnum | Unset):
+        updated_after (datetime.datetime | Unset):
+        updated_before (datetime.datetime | Unset):
+        visibility (AssetVisibility | Unset):
+        with_deleted (bool | Unset):
+        with_exif (bool | Unset):
     """
 
-    album_ids: Union[Unset, list[UUID]] = UNSET
-    city: Union[None, Unset, str] = UNSET
-    country: Union[None, Unset, str] = UNSET
-    created_after: Union[Unset, datetime.datetime] = UNSET
-    created_before: Union[Unset, datetime.datetime] = UNSET
-    device_id: Union[Unset, str] = UNSET
-    is_encoded: Union[Unset, bool] = UNSET
-    is_favorite: Union[Unset, bool] = UNSET
-    is_motion: Union[Unset, bool] = UNSET
-    is_not_in_album: Union[Unset, bool] = UNSET
-    is_offline: Union[Unset, bool] = UNSET
-    language: Union[Unset, str] = UNSET
-    lens_model: Union[None, Unset, str] = UNSET
-    library_id: Union[None, UUID, Unset] = UNSET
-    make: Union[Unset, str] = UNSET
-    model: Union[None, Unset, str] = UNSET
-    page: Union[Unset, float] = UNSET
-    person_ids: Union[Unset, list[UUID]] = UNSET
-    query: Union[Unset, str] = UNSET
-    query_asset_id: Union[Unset, UUID] = UNSET
-    rating: Union[Unset, float] = UNSET
-    size: Union[Unset, float] = UNSET
-    state: Union[None, Unset, str] = UNSET
-    tag_ids: Union[None, Unset, list[UUID]] = UNSET
-    taken_after: Union[Unset, datetime.datetime] = UNSET
-    taken_before: Union[Unset, datetime.datetime] = UNSET
-    trashed_after: Union[Unset, datetime.datetime] = UNSET
-    trashed_before: Union[Unset, datetime.datetime] = UNSET
-    type_: Union[Unset, AssetTypeEnum] = UNSET
-    updated_after: Union[Unset, datetime.datetime] = UNSET
-    updated_before: Union[Unset, datetime.datetime] = UNSET
-    visibility: Union[Unset, AssetVisibility] = UNSET
-    with_deleted: Union[Unset, bool] = UNSET
-    with_exif: Union[Unset, bool] = UNSET
+    album_ids: list[UUID] | Unset = UNSET
+    city: None | str | Unset = UNSET
+    country: None | str | Unset = UNSET
+    created_after: datetime.datetime | Unset = UNSET
+    created_before: datetime.datetime | Unset = UNSET
+    device_id: str | Unset = UNSET
+    is_encoded: bool | Unset = UNSET
+    is_favorite: bool | Unset = UNSET
+    is_motion: bool | Unset = UNSET
+    is_not_in_album: bool | Unset = UNSET
+    is_offline: bool | Unset = UNSET
+    language: str | Unset = UNSET
+    lens_model: None | str | Unset = UNSET
+    library_id: None | Unset | UUID = UNSET
+    make: str | Unset = UNSET
+    model: None | str | Unset = UNSET
+    ocr: str | Unset = UNSET
+    page: float | Unset = UNSET
+    person_ids: list[UUID] | Unset = UNSET
+    query: str | Unset = UNSET
+    query_asset_id: UUID | Unset = UNSET
+    rating: float | Unset = UNSET
+    size: float | Unset = UNSET
+    state: None | str | Unset = UNSET
+    tag_ids: list[UUID] | None | Unset = UNSET
+    taken_after: datetime.datetime | Unset = UNSET
+    taken_before: datetime.datetime | Unset = UNSET
+    trashed_after: datetime.datetime | Unset = UNSET
+    trashed_before: datetime.datetime | Unset = UNSET
+    type_: AssetTypeEnum | Unset = UNSET
+    updated_after: datetime.datetime | Unset = UNSET
+    updated_before: datetime.datetime | Unset = UNSET
+    visibility: AssetVisibility | Unset = UNSET
+    with_deleted: bool | Unset = UNSET
+    with_exif: bool | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        album_ids: Union[Unset, list[str]] = UNSET
+        album_ids: list[str] | Unset = UNSET
         if not isinstance(self.album_ids, Unset):
             album_ids = []
             for album_ids_item_data in self.album_ids:
                 album_ids_item = str(album_ids_item_data)
                 album_ids.append(album_ids_item)
 
-        city: Union[None, Unset, str]
+        city: None | str | Unset
         if isinstance(self.city, Unset):
             city = UNSET
         else:
             city = self.city
 
-        country: Union[None, Unset, str]
+        country: None | str | Unset
         if isinstance(self.country, Unset):
             country = UNSET
         else:
             country = self.country
 
-        created_after: Union[Unset, str] = UNSET
+        created_after: str | Unset = UNSET
         if not isinstance(self.created_after, Unset):
             created_after = self.created_after.isoformat()
 
-        created_before: Union[Unset, str] = UNSET
+        created_before: str | Unset = UNSET
         if not isinstance(self.created_before, Unset):
             created_before = self.created_before.isoformat()
 
@@ -132,13 +136,13 @@ class SmartSearchDto:
 
         language = self.language
 
-        lens_model: Union[None, Unset, str]
+        lens_model: None | str | Unset
         if isinstance(self.lens_model, Unset):
             lens_model = UNSET
         else:
             lens_model = self.lens_model
 
-        library_id: Union[None, Unset, str]
+        library_id: None | str | Unset
         if isinstance(self.library_id, Unset):
             library_id = UNSET
         elif isinstance(self.library_id, UUID):
@@ -148,15 +152,17 @@ class SmartSearchDto:
 
         make = self.make
 
-        model: Union[None, Unset, str]
+        model: None | str | Unset
         if isinstance(self.model, Unset):
             model = UNSET
         else:
             model = self.model
 
+        ocr = self.ocr
+
         page = self.page
 
-        person_ids: Union[Unset, list[str]] = UNSET
+        person_ids: list[str] | Unset = UNSET
         if not isinstance(self.person_ids, Unset):
             person_ids = []
             for person_ids_item_data in self.person_ids:
@@ -165,7 +171,7 @@ class SmartSearchDto:
 
         query = self.query
 
-        query_asset_id: Union[Unset, str] = UNSET
+        query_asset_id: str | Unset = UNSET
         if not isinstance(self.query_asset_id, Unset):
             query_asset_id = str(self.query_asset_id)
 
@@ -173,13 +179,13 @@ class SmartSearchDto:
 
         size = self.size
 
-        state: Union[None, Unset, str]
+        state: None | str | Unset
         if isinstance(self.state, Unset):
             state = UNSET
         else:
             state = self.state
 
-        tag_ids: Union[None, Unset, list[str]]
+        tag_ids: list[str] | None | Unset
         if isinstance(self.tag_ids, Unset):
             tag_ids = UNSET
         elif isinstance(self.tag_ids, list):
@@ -191,35 +197,35 @@ class SmartSearchDto:
         else:
             tag_ids = self.tag_ids
 
-        taken_after: Union[Unset, str] = UNSET
+        taken_after: str | Unset = UNSET
         if not isinstance(self.taken_after, Unset):
             taken_after = self.taken_after.isoformat()
 
-        taken_before: Union[Unset, str] = UNSET
+        taken_before: str | Unset = UNSET
         if not isinstance(self.taken_before, Unset):
             taken_before = self.taken_before.isoformat()
 
-        trashed_after: Union[Unset, str] = UNSET
+        trashed_after: str | Unset = UNSET
         if not isinstance(self.trashed_after, Unset):
             trashed_after = self.trashed_after.isoformat()
 
-        trashed_before: Union[Unset, str] = UNSET
+        trashed_before: str | Unset = UNSET
         if not isinstance(self.trashed_before, Unset):
             trashed_before = self.trashed_before.isoformat()
 
-        type_: Union[Unset, str] = UNSET
+        type_: str | Unset = UNSET
         if not isinstance(self.type_, Unset):
             type_ = self.type_.value
 
-        updated_after: Union[Unset, str] = UNSET
+        updated_after: str | Unset = UNSET
         if not isinstance(self.updated_after, Unset):
             updated_after = self.updated_after.isoformat()
 
-        updated_before: Union[Unset, str] = UNSET
+        updated_before: str | Unset = UNSET
         if not isinstance(self.updated_before, Unset):
             updated_before = self.updated_before.isoformat()
 
-        visibility: Union[Unset, str] = UNSET
+        visibility: str | Unset = UNSET
         if not isinstance(self.visibility, Unset):
             visibility = self.visibility.value
 
@@ -262,6 +268,8 @@ class SmartSearchDto:
             field_dict["make"] = make
         if model is not UNSET:
             field_dict["model"] = model
+        if ocr is not UNSET:
+            field_dict["ocr"] = ocr
         if page is not UNSET:
             field_dict["page"] = page
         if person_ids is not UNSET:
@@ -304,40 +312,42 @@ class SmartSearchDto:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        album_ids = []
         _album_ids = d.pop("albumIds", UNSET)
-        for album_ids_item_data in _album_ids or []:
-            album_ids_item = UUID(album_ids_item_data)
+        album_ids: list[UUID] | Unset = UNSET
+        if _album_ids is not UNSET:
+            album_ids = []
+            for album_ids_item_data in _album_ids:
+                album_ids_item = UUID(album_ids_item_data)
 
-            album_ids.append(album_ids_item)
+                album_ids.append(album_ids_item)
 
-        def _parse_city(data: object) -> Union[None, Unset, str]:
+        def _parse_city(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         city = _parse_city(d.pop("city", UNSET))
 
-        def _parse_country(data: object) -> Union[None, Unset, str]:
+        def _parse_country(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         country = _parse_country(d.pop("country", UNSET))
 
         _created_after = d.pop("createdAfter", UNSET)
-        created_after: Union[Unset, datetime.datetime]
+        created_after: datetime.datetime | Unset
         if isinstance(_created_after, Unset):
             created_after = UNSET
         else:
             created_after = isoparse(_created_after)
 
         _created_before = d.pop("createdBefore", UNSET)
-        created_before: Union[Unset, datetime.datetime]
+        created_before: datetime.datetime | Unset
         if isinstance(_created_before, Unset):
             created_before = UNSET
         else:
@@ -357,16 +367,16 @@ class SmartSearchDto:
 
         language = d.pop("language", UNSET)
 
-        def _parse_lens_model(data: object) -> Union[None, Unset, str]:
+        def _parse_lens_model(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         lens_model = _parse_lens_model(d.pop("lensModel", UNSET))
 
-        def _parse_library_id(data: object) -> Union[None, UUID, Unset]:
+        def _parse_library_id(data: object) -> None | Unset | UUID:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -377,36 +387,40 @@ class SmartSearchDto:
                 library_id_type_0 = UUID(data)
 
                 return library_id_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, UUID, Unset], data)
+            return cast(None | Unset | UUID, data)
 
         library_id = _parse_library_id(d.pop("libraryId", UNSET))
 
         make = d.pop("make", UNSET)
 
-        def _parse_model(data: object) -> Union[None, Unset, str]:
+        def _parse_model(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         model = _parse_model(d.pop("model", UNSET))
 
+        ocr = d.pop("ocr", UNSET)
+
         page = d.pop("page", UNSET)
 
-        person_ids = []
         _person_ids = d.pop("personIds", UNSET)
-        for person_ids_item_data in _person_ids or []:
-            person_ids_item = UUID(person_ids_item_data)
+        person_ids: list[UUID] | Unset = UNSET
+        if _person_ids is not UNSET:
+            person_ids = []
+            for person_ids_item_data in _person_ids:
+                person_ids_item = UUID(person_ids_item_data)
 
-            person_ids.append(person_ids_item)
+                person_ids.append(person_ids_item)
 
         query = d.pop("query", UNSET)
 
         _query_asset_id = d.pop("queryAssetId", UNSET)
-        query_asset_id: Union[Unset, UUID]
+        query_asset_id: UUID | Unset
         if isinstance(_query_asset_id, Unset):
             query_asset_id = UNSET
         else:
@@ -416,16 +430,16 @@ class SmartSearchDto:
 
         size = d.pop("size", UNSET)
 
-        def _parse_state(data: object) -> Union[None, Unset, str]:
+        def _parse_state(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         state = _parse_state(d.pop("state", UNSET))
 
-        def _parse_tag_ids(data: object) -> Union[None, Unset, list[UUID]]:
+        def _parse_tag_ids(data: object) -> list[UUID] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -441,63 +455,63 @@ class SmartSearchDto:
                     tag_ids_type_0.append(tag_ids_type_0_item)
 
                 return tag_ids_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, Unset, list[UUID]], data)
+            return cast(list[UUID] | None | Unset, data)
 
         tag_ids = _parse_tag_ids(d.pop("tagIds", UNSET))
 
         _taken_after = d.pop("takenAfter", UNSET)
-        taken_after: Union[Unset, datetime.datetime]
+        taken_after: datetime.datetime | Unset
         if isinstance(_taken_after, Unset):
             taken_after = UNSET
         else:
             taken_after = isoparse(_taken_after)
 
         _taken_before = d.pop("takenBefore", UNSET)
-        taken_before: Union[Unset, datetime.datetime]
+        taken_before: datetime.datetime | Unset
         if isinstance(_taken_before, Unset):
             taken_before = UNSET
         else:
             taken_before = isoparse(_taken_before)
 
         _trashed_after = d.pop("trashedAfter", UNSET)
-        trashed_after: Union[Unset, datetime.datetime]
+        trashed_after: datetime.datetime | Unset
         if isinstance(_trashed_after, Unset):
             trashed_after = UNSET
         else:
             trashed_after = isoparse(_trashed_after)
 
         _trashed_before = d.pop("trashedBefore", UNSET)
-        trashed_before: Union[Unset, datetime.datetime]
+        trashed_before: datetime.datetime | Unset
         if isinstance(_trashed_before, Unset):
             trashed_before = UNSET
         else:
             trashed_before = isoparse(_trashed_before)
 
         _type_ = d.pop("type", UNSET)
-        type_: Union[Unset, AssetTypeEnum]
+        type_: AssetTypeEnum | Unset
         if isinstance(_type_, Unset):
             type_ = UNSET
         else:
             type_ = AssetTypeEnum(_type_)
 
         _updated_after = d.pop("updatedAfter", UNSET)
-        updated_after: Union[Unset, datetime.datetime]
+        updated_after: datetime.datetime | Unset
         if isinstance(_updated_after, Unset):
             updated_after = UNSET
         else:
             updated_after = isoparse(_updated_after)
 
         _updated_before = d.pop("updatedBefore", UNSET)
-        updated_before: Union[Unset, datetime.datetime]
+        updated_before: datetime.datetime | Unset
         if isinstance(_updated_before, Unset):
             updated_before = UNSET
         else:
             updated_before = isoparse(_updated_before)
 
         _visibility = d.pop("visibility", UNSET)
-        visibility: Union[Unset, AssetVisibility]
+        visibility: AssetVisibility | Unset
         if isinstance(_visibility, Unset):
             visibility = UNSET
         else:
@@ -524,6 +538,7 @@ class SmartSearchDto:
             library_id=library_id,
             make=make,
             model=model,
+            ocr=ocr,
             page=page,
             person_ids=person_ids,
             query=query,

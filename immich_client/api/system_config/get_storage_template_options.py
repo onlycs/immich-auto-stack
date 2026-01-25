@@ -1,5 +1,5 @@
 from http import HTTPStatus
-from typing import Any, Optional, Union
+from typing import Any
 
 import httpx
 
@@ -19,8 +19,8 @@ def _get_kwargs() -> dict[str, Any]:
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[SystemConfigTemplateStorageOptionDto]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> SystemConfigTemplateStorageOptionDto | None:
     if response.status_code == 200:
         response_200 = SystemConfigTemplateStorageOptionDto.from_dict(response.json())
 
@@ -33,7 +33,7 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx.Response
 ) -> Response[SystemConfigTemplateStorageOptionDto]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -47,7 +47,9 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[SystemConfigTemplateStorageOptionDto]:
-    """This endpoint is an admin-only route, and requires the `systemConfig.read` permission.
+    """Get storage template options
+
+     Retrieve exemplary storage template options.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -69,8 +71,10 @@ def sync_detailed(
 def sync(
     *,
     client: AuthenticatedClient,
-) -> Optional[SystemConfigTemplateStorageOptionDto]:
-    """This endpoint is an admin-only route, and requires the `systemConfig.read` permission.
+) -> SystemConfigTemplateStorageOptionDto | None:
+    """Get storage template options
+
+     Retrieve exemplary storage template options.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -89,7 +93,9 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[SystemConfigTemplateStorageOptionDto]:
-    """This endpoint is an admin-only route, and requires the `systemConfig.read` permission.
+    """Get storage template options
+
+     Retrieve exemplary storage template options.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -109,8 +115,10 @@ async def asyncio_detailed(
 async def asyncio(
     *,
     client: AuthenticatedClient,
-) -> Optional[SystemConfigTemplateStorageOptionDto]:
-    """This endpoint is an admin-only route, and requires the `systemConfig.read` permission.
+) -> SystemConfigTemplateStorageOptionDto | None:
+    """Get storage template options
+
+     Retrieve exemplary storage template options.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

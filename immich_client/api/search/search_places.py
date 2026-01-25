@@ -1,5 +1,5 @@
 from http import HTTPStatus
-from typing import Any, Optional, Union
+from typing import Any
 
 import httpx
 
@@ -29,8 +29,8 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[list["PlacesResponseDto"]]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> list[PlacesResponseDto] | None:
     if response.status_code == 200:
         response_200 = []
         _response_200 = response.json()
@@ -48,8 +48,8 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[list["PlacesResponseDto"]]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[list[PlacesResponseDto]]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -62,8 +62,10 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     name: str,
-) -> Response[list["PlacesResponseDto"]]:
-    """This endpoint requires the `asset.read` permission.
+) -> Response[list[PlacesResponseDto]]:
+    """Search places
+
+     Search for places by name.
 
     Args:
         name (str):
@@ -73,7 +75,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[list['PlacesResponseDto']]
+        Response[list[PlacesResponseDto]]
     """
 
     kwargs = _get_kwargs(
@@ -91,8 +93,10 @@ def sync(
     *,
     client: AuthenticatedClient,
     name: str,
-) -> Optional[list["PlacesResponseDto"]]:
-    """This endpoint requires the `asset.read` permission.
+) -> list[PlacesResponseDto] | None:
+    """Search places
+
+     Search for places by name.
 
     Args:
         name (str):
@@ -102,7 +106,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        list['PlacesResponseDto']
+        list[PlacesResponseDto]
     """
 
     return sync_detailed(
@@ -115,8 +119,10 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     name: str,
-) -> Response[list["PlacesResponseDto"]]:
-    """This endpoint requires the `asset.read` permission.
+) -> Response[list[PlacesResponseDto]]:
+    """Search places
+
+     Search for places by name.
 
     Args:
         name (str):
@@ -126,7 +132,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[list['PlacesResponseDto']]
+        Response[list[PlacesResponseDto]]
     """
 
     kwargs = _get_kwargs(
@@ -142,8 +148,10 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     name: str,
-) -> Optional[list["PlacesResponseDto"]]:
-    """This endpoint requires the `asset.read` permission.
+) -> list[PlacesResponseDto] | None:
+    """Search places
+
+     Search for places by name.
 
     Args:
         name (str):
@@ -153,7 +161,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        list['PlacesResponseDto']
+        list[PlacesResponseDto]
     """
 
     return (

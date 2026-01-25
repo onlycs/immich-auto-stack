@@ -1,6 +1,8 @@
+from __future__ import annotations
+
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -12,6 +14,7 @@ from ..types import UNSET, Unset
 if TYPE_CHECKING:
     from ..models.album_user_response_dto import AlbumUserResponseDto
     from ..models.asset_response_dto import AssetResponseDto
+    from ..models.contributor_count_response_dto import ContributorCountResponseDto
     from ..models.user_response_dto import UserResponseDto
 
 
@@ -23,10 +26,10 @@ class AlbumResponseDto:
     """
     Attributes:
         album_name (str):
-        album_thumbnail_asset_id (Union[None, str]):
-        album_users (list['AlbumUserResponseDto']):
+        album_thumbnail_asset_id (None | str):
+        album_users (list[AlbumUserResponseDto]):
         asset_count (int):
-        assets (list['AssetResponseDto']):
+        assets (list[AssetResponseDto]):
         created_at (datetime.datetime):
         description (str):
         has_shared_link (bool):
@@ -36,36 +39,38 @@ class AlbumResponseDto:
         owner_id (str):
         shared (bool):
         updated_at (datetime.datetime):
-        end_date (Union[Unset, datetime.datetime]):
-        last_modified_asset_timestamp (Union[Unset, datetime.datetime]):
-        order (Union[Unset, AssetOrder]):
-        start_date (Union[Unset, datetime.datetime]):
+        contributor_counts (list[ContributorCountResponseDto] | Unset):
+        end_date (datetime.datetime | Unset):
+        last_modified_asset_timestamp (datetime.datetime | Unset):
+        order (AssetOrder | Unset):
+        start_date (datetime.datetime | Unset):
     """
 
     album_name: str
-    album_thumbnail_asset_id: Union[None, str]
-    album_users: list["AlbumUserResponseDto"]
+    album_thumbnail_asset_id: None | str
+    album_users: list[AlbumUserResponseDto]
     asset_count: int
-    assets: list["AssetResponseDto"]
+    assets: list[AssetResponseDto]
     created_at: datetime.datetime
     description: str
     has_shared_link: bool
     id: str
     is_activity_enabled: bool
-    owner: "UserResponseDto"
+    owner: UserResponseDto
     owner_id: str
     shared: bool
     updated_at: datetime.datetime
-    end_date: Union[Unset, datetime.datetime] = UNSET
-    last_modified_asset_timestamp: Union[Unset, datetime.datetime] = UNSET
-    order: Union[Unset, AssetOrder] = UNSET
-    start_date: Union[Unset, datetime.datetime] = UNSET
+    contributor_counts: list[ContributorCountResponseDto] | Unset = UNSET
+    end_date: datetime.datetime | Unset = UNSET
+    last_modified_asset_timestamp: datetime.datetime | Unset = UNSET
+    order: AssetOrder | Unset = UNSET
+    start_date: datetime.datetime | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         album_name = self.album_name
 
-        album_thumbnail_asset_id: Union[None, str]
+        album_thumbnail_asset_id: None | str
         album_thumbnail_asset_id = self.album_thumbnail_asset_id
 
         album_users = []
@@ -98,19 +103,26 @@ class AlbumResponseDto:
 
         updated_at = self.updated_at.isoformat()
 
-        end_date: Union[Unset, str] = UNSET
+        contributor_counts: list[dict[str, Any]] | Unset = UNSET
+        if not isinstance(self.contributor_counts, Unset):
+            contributor_counts = []
+            for contributor_counts_item_data in self.contributor_counts:
+                contributor_counts_item = contributor_counts_item_data.to_dict()
+                contributor_counts.append(contributor_counts_item)
+
+        end_date: str | Unset = UNSET
         if not isinstance(self.end_date, Unset):
             end_date = self.end_date.isoformat()
 
-        last_modified_asset_timestamp: Union[Unset, str] = UNSET
+        last_modified_asset_timestamp: str | Unset = UNSET
         if not isinstance(self.last_modified_asset_timestamp, Unset):
             last_modified_asset_timestamp = self.last_modified_asset_timestamp.isoformat()
 
-        order: Union[Unset, str] = UNSET
+        order: str | Unset = UNSET
         if not isinstance(self.order, Unset):
             order = self.order.value
 
-        start_date: Union[Unset, str] = UNSET
+        start_date: str | Unset = UNSET
         if not isinstance(self.start_date, Unset):
             start_date = self.start_date.isoformat()
 
@@ -134,6 +146,8 @@ class AlbumResponseDto:
                 "updatedAt": updated_at,
             }
         )
+        if contributor_counts is not UNSET:
+            field_dict["contributorCounts"] = contributor_counts
         if end_date is not UNSET:
             field_dict["endDate"] = end_date
         if last_modified_asset_timestamp is not UNSET:
@@ -149,15 +163,16 @@ class AlbumResponseDto:
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.album_user_response_dto import AlbumUserResponseDto
         from ..models.asset_response_dto import AssetResponseDto
+        from ..models.contributor_count_response_dto import ContributorCountResponseDto
         from ..models.user_response_dto import UserResponseDto
 
         d = dict(src_dict)
         album_name = d.pop("albumName")
 
-        def _parse_album_thumbnail_asset_id(data: object) -> Union[None, str]:
+        def _parse_album_thumbnail_asset_id(data: object) -> None | str:
             if data is None:
                 return data
-            return cast(Union[None, str], data)
+            return cast(None | str, data)
 
         album_thumbnail_asset_id = _parse_album_thumbnail_asset_id(d.pop("albumThumbnailAssetId"))
 
@@ -195,29 +210,38 @@ class AlbumResponseDto:
 
         updated_at = isoparse(d.pop("updatedAt"))
 
+        _contributor_counts = d.pop("contributorCounts", UNSET)
+        contributor_counts: list[ContributorCountResponseDto] | Unset = UNSET
+        if _contributor_counts is not UNSET:
+            contributor_counts = []
+            for contributor_counts_item_data in _contributor_counts:
+                contributor_counts_item = ContributorCountResponseDto.from_dict(contributor_counts_item_data)
+
+                contributor_counts.append(contributor_counts_item)
+
         _end_date = d.pop("endDate", UNSET)
-        end_date: Union[Unset, datetime.datetime]
+        end_date: datetime.datetime | Unset
         if isinstance(_end_date, Unset):
             end_date = UNSET
         else:
             end_date = isoparse(_end_date)
 
         _last_modified_asset_timestamp = d.pop("lastModifiedAssetTimestamp", UNSET)
-        last_modified_asset_timestamp: Union[Unset, datetime.datetime]
+        last_modified_asset_timestamp: datetime.datetime | Unset
         if isinstance(_last_modified_asset_timestamp, Unset):
             last_modified_asset_timestamp = UNSET
         else:
             last_modified_asset_timestamp = isoparse(_last_modified_asset_timestamp)
 
         _order = d.pop("order", UNSET)
-        order: Union[Unset, AssetOrder]
+        order: AssetOrder | Unset
         if isinstance(_order, Unset):
             order = UNSET
         else:
             order = AssetOrder(_order)
 
         _start_date = d.pop("startDate", UNSET)
-        start_date: Union[Unset, datetime.datetime]
+        start_date: datetime.datetime | Unset
         if isinstance(_start_date, Unset):
             start_date = UNSET
         else:
@@ -238,6 +262,7 @@ class AlbumResponseDto:
             owner_id=owner_id,
             shared=shared,
             updated_at=updated_at,
+            contributor_counts=contributor_counts,
             end_date=end_date,
             last_modified_asset_timestamp=last_modified_asset_timestamp,
             order=order,

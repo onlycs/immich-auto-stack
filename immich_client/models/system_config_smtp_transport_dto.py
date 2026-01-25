@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
 from typing import Any, TypeVar
 
@@ -15,6 +17,7 @@ class SystemConfigSmtpTransportDto:
         ignore_cert (bool):
         password (str):
         port (float):
+        secure (bool):
         username (str):
     """
 
@@ -22,6 +25,7 @@ class SystemConfigSmtpTransportDto:
     ignore_cert: bool
     password: str
     port: float
+    secure: bool
     username: str
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -34,6 +38,8 @@ class SystemConfigSmtpTransportDto:
 
         port = self.port
 
+        secure = self.secure
+
         username = self.username
 
         field_dict: dict[str, Any] = {}
@@ -44,6 +50,7 @@ class SystemConfigSmtpTransportDto:
                 "ignoreCert": ignore_cert,
                 "password": password,
                 "port": port,
+                "secure": secure,
                 "username": username,
             }
         )
@@ -61,6 +68,8 @@ class SystemConfigSmtpTransportDto:
 
         port = d.pop("port")
 
+        secure = d.pop("secure")
+
         username = d.pop("username")
 
         system_config_smtp_transport_dto = cls(
@@ -68,6 +77,7 @@ class SystemConfigSmtpTransportDto:
             ignore_cert=ignore_cert,
             password=password,
             port=port,
+            secure=secure,
             username=username,
         )
 

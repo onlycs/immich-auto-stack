@@ -1,5 +1,5 @@
 from http import HTTPStatus
-from typing import Any, Optional, Union
+from typing import Any
 
 import httpx
 
@@ -18,9 +18,7 @@ def _get_kwargs() -> dict[str, Any]:
     return _kwargs
 
 
-def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[LicenseResponseDto]:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> LicenseResponseDto | None:
     if response.status_code == 200:
         response_200 = LicenseResponseDto.from_dict(response.json())
 
@@ -32,9 +30,7 @@ def _parse_response(
         return None
 
 
-def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[LicenseResponseDto]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[LicenseResponseDto]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -47,7 +43,9 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[LicenseResponseDto]:
-    """This endpoint requires the `userLicense.read` permission.
+    """Retrieve user product key
+
+     Retrieve information about whether the current user has a registered product key.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -69,8 +67,10 @@ def sync_detailed(
 def sync(
     *,
     client: AuthenticatedClient,
-) -> Optional[LicenseResponseDto]:
-    """This endpoint requires the `userLicense.read` permission.
+) -> LicenseResponseDto | None:
+    """Retrieve user product key
+
+     Retrieve information about whether the current user has a registered product key.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -89,7 +89,9 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[LicenseResponseDto]:
-    """This endpoint requires the `userLicense.read` permission.
+    """Retrieve user product key
+
+     Retrieve information about whether the current user has a registered product key.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -109,8 +111,10 @@ async def asyncio_detailed(
 async def asyncio(
     *,
     client: AuthenticatedClient,
-) -> Optional[LicenseResponseDto]:
-    """This endpoint requires the `userLicense.read` permission.
+) -> LicenseResponseDto | None:
+    """Retrieve user product key
+
+     Retrieve information about whether the current user has a registered product key.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

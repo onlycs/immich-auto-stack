@@ -1,5 +1,5 @@
 from http import HTTPStatus
-from typing import Any, Optional, Union
+from typing import Any
 from uuid import UUID
 
 import httpx
@@ -12,11 +12,11 @@ from ...types import UNSET, Response, Unset
 
 def _get_kwargs(
     *,
-    album_id: Union[Unset, UUID] = UNSET,
+    album_id: UUID | Unset = UNSET,
 ) -> dict[str, Any]:
     params: dict[str, Any] = {}
 
-    json_album_id: Union[Unset, str] = UNSET
+    json_album_id: str | Unset = UNSET
     if not isinstance(album_id, Unset):
         json_album_id = str(album_id)
     params["albumId"] = json_album_id
@@ -33,8 +33,8 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[list["SharedLinkResponseDto"]]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> list[SharedLinkResponseDto] | None:
     if response.status_code == 200:
         response_200 = []
         _response_200 = response.json()
@@ -52,8 +52,8 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[list["SharedLinkResponseDto"]]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[list[SharedLinkResponseDto]]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -65,19 +65,21 @@ def _build_response(
 def sync_detailed(
     *,
     client: AuthenticatedClient,
-    album_id: Union[Unset, UUID] = UNSET,
-) -> Response[list["SharedLinkResponseDto"]]:
-    """This endpoint requires the `sharedLink.read` permission.
+    album_id: UUID | Unset = UNSET,
+) -> Response[list[SharedLinkResponseDto]]:
+    """Retrieve all shared links
+
+     Retrieve a list of all shared links.
 
     Args:
-        album_id (Union[Unset, UUID]):
+        album_id (UUID | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[list['SharedLinkResponseDto']]
+        Response[list[SharedLinkResponseDto]]
     """
 
     kwargs = _get_kwargs(
@@ -94,19 +96,21 @@ def sync_detailed(
 def sync(
     *,
     client: AuthenticatedClient,
-    album_id: Union[Unset, UUID] = UNSET,
-) -> Optional[list["SharedLinkResponseDto"]]:
-    """This endpoint requires the `sharedLink.read` permission.
+    album_id: UUID | Unset = UNSET,
+) -> list[SharedLinkResponseDto] | None:
+    """Retrieve all shared links
+
+     Retrieve a list of all shared links.
 
     Args:
-        album_id (Union[Unset, UUID]):
+        album_id (UUID | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        list['SharedLinkResponseDto']
+        list[SharedLinkResponseDto]
     """
 
     return sync_detailed(
@@ -118,19 +122,21 @@ def sync(
 async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
-    album_id: Union[Unset, UUID] = UNSET,
-) -> Response[list["SharedLinkResponseDto"]]:
-    """This endpoint requires the `sharedLink.read` permission.
+    album_id: UUID | Unset = UNSET,
+) -> Response[list[SharedLinkResponseDto]]:
+    """Retrieve all shared links
+
+     Retrieve a list of all shared links.
 
     Args:
-        album_id (Union[Unset, UUID]):
+        album_id (UUID | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[list['SharedLinkResponseDto']]
+        Response[list[SharedLinkResponseDto]]
     """
 
     kwargs = _get_kwargs(
@@ -145,19 +151,21 @@ async def asyncio_detailed(
 async def asyncio(
     *,
     client: AuthenticatedClient,
-    album_id: Union[Unset, UUID] = UNSET,
-) -> Optional[list["SharedLinkResponseDto"]]:
-    """This endpoint requires the `sharedLink.read` permission.
+    album_id: UUID | Unset = UNSET,
+) -> list[SharedLinkResponseDto] | None:
+    """Retrieve all shared links
+
+     Retrieve a list of all shared links.
 
     Args:
-        album_id (Union[Unset, UUID]):
+        album_id (UUID | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        list['SharedLinkResponseDto']
+        list[SharedLinkResponseDto]
     """
 
     return (

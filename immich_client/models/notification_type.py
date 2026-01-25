@@ -2,6 +2,8 @@ from enum import Enum
 
 
 class NotificationType(str, Enum):
+    ALBUMINVITE = "AlbumInvite"
+    ALBUMUPDATE = "AlbumUpdate"
     BACKUPFAILED = "BackupFailed"
     CUSTOM = "Custom"
     JOBFAILED = "JobFailed"

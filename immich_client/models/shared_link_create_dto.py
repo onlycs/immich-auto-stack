@@ -1,6 +1,8 @@
+from __future__ import annotations
+
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -18,33 +20,33 @@ class SharedLinkCreateDto:
     """
     Attributes:
         type_ (SharedLinkType):
-        album_id (Union[Unset, UUID]):
-        allow_download (Union[Unset, bool]):  Default: True.
-        allow_upload (Union[Unset, bool]):
-        asset_ids (Union[Unset, list[UUID]]):
-        description (Union[None, Unset, str]):
-        expires_at (Union[None, Unset, datetime.datetime]):
-        password (Union[None, Unset, str]):
-        show_metadata (Union[Unset, bool]):  Default: True.
-        slug (Union[None, Unset, str]):
+        album_id (UUID | Unset):
+        allow_download (bool | Unset):  Default: True.
+        allow_upload (bool | Unset):
+        asset_ids (list[UUID] | Unset):
+        description (None | str | Unset):
+        expires_at (datetime.datetime | None | Unset):
+        password (None | str | Unset):
+        show_metadata (bool | Unset):  Default: True.
+        slug (None | str | Unset):
     """
 
     type_: SharedLinkType
-    album_id: Union[Unset, UUID] = UNSET
-    allow_download: Union[Unset, bool] = True
-    allow_upload: Union[Unset, bool] = UNSET
-    asset_ids: Union[Unset, list[UUID]] = UNSET
-    description: Union[None, Unset, str] = UNSET
-    expires_at: Union[None, Unset, datetime.datetime] = UNSET
-    password: Union[None, Unset, str] = UNSET
-    show_metadata: Union[Unset, bool] = True
-    slug: Union[None, Unset, str] = UNSET
+    album_id: UUID | Unset = UNSET
+    allow_download: bool | Unset = True
+    allow_upload: bool | Unset = UNSET
+    asset_ids: list[UUID] | Unset = UNSET
+    description: None | str | Unset = UNSET
+    expires_at: datetime.datetime | None | Unset = UNSET
+    password: None | str | Unset = UNSET
+    show_metadata: bool | Unset = True
+    slug: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         type_ = self.type_.value
 
-        album_id: Union[Unset, str] = UNSET
+        album_id: str | Unset = UNSET
         if not isinstance(self.album_id, Unset):
             album_id = str(self.album_id)
 
@@ -52,20 +54,20 @@ class SharedLinkCreateDto:
 
         allow_upload = self.allow_upload
 
-        asset_ids: Union[Unset, list[str]] = UNSET
+        asset_ids: list[str] | Unset = UNSET
         if not isinstance(self.asset_ids, Unset):
             asset_ids = []
             for asset_ids_item_data in self.asset_ids:
                 asset_ids_item = str(asset_ids_item_data)
                 asset_ids.append(asset_ids_item)
 
-        description: Union[None, Unset, str]
+        description: None | str | Unset
         if isinstance(self.description, Unset):
             description = UNSET
         else:
             description = self.description
 
-        expires_at: Union[None, Unset, str]
+        expires_at: None | str | Unset
         if isinstance(self.expires_at, Unset):
             expires_at = UNSET
         elif isinstance(self.expires_at, datetime.datetime):
@@ -73,7 +75,7 @@ class SharedLinkCreateDto:
         else:
             expires_at = self.expires_at
 
-        password: Union[None, Unset, str]
+        password: None | str | Unset
         if isinstance(self.password, Unset):
             password = UNSET
         else:
@@ -81,7 +83,7 @@ class SharedLinkCreateDto:
 
         show_metadata = self.show_metadata
 
-        slug: Union[None, Unset, str]
+        slug: None | str | Unset
         if isinstance(self.slug, Unset):
             slug = UNSET
         else:
@@ -121,7 +123,7 @@ class SharedLinkCreateDto:
         type_ = SharedLinkType(d.pop("type"))
 
         _album_id = d.pop("albumId", UNSET)
-        album_id: Union[Unset, UUID]
+        album_id: UUID | Unset
         if isinstance(_album_id, Unset):
             album_id = UNSET
         else:
@@ -131,23 +133,25 @@ class SharedLinkCreateDto:
 
         allow_upload = d.pop("allowUpload", UNSET)
 
-        asset_ids = []
         _asset_ids = d.pop("assetIds", UNSET)
-        for asset_ids_item_data in _asset_ids or []:
-            asset_ids_item = UUID(asset_ids_item_data)
+        asset_ids: list[UUID] | Unset = UNSET
+        if _asset_ids is not UNSET:
+            asset_ids = []
+            for asset_ids_item_data in _asset_ids:
+                asset_ids_item = UUID(asset_ids_item_data)
 
-            asset_ids.append(asset_ids_item)
+                asset_ids.append(asset_ids_item)
 
-        def _parse_description(data: object) -> Union[None, Unset, str]:
+        def _parse_description(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         description = _parse_description(d.pop("description", UNSET))
 
-        def _parse_expires_at(data: object) -> Union[None, Unset, datetime.datetime]:
+        def _parse_expires_at(data: object) -> datetime.datetime | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -158,29 +162,29 @@ class SharedLinkCreateDto:
                 expires_at_type_0 = isoparse(data)
 
                 return expires_at_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, Unset, datetime.datetime], data)
+            return cast(datetime.datetime | None | Unset, data)
 
         expires_at = _parse_expires_at(d.pop("expiresAt", UNSET))
 
-        def _parse_password(data: object) -> Union[None, Unset, str]:
+        def _parse_password(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         password = _parse_password(d.pop("password", UNSET))
 
         show_metadata = d.pop("showMetadata", UNSET)
 
-        def _parse_slug(data: object) -> Union[None, Unset, str]:
+        def _parse_slug(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         slug = _parse_slug(d.pop("slug", UNSET))
 

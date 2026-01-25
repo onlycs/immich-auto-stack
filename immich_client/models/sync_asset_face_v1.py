@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -19,7 +21,7 @@ class SyncAssetFaceV1:
         id (str):
         image_height (int):
         image_width (int):
-        person_id (Union[None, str]):
+        person_id (None | str):
         source_type (str):
     """
 
@@ -31,7 +33,7 @@ class SyncAssetFaceV1:
     id: str
     image_height: int
     image_width: int
-    person_id: Union[None, str]
+    person_id: None | str
     source_type: str
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -52,7 +54,7 @@ class SyncAssetFaceV1:
 
         image_width = self.image_width
 
-        person_id: Union[None, str]
+        person_id: None | str
         person_id = self.person_id
 
         source_type = self.source_type
@@ -95,10 +97,10 @@ class SyncAssetFaceV1:
 
         image_width = d.pop("imageWidth")
 
-        def _parse_person_id(data: object) -> Union[None, str]:
+        def _parse_person_id(data: object) -> None | str:
             if data is None:
                 return data
-            return cast(Union[None, str], data)
+            return cast(None | str, data)
 
         person_id = _parse_person_id(d.pop("personId"))
 

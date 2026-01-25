@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import datetime
 from collections.abc import Mapping
 from typing import TYPE_CHECKING, Any, TypeVar
@@ -26,7 +28,7 @@ class AssetMetadataResponseDto:
 
     key: AssetMetadataKey
     updated_at: datetime.datetime
-    value: "AssetMetadataResponseDtoValue"
+    value: AssetMetadataResponseDtoValue
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:

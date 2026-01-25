@@ -1,5 +1,5 @@
 from http import HTTPStatus
-from typing import Any, Optional, Union
+from typing import Any
 
 import httpx
 
@@ -29,9 +29,7 @@ def _get_kwargs(
     return _kwargs
 
 
-def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[MemoryResponseDto]:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> MemoryResponseDto | None:
     if response.status_code == 201:
         response_201 = MemoryResponseDto.from_dict(response.json())
 
@@ -43,9 +41,7 @@ def _parse_response(
         return None
 
 
-def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[MemoryResponseDto]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[MemoryResponseDto]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -59,7 +55,10 @@ def sync_detailed(
     client: AuthenticatedClient,
     body: MemoryCreateDto,
 ) -> Response[MemoryResponseDto]:
-    """This endpoint requires the `memory.create` permission.
+    """Create a memory
+
+     Create a new memory by providing a name, description, and a list of asset IDs to include in the
+    memory.
 
     Args:
         body (MemoryCreateDto):
@@ -87,8 +86,11 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: MemoryCreateDto,
-) -> Optional[MemoryResponseDto]:
-    """This endpoint requires the `memory.create` permission.
+) -> MemoryResponseDto | None:
+    """Create a memory
+
+     Create a new memory by providing a name, description, and a list of asset IDs to include in the
+    memory.
 
     Args:
         body (MemoryCreateDto):
@@ -112,7 +114,10 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     body: MemoryCreateDto,
 ) -> Response[MemoryResponseDto]:
-    """This endpoint requires the `memory.create` permission.
+    """Create a memory
+
+     Create a new memory by providing a name, description, and a list of asset IDs to include in the
+    memory.
 
     Args:
         body (MemoryCreateDto):
@@ -138,8 +143,11 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: MemoryCreateDto,
-) -> Optional[MemoryResponseDto]:
-    """This endpoint requires the `memory.create` permission.
+) -> MemoryResponseDto | None:
+    """Create a memory
+
+     Create a new memory by providing a name, description, and a list of asset IDs to include in the
+    memory.
 
     Args:
         body (MemoryCreateDto):

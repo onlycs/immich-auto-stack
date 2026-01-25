@@ -1,6 +1,8 @@
+from __future__ import annotations
+
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -22,39 +24,39 @@ class UserAdminResponseDto:
     Attributes:
         avatar_color (UserAvatarColor):
         created_at (datetime.datetime):
-        deleted_at (Union[None, datetime.datetime]):
+        deleted_at (datetime.datetime | None):
         email (str):
         id (str):
         is_admin (bool):
-        license_ (Union['UserLicense', None]):
+        license_ (None | UserLicense):
         name (str):
         oauth_id (str):
         profile_changed_at (datetime.datetime):
         profile_image_path (str):
-        quota_size_in_bytes (Union[None, int]):
-        quota_usage_in_bytes (Union[None, int]):
+        quota_size_in_bytes (int | None):
+        quota_usage_in_bytes (int | None):
         should_change_password (bool):
         status (UserStatus):
-        storage_label (Union[None, str]):
+        storage_label (None | str):
         updated_at (datetime.datetime):
     """
 
     avatar_color: UserAvatarColor
     created_at: datetime.datetime
-    deleted_at: Union[None, datetime.datetime]
+    deleted_at: datetime.datetime | None
     email: str
     id: str
     is_admin: bool
-    license_: Union["UserLicense", None]
+    license_: None | UserLicense
     name: str
     oauth_id: str
     profile_changed_at: datetime.datetime
     profile_image_path: str
-    quota_size_in_bytes: Union[None, int]
-    quota_usage_in_bytes: Union[None, int]
+    quota_size_in_bytes: int | None
+    quota_usage_in_bytes: int | None
     should_change_password: bool
     status: UserStatus
-    storage_label: Union[None, str]
+    storage_label: None | str
     updated_at: datetime.datetime
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -65,7 +67,7 @@ class UserAdminResponseDto:
 
         created_at = self.created_at.isoformat()
 
-        deleted_at: Union[None, str]
+        deleted_at: None | str
         if isinstance(self.deleted_at, datetime.datetime):
             deleted_at = self.deleted_at.isoformat()
         else:
@@ -77,7 +79,7 @@ class UserAdminResponseDto:
 
         is_admin = self.is_admin
 
-        license_: Union[None, dict[str, Any]]
+        license_: dict[str, Any] | None
         if isinstance(self.license_, UserLicense):
             license_ = self.license_.to_dict()
         else:
@@ -91,17 +93,17 @@ class UserAdminResponseDto:
 
         profile_image_path = self.profile_image_path
 
-        quota_size_in_bytes: Union[None, int]
+        quota_size_in_bytes: int | None
         quota_size_in_bytes = self.quota_size_in_bytes
 
-        quota_usage_in_bytes: Union[None, int]
+        quota_usage_in_bytes: int | None
         quota_usage_in_bytes = self.quota_usage_in_bytes
 
         should_change_password = self.should_change_password
 
         status = self.status.value
 
-        storage_label: Union[None, str]
+        storage_label: None | str
         storage_label = self.storage_label
 
         updated_at = self.updated_at.isoformat()
@@ -141,7 +143,7 @@ class UserAdminResponseDto:
 
         created_at = isoparse(d.pop("createdAt"))
 
-        def _parse_deleted_at(data: object) -> Union[None, datetime.datetime]:
+        def _parse_deleted_at(data: object) -> datetime.datetime | None:
             if data is None:
                 return data
             try:
@@ -150,9 +152,9 @@ class UserAdminResponseDto:
                 deleted_at_type_0 = isoparse(data)
 
                 return deleted_at_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, datetime.datetime], data)
+            return cast(datetime.datetime | None, data)
 
         deleted_at = _parse_deleted_at(d.pop("deletedAt"))
 
@@ -162,7 +164,7 @@ class UserAdminResponseDto:
 
         is_admin = d.pop("isAdmin")
 
-        def _parse_license_(data: object) -> Union["UserLicense", None]:
+        def _parse_license_(data: object) -> None | UserLicense:
             if data is None:
                 return data
             try:
@@ -171,9 +173,9 @@ class UserAdminResponseDto:
                 license_type_1 = UserLicense.from_dict(data)
 
                 return license_type_1
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union["UserLicense", None], data)
+            return cast(None | UserLicense, data)
 
         license_ = _parse_license_(d.pop("license"))
 
@@ -185,17 +187,17 @@ class UserAdminResponseDto:
 
         profile_image_path = d.pop("profileImagePath")
 
-        def _parse_quota_size_in_bytes(data: object) -> Union[None, int]:
+        def _parse_quota_size_in_bytes(data: object) -> int | None:
             if data is None:
                 return data
-            return cast(Union[None, int], data)
+            return cast(int | None, data)
 
         quota_size_in_bytes = _parse_quota_size_in_bytes(d.pop("quotaSizeInBytes"))
 
-        def _parse_quota_usage_in_bytes(data: object) -> Union[None, int]:
+        def _parse_quota_usage_in_bytes(data: object) -> int | None:
             if data is None:
                 return data
-            return cast(Union[None, int], data)
+            return cast(int | None, data)
 
         quota_usage_in_bytes = _parse_quota_usage_in_bytes(d.pop("quotaUsageInBytes"))
 
@@ -203,10 +205,10 @@ class UserAdminResponseDto:
 
         status = UserStatus(d.pop("status"))
 
-        def _parse_storage_label(data: object) -> Union[None, str]:
+        def _parse_storage_label(data: object) -> None | str:
             if data is None:
                 return data
-            return cast(Union[None, str], data)
+            return cast(None | str, data)
 
         storage_label = _parse_storage_label(d.pop("storageLabel"))
 

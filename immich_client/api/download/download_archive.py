@@ -1,6 +1,6 @@
 from http import HTTPStatus
 from io import BytesIO
-from typing import Any, Optional, Union
+from typing import Any
 
 import httpx
 
@@ -13,8 +13,8 @@ from ...types import UNSET, File, Response, Unset
 def _get_kwargs(
     *,
     body: AssetIdsDto,
-    key: Union[Unset, str] = UNSET,
-    slug: Union[Unset, str] = UNSET,
+    key: str | Unset = UNSET,
+    slug: str | Unset = UNSET,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
 
@@ -40,7 +40,7 @@ def _get_kwargs(
     return _kwargs
 
 
-def _parse_response(*, client: Union[AuthenticatedClient, Client], response: httpx.Response) -> Optional[File]:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> File | None:
     if response.status_code == 200:
         response_200 = File(payload=BytesIO(response.content))
 
@@ -52,7 +52,7 @@ def _parse_response(*, client: Union[AuthenticatedClient, Client], response: htt
         return None
 
 
-def _build_response(*, client: Union[AuthenticatedClient, Client], response: httpx.Response) -> Response[File]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[File]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -65,14 +65,17 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     body: AssetIdsDto,
-    key: Union[Unset, str] = UNSET,
-    slug: Union[Unset, str] = UNSET,
+    key: str | Unset = UNSET,
+    slug: str | Unset = UNSET,
 ) -> Response[File]:
-    """This endpoint requires the `asset.download` permission.
+    r"""Download asset archive
+
+     Download a ZIP archive containing the specified assets. The assets must have been previously
+    requested via the \"getDownloadInfo\" endpoint.
 
     Args:
-        key (Union[Unset, str]):
-        slug (Union[Unset, str]):
+        key (str | Unset):
+        slug (str | Unset):
         body (AssetIdsDto):
 
     Raises:
@@ -100,14 +103,17 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: AssetIdsDto,
-    key: Union[Unset, str] = UNSET,
-    slug: Union[Unset, str] = UNSET,
-) -> Optional[File]:
-    """This endpoint requires the `asset.download` permission.
+    key: str | Unset = UNSET,
+    slug: str | Unset = UNSET,
+) -> File | None:
+    r"""Download asset archive
+
+     Download a ZIP archive containing the specified assets. The assets must have been previously
+    requested via the \"getDownloadInfo\" endpoint.
 
     Args:
-        key (Union[Unset, str]):
-        slug (Union[Unset, str]):
+        key (str | Unset):
+        slug (str | Unset):
         body (AssetIdsDto):
 
     Raises:
@@ -130,14 +136,17 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     body: AssetIdsDto,
-    key: Union[Unset, str] = UNSET,
-    slug: Union[Unset, str] = UNSET,
+    key: str | Unset = UNSET,
+    slug: str | Unset = UNSET,
 ) -> Response[File]:
-    """This endpoint requires the `asset.download` permission.
+    r"""Download asset archive
+
+     Download a ZIP archive containing the specified assets. The assets must have been previously
+    requested via the \"getDownloadInfo\" endpoint.
 
     Args:
-        key (Union[Unset, str]):
-        slug (Union[Unset, str]):
+        key (str | Unset):
+        slug (str | Unset):
         body (AssetIdsDto):
 
     Raises:
@@ -163,14 +172,17 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: AssetIdsDto,
-    key: Union[Unset, str] = UNSET,
-    slug: Union[Unset, str] = UNSET,
-) -> Optional[File]:
-    """This endpoint requires the `asset.download` permission.
+    key: str | Unset = UNSET,
+    slug: str | Unset = UNSET,
+) -> File | None:
+    r"""Download asset archive
+
+     Download a ZIP archive containing the specified assets. The assets must have been previously
+    requested via the \"getDownloadInfo\" endpoint.
 
     Args:
-        key (Union[Unset, str]):
-        slug (Union[Unset, str]):
+        key (str | Unset):
+        slug (str | Unset):
         body (AssetIdsDto):
 
     Raises:

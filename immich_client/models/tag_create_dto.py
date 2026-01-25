@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -15,13 +17,13 @@ class TagCreateDto:
     """
     Attributes:
         name (str):
-        color (Union[Unset, str]):
-        parent_id (Union[None, UUID, Unset]):
+        color (str | Unset):
+        parent_id (None | Unset | UUID):
     """
 
     name: str
-    color: Union[Unset, str] = UNSET
-    parent_id: Union[None, UUID, Unset] = UNSET
+    color: str | Unset = UNSET
+    parent_id: None | Unset | UUID = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -29,7 +31,7 @@ class TagCreateDto:
 
         color = self.color
 
-        parent_id: Union[None, Unset, str]
+        parent_id: None | str | Unset
         if isinstance(self.parent_id, Unset):
             parent_id = UNSET
         elif isinstance(self.parent_id, UUID):
@@ -58,7 +60,7 @@ class TagCreateDto:
 
         color = d.pop("color", UNSET)
 
-        def _parse_parent_id(data: object) -> Union[None, UUID, Unset]:
+        def _parse_parent_id(data: object) -> None | Unset | UUID:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -69,9 +71,9 @@ class TagCreateDto:
                 parent_id_type_0 = UUID(data)
 
                 return parent_id_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, UUID, Unset], data)
+            return cast(None | Unset | UUID, data)
 
         parent_id = _parse_parent_id(d.pop("parentId", UNSET))
 

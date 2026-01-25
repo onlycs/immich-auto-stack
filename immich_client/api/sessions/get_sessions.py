@@ -1,5 +1,5 @@
 from http import HTTPStatus
-from typing import Any, Optional, Union
+from typing import Any
 
 import httpx
 
@@ -19,8 +19,8 @@ def _get_kwargs() -> dict[str, Any]:
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[list["SessionResponseDto"]]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> list[SessionResponseDto] | None:
     if response.status_code == 200:
         response_200 = []
         _response_200 = response.json()
@@ -38,8 +38,8 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[list["SessionResponseDto"]]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[list[SessionResponseDto]]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -51,15 +51,17 @@ def _build_response(
 def sync_detailed(
     *,
     client: AuthenticatedClient,
-) -> Response[list["SessionResponseDto"]]:
-    """This endpoint requires the `session.read` permission.
+) -> Response[list[SessionResponseDto]]:
+    """Retrieve sessions
+
+     Retrieve a list of sessions for the user.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[list['SessionResponseDto']]
+        Response[list[SessionResponseDto]]
     """
 
     kwargs = _get_kwargs()
@@ -74,15 +76,17 @@ def sync_detailed(
 def sync(
     *,
     client: AuthenticatedClient,
-) -> Optional[list["SessionResponseDto"]]:
-    """This endpoint requires the `session.read` permission.
+) -> list[SessionResponseDto] | None:
+    """Retrieve sessions
+
+     Retrieve a list of sessions for the user.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        list['SessionResponseDto']
+        list[SessionResponseDto]
     """
 
     return sync_detailed(
@@ -93,15 +97,17 @@ def sync(
 async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
-) -> Response[list["SessionResponseDto"]]:
-    """This endpoint requires the `session.read` permission.
+) -> Response[list[SessionResponseDto]]:
+    """Retrieve sessions
+
+     Retrieve a list of sessions for the user.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[list['SessionResponseDto']]
+        Response[list[SessionResponseDto]]
     """
 
     kwargs = _get_kwargs()
@@ -114,15 +120,17 @@ async def asyncio_detailed(
 async def asyncio(
     *,
     client: AuthenticatedClient,
-) -> Optional[list["SessionResponseDto"]]:
-    """This endpoint requires the `session.read` permission.
+) -> list[SessionResponseDto] | None:
+    """Retrieve sessions
+
+     Retrieve a list of sessions for the user.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        list['SessionResponseDto']
+        list[SessionResponseDto]
     """
 
     return (

@@ -1,6 +1,8 @@
+from __future__ import annotations
+
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -13,10 +15,10 @@ T = TypeVar("T", bound="SyncPersonV1")
 class SyncPersonV1:
     """
     Attributes:
-        birth_date (Union[None, datetime.datetime]):
-        color (Union[None, str]):
+        birth_date (datetime.datetime | None):
+        color (None | str):
         created_at (datetime.datetime):
-        face_asset_id (Union[None, str]):
+        face_asset_id (None | str):
         id (str):
         is_favorite (bool):
         is_hidden (bool):
@@ -25,10 +27,10 @@ class SyncPersonV1:
         updated_at (datetime.datetime):
     """
 
-    birth_date: Union[None, datetime.datetime]
-    color: Union[None, str]
+    birth_date: datetime.datetime | None
+    color: None | str
     created_at: datetime.datetime
-    face_asset_id: Union[None, str]
+    face_asset_id: None | str
     id: str
     is_favorite: bool
     is_hidden: bool
@@ -38,18 +40,18 @@ class SyncPersonV1:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        birth_date: Union[None, str]
+        birth_date: None | str
         if isinstance(self.birth_date, datetime.datetime):
             birth_date = self.birth_date.isoformat()
         else:
             birth_date = self.birth_date
 
-        color: Union[None, str]
+        color: None | str
         color = self.color
 
         created_at = self.created_at.isoformat()
 
-        face_asset_id: Union[None, str]
+        face_asset_id: None | str
         face_asset_id = self.face_asset_id
 
         id = self.id
@@ -87,7 +89,7 @@ class SyncPersonV1:
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
 
-        def _parse_birth_date(data: object) -> Union[None, datetime.datetime]:
+        def _parse_birth_date(data: object) -> datetime.datetime | None:
             if data is None:
                 return data
             try:
@@ -96,25 +98,25 @@ class SyncPersonV1:
                 birth_date_type_0 = isoparse(data)
 
                 return birth_date_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, datetime.datetime], data)
+            return cast(datetime.datetime | None, data)
 
         birth_date = _parse_birth_date(d.pop("birthDate"))
 
-        def _parse_color(data: object) -> Union[None, str]:
+        def _parse_color(data: object) -> None | str:
             if data is None:
                 return data
-            return cast(Union[None, str], data)
+            return cast(None | str, data)
 
         color = _parse_color(d.pop("color"))
 
         created_at = isoparse(d.pop("createdAt"))
 
-        def _parse_face_asset_id(data: object) -> Union[None, str]:
+        def _parse_face_asset_id(data: object) -> None | str:
             if data is None:
                 return data
-            return cast(Union[None, str], data)
+            return cast(None | str, data)
 
         face_asset_id = _parse_face_asset_id(d.pop("faceAssetId"))
 

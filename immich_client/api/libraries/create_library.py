@@ -1,5 +1,5 @@
 from http import HTTPStatus
-from typing import Any, Optional, Union
+from typing import Any
 
 import httpx
 
@@ -29,9 +29,7 @@ def _get_kwargs(
     return _kwargs
 
 
-def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[LibraryResponseDto]:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> LibraryResponseDto | None:
     if response.status_code == 201:
         response_201 = LibraryResponseDto.from_dict(response.json())
 
@@ -43,9 +41,7 @@ def _parse_response(
         return None
 
 
-def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[LibraryResponseDto]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[LibraryResponseDto]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -59,7 +55,9 @@ def sync_detailed(
     client: AuthenticatedClient,
     body: CreateLibraryDto,
 ) -> Response[LibraryResponseDto]:
-    """This endpoint is an admin-only route, and requires the `library.create` permission.
+    """Create a library
+
+     Create a new external library.
 
     Args:
         body (CreateLibraryDto):
@@ -87,8 +85,10 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: CreateLibraryDto,
-) -> Optional[LibraryResponseDto]:
-    """This endpoint is an admin-only route, and requires the `library.create` permission.
+) -> LibraryResponseDto | None:
+    """Create a library
+
+     Create a new external library.
 
     Args:
         body (CreateLibraryDto):
@@ -112,7 +112,9 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     body: CreateLibraryDto,
 ) -> Response[LibraryResponseDto]:
-    """This endpoint is an admin-only route, and requires the `library.create` permission.
+    """Create a library
+
+     Create a new external library.
 
     Args:
         body (CreateLibraryDto):
@@ -138,8 +140,10 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: CreateLibraryDto,
-) -> Optional[LibraryResponseDto]:
-    """This endpoint is an admin-only route, and requires the `library.create` permission.
+) -> LibraryResponseDto | None:
+    """Create a library
+
+     Create a new external library.
 
     Args:
         body (CreateLibraryDto):

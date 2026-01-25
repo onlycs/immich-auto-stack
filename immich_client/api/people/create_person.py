@@ -1,5 +1,5 @@
 from http import HTTPStatus
-from typing import Any, Optional, Union
+from typing import Any
 
 import httpx
 
@@ -29,9 +29,7 @@ def _get_kwargs(
     return _kwargs
 
 
-def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[PersonResponseDto]:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> PersonResponseDto | None:
     if response.status_code == 201:
         response_201 = PersonResponseDto.from_dict(response.json())
 
@@ -43,9 +41,7 @@ def _parse_response(
         return None
 
 
-def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[PersonResponseDto]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[PersonResponseDto]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -59,7 +55,9 @@ def sync_detailed(
     client: AuthenticatedClient,
     body: PersonCreateDto,
 ) -> Response[PersonResponseDto]:
-    """This endpoint requires the `person.create` permission.
+    """Create a person
+
+     Create a new person that can have multiple faces assigned to them.
 
     Args:
         body (PersonCreateDto):
@@ -87,8 +85,10 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: PersonCreateDto,
-) -> Optional[PersonResponseDto]:
-    """This endpoint requires the `person.create` permission.
+) -> PersonResponseDto | None:
+    """Create a person
+
+     Create a new person that can have multiple faces assigned to them.
 
     Args:
         body (PersonCreateDto):
@@ -112,7 +112,9 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     body: PersonCreateDto,
 ) -> Response[PersonResponseDto]:
-    """This endpoint requires the `person.create` permission.
+    """Create a person
+
+     Create a new person that can have multiple faces assigned to them.
 
     Args:
         body (PersonCreateDto):
@@ -138,8 +140,10 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: PersonCreateDto,
-) -> Optional[PersonResponseDto]:
-    """This endpoint requires the `person.create` permission.
+) -> PersonResponseDto | None:
+    """Create a person
+
+     Create a new person that can have multiple faces assigned to them.
 
     Args:
         body (PersonCreateDto):

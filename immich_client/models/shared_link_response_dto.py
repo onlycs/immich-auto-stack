@@ -1,6 +1,8 @@
+from __future__ import annotations
+
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -23,36 +25,36 @@ class SharedLinkResponseDto:
     Attributes:
         allow_download (bool):
         allow_upload (bool):
-        assets (list['AssetResponseDto']):
+        assets (list[AssetResponseDto]):
         created_at (datetime.datetime):
-        description (Union[None, str]):
-        expires_at (Union[None, datetime.datetime]):
+        description (None | str):
+        expires_at (datetime.datetime | None):
         id (str):
         key (str):
-        password (Union[None, str]):
+        password (None | str):
         show_metadata (bool):
-        slug (Union[None, str]):
+        slug (None | str):
         type_ (SharedLinkType):
         user_id (str):
-        album (Union[Unset, AlbumResponseDto]):
-        token (Union[None, Unset, str]):
+        album (AlbumResponseDto | Unset):
+        token (None | str | Unset):
     """
 
     allow_download: bool
     allow_upload: bool
-    assets: list["AssetResponseDto"]
+    assets: list[AssetResponseDto]
     created_at: datetime.datetime
-    description: Union[None, str]
-    expires_at: Union[None, datetime.datetime]
+    description: None | str
+    expires_at: datetime.datetime | None
     id: str
     key: str
-    password: Union[None, str]
+    password: None | str
     show_metadata: bool
-    slug: Union[None, str]
+    slug: None | str
     type_: SharedLinkType
     user_id: str
-    album: Union[Unset, "AlbumResponseDto"] = UNSET
-    token: Union[None, Unset, str] = UNSET
+    album: AlbumResponseDto | Unset = UNSET
+    token: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -67,10 +69,10 @@ class SharedLinkResponseDto:
 
         created_at = self.created_at.isoformat()
 
-        description: Union[None, str]
+        description: None | str
         description = self.description
 
-        expires_at: Union[None, str]
+        expires_at: None | str
         if isinstance(self.expires_at, datetime.datetime):
             expires_at = self.expires_at.isoformat()
         else:
@@ -80,23 +82,23 @@ class SharedLinkResponseDto:
 
         key = self.key
 
-        password: Union[None, str]
+        password: None | str
         password = self.password
 
         show_metadata = self.show_metadata
 
-        slug: Union[None, str]
+        slug: None | str
         slug = self.slug
 
         type_ = self.type_.value
 
         user_id = self.user_id
 
-        album: Union[Unset, dict[str, Any]] = UNSET
+        album: dict[str, Any] | Unset = UNSET
         if not isinstance(self.album, Unset):
             album = self.album.to_dict()
 
-        token: Union[None, Unset, str]
+        token: None | str | Unset
         if isinstance(self.token, Unset):
             token = UNSET
         else:
@@ -147,14 +149,14 @@ class SharedLinkResponseDto:
 
         created_at = isoparse(d.pop("createdAt"))
 
-        def _parse_description(data: object) -> Union[None, str]:
+        def _parse_description(data: object) -> None | str:
             if data is None:
                 return data
-            return cast(Union[None, str], data)
+            return cast(None | str, data)
 
         description = _parse_description(d.pop("description"))
 
-        def _parse_expires_at(data: object) -> Union[None, datetime.datetime]:
+        def _parse_expires_at(data: object) -> datetime.datetime | None:
             if data is None:
                 return data
             try:
@@ -163,9 +165,9 @@ class SharedLinkResponseDto:
                 expires_at_type_0 = isoparse(data)
 
                 return expires_at_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, datetime.datetime], data)
+            return cast(datetime.datetime | None, data)
 
         expires_at = _parse_expires_at(d.pop("expiresAt"))
 
@@ -173,19 +175,19 @@ class SharedLinkResponseDto:
 
         key = d.pop("key")
 
-        def _parse_password(data: object) -> Union[None, str]:
+        def _parse_password(data: object) -> None | str:
             if data is None:
                 return data
-            return cast(Union[None, str], data)
+            return cast(None | str, data)
 
         password = _parse_password(d.pop("password"))
 
         show_metadata = d.pop("showMetadata")
 
-        def _parse_slug(data: object) -> Union[None, str]:
+        def _parse_slug(data: object) -> None | str:
             if data is None:
                 return data
-            return cast(Union[None, str], data)
+            return cast(None | str, data)
 
         slug = _parse_slug(d.pop("slug"))
 
@@ -194,18 +196,18 @@ class SharedLinkResponseDto:
         user_id = d.pop("userId")
 
         _album = d.pop("album", UNSET)
-        album: Union[Unset, AlbumResponseDto]
+        album: AlbumResponseDto | Unset
         if isinstance(_album, Unset):
             album = UNSET
         else:
             album = AlbumResponseDto.from_dict(_album)
 
-        def _parse_token(data: object) -> Union[None, Unset, str]:
+        def _parse_token(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         token = _parse_token(d.pop("token", UNSET))
 

@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
 from typing import TYPE_CHECKING, Any, TypeVar
 
@@ -21,24 +23,28 @@ class SystemConfigJobDto:
         metadata_extraction (JobSettingsDto):
         migration (JobSettingsDto):
         notifications (JobSettingsDto):
+        ocr (JobSettingsDto):
         search (JobSettingsDto):
         sidecar (JobSettingsDto):
         smart_search (JobSettingsDto):
         thumbnail_generation (JobSettingsDto):
         video_conversion (JobSettingsDto):
+        workflow (JobSettingsDto):
     """
 
-    background_task: "JobSettingsDto"
-    face_detection: "JobSettingsDto"
-    library: "JobSettingsDto"
-    metadata_extraction: "JobSettingsDto"
-    migration: "JobSettingsDto"
-    notifications: "JobSettingsDto"
-    search: "JobSettingsDto"
-    sidecar: "JobSettingsDto"
-    smart_search: "JobSettingsDto"
-    thumbnail_generation: "JobSettingsDto"
-    video_conversion: "JobSettingsDto"
+    background_task: JobSettingsDto
+    face_detection: JobSettingsDto
+    library: JobSettingsDto
+    metadata_extraction: JobSettingsDto
+    migration: JobSettingsDto
+    notifications: JobSettingsDto
+    ocr: JobSettingsDto
+    search: JobSettingsDto
+    sidecar: JobSettingsDto
+    smart_search: JobSettingsDto
+    thumbnail_generation: JobSettingsDto
+    video_conversion: JobSettingsDto
+    workflow: JobSettingsDto
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -54,6 +60,8 @@ class SystemConfigJobDto:
 
         notifications = self.notifications.to_dict()
 
+        ocr = self.ocr.to_dict()
+
         search = self.search.to_dict()
 
         sidecar = self.sidecar.to_dict()
@@ -63,6 +71,8 @@ class SystemConfigJobDto:
         thumbnail_generation = self.thumbnail_generation.to_dict()
 
         video_conversion = self.video_conversion.to_dict()
+
+        workflow = self.workflow.to_dict()
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -74,11 +84,13 @@ class SystemConfigJobDto:
                 "metadataExtraction": metadata_extraction,
                 "migration": migration,
                 "notifications": notifications,
+                "ocr": ocr,
                 "search": search,
                 "sidecar": sidecar,
                 "smartSearch": smart_search,
                 "thumbnailGeneration": thumbnail_generation,
                 "videoConversion": video_conversion,
+                "workflow": workflow,
             }
         )
 
@@ -101,6 +113,8 @@ class SystemConfigJobDto:
 
         notifications = JobSettingsDto.from_dict(d.pop("notifications"))
 
+        ocr = JobSettingsDto.from_dict(d.pop("ocr"))
+
         search = JobSettingsDto.from_dict(d.pop("search"))
 
         sidecar = JobSettingsDto.from_dict(d.pop("sidecar"))
@@ -111,6 +125,8 @@ class SystemConfigJobDto:
 
         video_conversion = JobSettingsDto.from_dict(d.pop("videoConversion"))
 
+        workflow = JobSettingsDto.from_dict(d.pop("workflow"))
+
         system_config_job_dto = cls(
             background_task=background_task,
             face_detection=face_detection,
@@ -118,11 +134,13 @@ class SystemConfigJobDto:
             metadata_extraction=metadata_extraction,
             migration=migration,
             notifications=notifications,
+            ocr=ocr,
             search=search,
             sidecar=sidecar,
             smart_search=smart_search,
             thumbnail_generation=thumbnail_generation,
             video_conversion=video_conversion,
+            workflow=workflow,
         )
 
         system_config_job_dto.additional_properties = d

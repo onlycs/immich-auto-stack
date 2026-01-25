@@ -1,5 +1,5 @@
 from http import HTTPStatus
-from typing import Any, Optional, Union
+from typing import Any
 from uuid import UUID
 
 import httpx
@@ -12,12 +12,12 @@ from ...types import UNSET, Response, Unset
 
 def _get_kwargs(
     *,
-    asset_id: Union[Unset, UUID] = UNSET,
-    shared: Union[Unset, bool] = UNSET,
+    asset_id: UUID | Unset = UNSET,
+    shared: bool | Unset = UNSET,
 ) -> dict[str, Any]:
     params: dict[str, Any] = {}
 
-    json_asset_id: Union[Unset, str] = UNSET
+    json_asset_id: str | Unset = UNSET
     if not isinstance(asset_id, Unset):
         json_asset_id = str(asset_id)
     params["assetId"] = json_asset_id
@@ -35,9 +35,7 @@ def _get_kwargs(
     return _kwargs
 
 
-def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[list["AlbumResponseDto"]]:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> list[AlbumResponseDto] | None:
     if response.status_code == 200:
         response_200 = []
         _response_200 = response.json()
@@ -55,8 +53,8 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[list["AlbumResponseDto"]]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[list[AlbumResponseDto]]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -68,21 +66,23 @@ def _build_response(
 def sync_detailed(
     *,
     client: AuthenticatedClient,
-    asset_id: Union[Unset, UUID] = UNSET,
-    shared: Union[Unset, bool] = UNSET,
-) -> Response[list["AlbumResponseDto"]]:
-    """This endpoint requires the `album.read` permission.
+    asset_id: UUID | Unset = UNSET,
+    shared: bool | Unset = UNSET,
+) -> Response[list[AlbumResponseDto]]:
+    """List all albums
+
+     Retrieve a list of albums available to the authenticated user.
 
     Args:
-        asset_id (Union[Unset, UUID]):
-        shared (Union[Unset, bool]):
+        asset_id (UUID | Unset):
+        shared (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[list['AlbumResponseDto']]
+        Response[list[AlbumResponseDto]]
     """
 
     kwargs = _get_kwargs(
@@ -100,21 +100,23 @@ def sync_detailed(
 def sync(
     *,
     client: AuthenticatedClient,
-    asset_id: Union[Unset, UUID] = UNSET,
-    shared: Union[Unset, bool] = UNSET,
-) -> Optional[list["AlbumResponseDto"]]:
-    """This endpoint requires the `album.read` permission.
+    asset_id: UUID | Unset = UNSET,
+    shared: bool | Unset = UNSET,
+) -> list[AlbumResponseDto] | None:
+    """List all albums
+
+     Retrieve a list of albums available to the authenticated user.
 
     Args:
-        asset_id (Union[Unset, UUID]):
-        shared (Union[Unset, bool]):
+        asset_id (UUID | Unset):
+        shared (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        list['AlbumResponseDto']
+        list[AlbumResponseDto]
     """
 
     return sync_detailed(
@@ -127,21 +129,23 @@ def sync(
 async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
-    asset_id: Union[Unset, UUID] = UNSET,
-    shared: Union[Unset, bool] = UNSET,
-) -> Response[list["AlbumResponseDto"]]:
-    """This endpoint requires the `album.read` permission.
+    asset_id: UUID | Unset = UNSET,
+    shared: bool | Unset = UNSET,
+) -> Response[list[AlbumResponseDto]]:
+    """List all albums
+
+     Retrieve a list of albums available to the authenticated user.
 
     Args:
-        asset_id (Union[Unset, UUID]):
-        shared (Union[Unset, bool]):
+        asset_id (UUID | Unset):
+        shared (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[list['AlbumResponseDto']]
+        Response[list[AlbumResponseDto]]
     """
 
     kwargs = _get_kwargs(
@@ -157,21 +161,23 @@ async def asyncio_detailed(
 async def asyncio(
     *,
     client: AuthenticatedClient,
-    asset_id: Union[Unset, UUID] = UNSET,
-    shared: Union[Unset, bool] = UNSET,
-) -> Optional[list["AlbumResponseDto"]]:
-    """This endpoint requires the `album.read` permission.
+    asset_id: UUID | Unset = UNSET,
+    shared: bool | Unset = UNSET,
+) -> list[AlbumResponseDto] | None:
+    """List all albums
+
+     Retrieve a list of albums available to the authenticated user.
 
     Args:
-        asset_id (Union[Unset, UUID]):
-        shared (Union[Unset, bool]):
+        asset_id (UUID | Unset):
+        shared (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        list['AlbumResponseDto']
+        list[AlbumResponseDto]
     """
 
     return (

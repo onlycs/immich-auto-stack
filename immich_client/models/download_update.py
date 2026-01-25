@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -13,12 +15,12 @@ T = TypeVar("T", bound="DownloadUpdate")
 class DownloadUpdate:
     """
     Attributes:
-        archive_size (Union[Unset, int]):
-        include_embedded_videos (Union[Unset, bool]):
+        archive_size (int | Unset):
+        include_embedded_videos (bool | Unset):
     """
 
-    archive_size: Union[Unset, int] = UNSET
-    include_embedded_videos: Union[Unset, bool] = UNSET
+    archive_size: int | Unset = UNSET
+    include_embedded_videos: bool | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:

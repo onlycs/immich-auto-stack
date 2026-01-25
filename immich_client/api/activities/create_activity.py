@@ -1,5 +1,5 @@
 from http import HTTPStatus
-from typing import Any, Optional, Union
+from typing import Any
 
 import httpx
 
@@ -29,9 +29,7 @@ def _get_kwargs(
     return _kwargs
 
 
-def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[ActivityResponseDto]:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> ActivityResponseDto | None:
     if response.status_code == 201:
         response_201 = ActivityResponseDto.from_dict(response.json())
 
@@ -43,9 +41,7 @@ def _parse_response(
         return None
 
 
-def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[ActivityResponseDto]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[ActivityResponseDto]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -59,7 +55,9 @@ def sync_detailed(
     client: AuthenticatedClient,
     body: ActivityCreateDto,
 ) -> Response[ActivityResponseDto]:
-    """This endpoint requires the `activity.create` permission.
+    """Create an activity
+
+     Create a like or a comment for an album, or an asset in an album.
 
     Args:
         body (ActivityCreateDto):
@@ -87,8 +85,10 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: ActivityCreateDto,
-) -> Optional[ActivityResponseDto]:
-    """This endpoint requires the `activity.create` permission.
+) -> ActivityResponseDto | None:
+    """Create an activity
+
+     Create a like or a comment for an album, or an asset in an album.
 
     Args:
         body (ActivityCreateDto):
@@ -112,7 +112,9 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     body: ActivityCreateDto,
 ) -> Response[ActivityResponseDto]:
-    """This endpoint requires the `activity.create` permission.
+    """Create an activity
+
+     Create a like or a comment for an album, or an asset in an album.
 
     Args:
         body (ActivityCreateDto):
@@ -138,8 +140,10 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: ActivityCreateDto,
-) -> Optional[ActivityResponseDto]:
-    """This endpoint requires the `activity.create` permission.
+) -> ActivityResponseDto | None:
+    """Create an activity
+
+     Create a like or a comment for an album, or an asset in an album.
 
     Args:
         body (ActivityCreateDto):

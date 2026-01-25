@@ -1,5 +1,5 @@
 from http import HTTPStatus
-from typing import Any, Optional, Union
+from typing import Any
 
 import httpx
 
@@ -12,7 +12,7 @@ from ...types import UNSET, Response, Unset
 def _get_kwargs(
     *,
     name: str,
-    with_hidden: Union[Unset, bool] = UNSET,
+    with_hidden: bool | Unset = UNSET,
 ) -> dict[str, Any]:
     params: dict[str, Any] = {}
 
@@ -32,8 +32,8 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[list["PersonResponseDto"]]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> list[PersonResponseDto] | None:
     if response.status_code == 200:
         response_200 = []
         _response_200 = response.json()
@@ -51,8 +51,8 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[list["PersonResponseDto"]]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[list[PersonResponseDto]]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -65,20 +65,22 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     name: str,
-    with_hidden: Union[Unset, bool] = UNSET,
-) -> Response[list["PersonResponseDto"]]:
-    """This endpoint requires the `person.read` permission.
+    with_hidden: bool | Unset = UNSET,
+) -> Response[list[PersonResponseDto]]:
+    """Search people
+
+     Search for people by name.
 
     Args:
         name (str):
-        with_hidden (Union[Unset, bool]):
+        with_hidden (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[list['PersonResponseDto']]
+        Response[list[PersonResponseDto]]
     """
 
     kwargs = _get_kwargs(
@@ -97,20 +99,22 @@ def sync(
     *,
     client: AuthenticatedClient,
     name: str,
-    with_hidden: Union[Unset, bool] = UNSET,
-) -> Optional[list["PersonResponseDto"]]:
-    """This endpoint requires the `person.read` permission.
+    with_hidden: bool | Unset = UNSET,
+) -> list[PersonResponseDto] | None:
+    """Search people
+
+     Search for people by name.
 
     Args:
         name (str):
-        with_hidden (Union[Unset, bool]):
+        with_hidden (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        list['PersonResponseDto']
+        list[PersonResponseDto]
     """
 
     return sync_detailed(
@@ -124,20 +128,22 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     name: str,
-    with_hidden: Union[Unset, bool] = UNSET,
-) -> Response[list["PersonResponseDto"]]:
-    """This endpoint requires the `person.read` permission.
+    with_hidden: bool | Unset = UNSET,
+) -> Response[list[PersonResponseDto]]:
+    """Search people
+
+     Search for people by name.
 
     Args:
         name (str):
-        with_hidden (Union[Unset, bool]):
+        with_hidden (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[list['PersonResponseDto']]
+        Response[list[PersonResponseDto]]
     """
 
     kwargs = _get_kwargs(
@@ -154,20 +160,22 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     name: str,
-    with_hidden: Union[Unset, bool] = UNSET,
-) -> Optional[list["PersonResponseDto"]]:
-    """This endpoint requires the `person.read` permission.
+    with_hidden: bool | Unset = UNSET,
+) -> list[PersonResponseDto] | None:
+    """Search people
+
+     Search for people by name.
 
     Args:
         name (str):
-        with_hidden (Union[Unset, bool]):
+        with_hidden (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        list['PersonResponseDto']
+        list[PersonResponseDto]
     """
 
     return (

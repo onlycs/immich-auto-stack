@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -14,33 +16,33 @@ T = TypeVar("T", bound="DownloadInfoDto")
 class DownloadInfoDto:
     """
     Attributes:
-        album_id (Union[Unset, UUID]):
-        archive_size (Union[Unset, int]):
-        asset_ids (Union[Unset, list[UUID]]):
-        user_id (Union[Unset, UUID]):
+        album_id (UUID | Unset):
+        archive_size (int | Unset):
+        asset_ids (list[UUID] | Unset):
+        user_id (UUID | Unset):
     """
 
-    album_id: Union[Unset, UUID] = UNSET
-    archive_size: Union[Unset, int] = UNSET
-    asset_ids: Union[Unset, list[UUID]] = UNSET
-    user_id: Union[Unset, UUID] = UNSET
+    album_id: UUID | Unset = UNSET
+    archive_size: int | Unset = UNSET
+    asset_ids: list[UUID] | Unset = UNSET
+    user_id: UUID | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        album_id: Union[Unset, str] = UNSET
+        album_id: str | Unset = UNSET
         if not isinstance(self.album_id, Unset):
             album_id = str(self.album_id)
 
         archive_size = self.archive_size
 
-        asset_ids: Union[Unset, list[str]] = UNSET
+        asset_ids: list[str] | Unset = UNSET
         if not isinstance(self.asset_ids, Unset):
             asset_ids = []
             for asset_ids_item_data in self.asset_ids:
                 asset_ids_item = str(asset_ids_item_data)
                 asset_ids.append(asset_ids_item)
 
-        user_id: Union[Unset, str] = UNSET
+        user_id: str | Unset = UNSET
         if not isinstance(self.user_id, Unset):
             user_id = str(self.user_id)
 
@@ -62,7 +64,7 @@ class DownloadInfoDto:
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
         _album_id = d.pop("albumId", UNSET)
-        album_id: Union[Unset, UUID]
+        album_id: UUID | Unset
         if isinstance(_album_id, Unset):
             album_id = UNSET
         else:
@@ -70,15 +72,17 @@ class DownloadInfoDto:
 
         archive_size = d.pop("archiveSize", UNSET)
 
-        asset_ids = []
         _asset_ids = d.pop("assetIds", UNSET)
-        for asset_ids_item_data in _asset_ids or []:
-            asset_ids_item = UUID(asset_ids_item_data)
+        asset_ids: list[UUID] | Unset = UNSET
+        if _asset_ids is not UNSET:
+            asset_ids = []
+            for asset_ids_item_data in _asset_ids:
+                asset_ids_item = UUID(asset_ids_item_data)
 
-            asset_ids.append(asset_ids_item)
+                asset_ids.append(asset_ids_item)
 
         _user_id = d.pop("userId", UNSET)
-        user_id: Union[Unset, UUID]
+        user_id: UUID | Unset
         if isinstance(_user_id, Unset):
             user_id = UNSET
         else:

@@ -1,6 +1,8 @@
+from __future__ import annotations
+
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -15,68 +17,68 @@ T = TypeVar("T", bound="ExifResponseDto")
 class ExifResponseDto:
     """
     Attributes:
-        city (Union[None, Unset, str]):
-        country (Union[None, Unset, str]):
-        date_time_original (Union[None, Unset, datetime.datetime]):
-        description (Union[None, Unset, str]):
-        exif_image_height (Union[None, Unset, float]):
-        exif_image_width (Union[None, Unset, float]):
-        exposure_time (Union[None, Unset, str]):
-        f_number (Union[None, Unset, float]):
-        file_size_in_byte (Union[None, Unset, int]):
-        focal_length (Union[None, Unset, float]):
-        iso (Union[None, Unset, float]):
-        latitude (Union[None, Unset, float]):
-        lens_model (Union[None, Unset, str]):
-        longitude (Union[None, Unset, float]):
-        make (Union[None, Unset, str]):
-        model (Union[None, Unset, str]):
-        modify_date (Union[None, Unset, datetime.datetime]):
-        orientation (Union[None, Unset, str]):
-        projection_type (Union[None, Unset, str]):
-        rating (Union[None, Unset, float]):
-        state (Union[None, Unset, str]):
-        time_zone (Union[None, Unset, str]):
+        city (None | str | Unset):
+        country (None | str | Unset):
+        date_time_original (datetime.datetime | None | Unset):
+        description (None | str | Unset):
+        exif_image_height (float | None | Unset):
+        exif_image_width (float | None | Unset):
+        exposure_time (None | str | Unset):
+        f_number (float | None | Unset):
+        file_size_in_byte (int | None | Unset):
+        focal_length (float | None | Unset):
+        iso (float | None | Unset):
+        latitude (float | None | Unset):
+        lens_model (None | str | Unset):
+        longitude (float | None | Unset):
+        make (None | str | Unset):
+        model (None | str | Unset):
+        modify_date (datetime.datetime | None | Unset):
+        orientation (None | str | Unset):
+        projection_type (None | str | Unset):
+        rating (float | None | Unset):
+        state (None | str | Unset):
+        time_zone (None | str | Unset):
     """
 
-    city: Union[None, Unset, str] = UNSET
-    country: Union[None, Unset, str] = UNSET
-    date_time_original: Union[None, Unset, datetime.datetime] = UNSET
-    description: Union[None, Unset, str] = UNSET
-    exif_image_height: Union[None, Unset, float] = UNSET
-    exif_image_width: Union[None, Unset, float] = UNSET
-    exposure_time: Union[None, Unset, str] = UNSET
-    f_number: Union[None, Unset, float] = UNSET
-    file_size_in_byte: Union[None, Unset, int] = UNSET
-    focal_length: Union[None, Unset, float] = UNSET
-    iso: Union[None, Unset, float] = UNSET
-    latitude: Union[None, Unset, float] = UNSET
-    lens_model: Union[None, Unset, str] = UNSET
-    longitude: Union[None, Unset, float] = UNSET
-    make: Union[None, Unset, str] = UNSET
-    model: Union[None, Unset, str] = UNSET
-    modify_date: Union[None, Unset, datetime.datetime] = UNSET
-    orientation: Union[None, Unset, str] = UNSET
-    projection_type: Union[None, Unset, str] = UNSET
-    rating: Union[None, Unset, float] = UNSET
-    state: Union[None, Unset, str] = UNSET
-    time_zone: Union[None, Unset, str] = UNSET
+    city: None | str | Unset = UNSET
+    country: None | str | Unset = UNSET
+    date_time_original: datetime.datetime | None | Unset = UNSET
+    description: None | str | Unset = UNSET
+    exif_image_height: float | None | Unset = UNSET
+    exif_image_width: float | None | Unset = UNSET
+    exposure_time: None | str | Unset = UNSET
+    f_number: float | None | Unset = UNSET
+    file_size_in_byte: int | None | Unset = UNSET
+    focal_length: float | None | Unset = UNSET
+    iso: float | None | Unset = UNSET
+    latitude: float | None | Unset = UNSET
+    lens_model: None | str | Unset = UNSET
+    longitude: float | None | Unset = UNSET
+    make: None | str | Unset = UNSET
+    model: None | str | Unset = UNSET
+    modify_date: datetime.datetime | None | Unset = UNSET
+    orientation: None | str | Unset = UNSET
+    projection_type: None | str | Unset = UNSET
+    rating: float | None | Unset = UNSET
+    state: None | str | Unset = UNSET
+    time_zone: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        city: Union[None, Unset, str]
+        city: None | str | Unset
         if isinstance(self.city, Unset):
             city = UNSET
         else:
             city = self.city
 
-        country: Union[None, Unset, str]
+        country: None | str | Unset
         if isinstance(self.country, Unset):
             country = UNSET
         else:
             country = self.country
 
-        date_time_original: Union[None, Unset, str]
+        date_time_original: None | str | Unset
         if isinstance(self.date_time_original, Unset):
             date_time_original = UNSET
         elif isinstance(self.date_time_original, datetime.datetime):
@@ -84,85 +86,85 @@ class ExifResponseDto:
         else:
             date_time_original = self.date_time_original
 
-        description: Union[None, Unset, str]
+        description: None | str | Unset
         if isinstance(self.description, Unset):
             description = UNSET
         else:
             description = self.description
 
-        exif_image_height: Union[None, Unset, float]
+        exif_image_height: float | None | Unset
         if isinstance(self.exif_image_height, Unset):
             exif_image_height = UNSET
         else:
             exif_image_height = self.exif_image_height
 
-        exif_image_width: Union[None, Unset, float]
+        exif_image_width: float | None | Unset
         if isinstance(self.exif_image_width, Unset):
             exif_image_width = UNSET
         else:
             exif_image_width = self.exif_image_width
 
-        exposure_time: Union[None, Unset, str]
+        exposure_time: None | str | Unset
         if isinstance(self.exposure_time, Unset):
             exposure_time = UNSET
         else:
             exposure_time = self.exposure_time
 
-        f_number: Union[None, Unset, float]
+        f_number: float | None | Unset
         if isinstance(self.f_number, Unset):
             f_number = UNSET
         else:
             f_number = self.f_number
 
-        file_size_in_byte: Union[None, Unset, int]
+        file_size_in_byte: int | None | Unset
         if isinstance(self.file_size_in_byte, Unset):
             file_size_in_byte = UNSET
         else:
             file_size_in_byte = self.file_size_in_byte
 
-        focal_length: Union[None, Unset, float]
+        focal_length: float | None | Unset
         if isinstance(self.focal_length, Unset):
             focal_length = UNSET
         else:
             focal_length = self.focal_length
 
-        iso: Union[None, Unset, float]
+        iso: float | None | Unset
         if isinstance(self.iso, Unset):
             iso = UNSET
         else:
             iso = self.iso
 
-        latitude: Union[None, Unset, float]
+        latitude: float | None | Unset
         if isinstance(self.latitude, Unset):
             latitude = UNSET
         else:
             latitude = self.latitude
 
-        lens_model: Union[None, Unset, str]
+        lens_model: None | str | Unset
         if isinstance(self.lens_model, Unset):
             lens_model = UNSET
         else:
             lens_model = self.lens_model
 
-        longitude: Union[None, Unset, float]
+        longitude: float | None | Unset
         if isinstance(self.longitude, Unset):
             longitude = UNSET
         else:
             longitude = self.longitude
 
-        make: Union[None, Unset, str]
+        make: None | str | Unset
         if isinstance(self.make, Unset):
             make = UNSET
         else:
             make = self.make
 
-        model: Union[None, Unset, str]
+        model: None | str | Unset
         if isinstance(self.model, Unset):
             model = UNSET
         else:
             model = self.model
 
-        modify_date: Union[None, Unset, str]
+        modify_date: None | str | Unset
         if isinstance(self.modify_date, Unset):
             modify_date = UNSET
         elif isinstance(self.modify_date, datetime.datetime):
@@ -170,31 +172,31 @@ class ExifResponseDto:
         else:
             modify_date = self.modify_date
 
-        orientation: Union[None, Unset, str]
+        orientation: None | str | Unset
         if isinstance(self.orientation, Unset):
             orientation = UNSET
         else:
             orientation = self.orientation
 
-        projection_type: Union[None, Unset, str]
+        projection_type: None | str | Unset
         if isinstance(self.projection_type, Unset):
             projection_type = UNSET
         else:
             projection_type = self.projection_type
 
-        rating: Union[None, Unset, float]
+        rating: float | None | Unset
         if isinstance(self.rating, Unset):
             rating = UNSET
         else:
             rating = self.rating
 
-        state: Union[None, Unset, str]
+        state: None | str | Unset
         if isinstance(self.state, Unset):
             state = UNSET
         else:
             state = self.state
 
-        time_zone: Union[None, Unset, str]
+        time_zone: None | str | Unset
         if isinstance(self.time_zone, Unset):
             time_zone = UNSET
         else:
@@ -254,25 +256,25 @@ class ExifResponseDto:
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
 
-        def _parse_city(data: object) -> Union[None, Unset, str]:
+        def _parse_city(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         city = _parse_city(d.pop("city", UNSET))
 
-        def _parse_country(data: object) -> Union[None, Unset, str]:
+        def _parse_country(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         country = _parse_country(d.pop("country", UNSET))
 
-        def _parse_date_time_original(data: object) -> Union[None, Unset, datetime.datetime]:
+        def _parse_date_time_original(data: object) -> datetime.datetime | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -283,130 +285,130 @@ class ExifResponseDto:
                 date_time_original_type_0 = isoparse(data)
 
                 return date_time_original_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, Unset, datetime.datetime], data)
+            return cast(datetime.datetime | None | Unset, data)
 
         date_time_original = _parse_date_time_original(d.pop("dateTimeOriginal", UNSET))
 
-        def _parse_description(data: object) -> Union[None, Unset, str]:
+        def _parse_description(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         description = _parse_description(d.pop("description", UNSET))
 
-        def _parse_exif_image_height(data: object) -> Union[None, Unset, float]:
+        def _parse_exif_image_height(data: object) -> float | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, float], data)
+            return cast(float | None | Unset, data)
 
         exif_image_height = _parse_exif_image_height(d.pop("exifImageHeight", UNSET))
 
-        def _parse_exif_image_width(data: object) -> Union[None, Unset, float]:
+        def _parse_exif_image_width(data: object) -> float | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, float], data)
+            return cast(float | None | Unset, data)
 
         exif_image_width = _parse_exif_image_width(d.pop("exifImageWidth", UNSET))
 
-        def _parse_exposure_time(data: object) -> Union[None, Unset, str]:
+        def _parse_exposure_time(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         exposure_time = _parse_exposure_time(d.pop("exposureTime", UNSET))
 
-        def _parse_f_number(data: object) -> Union[None, Unset, float]:
+        def _parse_f_number(data: object) -> float | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, float], data)
+            return cast(float | None | Unset, data)
 
         f_number = _parse_f_number(d.pop("fNumber", UNSET))
 
-        def _parse_file_size_in_byte(data: object) -> Union[None, Unset, int]:
+        def _parse_file_size_in_byte(data: object) -> int | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, int], data)
+            return cast(int | None | Unset, data)
 
         file_size_in_byte = _parse_file_size_in_byte(d.pop("fileSizeInByte", UNSET))
 
-        def _parse_focal_length(data: object) -> Union[None, Unset, float]:
+        def _parse_focal_length(data: object) -> float | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, float], data)
+            return cast(float | None | Unset, data)
 
         focal_length = _parse_focal_length(d.pop("focalLength", UNSET))
 
-        def _parse_iso(data: object) -> Union[None, Unset, float]:
+        def _parse_iso(data: object) -> float | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, float], data)
+            return cast(float | None | Unset, data)
 
         iso = _parse_iso(d.pop("iso", UNSET))
 
-        def _parse_latitude(data: object) -> Union[None, Unset, float]:
+        def _parse_latitude(data: object) -> float | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, float], data)
+            return cast(float | None | Unset, data)
 
         latitude = _parse_latitude(d.pop("latitude", UNSET))
 
-        def _parse_lens_model(data: object) -> Union[None, Unset, str]:
+        def _parse_lens_model(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         lens_model = _parse_lens_model(d.pop("lensModel", UNSET))
 
-        def _parse_longitude(data: object) -> Union[None, Unset, float]:
+        def _parse_longitude(data: object) -> float | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, float], data)
+            return cast(float | None | Unset, data)
 
         longitude = _parse_longitude(d.pop("longitude", UNSET))
 
-        def _parse_make(data: object) -> Union[None, Unset, str]:
+        def _parse_make(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         make = _parse_make(d.pop("make", UNSET))
 
-        def _parse_model(data: object) -> Union[None, Unset, str]:
+        def _parse_model(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         model = _parse_model(d.pop("model", UNSET))
 
-        def _parse_modify_date(data: object) -> Union[None, Unset, datetime.datetime]:
+        def _parse_modify_date(data: object) -> datetime.datetime | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -417,54 +419,54 @@ class ExifResponseDto:
                 modify_date_type_0 = isoparse(data)
 
                 return modify_date_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, Unset, datetime.datetime], data)
+            return cast(datetime.datetime | None | Unset, data)
 
         modify_date = _parse_modify_date(d.pop("modifyDate", UNSET))
 
-        def _parse_orientation(data: object) -> Union[None, Unset, str]:
+        def _parse_orientation(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         orientation = _parse_orientation(d.pop("orientation", UNSET))
 
-        def _parse_projection_type(data: object) -> Union[None, Unset, str]:
+        def _parse_projection_type(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         projection_type = _parse_projection_type(d.pop("projectionType", UNSET))
 
-        def _parse_rating(data: object) -> Union[None, Unset, float]:
+        def _parse_rating(data: object) -> float | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, float], data)
+            return cast(float | None | Unset, data)
 
         rating = _parse_rating(d.pop("rating", UNSET))
 
-        def _parse_state(data: object) -> Union[None, Unset, str]:
+        def _parse_state(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         state = _parse_state(d.pop("state", UNSET))
 
-        def _parse_time_zone(data: object) -> Union[None, Unset, str]:
+        def _parse_time_zone(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         time_zone = _parse_time_zone(d.pop("timeZone", UNSET))
 

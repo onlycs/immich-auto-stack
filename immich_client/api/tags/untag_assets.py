@@ -1,5 +1,6 @@
 from http import HTTPStatus
-from typing import Any, Optional, Union
+from typing import Any
+from urllib.parse import quote
 from uuid import UUID
 
 import httpx
@@ -20,7 +21,9 @@ def _get_kwargs(
 
     _kwargs: dict[str, Any] = {
         "method": "delete",
-        "url": f"/tags/{id}/assets",
+        "url": "/tags/{id}/assets".format(
+            id=quote(str(id), safe=""),
+        ),
     }
 
     _kwargs["json"] = body.to_dict()
@@ -32,8 +35,8 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[list["BulkIdResponseDto"]]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> list[BulkIdResponseDto] | None:
     if response.status_code == 200:
         response_200 = []
         _response_200 = response.json()
@@ -51,8 +54,8 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[list["BulkIdResponseDto"]]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[list[BulkIdResponseDto]]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -66,8 +69,10 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     body: BulkIdsDto,
-) -> Response[list["BulkIdResponseDto"]]:
-    """This endpoint requires the `tag.asset` permission.
+) -> Response[list[BulkIdResponseDto]]:
+    """Untag assets
+
+     Remove a tag from all the specified assets.
 
     Args:
         id (UUID):
@@ -78,7 +83,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[list['BulkIdResponseDto']]
+        Response[list[BulkIdResponseDto]]
     """
 
     kwargs = _get_kwargs(
@@ -98,8 +103,10 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: BulkIdsDto,
-) -> Optional[list["BulkIdResponseDto"]]:
-    """This endpoint requires the `tag.asset` permission.
+) -> list[BulkIdResponseDto] | None:
+    """Untag assets
+
+     Remove a tag from all the specified assets.
 
     Args:
         id (UUID):
@@ -110,7 +117,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        list['BulkIdResponseDto']
+        list[BulkIdResponseDto]
     """
 
     return sync_detailed(
@@ -125,8 +132,10 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     body: BulkIdsDto,
-) -> Response[list["BulkIdResponseDto"]]:
-    """This endpoint requires the `tag.asset` permission.
+) -> Response[list[BulkIdResponseDto]]:
+    """Untag assets
+
+     Remove a tag from all the specified assets.
 
     Args:
         id (UUID):
@@ -137,7 +146,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[list['BulkIdResponseDto']]
+        Response[list[BulkIdResponseDto]]
     """
 
     kwargs = _get_kwargs(
@@ -155,8 +164,10 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: BulkIdsDto,
-) -> Optional[list["BulkIdResponseDto"]]:
-    """This endpoint requires the `tag.asset` permission.
+) -> list[BulkIdResponseDto] | None:
+    """Untag assets
+
+     Remove a tag from all the specified assets.
 
     Args:
         id (UUID):
@@ -167,7 +178,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        list['BulkIdResponseDto']
+        list[BulkIdResponseDto]
     """
 
     return (

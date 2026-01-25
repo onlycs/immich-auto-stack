@@ -1,5 +1,5 @@
 from http import HTTPStatus
-from typing import Any, Optional, Union
+from typing import Any
 from uuid import UUID
 
 import httpx
@@ -15,34 +15,34 @@ from ...types import UNSET, Response, Unset
 def _get_kwargs(
     *,
     album_id: UUID,
-    asset_id: Union[Unset, UUID] = UNSET,
-    level: Union[Unset, ReactionLevel] = UNSET,
-    type_: Union[Unset, ReactionType] = UNSET,
-    user_id: Union[Unset, UUID] = UNSET,
+    asset_id: UUID | Unset = UNSET,
+    level: ReactionLevel | Unset = UNSET,
+    type_: ReactionType | Unset = UNSET,
+    user_id: UUID | Unset = UNSET,
 ) -> dict[str, Any]:
     params: dict[str, Any] = {}
 
     json_album_id = str(album_id)
     params["albumId"] = json_album_id
 
-    json_asset_id: Union[Unset, str] = UNSET
+    json_asset_id: str | Unset = UNSET
     if not isinstance(asset_id, Unset):
         json_asset_id = str(asset_id)
     params["assetId"] = json_asset_id
 
-    json_level: Union[Unset, str] = UNSET
+    json_level: str | Unset = UNSET
     if not isinstance(level, Unset):
         json_level = level.value
 
     params["level"] = json_level
 
-    json_type_: Union[Unset, str] = UNSET
+    json_type_: str | Unset = UNSET
     if not isinstance(type_, Unset):
         json_type_ = type_.value
 
     params["type"] = json_type_
 
-    json_user_id: Union[Unset, str] = UNSET
+    json_user_id: str | Unset = UNSET
     if not isinstance(user_id, Unset):
         json_user_id = str(user_id)
     params["userId"] = json_user_id
@@ -59,8 +59,8 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[list["ActivityResponseDto"]]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> list[ActivityResponseDto] | None:
     if response.status_code == 200:
         response_200 = []
         _response_200 = response.json()
@@ -78,8 +78,8 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[list["ActivityResponseDto"]]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[list[ActivityResponseDto]]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -92,26 +92,29 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     album_id: UUID,
-    asset_id: Union[Unset, UUID] = UNSET,
-    level: Union[Unset, ReactionLevel] = UNSET,
-    type_: Union[Unset, ReactionType] = UNSET,
-    user_id: Union[Unset, UUID] = UNSET,
-) -> Response[list["ActivityResponseDto"]]:
-    """This endpoint requires the `activity.read` permission.
+    asset_id: UUID | Unset = UNSET,
+    level: ReactionLevel | Unset = UNSET,
+    type_: ReactionType | Unset = UNSET,
+    user_id: UUID | Unset = UNSET,
+) -> Response[list[ActivityResponseDto]]:
+    """List all activities
+
+     Returns a list of activities for the selected asset or album. The activities are returned in sorted
+    order, with the oldest activities appearing first.
 
     Args:
         album_id (UUID):
-        asset_id (Union[Unset, UUID]):
-        level (Union[Unset, ReactionLevel]):
-        type_ (Union[Unset, ReactionType]):
-        user_id (Union[Unset, UUID]):
+        asset_id (UUID | Unset):
+        level (ReactionLevel | Unset):
+        type_ (ReactionType | Unset):
+        user_id (UUID | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[list['ActivityResponseDto']]
+        Response[list[ActivityResponseDto]]
     """
 
     kwargs = _get_kwargs(
@@ -133,26 +136,29 @@ def sync(
     *,
     client: AuthenticatedClient,
     album_id: UUID,
-    asset_id: Union[Unset, UUID] = UNSET,
-    level: Union[Unset, ReactionLevel] = UNSET,
-    type_: Union[Unset, ReactionType] = UNSET,
-    user_id: Union[Unset, UUID] = UNSET,
-) -> Optional[list["ActivityResponseDto"]]:
-    """This endpoint requires the `activity.read` permission.
+    asset_id: UUID | Unset = UNSET,
+    level: ReactionLevel | Unset = UNSET,
+    type_: ReactionType | Unset = UNSET,
+    user_id: UUID | Unset = UNSET,
+) -> list[ActivityResponseDto] | None:
+    """List all activities
+
+     Returns a list of activities for the selected asset or album. The activities are returned in sorted
+    order, with the oldest activities appearing first.
 
     Args:
         album_id (UUID):
-        asset_id (Union[Unset, UUID]):
-        level (Union[Unset, ReactionLevel]):
-        type_ (Union[Unset, ReactionType]):
-        user_id (Union[Unset, UUID]):
+        asset_id (UUID | Unset):
+        level (ReactionLevel | Unset):
+        type_ (ReactionType | Unset):
+        user_id (UUID | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        list['ActivityResponseDto']
+        list[ActivityResponseDto]
     """
 
     return sync_detailed(
@@ -169,26 +175,29 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     album_id: UUID,
-    asset_id: Union[Unset, UUID] = UNSET,
-    level: Union[Unset, ReactionLevel] = UNSET,
-    type_: Union[Unset, ReactionType] = UNSET,
-    user_id: Union[Unset, UUID] = UNSET,
-) -> Response[list["ActivityResponseDto"]]:
-    """This endpoint requires the `activity.read` permission.
+    asset_id: UUID | Unset = UNSET,
+    level: ReactionLevel | Unset = UNSET,
+    type_: ReactionType | Unset = UNSET,
+    user_id: UUID | Unset = UNSET,
+) -> Response[list[ActivityResponseDto]]:
+    """List all activities
+
+     Returns a list of activities for the selected asset or album. The activities are returned in sorted
+    order, with the oldest activities appearing first.
 
     Args:
         album_id (UUID):
-        asset_id (Union[Unset, UUID]):
-        level (Union[Unset, ReactionLevel]):
-        type_ (Union[Unset, ReactionType]):
-        user_id (Union[Unset, UUID]):
+        asset_id (UUID | Unset):
+        level (ReactionLevel | Unset):
+        type_ (ReactionType | Unset):
+        user_id (UUID | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[list['ActivityResponseDto']]
+        Response[list[ActivityResponseDto]]
     """
 
     kwargs = _get_kwargs(
@@ -208,26 +217,29 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     album_id: UUID,
-    asset_id: Union[Unset, UUID] = UNSET,
-    level: Union[Unset, ReactionLevel] = UNSET,
-    type_: Union[Unset, ReactionType] = UNSET,
-    user_id: Union[Unset, UUID] = UNSET,
-) -> Optional[list["ActivityResponseDto"]]:
-    """This endpoint requires the `activity.read` permission.
+    asset_id: UUID | Unset = UNSET,
+    level: ReactionLevel | Unset = UNSET,
+    type_: ReactionType | Unset = UNSET,
+    user_id: UUID | Unset = UNSET,
+) -> list[ActivityResponseDto] | None:
+    """List all activities
+
+     Returns a list of activities for the selected asset or album. The activities are returned in sorted
+    order, with the oldest activities appearing first.
 
     Args:
         album_id (UUID):
-        asset_id (Union[Unset, UUID]):
-        level (Union[Unset, ReactionLevel]):
-        type_ (Union[Unset, ReactionType]):
-        user_id (Union[Unset, UUID]):
+        asset_id (UUID | Unset):
+        level (ReactionLevel | Unset):
+        type_ (ReactionType | Unset):
+        user_id (UUID | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        list['ActivityResponseDto']
+        list[ActivityResponseDto]
     """
 
     return (

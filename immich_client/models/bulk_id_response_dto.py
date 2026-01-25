@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -16,12 +18,12 @@ class BulkIdResponseDto:
     Attributes:
         id (str):
         success (bool):
-        error (Union[Unset, BulkIdResponseDtoError]):
+        error (BulkIdResponseDtoError | Unset):
     """
 
     id: str
     success: bool
-    error: Union[Unset, BulkIdResponseDtoError] = UNSET
+    error: BulkIdResponseDtoError | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -29,7 +31,7 @@ class BulkIdResponseDto:
 
         success = self.success
 
-        error: Union[Unset, str] = UNSET
+        error: str | Unset = UNSET
         if not isinstance(self.error, Unset):
             error = self.error.value
 
@@ -54,7 +56,7 @@ class BulkIdResponseDto:
         success = d.pop("success")
 
         _error = d.pop("error", UNSET)
-        error: Union[Unset, BulkIdResponseDtoError]
+        error: BulkIdResponseDtoError | Unset
         if isinstance(_error, Unset):
             error = UNSET
         else:

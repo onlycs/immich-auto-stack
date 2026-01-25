@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -14,14 +16,14 @@ T = TypeVar("T", bound="SyncAckDeleteDto")
 class SyncAckDeleteDto:
     """
     Attributes:
-        types (Union[Unset, list[SyncEntityType]]):
+        types (list[SyncEntityType] | Unset):
     """
 
-    types: Union[Unset, list[SyncEntityType]] = UNSET
+    types: list[SyncEntityType] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        types: Union[Unset, list[str]] = UNSET
+        types: list[str] | Unset = UNSET
         if not isinstance(self.types, Unset):
             types = []
             for types_item_data in self.types:
@@ -39,12 +41,14 @@ class SyncAckDeleteDto:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        types = []
         _types = d.pop("types", UNSET)
-        for types_item_data in _types or []:
-            types_item = SyncEntityType(types_item_data)
+        types: list[SyncEntityType] | Unset = UNSET
+        if _types is not UNSET:
+            types = []
+            for types_item_data in _types:
+                types_item = SyncEntityType(types_item_data)
 
-            types.append(types_item)
+                types.append(types_item)
 
         sync_ack_delete_dto = cls(
             types=types,

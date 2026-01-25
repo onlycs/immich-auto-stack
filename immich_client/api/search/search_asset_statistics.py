@@ -1,5 +1,5 @@
 from http import HTTPStatus
-from typing import Any, Optional, Union
+from typing import Any
 
 import httpx
 
@@ -30,8 +30,8 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[SearchStatisticsResponseDto]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> SearchStatisticsResponseDto | None:
     if response.status_code == 200:
         response_200 = SearchStatisticsResponseDto.from_dict(response.json())
 
@@ -44,7 +44,7 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx.Response
 ) -> Response[SearchStatisticsResponseDto]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -59,7 +59,9 @@ def sync_detailed(
     client: AuthenticatedClient,
     body: StatisticsSearchDto,
 ) -> Response[SearchStatisticsResponseDto]:
-    """This endpoint requires the `asset.statistics` permission.
+    """Search asset statistics
+
+     Retrieve statistical data about assets based on search criteria, such as the total matching count.
 
     Args:
         body (StatisticsSearchDto):
@@ -87,8 +89,10 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: StatisticsSearchDto,
-) -> Optional[SearchStatisticsResponseDto]:
-    """This endpoint requires the `asset.statistics` permission.
+) -> SearchStatisticsResponseDto | None:
+    """Search asset statistics
+
+     Retrieve statistical data about assets based on search criteria, such as the total matching count.
 
     Args:
         body (StatisticsSearchDto):
@@ -112,7 +116,9 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     body: StatisticsSearchDto,
 ) -> Response[SearchStatisticsResponseDto]:
-    """This endpoint requires the `asset.statistics` permission.
+    """Search asset statistics
+
+     Retrieve statistical data about assets based on search criteria, such as the total matching count.
 
     Args:
         body (StatisticsSearchDto):
@@ -138,8 +144,10 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: StatisticsSearchDto,
-) -> Optional[SearchStatisticsResponseDto]:
-    """This endpoint requires the `asset.statistics` permission.
+) -> SearchStatisticsResponseDto | None:
+    """Search asset statistics
+
+     Retrieve statistical data about assets based on search criteria, such as the total matching count.
 
     Args:
         body (StatisticsSearchDto):

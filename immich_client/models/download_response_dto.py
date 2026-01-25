@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
 from typing import TYPE_CHECKING, Any, TypeVar
 
@@ -15,11 +17,11 @@ T = TypeVar("T", bound="DownloadResponseDto")
 class DownloadResponseDto:
     """
     Attributes:
-        archives (list['DownloadArchiveInfo']):
+        archives (list[DownloadArchiveInfo]):
         total_size (int):
     """
 
-    archives: list["DownloadArchiveInfo"]
+    archives: list[DownloadArchiveInfo]
     total_size: int
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 

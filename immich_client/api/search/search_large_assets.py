@@ -1,6 +1,6 @@
 import datetime
 from http import HTTPStatus
-from typing import Any, Optional, Union
+from typing import Any
 from uuid import UUID
 
 import httpx
@@ -15,41 +15,42 @@ from ...types import UNSET, Response, Unset
 
 def _get_kwargs(
     *,
-    album_ids: Union[Unset, list[UUID]] = UNSET,
-    city: Union[None, Unset, str] = UNSET,
-    country: Union[None, Unset, str] = UNSET,
-    created_after: Union[Unset, datetime.datetime] = UNSET,
-    created_before: Union[Unset, datetime.datetime] = UNSET,
-    device_id: Union[Unset, str] = UNSET,
-    is_encoded: Union[Unset, bool] = UNSET,
-    is_favorite: Union[Unset, bool] = UNSET,
-    is_motion: Union[Unset, bool] = UNSET,
-    is_not_in_album: Union[Unset, bool] = UNSET,
-    is_offline: Union[Unset, bool] = UNSET,
-    lens_model: Union[None, Unset, str] = UNSET,
-    library_id: Union[None, UUID, Unset] = UNSET,
-    make: Union[Unset, str] = UNSET,
-    min_file_size: Union[Unset, int] = UNSET,
-    model: Union[None, Unset, str] = UNSET,
-    person_ids: Union[Unset, list[UUID]] = UNSET,
-    rating: Union[Unset, float] = UNSET,
-    size: Union[Unset, float] = UNSET,
-    state: Union[None, Unset, str] = UNSET,
-    tag_ids: Union[None, Unset, list[UUID]] = UNSET,
-    taken_after: Union[Unset, datetime.datetime] = UNSET,
-    taken_before: Union[Unset, datetime.datetime] = UNSET,
-    trashed_after: Union[Unset, datetime.datetime] = UNSET,
-    trashed_before: Union[Unset, datetime.datetime] = UNSET,
-    type_: Union[Unset, AssetTypeEnum] = UNSET,
-    updated_after: Union[Unset, datetime.datetime] = UNSET,
-    updated_before: Union[Unset, datetime.datetime] = UNSET,
-    visibility: Union[Unset, AssetVisibility] = UNSET,
-    with_deleted: Union[Unset, bool] = UNSET,
-    with_exif: Union[Unset, bool] = UNSET,
+    album_ids: list[UUID] | Unset = UNSET,
+    city: None | str | Unset = UNSET,
+    country: None | str | Unset = UNSET,
+    created_after: datetime.datetime | Unset = UNSET,
+    created_before: datetime.datetime | Unset = UNSET,
+    device_id: str | Unset = UNSET,
+    is_encoded: bool | Unset = UNSET,
+    is_favorite: bool | Unset = UNSET,
+    is_motion: bool | Unset = UNSET,
+    is_not_in_album: bool | Unset = UNSET,
+    is_offline: bool | Unset = UNSET,
+    lens_model: None | str | Unset = UNSET,
+    library_id: None | Unset | UUID = UNSET,
+    make: str | Unset = UNSET,
+    min_file_size: int | Unset = UNSET,
+    model: None | str | Unset = UNSET,
+    ocr: str | Unset = UNSET,
+    person_ids: list[UUID] | Unset = UNSET,
+    rating: float | Unset = UNSET,
+    size: float | Unset = UNSET,
+    state: None | str | Unset = UNSET,
+    tag_ids: list[UUID] | None | Unset = UNSET,
+    taken_after: datetime.datetime | Unset = UNSET,
+    taken_before: datetime.datetime | Unset = UNSET,
+    trashed_after: datetime.datetime | Unset = UNSET,
+    trashed_before: datetime.datetime | Unset = UNSET,
+    type_: AssetTypeEnum | Unset = UNSET,
+    updated_after: datetime.datetime | Unset = UNSET,
+    updated_before: datetime.datetime | Unset = UNSET,
+    visibility: AssetVisibility | Unset = UNSET,
+    with_deleted: bool | Unset = UNSET,
+    with_exif: bool | Unset = UNSET,
 ) -> dict[str, Any]:
     params: dict[str, Any] = {}
 
-    json_album_ids: Union[Unset, list[str]] = UNSET
+    json_album_ids: list[str] | Unset = UNSET
     if not isinstance(album_ids, Unset):
         json_album_ids = []
         for album_ids_item_data in album_ids:
@@ -58,26 +59,26 @@ def _get_kwargs(
 
     params["albumIds"] = json_album_ids
 
-    json_city: Union[None, Unset, str]
+    json_city: None | str | Unset
     if isinstance(city, Unset):
         json_city = UNSET
     else:
         json_city = city
     params["city"] = json_city
 
-    json_country: Union[None, Unset, str]
+    json_country: None | str | Unset
     if isinstance(country, Unset):
         json_country = UNSET
     else:
         json_country = country
     params["country"] = json_country
 
-    json_created_after: Union[Unset, str] = UNSET
+    json_created_after: str | Unset = UNSET
     if not isinstance(created_after, Unset):
         json_created_after = created_after.isoformat()
     params["createdAfter"] = json_created_after
 
-    json_created_before: Union[Unset, str] = UNSET
+    json_created_before: str | Unset = UNSET
     if not isinstance(created_before, Unset):
         json_created_before = created_before.isoformat()
     params["createdBefore"] = json_created_before
@@ -94,14 +95,14 @@ def _get_kwargs(
 
     params["isOffline"] = is_offline
 
-    json_lens_model: Union[None, Unset, str]
+    json_lens_model: None | str | Unset
     if isinstance(lens_model, Unset):
         json_lens_model = UNSET
     else:
         json_lens_model = lens_model
     params["lensModel"] = json_lens_model
 
-    json_library_id: Union[None, Unset, str]
+    json_library_id: None | str | Unset
     if isinstance(library_id, Unset):
         json_library_id = UNSET
     elif isinstance(library_id, UUID):
@@ -114,14 +115,16 @@ def _get_kwargs(
 
     params["minFileSize"] = min_file_size
 
-    json_model: Union[None, Unset, str]
+    json_model: None | str | Unset
     if isinstance(model, Unset):
         json_model = UNSET
     else:
         json_model = model
     params["model"] = json_model
 
-    json_person_ids: Union[Unset, list[str]] = UNSET
+    params["ocr"] = ocr
+
+    json_person_ids: list[str] | Unset = UNSET
     if not isinstance(person_ids, Unset):
         json_person_ids = []
         for person_ids_item_data in person_ids:
@@ -134,14 +137,14 @@ def _get_kwargs(
 
     params["size"] = size
 
-    json_state: Union[None, Unset, str]
+    json_state: None | str | Unset
     if isinstance(state, Unset):
         json_state = UNSET
     else:
         json_state = state
     params["state"] = json_state
 
-    json_tag_ids: Union[None, Unset, list[str]]
+    json_tag_ids: list[str] | None | Unset
     if isinstance(tag_ids, Unset):
         json_tag_ids = UNSET
     elif isinstance(tag_ids, list):
@@ -154,43 +157,43 @@ def _get_kwargs(
         json_tag_ids = tag_ids
     params["tagIds"] = json_tag_ids
 
-    json_taken_after: Union[Unset, str] = UNSET
+    json_taken_after: str | Unset = UNSET
     if not isinstance(taken_after, Unset):
         json_taken_after = taken_after.isoformat()
     params["takenAfter"] = json_taken_after
 
-    json_taken_before: Union[Unset, str] = UNSET
+    json_taken_before: str | Unset = UNSET
     if not isinstance(taken_before, Unset):
         json_taken_before = taken_before.isoformat()
     params["takenBefore"] = json_taken_before
 
-    json_trashed_after: Union[Unset, str] = UNSET
+    json_trashed_after: str | Unset = UNSET
     if not isinstance(trashed_after, Unset):
         json_trashed_after = trashed_after.isoformat()
     params["trashedAfter"] = json_trashed_after
 
-    json_trashed_before: Union[Unset, str] = UNSET
+    json_trashed_before: str | Unset = UNSET
     if not isinstance(trashed_before, Unset):
         json_trashed_before = trashed_before.isoformat()
     params["trashedBefore"] = json_trashed_before
 
-    json_type_: Union[Unset, str] = UNSET
+    json_type_: str | Unset = UNSET
     if not isinstance(type_, Unset):
         json_type_ = type_.value
 
     params["type"] = json_type_
 
-    json_updated_after: Union[Unset, str] = UNSET
+    json_updated_after: str | Unset = UNSET
     if not isinstance(updated_after, Unset):
         json_updated_after = updated_after.isoformat()
     params["updatedAfter"] = json_updated_after
 
-    json_updated_before: Union[Unset, str] = UNSET
+    json_updated_before: str | Unset = UNSET
     if not isinstance(updated_before, Unset):
         json_updated_before = updated_before.isoformat()
     params["updatedBefore"] = json_updated_before
 
-    json_visibility: Union[Unset, str] = UNSET
+    json_visibility: str | Unset = UNSET
     if not isinstance(visibility, Unset):
         json_visibility = visibility.value
 
@@ -211,9 +214,7 @@ def _get_kwargs(
     return _kwargs
 
 
-def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[list["AssetResponseDto"]]:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> list[AssetResponseDto] | None:
     if response.status_code == 200:
         response_200 = []
         _response_200 = response.json()
@@ -231,8 +232,8 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[list["AssetResponseDto"]]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[list[AssetResponseDto]]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -244,79 +245,83 @@ def _build_response(
 def sync_detailed(
     *,
     client: AuthenticatedClient,
-    album_ids: Union[Unset, list[UUID]] = UNSET,
-    city: Union[None, Unset, str] = UNSET,
-    country: Union[None, Unset, str] = UNSET,
-    created_after: Union[Unset, datetime.datetime] = UNSET,
-    created_before: Union[Unset, datetime.datetime] = UNSET,
-    device_id: Union[Unset, str] = UNSET,
-    is_encoded: Union[Unset, bool] = UNSET,
-    is_favorite: Union[Unset, bool] = UNSET,
-    is_motion: Union[Unset, bool] = UNSET,
-    is_not_in_album: Union[Unset, bool] = UNSET,
-    is_offline: Union[Unset, bool] = UNSET,
-    lens_model: Union[None, Unset, str] = UNSET,
-    library_id: Union[None, UUID, Unset] = UNSET,
-    make: Union[Unset, str] = UNSET,
-    min_file_size: Union[Unset, int] = UNSET,
-    model: Union[None, Unset, str] = UNSET,
-    person_ids: Union[Unset, list[UUID]] = UNSET,
-    rating: Union[Unset, float] = UNSET,
-    size: Union[Unset, float] = UNSET,
-    state: Union[None, Unset, str] = UNSET,
-    tag_ids: Union[None, Unset, list[UUID]] = UNSET,
-    taken_after: Union[Unset, datetime.datetime] = UNSET,
-    taken_before: Union[Unset, datetime.datetime] = UNSET,
-    trashed_after: Union[Unset, datetime.datetime] = UNSET,
-    trashed_before: Union[Unset, datetime.datetime] = UNSET,
-    type_: Union[Unset, AssetTypeEnum] = UNSET,
-    updated_after: Union[Unset, datetime.datetime] = UNSET,
-    updated_before: Union[Unset, datetime.datetime] = UNSET,
-    visibility: Union[Unset, AssetVisibility] = UNSET,
-    with_deleted: Union[Unset, bool] = UNSET,
-    with_exif: Union[Unset, bool] = UNSET,
-) -> Response[list["AssetResponseDto"]]:
-    """This endpoint requires the `asset.read` permission.
+    album_ids: list[UUID] | Unset = UNSET,
+    city: None | str | Unset = UNSET,
+    country: None | str | Unset = UNSET,
+    created_after: datetime.datetime | Unset = UNSET,
+    created_before: datetime.datetime | Unset = UNSET,
+    device_id: str | Unset = UNSET,
+    is_encoded: bool | Unset = UNSET,
+    is_favorite: bool | Unset = UNSET,
+    is_motion: bool | Unset = UNSET,
+    is_not_in_album: bool | Unset = UNSET,
+    is_offline: bool | Unset = UNSET,
+    lens_model: None | str | Unset = UNSET,
+    library_id: None | Unset | UUID = UNSET,
+    make: str | Unset = UNSET,
+    min_file_size: int | Unset = UNSET,
+    model: None | str | Unset = UNSET,
+    ocr: str | Unset = UNSET,
+    person_ids: list[UUID] | Unset = UNSET,
+    rating: float | Unset = UNSET,
+    size: float | Unset = UNSET,
+    state: None | str | Unset = UNSET,
+    tag_ids: list[UUID] | None | Unset = UNSET,
+    taken_after: datetime.datetime | Unset = UNSET,
+    taken_before: datetime.datetime | Unset = UNSET,
+    trashed_after: datetime.datetime | Unset = UNSET,
+    trashed_before: datetime.datetime | Unset = UNSET,
+    type_: AssetTypeEnum | Unset = UNSET,
+    updated_after: datetime.datetime | Unset = UNSET,
+    updated_before: datetime.datetime | Unset = UNSET,
+    visibility: AssetVisibility | Unset = UNSET,
+    with_deleted: bool | Unset = UNSET,
+    with_exif: bool | Unset = UNSET,
+) -> Response[list[AssetResponseDto]]:
+    """Search large assets
+
+     Search for assets that are considered large based on specified criteria.
 
     Args:
-        album_ids (Union[Unset, list[UUID]]):
-        city (Union[None, Unset, str]):
-        country (Union[None, Unset, str]):
-        created_after (Union[Unset, datetime.datetime]):
-        created_before (Union[Unset, datetime.datetime]):
-        device_id (Union[Unset, str]):
-        is_encoded (Union[Unset, bool]):
-        is_favorite (Union[Unset, bool]):
-        is_motion (Union[Unset, bool]):
-        is_not_in_album (Union[Unset, bool]):
-        is_offline (Union[Unset, bool]):
-        lens_model (Union[None, Unset, str]):
-        library_id (Union[None, UUID, Unset]):
-        make (Union[Unset, str]):
-        min_file_size (Union[Unset, int]):
-        model (Union[None, Unset, str]):
-        person_ids (Union[Unset, list[UUID]]):
-        rating (Union[Unset, float]):
-        size (Union[Unset, float]):
-        state (Union[None, Unset, str]):
-        tag_ids (Union[None, Unset, list[UUID]]):
-        taken_after (Union[Unset, datetime.datetime]):
-        taken_before (Union[Unset, datetime.datetime]):
-        trashed_after (Union[Unset, datetime.datetime]):
-        trashed_before (Union[Unset, datetime.datetime]):
-        type_ (Union[Unset, AssetTypeEnum]):
-        updated_after (Union[Unset, datetime.datetime]):
-        updated_before (Union[Unset, datetime.datetime]):
-        visibility (Union[Unset, AssetVisibility]):
-        with_deleted (Union[Unset, bool]):
-        with_exif (Union[Unset, bool]):
+        album_ids (list[UUID] | Unset):
+        city (None | str | Unset):
+        country (None | str | Unset):
+        created_after (datetime.datetime | Unset):
+        created_before (datetime.datetime | Unset):
+        device_id (str | Unset):
+        is_encoded (bool | Unset):
+        is_favorite (bool | Unset):
+        is_motion (bool | Unset):
+        is_not_in_album (bool | Unset):
+        is_offline (bool | Unset):
+        lens_model (None | str | Unset):
+        library_id (None | Unset | UUID):
+        make (str | Unset):
+        min_file_size (int | Unset):
+        model (None | str | Unset):
+        ocr (str | Unset):
+        person_ids (list[UUID] | Unset):
+        rating (float | Unset):
+        size (float | Unset):
+        state (None | str | Unset):
+        tag_ids (list[UUID] | None | Unset):
+        taken_after (datetime.datetime | Unset):
+        taken_before (datetime.datetime | Unset):
+        trashed_after (datetime.datetime | Unset):
+        trashed_before (datetime.datetime | Unset):
+        type_ (AssetTypeEnum | Unset):
+        updated_after (datetime.datetime | Unset):
+        updated_before (datetime.datetime | Unset):
+        visibility (AssetVisibility | Unset):
+        with_deleted (bool | Unset):
+        with_exif (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[list['AssetResponseDto']]
+        Response[list[AssetResponseDto]]
     """
 
     kwargs = _get_kwargs(
@@ -336,6 +341,7 @@ def sync_detailed(
         make=make,
         min_file_size=min_file_size,
         model=model,
+        ocr=ocr,
         person_ids=person_ids,
         rating=rating,
         size=size,
@@ -363,79 +369,83 @@ def sync_detailed(
 def sync(
     *,
     client: AuthenticatedClient,
-    album_ids: Union[Unset, list[UUID]] = UNSET,
-    city: Union[None, Unset, str] = UNSET,
-    country: Union[None, Unset, str] = UNSET,
-    created_after: Union[Unset, datetime.datetime] = UNSET,
-    created_before: Union[Unset, datetime.datetime] = UNSET,
-    device_id: Union[Unset, str] = UNSET,
-    is_encoded: Union[Unset, bool] = UNSET,
-    is_favorite: Union[Unset, bool] = UNSET,
-    is_motion: Union[Unset, bool] = UNSET,
-    is_not_in_album: Union[Unset, bool] = UNSET,
-    is_offline: Union[Unset, bool] = UNSET,
-    lens_model: Union[None, Unset, str] = UNSET,
-    library_id: Union[None, UUID, Unset] = UNSET,
-    make: Union[Unset, str] = UNSET,
-    min_file_size: Union[Unset, int] = UNSET,
-    model: Union[None, Unset, str] = UNSET,
-    person_ids: Union[Unset, list[UUID]] = UNSET,
-    rating: Union[Unset, float] = UNSET,
-    size: Union[Unset, float] = UNSET,
-    state: Union[None, Unset, str] = UNSET,
-    tag_ids: Union[None, Unset, list[UUID]] = UNSET,
-    taken_after: Union[Unset, datetime.datetime] = UNSET,
-    taken_before: Union[Unset, datetime.datetime] = UNSET,
-    trashed_after: Union[Unset, datetime.datetime] = UNSET,
-    trashed_before: Union[Unset, datetime.datetime] = UNSET,
-    type_: Union[Unset, AssetTypeEnum] = UNSET,
-    updated_after: Union[Unset, datetime.datetime] = UNSET,
-    updated_before: Union[Unset, datetime.datetime] = UNSET,
-    visibility: Union[Unset, AssetVisibility] = UNSET,
-    with_deleted: Union[Unset, bool] = UNSET,
-    with_exif: Union[Unset, bool] = UNSET,
-) -> Optional[list["AssetResponseDto"]]:
-    """This endpoint requires the `asset.read` permission.
+    album_ids: list[UUID] | Unset = UNSET,
+    city: None | str | Unset = UNSET,
+    country: None | str | Unset = UNSET,
+    created_after: datetime.datetime | Unset = UNSET,
+    created_before: datetime.datetime | Unset = UNSET,
+    device_id: str | Unset = UNSET,
+    is_encoded: bool | Unset = UNSET,
+    is_favorite: bool | Unset = UNSET,
+    is_motion: bool | Unset = UNSET,
+    is_not_in_album: bool | Unset = UNSET,
+    is_offline: bool | Unset = UNSET,
+    lens_model: None | str | Unset = UNSET,
+    library_id: None | Unset | UUID = UNSET,
+    make: str | Unset = UNSET,
+    min_file_size: int | Unset = UNSET,
+    model: None | str | Unset = UNSET,
+    ocr: str | Unset = UNSET,
+    person_ids: list[UUID] | Unset = UNSET,
+    rating: float | Unset = UNSET,
+    size: float | Unset = UNSET,
+    state: None | str | Unset = UNSET,
+    tag_ids: list[UUID] | None | Unset = UNSET,
+    taken_after: datetime.datetime | Unset = UNSET,
+    taken_before: datetime.datetime | Unset = UNSET,
+    trashed_after: datetime.datetime | Unset = UNSET,
+    trashed_before: datetime.datetime | Unset = UNSET,
+    type_: AssetTypeEnum | Unset = UNSET,
+    updated_after: datetime.datetime | Unset = UNSET,
+    updated_before: datetime.datetime | Unset = UNSET,
+    visibility: AssetVisibility | Unset = UNSET,
+    with_deleted: bool | Unset = UNSET,
+    with_exif: bool | Unset = UNSET,
+) -> list[AssetResponseDto] | None:
+    """Search large assets
+
+     Search for assets that are considered large based on specified criteria.
 
     Args:
-        album_ids (Union[Unset, list[UUID]]):
-        city (Union[None, Unset, str]):
-        country (Union[None, Unset, str]):
-        created_after (Union[Unset, datetime.datetime]):
-        created_before (Union[Unset, datetime.datetime]):
-        device_id (Union[Unset, str]):
-        is_encoded (Union[Unset, bool]):
-        is_favorite (Union[Unset, bool]):
-        is_motion (Union[Unset, bool]):
-        is_not_in_album (Union[Unset, bool]):
-        is_offline (Union[Unset, bool]):
-        lens_model (Union[None, Unset, str]):
-        library_id (Union[None, UUID, Unset]):
-        make (Union[Unset, str]):
-        min_file_size (Union[Unset, int]):
-        model (Union[None, Unset, str]):
-        person_ids (Union[Unset, list[UUID]]):
-        rating (Union[Unset, float]):
-        size (Union[Unset, float]):
-        state (Union[None, Unset, str]):
-        tag_ids (Union[None, Unset, list[UUID]]):
-        taken_after (Union[Unset, datetime.datetime]):
-        taken_before (Union[Unset, datetime.datetime]):
-        trashed_after (Union[Unset, datetime.datetime]):
-        trashed_before (Union[Unset, datetime.datetime]):
-        type_ (Union[Unset, AssetTypeEnum]):
-        updated_after (Union[Unset, datetime.datetime]):
-        updated_before (Union[Unset, datetime.datetime]):
-        visibility (Union[Unset, AssetVisibility]):
-        with_deleted (Union[Unset, bool]):
-        with_exif (Union[Unset, bool]):
+        album_ids (list[UUID] | Unset):
+        city (None | str | Unset):
+        country (None | str | Unset):
+        created_after (datetime.datetime | Unset):
+        created_before (datetime.datetime | Unset):
+        device_id (str | Unset):
+        is_encoded (bool | Unset):
+        is_favorite (bool | Unset):
+        is_motion (bool | Unset):
+        is_not_in_album (bool | Unset):
+        is_offline (bool | Unset):
+        lens_model (None | str | Unset):
+        library_id (None | Unset | UUID):
+        make (str | Unset):
+        min_file_size (int | Unset):
+        model (None | str | Unset):
+        ocr (str | Unset):
+        person_ids (list[UUID] | Unset):
+        rating (float | Unset):
+        size (float | Unset):
+        state (None | str | Unset):
+        tag_ids (list[UUID] | None | Unset):
+        taken_after (datetime.datetime | Unset):
+        taken_before (datetime.datetime | Unset):
+        trashed_after (datetime.datetime | Unset):
+        trashed_before (datetime.datetime | Unset):
+        type_ (AssetTypeEnum | Unset):
+        updated_after (datetime.datetime | Unset):
+        updated_before (datetime.datetime | Unset):
+        visibility (AssetVisibility | Unset):
+        with_deleted (bool | Unset):
+        with_exif (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        list['AssetResponseDto']
+        list[AssetResponseDto]
     """
 
     return sync_detailed(
@@ -456,6 +466,7 @@ def sync(
         make=make,
         min_file_size=min_file_size,
         model=model,
+        ocr=ocr,
         person_ids=person_ids,
         rating=rating,
         size=size,
@@ -477,79 +488,83 @@ def sync(
 async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
-    album_ids: Union[Unset, list[UUID]] = UNSET,
-    city: Union[None, Unset, str] = UNSET,
-    country: Union[None, Unset, str] = UNSET,
-    created_after: Union[Unset, datetime.datetime] = UNSET,
-    created_before: Union[Unset, datetime.datetime] = UNSET,
-    device_id: Union[Unset, str] = UNSET,
-    is_encoded: Union[Unset, bool] = UNSET,
-    is_favorite: Union[Unset, bool] = UNSET,
-    is_motion: Union[Unset, bool] = UNSET,
-    is_not_in_album: Union[Unset, bool] = UNSET,
-    is_offline: Union[Unset, bool] = UNSET,
-    lens_model: Union[None, Unset, str] = UNSET,
-    library_id: Union[None, UUID, Unset] = UNSET,
-    make: Union[Unset, str] = UNSET,
-    min_file_size: Union[Unset, int] = UNSET,
-    model: Union[None, Unset, str] = UNSET,
-    person_ids: Union[Unset, list[UUID]] = UNSET,
-    rating: Union[Unset, float] = UNSET,
-    size: Union[Unset, float] = UNSET,
-    state: Union[None, Unset, str] = UNSET,
-    tag_ids: Union[None, Unset, list[UUID]] = UNSET,
-    taken_after: Union[Unset, datetime.datetime] = UNSET,
-    taken_before: Union[Unset, datetime.datetime] = UNSET,
-    trashed_after: Union[Unset, datetime.datetime] = UNSET,
-    trashed_before: Union[Unset, datetime.datetime] = UNSET,
-    type_: Union[Unset, AssetTypeEnum] = UNSET,
-    updated_after: Union[Unset, datetime.datetime] = UNSET,
-    updated_before: Union[Unset, datetime.datetime] = UNSET,
-    visibility: Union[Unset, AssetVisibility] = UNSET,
-    with_deleted: Union[Unset, bool] = UNSET,
-    with_exif: Union[Unset, bool] = UNSET,
-) -> Response[list["AssetResponseDto"]]:
-    """This endpoint requires the `asset.read` permission.
+    album_ids: list[UUID] | Unset = UNSET,
+    city: None | str | Unset = UNSET,
+    country: None | str | Unset = UNSET,
+    created_after: datetime.datetime | Unset = UNSET,
+    created_before: datetime.datetime | Unset = UNSET,
+    device_id: str | Unset = UNSET,
+    is_encoded: bool | Unset = UNSET,
+    is_favorite: bool | Unset = UNSET,
+    is_motion: bool | Unset = UNSET,
+    is_not_in_album: bool | Unset = UNSET,
+    is_offline: bool | Unset = UNSET,
+    lens_model: None | str | Unset = UNSET,
+    library_id: None | Unset | UUID = UNSET,
+    make: str | Unset = UNSET,
+    min_file_size: int | Unset = UNSET,
+    model: None | str | Unset = UNSET,
+    ocr: str | Unset = UNSET,
+    person_ids: list[UUID] | Unset = UNSET,
+    rating: float | Unset = UNSET,
+    size: float | Unset = UNSET,
+    state: None | str | Unset = UNSET,
+    tag_ids: list[UUID] | None | Unset = UNSET,
+    taken_after: datetime.datetime | Unset = UNSET,
+    taken_before: datetime.datetime | Unset = UNSET,
+    trashed_after: datetime.datetime | Unset = UNSET,
+    trashed_before: datetime.datetime | Unset = UNSET,
+    type_: AssetTypeEnum | Unset = UNSET,
+    updated_after: datetime.datetime | Unset = UNSET,
+    updated_before: datetime.datetime | Unset = UNSET,
+    visibility: AssetVisibility | Unset = UNSET,
+    with_deleted: bool | Unset = UNSET,
+    with_exif: bool | Unset = UNSET,
+) -> Response[list[AssetResponseDto]]:
+    """Search large assets
+
+     Search for assets that are considered large based on specified criteria.
 
     Args:
-        album_ids (Union[Unset, list[UUID]]):
-        city (Union[None, Unset, str]):
-        country (Union[None, Unset, str]):
-        created_after (Union[Unset, datetime.datetime]):
-        created_before (Union[Unset, datetime.datetime]):
-        device_id (Union[Unset, str]):
-        is_encoded (Union[Unset, bool]):
-        is_favorite (Union[Unset, bool]):
-        is_motion (Union[Unset, bool]):
-        is_not_in_album (Union[Unset, bool]):
-        is_offline (Union[Unset, bool]):
-        lens_model (Union[None, Unset, str]):
-        library_id (Union[None, UUID, Unset]):
-        make (Union[Unset, str]):
-        min_file_size (Union[Unset, int]):
-        model (Union[None, Unset, str]):
-        person_ids (Union[Unset, list[UUID]]):
-        rating (Union[Unset, float]):
-        size (Union[Unset, float]):
-        state (Union[None, Unset, str]):
-        tag_ids (Union[None, Unset, list[UUID]]):
-        taken_after (Union[Unset, datetime.datetime]):
-        taken_before (Union[Unset, datetime.datetime]):
-        trashed_after (Union[Unset, datetime.datetime]):
-        trashed_before (Union[Unset, datetime.datetime]):
-        type_ (Union[Unset, AssetTypeEnum]):
-        updated_after (Union[Unset, datetime.datetime]):
-        updated_before (Union[Unset, datetime.datetime]):
-        visibility (Union[Unset, AssetVisibility]):
-        with_deleted (Union[Unset, bool]):
-        with_exif (Union[Unset, bool]):
+        album_ids (list[UUID] | Unset):
+        city (None | str | Unset):
+        country (None | str | Unset):
+        created_after (datetime.datetime | Unset):
+        created_before (datetime.datetime | Unset):
+        device_id (str | Unset):
+        is_encoded (bool | Unset):
+        is_favorite (bool | Unset):
+        is_motion (bool | Unset):
+        is_not_in_album (bool | Unset):
+        is_offline (bool | Unset):
+        lens_model (None | str | Unset):
+        library_id (None | Unset | UUID):
+        make (str | Unset):
+        min_file_size (int | Unset):
+        model (None | str | Unset):
+        ocr (str | Unset):
+        person_ids (list[UUID] | Unset):
+        rating (float | Unset):
+        size (float | Unset):
+        state (None | str | Unset):
+        tag_ids (list[UUID] | None | Unset):
+        taken_after (datetime.datetime | Unset):
+        taken_before (datetime.datetime | Unset):
+        trashed_after (datetime.datetime | Unset):
+        trashed_before (datetime.datetime | Unset):
+        type_ (AssetTypeEnum | Unset):
+        updated_after (datetime.datetime | Unset):
+        updated_before (datetime.datetime | Unset):
+        visibility (AssetVisibility | Unset):
+        with_deleted (bool | Unset):
+        with_exif (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[list['AssetResponseDto']]
+        Response[list[AssetResponseDto]]
     """
 
     kwargs = _get_kwargs(
@@ -569,6 +584,7 @@ async def asyncio_detailed(
         make=make,
         min_file_size=min_file_size,
         model=model,
+        ocr=ocr,
         person_ids=person_ids,
         rating=rating,
         size=size,
@@ -594,79 +610,83 @@ async def asyncio_detailed(
 async def asyncio(
     *,
     client: AuthenticatedClient,
-    album_ids: Union[Unset, list[UUID]] = UNSET,
-    city: Union[None, Unset, str] = UNSET,
-    country: Union[None, Unset, str] = UNSET,
-    created_after: Union[Unset, datetime.datetime] = UNSET,
-    created_before: Union[Unset, datetime.datetime] = UNSET,
-    device_id: Union[Unset, str] = UNSET,
-    is_encoded: Union[Unset, bool] = UNSET,
-    is_favorite: Union[Unset, bool] = UNSET,
-    is_motion: Union[Unset, bool] = UNSET,
-    is_not_in_album: Union[Unset, bool] = UNSET,
-    is_offline: Union[Unset, bool] = UNSET,
-    lens_model: Union[None, Unset, str] = UNSET,
-    library_id: Union[None, UUID, Unset] = UNSET,
-    make: Union[Unset, str] = UNSET,
-    min_file_size: Union[Unset, int] = UNSET,
-    model: Union[None, Unset, str] = UNSET,
-    person_ids: Union[Unset, list[UUID]] = UNSET,
-    rating: Union[Unset, float] = UNSET,
-    size: Union[Unset, float] = UNSET,
-    state: Union[None, Unset, str] = UNSET,
-    tag_ids: Union[None, Unset, list[UUID]] = UNSET,
-    taken_after: Union[Unset, datetime.datetime] = UNSET,
-    taken_before: Union[Unset, datetime.datetime] = UNSET,
-    trashed_after: Union[Unset, datetime.datetime] = UNSET,
-    trashed_before: Union[Unset, datetime.datetime] = UNSET,
-    type_: Union[Unset, AssetTypeEnum] = UNSET,
-    updated_after: Union[Unset, datetime.datetime] = UNSET,
-    updated_before: Union[Unset, datetime.datetime] = UNSET,
-    visibility: Union[Unset, AssetVisibility] = UNSET,
-    with_deleted: Union[Unset, bool] = UNSET,
-    with_exif: Union[Unset, bool] = UNSET,
-) -> Optional[list["AssetResponseDto"]]:
-    """This endpoint requires the `asset.read` permission.
+    album_ids: list[UUID] | Unset = UNSET,
+    city: None | str | Unset = UNSET,
+    country: None | str | Unset = UNSET,
+    created_after: datetime.datetime | Unset = UNSET,
+    created_before: datetime.datetime | Unset = UNSET,
+    device_id: str | Unset = UNSET,
+    is_encoded: bool | Unset = UNSET,
+    is_favorite: bool | Unset = UNSET,
+    is_motion: bool | Unset = UNSET,
+    is_not_in_album: bool | Unset = UNSET,
+    is_offline: bool | Unset = UNSET,
+    lens_model: None | str | Unset = UNSET,
+    library_id: None | Unset | UUID = UNSET,
+    make: str | Unset = UNSET,
+    min_file_size: int | Unset = UNSET,
+    model: None | str | Unset = UNSET,
+    ocr: str | Unset = UNSET,
+    person_ids: list[UUID] | Unset = UNSET,
+    rating: float | Unset = UNSET,
+    size: float | Unset = UNSET,
+    state: None | str | Unset = UNSET,
+    tag_ids: list[UUID] | None | Unset = UNSET,
+    taken_after: datetime.datetime | Unset = UNSET,
+    taken_before: datetime.datetime | Unset = UNSET,
+    trashed_after: datetime.datetime | Unset = UNSET,
+    trashed_before: datetime.datetime | Unset = UNSET,
+    type_: AssetTypeEnum | Unset = UNSET,
+    updated_after: datetime.datetime | Unset = UNSET,
+    updated_before: datetime.datetime | Unset = UNSET,
+    visibility: AssetVisibility | Unset = UNSET,
+    with_deleted: bool | Unset = UNSET,
+    with_exif: bool | Unset = UNSET,
+) -> list[AssetResponseDto] | None:
+    """Search large assets
+
+     Search for assets that are considered large based on specified criteria.
 
     Args:
-        album_ids (Union[Unset, list[UUID]]):
-        city (Union[None, Unset, str]):
-        country (Union[None, Unset, str]):
-        created_after (Union[Unset, datetime.datetime]):
-        created_before (Union[Unset, datetime.datetime]):
-        device_id (Union[Unset, str]):
-        is_encoded (Union[Unset, bool]):
-        is_favorite (Union[Unset, bool]):
-        is_motion (Union[Unset, bool]):
-        is_not_in_album (Union[Unset, bool]):
-        is_offline (Union[Unset, bool]):
-        lens_model (Union[None, Unset, str]):
-        library_id (Union[None, UUID, Unset]):
-        make (Union[Unset, str]):
-        min_file_size (Union[Unset, int]):
-        model (Union[None, Unset, str]):
-        person_ids (Union[Unset, list[UUID]]):
-        rating (Union[Unset, float]):
-        size (Union[Unset, float]):
-        state (Union[None, Unset, str]):
-        tag_ids (Union[None, Unset, list[UUID]]):
-        taken_after (Union[Unset, datetime.datetime]):
-        taken_before (Union[Unset, datetime.datetime]):
-        trashed_after (Union[Unset, datetime.datetime]):
-        trashed_before (Union[Unset, datetime.datetime]):
-        type_ (Union[Unset, AssetTypeEnum]):
-        updated_after (Union[Unset, datetime.datetime]):
-        updated_before (Union[Unset, datetime.datetime]):
-        visibility (Union[Unset, AssetVisibility]):
-        with_deleted (Union[Unset, bool]):
-        with_exif (Union[Unset, bool]):
+        album_ids (list[UUID] | Unset):
+        city (None | str | Unset):
+        country (None | str | Unset):
+        created_after (datetime.datetime | Unset):
+        created_before (datetime.datetime | Unset):
+        device_id (str | Unset):
+        is_encoded (bool | Unset):
+        is_favorite (bool | Unset):
+        is_motion (bool | Unset):
+        is_not_in_album (bool | Unset):
+        is_offline (bool | Unset):
+        lens_model (None | str | Unset):
+        library_id (None | Unset | UUID):
+        make (str | Unset):
+        min_file_size (int | Unset):
+        model (None | str | Unset):
+        ocr (str | Unset):
+        person_ids (list[UUID] | Unset):
+        rating (float | Unset):
+        size (float | Unset):
+        state (None | str | Unset):
+        tag_ids (list[UUID] | None | Unset):
+        taken_after (datetime.datetime | Unset):
+        taken_before (datetime.datetime | Unset):
+        trashed_after (datetime.datetime | Unset):
+        trashed_before (datetime.datetime | Unset):
+        type_ (AssetTypeEnum | Unset):
+        updated_after (datetime.datetime | Unset):
+        updated_before (datetime.datetime | Unset):
+        visibility (AssetVisibility | Unset):
+        with_deleted (bool | Unset):
+        with_exif (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        list['AssetResponseDto']
+        list[AssetResponseDto]
     """
 
     return (
@@ -688,6 +708,7 @@ async def asyncio(
             make=make,
             min_file_size=min_file_size,
             model=model,
+            ocr=ocr,
             person_ids=person_ids,
             rating=rating,
             size=size,

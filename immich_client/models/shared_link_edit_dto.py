@@ -1,6 +1,8 @@
+from __future__ import annotations
+
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -15,26 +17,26 @@ T = TypeVar("T", bound="SharedLinkEditDto")
 class SharedLinkEditDto:
     """
     Attributes:
-        allow_download (Union[Unset, bool]):
-        allow_upload (Union[Unset, bool]):
-        change_expiry_time (Union[Unset, bool]): Few clients cannot send null to set the expiryTime to never.
+        allow_download (bool | Unset):
+        allow_upload (bool | Unset):
+        change_expiry_time (bool | Unset): Few clients cannot send null to set the expiryTime to never.
             Setting this flag and not sending expiryAt is considered as null instead.
             Clients that can send null values can ignore this.
-        description (Union[None, Unset, str]):
-        expires_at (Union[None, Unset, datetime.datetime]):
-        password (Union[None, Unset, str]):
-        show_metadata (Union[Unset, bool]):
-        slug (Union[None, Unset, str]):
+        description (None | str | Unset):
+        expires_at (datetime.datetime | None | Unset):
+        password (None | str | Unset):
+        show_metadata (bool | Unset):
+        slug (None | str | Unset):
     """
 
-    allow_download: Union[Unset, bool] = UNSET
-    allow_upload: Union[Unset, bool] = UNSET
-    change_expiry_time: Union[Unset, bool] = UNSET
-    description: Union[None, Unset, str] = UNSET
-    expires_at: Union[None, Unset, datetime.datetime] = UNSET
-    password: Union[None, Unset, str] = UNSET
-    show_metadata: Union[Unset, bool] = UNSET
-    slug: Union[None, Unset, str] = UNSET
+    allow_download: bool | Unset = UNSET
+    allow_upload: bool | Unset = UNSET
+    change_expiry_time: bool | Unset = UNSET
+    description: None | str | Unset = UNSET
+    expires_at: datetime.datetime | None | Unset = UNSET
+    password: None | str | Unset = UNSET
+    show_metadata: bool | Unset = UNSET
+    slug: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -44,13 +46,13 @@ class SharedLinkEditDto:
 
         change_expiry_time = self.change_expiry_time
 
-        description: Union[None, Unset, str]
+        description: None | str | Unset
         if isinstance(self.description, Unset):
             description = UNSET
         else:
             description = self.description
 
-        expires_at: Union[None, Unset, str]
+        expires_at: None | str | Unset
         if isinstance(self.expires_at, Unset):
             expires_at = UNSET
         elif isinstance(self.expires_at, datetime.datetime):
@@ -58,7 +60,7 @@ class SharedLinkEditDto:
         else:
             expires_at = self.expires_at
 
-        password: Union[None, Unset, str]
+        password: None | str | Unset
         if isinstance(self.password, Unset):
             password = UNSET
         else:
@@ -66,7 +68,7 @@ class SharedLinkEditDto:
 
         show_metadata = self.show_metadata
 
-        slug: Union[None, Unset, str]
+        slug: None | str | Unset
         if isinstance(self.slug, Unset):
             slug = UNSET
         else:
@@ -103,16 +105,16 @@ class SharedLinkEditDto:
 
         change_expiry_time = d.pop("changeExpiryTime", UNSET)
 
-        def _parse_description(data: object) -> Union[None, Unset, str]:
+        def _parse_description(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         description = _parse_description(d.pop("description", UNSET))
 
-        def _parse_expires_at(data: object) -> Union[None, Unset, datetime.datetime]:
+        def _parse_expires_at(data: object) -> datetime.datetime | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -123,29 +125,29 @@ class SharedLinkEditDto:
                 expires_at_type_0 = isoparse(data)
 
                 return expires_at_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, Unset, datetime.datetime], data)
+            return cast(datetime.datetime | None | Unset, data)
 
         expires_at = _parse_expires_at(d.pop("expiresAt", UNSET))
 
-        def _parse_password(data: object) -> Union[None, Unset, str]:
+        def _parse_password(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         password = _parse_password(d.pop("password", UNSET))
 
         show_metadata = d.pop("showMetadata", UNSET)
 
-        def _parse_slug(data: object) -> Union[None, Unset, str]:
+        def _parse_slug(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         slug = _parse_slug(d.pop("slug", UNSET))
 

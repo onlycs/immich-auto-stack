@@ -1,5 +1,5 @@
 from http import HTTPStatus
-from typing import Any, Optional, Union
+from typing import Any
 
 import httpx
 
@@ -28,7 +28,7 @@ def _get_kwargs(
     return _kwargs
 
 
-def _parse_response(*, client: Union[AuthenticatedClient, Client], response: httpx.Response) -> Optional[Any]:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Any | None:
     if response.status_code == 200:
         return None
 
@@ -38,7 +38,7 @@ def _parse_response(*, client: Union[AuthenticatedClient, Client], response: htt
         return None
 
 
-def _build_response(*, client: Union[AuthenticatedClient, Client], response: httpx.Response) -> Response[Any]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Any]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -52,7 +52,10 @@ def sync_detailed(
     client: AuthenticatedClient,
     body: SyncStreamDto,
 ) -> Response[Any]:
-    """This endpoint requires the `sync.stream` permission.
+    """Stream sync changes
+
+     Retrieve a JSON lines streamed response of changes for synchronization. This endpoint is used by the
+    mobile app to efficiently stay up to date with changes.
 
     Args:
         body (SyncStreamDto):
@@ -81,7 +84,10 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     body: SyncStreamDto,
 ) -> Response[Any]:
-    """This endpoint requires the `sync.stream` permission.
+    """Stream sync changes
+
+     Retrieve a JSON lines streamed response of changes for synchronization. This endpoint is used by the
+    mobile app to efficiently stay up to date with changes.
 
     Args:
         body (SyncStreamDto):

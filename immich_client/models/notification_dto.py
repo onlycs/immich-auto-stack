@@ -1,6 +1,8 @@
+from __future__ import annotations
+
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -26,9 +28,9 @@ class NotificationDto:
         level (NotificationLevel):
         title (str):
         type_ (NotificationType):
-        data (Union[Unset, NotificationDtoData]):
-        description (Union[Unset, str]):
-        read_at (Union[Unset, datetime.datetime]):
+        data (NotificationDtoData | Unset):
+        description (str | Unset):
+        read_at (datetime.datetime | Unset):
     """
 
     created_at: datetime.datetime
@@ -36,9 +38,9 @@ class NotificationDto:
     level: NotificationLevel
     title: str
     type_: NotificationType
-    data: Union[Unset, "NotificationDtoData"] = UNSET
-    description: Union[Unset, str] = UNSET
-    read_at: Union[Unset, datetime.datetime] = UNSET
+    data: NotificationDtoData | Unset = UNSET
+    description: str | Unset = UNSET
+    read_at: datetime.datetime | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -52,13 +54,13 @@ class NotificationDto:
 
         type_ = self.type_.value
 
-        data: Union[Unset, dict[str, Any]] = UNSET
+        data: dict[str, Any] | Unset = UNSET
         if not isinstance(self.data, Unset):
             data = self.data.to_dict()
 
         description = self.description
 
-        read_at: Union[Unset, str] = UNSET
+        read_at: str | Unset = UNSET
         if not isinstance(self.read_at, Unset):
             read_at = self.read_at.isoformat()
 
@@ -98,7 +100,7 @@ class NotificationDto:
         type_ = NotificationType(d.pop("type"))
 
         _data = d.pop("data", UNSET)
-        data: Union[Unset, NotificationDtoData]
+        data: NotificationDtoData | Unset
         if isinstance(_data, Unset):
             data = UNSET
         else:
@@ -107,7 +109,7 @@ class NotificationDto:
         description = d.pop("description", UNSET)
 
         _read_at = d.pop("readAt", UNSET)
-        read_at: Union[Unset, datetime.datetime]
+        read_at: datetime.datetime | Unset
         if isinstance(_read_at, Unset):
             read_at = UNSET
         else:

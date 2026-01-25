@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
 from typing import TYPE_CHECKING, Any, TypeVar
 
@@ -17,14 +19,14 @@ class ServerStatsResponseDto:
     Attributes:
         photos (int):  Default: 0.
         usage (int):  Default: 0.
-        usage_by_user (list['UsageByUserDto']):  Example: [{'photos': 1, 'videos': 1, 'diskUsageRaw': 2, 'usagePhotos':
-            1, 'usageVideos': 1}].
+        usage_by_user (list[UsageByUserDto]):  Example: [{'photos': 1, 'videos': 1, 'diskUsageRaw': 2, 'usagePhotos': 1,
+            'usageVideos': 1}].
         usage_photos (int):  Default: 0.
         usage_videos (int):  Default: 0.
         videos (int):  Default: 0.
     """
 
-    usage_by_user: list["UsageByUserDto"]
+    usage_by_user: list[UsageByUserDto]
     photos: int = 0
     usage: int = 0
     usage_photos: int = 0

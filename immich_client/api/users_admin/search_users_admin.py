@@ -1,5 +1,5 @@
 from http import HTTPStatus
-from typing import Any, Optional, Union
+from typing import Any
 from uuid import UUID
 
 import httpx
@@ -12,12 +12,12 @@ from ...types import UNSET, Response, Unset
 
 def _get_kwargs(
     *,
-    id: Union[Unset, UUID] = UNSET,
-    with_deleted: Union[Unset, bool] = UNSET,
+    id: UUID | Unset = UNSET,
+    with_deleted: bool | Unset = UNSET,
 ) -> dict[str, Any]:
     params: dict[str, Any] = {}
 
-    json_id: Union[Unset, str] = UNSET
+    json_id: str | Unset = UNSET
     if not isinstance(id, Unset):
         json_id = str(id)
     params["id"] = json_id
@@ -36,8 +36,8 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[list["UserAdminResponseDto"]]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> list[UserAdminResponseDto] | None:
     if response.status_code == 200:
         response_200 = []
         _response_200 = response.json()
@@ -55,8 +55,8 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[list["UserAdminResponseDto"]]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[list[UserAdminResponseDto]]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -68,21 +68,23 @@ def _build_response(
 def sync_detailed(
     *,
     client: AuthenticatedClient,
-    id: Union[Unset, UUID] = UNSET,
-    with_deleted: Union[Unset, bool] = UNSET,
-) -> Response[list["UserAdminResponseDto"]]:
-    """This endpoint is an admin-only route, and requires the `adminUser.read` permission.
+    id: UUID | Unset = UNSET,
+    with_deleted: bool | Unset = UNSET,
+) -> Response[list[UserAdminResponseDto]]:
+    """Search users
+
+     Search for users.
 
     Args:
-        id (Union[Unset, UUID]):
-        with_deleted (Union[Unset, bool]):
+        id (UUID | Unset):
+        with_deleted (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[list['UserAdminResponseDto']]
+        Response[list[UserAdminResponseDto]]
     """
 
     kwargs = _get_kwargs(
@@ -100,21 +102,23 @@ def sync_detailed(
 def sync(
     *,
     client: AuthenticatedClient,
-    id: Union[Unset, UUID] = UNSET,
-    with_deleted: Union[Unset, bool] = UNSET,
-) -> Optional[list["UserAdminResponseDto"]]:
-    """This endpoint is an admin-only route, and requires the `adminUser.read` permission.
+    id: UUID | Unset = UNSET,
+    with_deleted: bool | Unset = UNSET,
+) -> list[UserAdminResponseDto] | None:
+    """Search users
+
+     Search for users.
 
     Args:
-        id (Union[Unset, UUID]):
-        with_deleted (Union[Unset, bool]):
+        id (UUID | Unset):
+        with_deleted (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        list['UserAdminResponseDto']
+        list[UserAdminResponseDto]
     """
 
     return sync_detailed(
@@ -127,21 +131,23 @@ def sync(
 async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
-    id: Union[Unset, UUID] = UNSET,
-    with_deleted: Union[Unset, bool] = UNSET,
-) -> Response[list["UserAdminResponseDto"]]:
-    """This endpoint is an admin-only route, and requires the `adminUser.read` permission.
+    id: UUID | Unset = UNSET,
+    with_deleted: bool | Unset = UNSET,
+) -> Response[list[UserAdminResponseDto]]:
+    """Search users
+
+     Search for users.
 
     Args:
-        id (Union[Unset, UUID]):
-        with_deleted (Union[Unset, bool]):
+        id (UUID | Unset):
+        with_deleted (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[list['UserAdminResponseDto']]
+        Response[list[UserAdminResponseDto]]
     """
 
     kwargs = _get_kwargs(
@@ -157,21 +163,23 @@ async def asyncio_detailed(
 async def asyncio(
     *,
     client: AuthenticatedClient,
-    id: Union[Unset, UUID] = UNSET,
-    with_deleted: Union[Unset, bool] = UNSET,
-) -> Optional[list["UserAdminResponseDto"]]:
-    """This endpoint is an admin-only route, and requires the `adminUser.read` permission.
+    id: UUID | Unset = UNSET,
+    with_deleted: bool | Unset = UNSET,
+) -> list[UserAdminResponseDto] | None:
+    """Search users
+
+     Search for users.
 
     Args:
-        id (Union[Unset, UUID]):
-        with_deleted (Union[Unset, bool]):
+        id (UUID | Unset):
+        with_deleted (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        list['UserAdminResponseDto']
+        list[UserAdminResponseDto]
     """
 
     return (

@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -14,14 +16,14 @@ T = TypeVar("T", bound="AvatarUpdate")
 class AvatarUpdate:
     """
     Attributes:
-        color (Union[Unset, UserAvatarColor]):
+        color (UserAvatarColor | Unset):
     """
 
-    color: Union[Unset, UserAvatarColor] = UNSET
+    color: UserAvatarColor | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        color: Union[Unset, str] = UNSET
+        color: str | Unset = UNSET
         if not isinstance(self.color, Unset):
             color = self.color.value
 
@@ -37,7 +39,7 @@ class AvatarUpdate:
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
         _color = d.pop("color", UNSET)
-        color: Union[Unset, UserAvatarColor]
+        color: UserAvatarColor | Unset
         if isinstance(_color, Unset):
             color = UNSET
         else:

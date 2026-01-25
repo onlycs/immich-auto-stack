@@ -1,6 +1,7 @@
 from http import HTTPStatus
 from io import BytesIO
-from typing import Any, Optional, Union
+from typing import Any
+from urllib.parse import quote
 from uuid import UUID
 
 import httpx
@@ -13,8 +14,8 @@ from ...types import UNSET, File, Response, Unset
 def _get_kwargs(
     id: UUID,
     *,
-    key: Union[Unset, str] = UNSET,
-    slug: Union[Unset, str] = UNSET,
+    key: str | Unset = UNSET,
+    slug: str | Unset = UNSET,
 ) -> dict[str, Any]:
     params: dict[str, Any] = {}
 
@@ -26,14 +27,16 @@ def _get_kwargs(
 
     _kwargs: dict[str, Any] = {
         "method": "get",
-        "url": f"/assets/{id}/video/playback",
+        "url": "/assets/{id}/video/playback".format(
+            id=quote(str(id), safe=""),
+        ),
         "params": params,
     }
 
     return _kwargs
 
 
-def _parse_response(*, client: Union[AuthenticatedClient, Client], response: httpx.Response) -> Optional[File]:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> File | None:
     if response.status_code == 200:
         response_200 = File(payload=BytesIO(response.content))
 
@@ -45,7 +48,7 @@ def _parse_response(*, client: Union[AuthenticatedClient, Client], response: htt
         return None
 
 
-def _build_response(*, client: Union[AuthenticatedClient, Client], response: httpx.Response) -> Response[File]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[File]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -58,15 +61,17 @@ def sync_detailed(
     id: UUID,
     *,
     client: AuthenticatedClient,
-    key: Union[Unset, str] = UNSET,
-    slug: Union[Unset, str] = UNSET,
+    key: str | Unset = UNSET,
+    slug: str | Unset = UNSET,
 ) -> Response[File]:
-    """This endpoint requires the `asset.view` permission.
+    """Play asset video
+
+     Streams the video file for the specified asset. This endpoint also supports byte range requests.
 
     Args:
         id (UUID):
-        key (Union[Unset, str]):
-        slug (Union[Unset, str]):
+        key (str | Unset):
+        slug (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -93,15 +98,17 @@ def sync(
     id: UUID,
     *,
     client: AuthenticatedClient,
-    key: Union[Unset, str] = UNSET,
-    slug: Union[Unset, str] = UNSET,
-) -> Optional[File]:
-    """This endpoint requires the `asset.view` permission.
+    key: str | Unset = UNSET,
+    slug: str | Unset = UNSET,
+) -> File | None:
+    """Play asset video
+
+     Streams the video file for the specified asset. This endpoint also supports byte range requests.
 
     Args:
         id (UUID):
-        key (Union[Unset, str]):
-        slug (Union[Unset, str]):
+        key (str | Unset):
+        slug (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -123,15 +130,17 @@ async def asyncio_detailed(
     id: UUID,
     *,
     client: AuthenticatedClient,
-    key: Union[Unset, str] = UNSET,
-    slug: Union[Unset, str] = UNSET,
+    key: str | Unset = UNSET,
+    slug: str | Unset = UNSET,
 ) -> Response[File]:
-    """This endpoint requires the `asset.view` permission.
+    """Play asset video
+
+     Streams the video file for the specified asset. This endpoint also supports byte range requests.
 
     Args:
         id (UUID):
-        key (Union[Unset, str]):
-        slug (Union[Unset, str]):
+        key (str | Unset):
+        slug (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -156,15 +165,17 @@ async def asyncio(
     id: UUID,
     *,
     client: AuthenticatedClient,
-    key: Union[Unset, str] = UNSET,
-    slug: Union[Unset, str] = UNSET,
-) -> Optional[File]:
-    """This endpoint requires the `asset.view` permission.
+    key: str | Unset = UNSET,
+    slug: str | Unset = UNSET,
+) -> File | None:
+    """Play asset video
+
+     Streams the video file for the specified asset. This endpoint also supports byte range requests.
 
     Args:
         id (UUID):
-        key (Union[Unset, str]):
-        slug (Union[Unset, str]):
+        key (str | Unset):
+        slug (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

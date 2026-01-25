@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -13,6 +15,7 @@ T = TypeVar("T", bound="SessionResponseDto")
 class SessionResponseDto:
     """
     Attributes:
+        app_version (None | str):
         created_at (str):
         current (bool):
         device_os (str):
@@ -20,9 +23,10 @@ class SessionResponseDto:
         id (str):
         is_pending_sync_reset (bool):
         updated_at (str):
-        expires_at (Union[Unset, str]):
+        expires_at (str | Unset):
     """
 
+    app_version: None | str
     created_at: str
     current: bool
     device_os: str
@@ -30,10 +34,13 @@ class SessionResponseDto:
     id: str
     is_pending_sync_reset: bool
     updated_at: str
-    expires_at: Union[Unset, str] = UNSET
+    expires_at: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        app_version: None | str
+        app_version = self.app_version
+
         created_at = self.created_at
 
         current = self.current
@@ -54,6 +61,7 @@ class SessionResponseDto:
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
+                "appVersion": app_version,
                 "createdAt": created_at,
                 "current": current,
                 "deviceOS": device_os,
@@ -71,6 +79,14 @@ class SessionResponseDto:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
+
+        def _parse_app_version(data: object) -> None | str:
+            if data is None:
+                return data
+            return cast(None | str, data)
+
+        app_version = _parse_app_version(d.pop("appVersion"))
+
         created_at = d.pop("createdAt")
 
         current = d.pop("current")
@@ -88,6 +104,7 @@ class SessionResponseDto:
         expires_at = d.pop("expiresAt", UNSET)
 
         session_response_dto = cls(
+            app_version=app_version,
             created_at=created_at,
             current=current,
             device_os=device_os,

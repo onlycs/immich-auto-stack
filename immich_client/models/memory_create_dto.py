@@ -1,6 +1,8 @@
+from __future__ import annotations
+
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -24,17 +26,17 @@ class MemoryCreateDto:
         data (OnThisDayDto):
         memory_at (datetime.datetime):
         type_ (MemoryType):
-        asset_ids (Union[Unset, list[UUID]]):
-        is_saved (Union[Unset, bool]):
-        seen_at (Union[Unset, datetime.datetime]):
+        asset_ids (list[UUID] | Unset):
+        is_saved (bool | Unset):
+        seen_at (datetime.datetime | Unset):
     """
 
-    data: "OnThisDayDto"
+    data: OnThisDayDto
     memory_at: datetime.datetime
     type_: MemoryType
-    asset_ids: Union[Unset, list[UUID]] = UNSET
-    is_saved: Union[Unset, bool] = UNSET
-    seen_at: Union[Unset, datetime.datetime] = UNSET
+    asset_ids: list[UUID] | Unset = UNSET
+    is_saved: bool | Unset = UNSET
+    seen_at: datetime.datetime | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -44,7 +46,7 @@ class MemoryCreateDto:
 
         type_ = self.type_.value
 
-        asset_ids: Union[Unset, list[str]] = UNSET
+        asset_ids: list[str] | Unset = UNSET
         if not isinstance(self.asset_ids, Unset):
             asset_ids = []
             for asset_ids_item_data in self.asset_ids:
@@ -53,7 +55,7 @@ class MemoryCreateDto:
 
         is_saved = self.is_saved
 
-        seen_at: Union[Unset, str] = UNSET
+        seen_at: str | Unset = UNSET
         if not isinstance(self.seen_at, Unset):
             seen_at = self.seen_at.isoformat()
 
@@ -86,17 +88,19 @@ class MemoryCreateDto:
 
         type_ = MemoryType(d.pop("type"))
 
-        asset_ids = []
         _asset_ids = d.pop("assetIds", UNSET)
-        for asset_ids_item_data in _asset_ids or []:
-            asset_ids_item = UUID(asset_ids_item_data)
+        asset_ids: list[UUID] | Unset = UNSET
+        if _asset_ids is not UNSET:
+            asset_ids = []
+            for asset_ids_item_data in _asset_ids:
+                asset_ids_item = UUID(asset_ids_item_data)
 
-            asset_ids.append(asset_ids_item)
+                asset_ids.append(asset_ids_item)
 
         is_saved = d.pop("isSaved", UNSET)
 
         _seen_at = d.pop("seenAt", UNSET)
-        seen_at: Union[Unset, datetime.datetime]
+        seen_at: datetime.datetime | Unset
         if isinstance(_seen_at, Unset):
             seen_at = UNSET
         else:

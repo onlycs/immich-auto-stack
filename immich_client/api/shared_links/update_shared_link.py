@@ -1,5 +1,6 @@
 from http import HTTPStatus
-from typing import Any, Optional, Union
+from typing import Any
+from urllib.parse import quote
 from uuid import UUID
 
 import httpx
@@ -20,7 +21,9 @@ def _get_kwargs(
 
     _kwargs: dict[str, Any] = {
         "method": "patch",
-        "url": f"/shared-links/{id}",
+        "url": "/shared-links/{id}".format(
+            id=quote(str(id), safe=""),
+        ),
     }
 
     _kwargs["json"] = body.to_dict()
@@ -31,9 +34,7 @@ def _get_kwargs(
     return _kwargs
 
 
-def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[SharedLinkResponseDto]:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> SharedLinkResponseDto | None:
     if response.status_code == 200:
         response_200 = SharedLinkResponseDto.from_dict(response.json())
 
@@ -46,7 +47,7 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx.Response
 ) -> Response[SharedLinkResponseDto]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -62,7 +63,9 @@ def sync_detailed(
     client: AuthenticatedClient,
     body: SharedLinkEditDto,
 ) -> Response[SharedLinkResponseDto]:
-    """This endpoint requires the `sharedLink.update` permission.
+    """Update a shared link
+
+     Update an existing shared link by its ID.
 
     Args:
         id (UUID):
@@ -93,8 +96,10 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: SharedLinkEditDto,
-) -> Optional[SharedLinkResponseDto]:
-    """This endpoint requires the `sharedLink.update` permission.
+) -> SharedLinkResponseDto | None:
+    """Update a shared link
+
+     Update an existing shared link by its ID.
 
     Args:
         id (UUID):
@@ -121,7 +126,9 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     body: SharedLinkEditDto,
 ) -> Response[SharedLinkResponseDto]:
-    """This endpoint requires the `sharedLink.update` permission.
+    """Update a shared link
+
+     Update an existing shared link by its ID.
 
     Args:
         id (UUID):
@@ -150,8 +157,10 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: SharedLinkEditDto,
-) -> Optional[SharedLinkResponseDto]:
-    """This endpoint requires the `sharedLink.update` permission.
+) -> SharedLinkResponseDto | None:
+    """Update a shared link
+
+     Update an existing shared link by its ID.
 
     Args:
         id (UUID):

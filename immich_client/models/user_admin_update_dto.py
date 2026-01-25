@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -14,30 +16,30 @@ T = TypeVar("T", bound="UserAdminUpdateDto")
 class UserAdminUpdateDto:
     """
     Attributes:
-        avatar_color (Union[None, Unset, UserAvatarColor]):
-        email (Union[Unset, str]):
-        is_admin (Union[Unset, bool]):
-        name (Union[Unset, str]):
-        password (Union[Unset, str]):
-        pin_code (Union[None, Unset, str]):  Example: 123456.
-        quota_size_in_bytes (Union[None, Unset, int]):
-        should_change_password (Union[Unset, bool]):
-        storage_label (Union[None, Unset, str]):
+        avatar_color (None | Unset | UserAvatarColor):
+        email (str | Unset):
+        is_admin (bool | Unset):
+        name (str | Unset):
+        password (str | Unset):
+        pin_code (None | str | Unset):  Example: 123456.
+        quota_size_in_bytes (int | None | Unset):
+        should_change_password (bool | Unset):
+        storage_label (None | str | Unset):
     """
 
-    avatar_color: Union[None, Unset, UserAvatarColor] = UNSET
-    email: Union[Unset, str] = UNSET
-    is_admin: Union[Unset, bool] = UNSET
-    name: Union[Unset, str] = UNSET
-    password: Union[Unset, str] = UNSET
-    pin_code: Union[None, Unset, str] = UNSET
-    quota_size_in_bytes: Union[None, Unset, int] = UNSET
-    should_change_password: Union[Unset, bool] = UNSET
-    storage_label: Union[None, Unset, str] = UNSET
+    avatar_color: None | Unset | UserAvatarColor = UNSET
+    email: str | Unset = UNSET
+    is_admin: bool | Unset = UNSET
+    name: str | Unset = UNSET
+    password: str | Unset = UNSET
+    pin_code: None | str | Unset = UNSET
+    quota_size_in_bytes: int | None | Unset = UNSET
+    should_change_password: bool | Unset = UNSET
+    storage_label: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        avatar_color: Union[None, Unset, str]
+        avatar_color: None | str | Unset
         if isinstance(self.avatar_color, Unset):
             avatar_color = UNSET
         elif isinstance(self.avatar_color, UserAvatarColor):
@@ -53,13 +55,13 @@ class UserAdminUpdateDto:
 
         password = self.password
 
-        pin_code: Union[None, Unset, str]
+        pin_code: None | str | Unset
         if isinstance(self.pin_code, Unset):
             pin_code = UNSET
         else:
             pin_code = self.pin_code
 
-        quota_size_in_bytes: Union[None, Unset, int]
+        quota_size_in_bytes: int | None | Unset
         if isinstance(self.quota_size_in_bytes, Unset):
             quota_size_in_bytes = UNSET
         else:
@@ -67,7 +69,7 @@ class UserAdminUpdateDto:
 
         should_change_password = self.should_change_password
 
-        storage_label: Union[None, Unset, str]
+        storage_label: None | str | Unset
         if isinstance(self.storage_label, Unset):
             storage_label = UNSET
         else:
@@ -101,7 +103,7 @@ class UserAdminUpdateDto:
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
 
-        def _parse_avatar_color(data: object) -> Union[None, Unset, UserAvatarColor]:
+        def _parse_avatar_color(data: object) -> None | Unset | UserAvatarColor:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -112,9 +114,9 @@ class UserAdminUpdateDto:
                 avatar_color_type_1 = UserAvatarColor(data)
 
                 return avatar_color_type_1
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, Unset, UserAvatarColor], data)
+            return cast(None | Unset | UserAvatarColor, data)
 
         avatar_color = _parse_avatar_color(d.pop("avatarColor", UNSET))
 
@@ -126,32 +128,32 @@ class UserAdminUpdateDto:
 
         password = d.pop("password", UNSET)
 
-        def _parse_pin_code(data: object) -> Union[None, Unset, str]:
+        def _parse_pin_code(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         pin_code = _parse_pin_code(d.pop("pinCode", UNSET))
 
-        def _parse_quota_size_in_bytes(data: object) -> Union[None, Unset, int]:
+        def _parse_quota_size_in_bytes(data: object) -> int | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, int], data)
+            return cast(int | None | Unset, data)
 
         quota_size_in_bytes = _parse_quota_size_in_bytes(d.pop("quotaSizeInBytes", UNSET))
 
         should_change_password = d.pop("shouldChangePassword", UNSET)
 
-        def _parse_storage_label(data: object) -> Union[None, Unset, str]:
+        def _parse_storage_label(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         storage_label = _parse_storage_label(d.pop("storageLabel", UNSET))
 

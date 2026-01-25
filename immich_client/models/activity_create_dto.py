@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -17,14 +19,14 @@ class ActivityCreateDto:
     Attributes:
         album_id (UUID):
         type_ (ReactionType):
-        asset_id (Union[Unset, UUID]):
-        comment (Union[Unset, str]):
+        asset_id (UUID | Unset):
+        comment (str | Unset):
     """
 
     album_id: UUID
     type_: ReactionType
-    asset_id: Union[Unset, UUID] = UNSET
-    comment: Union[Unset, str] = UNSET
+    asset_id: UUID | Unset = UNSET
+    comment: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -32,7 +34,7 @@ class ActivityCreateDto:
 
         type_ = self.type_.value
 
-        asset_id: Union[Unset, str] = UNSET
+        asset_id: str | Unset = UNSET
         if not isinstance(self.asset_id, Unset):
             asset_id = str(self.asset_id)
 
@@ -61,7 +63,7 @@ class ActivityCreateDto:
         type_ = ReactionType(d.pop("type"))
 
         _asset_id = d.pop("assetId", UNSET)
-        asset_id: Union[Unset, UUID]
+        asset_id: UUID | Unset
         if isinstance(_asset_id, Unset):
             asset_id = UNSET
         else:

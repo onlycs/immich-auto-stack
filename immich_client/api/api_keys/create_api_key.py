@@ -1,5 +1,5 @@
 from http import HTTPStatus
-from typing import Any, Optional, Union
+from typing import Any
 
 import httpx
 
@@ -30,8 +30,8 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[APIKeyCreateResponseDto]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> APIKeyCreateResponseDto | None:
     if response.status_code == 201:
         response_201 = APIKeyCreateResponseDto.from_dict(response.json())
 
@@ -44,7 +44,7 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx.Response
 ) -> Response[APIKeyCreateResponseDto]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -59,7 +59,9 @@ def sync_detailed(
     client: AuthenticatedClient,
     body: APIKeyCreateDto,
 ) -> Response[APIKeyCreateResponseDto]:
-    """This endpoint requires the `apiKey.create` permission.
+    """Create an API key
+
+     Creates a new API key. It will be limited to the permissions specified.
 
     Args:
         body (APIKeyCreateDto):
@@ -87,8 +89,10 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: APIKeyCreateDto,
-) -> Optional[APIKeyCreateResponseDto]:
-    """This endpoint requires the `apiKey.create` permission.
+) -> APIKeyCreateResponseDto | None:
+    """Create an API key
+
+     Creates a new API key. It will be limited to the permissions specified.
 
     Args:
         body (APIKeyCreateDto):
@@ -112,7 +116,9 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     body: APIKeyCreateDto,
 ) -> Response[APIKeyCreateResponseDto]:
-    """This endpoint requires the `apiKey.create` permission.
+    """Create an API key
+
+     Creates a new API key. It will be limited to the permissions specified.
 
     Args:
         body (APIKeyCreateDto):
@@ -138,8 +144,10 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: APIKeyCreateDto,
-) -> Optional[APIKeyCreateResponseDto]:
-    """This endpoint requires the `apiKey.create` permission.
+) -> APIKeyCreateResponseDto | None:
+    """Create an API key
+
+     Creates a new API key. It will be limited to the permissions specified.
 
     Args:
         body (APIKeyCreateDto):

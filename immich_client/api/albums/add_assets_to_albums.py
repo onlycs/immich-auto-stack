@@ -1,5 +1,5 @@
 from http import HTTPStatus
-from typing import Any, Optional, Union
+from typing import Any
 
 import httpx
 
@@ -13,8 +13,8 @@ from ...types import UNSET, Response, Unset
 def _get_kwargs(
     *,
     body: AlbumsAddAssetsDto,
-    key: Union[Unset, str] = UNSET,
-    slug: Union[Unset, str] = UNSET,
+    key: str | Unset = UNSET,
+    slug: str | Unset = UNSET,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
 
@@ -41,8 +41,8 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[AlbumsAddAssetsResponseDto]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> AlbumsAddAssetsResponseDto | None:
     if response.status_code == 200:
         response_200 = AlbumsAddAssetsResponseDto.from_dict(response.json())
 
@@ -55,7 +55,7 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx.Response
 ) -> Response[AlbumsAddAssetsResponseDto]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -69,14 +69,16 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     body: AlbumsAddAssetsDto,
-    key: Union[Unset, str] = UNSET,
-    slug: Union[Unset, str] = UNSET,
+    key: str | Unset = UNSET,
+    slug: str | Unset = UNSET,
 ) -> Response[AlbumsAddAssetsResponseDto]:
-    """This endpoint requires the `albumAsset.create` permission.
+    """Add assets to albums
+
+     Send a list of asset IDs and album IDs to add each asset to each album.
 
     Args:
-        key (Union[Unset, str]):
-        slug (Union[Unset, str]):
+        key (str | Unset):
+        slug (str | Unset):
         body (AlbumsAddAssetsDto):
 
     Raises:
@@ -104,14 +106,16 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: AlbumsAddAssetsDto,
-    key: Union[Unset, str] = UNSET,
-    slug: Union[Unset, str] = UNSET,
-) -> Optional[AlbumsAddAssetsResponseDto]:
-    """This endpoint requires the `albumAsset.create` permission.
+    key: str | Unset = UNSET,
+    slug: str | Unset = UNSET,
+) -> AlbumsAddAssetsResponseDto | None:
+    """Add assets to albums
+
+     Send a list of asset IDs and album IDs to add each asset to each album.
 
     Args:
-        key (Union[Unset, str]):
-        slug (Union[Unset, str]):
+        key (str | Unset):
+        slug (str | Unset):
         body (AlbumsAddAssetsDto):
 
     Raises:
@@ -134,14 +138,16 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     body: AlbumsAddAssetsDto,
-    key: Union[Unset, str] = UNSET,
-    slug: Union[Unset, str] = UNSET,
+    key: str | Unset = UNSET,
+    slug: str | Unset = UNSET,
 ) -> Response[AlbumsAddAssetsResponseDto]:
-    """This endpoint requires the `albumAsset.create` permission.
+    """Add assets to albums
+
+     Send a list of asset IDs and album IDs to add each asset to each album.
 
     Args:
-        key (Union[Unset, str]):
-        slug (Union[Unset, str]):
+        key (str | Unset):
+        slug (str | Unset):
         body (AlbumsAddAssetsDto):
 
     Raises:
@@ -167,14 +173,16 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: AlbumsAddAssetsDto,
-    key: Union[Unset, str] = UNSET,
-    slug: Union[Unset, str] = UNSET,
-) -> Optional[AlbumsAddAssetsResponseDto]:
-    """This endpoint requires the `albumAsset.create` permission.
+    key: str | Unset = UNSET,
+    slug: str | Unset = UNSET,
+) -> AlbumsAddAssetsResponseDto | None:
+    """Add assets to albums
+
+     Send a list of asset IDs and album IDs to add each asset to each album.
 
     Args:
-        key (Union[Unset, str]):
-        slug (Union[Unset, str]):
+        key (str | Unset):
+        slug (str | Unset):
         body (AlbumsAddAssetsDto):
 
     Raises:

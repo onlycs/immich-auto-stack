@@ -1,5 +1,5 @@
 from http import HTTPStatus
-from typing import Any, Optional, Union
+from typing import Any
 
 import httpx
 
@@ -32,8 +32,8 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[list["MapReverseGeocodeResponseDto"]]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> list[MapReverseGeocodeResponseDto] | None:
     if response.status_code == 200:
         response_200 = []
         _response_200 = response.json()
@@ -51,8 +51,8 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[list["MapReverseGeocodeResponseDto"]]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[list[MapReverseGeocodeResponseDto]]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -66,8 +66,11 @@ def sync_detailed(
     client: AuthenticatedClient,
     lat: float,
     lon: float,
-) -> Response[list["MapReverseGeocodeResponseDto"]]:
-    """
+) -> Response[list[MapReverseGeocodeResponseDto]]:
+    """Reverse geocode coordinates
+
+     Retrieve location information (e.g., city, country) for given latitude and longitude coordinates.
+
     Args:
         lat (float):
         lon (float):
@@ -77,7 +80,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[list['MapReverseGeocodeResponseDto']]
+        Response[list[MapReverseGeocodeResponseDto]]
     """
 
     kwargs = _get_kwargs(
@@ -97,8 +100,11 @@ def sync(
     client: AuthenticatedClient,
     lat: float,
     lon: float,
-) -> Optional[list["MapReverseGeocodeResponseDto"]]:
-    """
+) -> list[MapReverseGeocodeResponseDto] | None:
+    """Reverse geocode coordinates
+
+     Retrieve location information (e.g., city, country) for given latitude and longitude coordinates.
+
     Args:
         lat (float):
         lon (float):
@@ -108,7 +114,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        list['MapReverseGeocodeResponseDto']
+        list[MapReverseGeocodeResponseDto]
     """
 
     return sync_detailed(
@@ -123,8 +129,11 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     lat: float,
     lon: float,
-) -> Response[list["MapReverseGeocodeResponseDto"]]:
-    """
+) -> Response[list[MapReverseGeocodeResponseDto]]:
+    """Reverse geocode coordinates
+
+     Retrieve location information (e.g., city, country) for given latitude and longitude coordinates.
+
     Args:
         lat (float):
         lon (float):
@@ -134,7 +143,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[list['MapReverseGeocodeResponseDto']]
+        Response[list[MapReverseGeocodeResponseDto]]
     """
 
     kwargs = _get_kwargs(
@@ -152,8 +161,11 @@ async def asyncio(
     client: AuthenticatedClient,
     lat: float,
     lon: float,
-) -> Optional[list["MapReverseGeocodeResponseDto"]]:
-    """
+) -> list[MapReverseGeocodeResponseDto] | None:
+    """Reverse geocode coordinates
+
+     Retrieve location information (e.g., city, country) for given latitude and longitude coordinates.
+
     Args:
         lat (float):
         lon (float):
@@ -163,7 +175,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        list['MapReverseGeocodeResponseDto']
+        list[MapReverseGeocodeResponseDto]
     """
 
     return (

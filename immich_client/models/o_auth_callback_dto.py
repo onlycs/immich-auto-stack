@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -14,13 +16,13 @@ class OAuthCallbackDto:
     """
     Attributes:
         url (str):
-        code_verifier (Union[Unset, str]):
-        state (Union[Unset, str]):
+        code_verifier (str | Unset):
+        state (str | Unset):
     """
 
     url: str
-    code_verifier: Union[Unset, str] = UNSET
-    state: Union[Unset, str] = UNSET
+    code_verifier: str | Unset = UNSET
+    state: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:

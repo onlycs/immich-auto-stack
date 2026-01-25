@@ -1,5 +1,6 @@
 from http import HTTPStatus
-from typing import Any, Optional, Union
+from typing import Any
+from urllib.parse import quote
 from uuid import UUID
 
 import httpx
@@ -15,8 +16,8 @@ def _get_kwargs(
     id: UUID,
     *,
     body: AssetMediaReplaceDto,
-    key: Union[Unset, str] = UNSET,
-    slug: Union[Unset, str] = UNSET,
+    key: str | Unset = UNSET,
+    slug: str | Unset = UNSET,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
 
@@ -30,7 +31,9 @@ def _get_kwargs(
 
     _kwargs: dict[str, Any] = {
         "method": "put",
-        "url": f"/assets/{id}/original",
+        "url": "/assets/{id}/original".format(
+            id=quote(str(id), safe=""),
+        ),
         "params": params,
     }
 
@@ -40,9 +43,7 @@ def _get_kwargs(
     return _kwargs
 
 
-def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[AssetMediaResponseDto]:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> AssetMediaResponseDto | None:
     if response.status_code == 200:
         response_200 = AssetMediaResponseDto.from_dict(response.json())
 
@@ -55,7 +56,7 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx.Response
 ) -> Response[AssetMediaResponseDto]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -70,18 +71,17 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     body: AssetMediaReplaceDto,
-    key: Union[Unset, str] = UNSET,
-    slug: Union[Unset, str] = UNSET,
+    key: str | Unset = UNSET,
+    slug: str | Unset = UNSET,
 ) -> Response[AssetMediaResponseDto]:
-    """Replace the asset with new file, without changing its id
+    """Replace asset
 
-     This property was deprecated in v1.142.0. Replace the asset with new file, without changing its id.
-    This endpoint requires the `asset.replace` permission.
+     Replace the asset with new file, without changing its id.
 
     Args:
         id (UUID):
-        key (Union[Unset, str]):
-        slug (Union[Unset, str]):
+        key (str | Unset):
+        slug (str | Unset):
         body (AssetMediaReplaceDto):
 
     Raises:
@@ -111,18 +111,17 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: AssetMediaReplaceDto,
-    key: Union[Unset, str] = UNSET,
-    slug: Union[Unset, str] = UNSET,
-) -> Optional[AssetMediaResponseDto]:
-    """Replace the asset with new file, without changing its id
+    key: str | Unset = UNSET,
+    slug: str | Unset = UNSET,
+) -> AssetMediaResponseDto | None:
+    """Replace asset
 
-     This property was deprecated in v1.142.0. Replace the asset with new file, without changing its id.
-    This endpoint requires the `asset.replace` permission.
+     Replace the asset with new file, without changing its id.
 
     Args:
         id (UUID):
-        key (Union[Unset, str]):
-        slug (Union[Unset, str]):
+        key (str | Unset):
+        slug (str | Unset):
         body (AssetMediaReplaceDto):
 
     Raises:
@@ -147,18 +146,17 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     body: AssetMediaReplaceDto,
-    key: Union[Unset, str] = UNSET,
-    slug: Union[Unset, str] = UNSET,
+    key: str | Unset = UNSET,
+    slug: str | Unset = UNSET,
 ) -> Response[AssetMediaResponseDto]:
-    """Replace the asset with new file, without changing its id
+    """Replace asset
 
-     This property was deprecated in v1.142.0. Replace the asset with new file, without changing its id.
-    This endpoint requires the `asset.replace` permission.
+     Replace the asset with new file, without changing its id.
 
     Args:
         id (UUID):
-        key (Union[Unset, str]):
-        slug (Union[Unset, str]):
+        key (str | Unset):
+        slug (str | Unset):
         body (AssetMediaReplaceDto):
 
     Raises:
@@ -186,18 +184,17 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: AssetMediaReplaceDto,
-    key: Union[Unset, str] = UNSET,
-    slug: Union[Unset, str] = UNSET,
-) -> Optional[AssetMediaResponseDto]:
-    """Replace the asset with new file, without changing its id
+    key: str | Unset = UNSET,
+    slug: str | Unset = UNSET,
+) -> AssetMediaResponseDto | None:
+    """Replace asset
 
-     This property was deprecated in v1.142.0. Replace the asset with new file, without changing its id.
-    This endpoint requires the `asset.replace` permission.
+     Replace the asset with new file, without changing its id.
 
     Args:
         id (UUID):
-        key (Union[Unset, str]):
-        slug (Union[Unset, str]):
+        key (str | Unset):
+        slug (str | Unset):
         body (AssetMediaReplaceDto):
 
     Raises:

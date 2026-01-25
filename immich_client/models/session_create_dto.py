@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -13,14 +15,14 @@ T = TypeVar("T", bound="SessionCreateDto")
 class SessionCreateDto:
     """
     Attributes:
-        device_os (Union[Unset, str]):
-        device_type (Union[Unset, str]):
-        duration (Union[Unset, float]): session duration, in seconds
+        device_os (str | Unset):
+        device_type (str | Unset):
+        duration (float | Unset): session duration, in seconds
     """
 
-    device_os: Union[Unset, str] = UNSET
-    device_type: Union[Unset, str] = UNSET
-    duration: Union[Unset, float] = UNSET
+    device_os: str | Unset = UNSET
+    device_type: str | Unset = UNSET
+    duration: float | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:

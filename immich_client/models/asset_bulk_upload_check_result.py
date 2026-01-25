@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -17,16 +19,16 @@ class AssetBulkUploadCheckResult:
     Attributes:
         action (AssetBulkUploadCheckResultAction):
         id (str):
-        asset_id (Union[Unset, str]):
-        is_trashed (Union[Unset, bool]):
-        reason (Union[Unset, AssetBulkUploadCheckResultReason]):
+        asset_id (str | Unset):
+        is_trashed (bool | Unset):
+        reason (AssetBulkUploadCheckResultReason | Unset):
     """
 
     action: AssetBulkUploadCheckResultAction
     id: str
-    asset_id: Union[Unset, str] = UNSET
-    is_trashed: Union[Unset, bool] = UNSET
-    reason: Union[Unset, AssetBulkUploadCheckResultReason] = UNSET
+    asset_id: str | Unset = UNSET
+    is_trashed: bool | Unset = UNSET
+    reason: AssetBulkUploadCheckResultReason | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -38,7 +40,7 @@ class AssetBulkUploadCheckResult:
 
         is_trashed = self.is_trashed
 
-        reason: Union[Unset, str] = UNSET
+        reason: str | Unset = UNSET
         if not isinstance(self.reason, Unset):
             reason = self.reason.value
 
@@ -71,7 +73,7 @@ class AssetBulkUploadCheckResult:
         is_trashed = d.pop("isTrashed", UNSET)
 
         _reason = d.pop("reason", UNSET)
-        reason: Union[Unset, AssetBulkUploadCheckResultReason]
+        reason: AssetBulkUploadCheckResultReason | Unset
         if isinstance(_reason, Unset):
             reason = UNSET
         else:

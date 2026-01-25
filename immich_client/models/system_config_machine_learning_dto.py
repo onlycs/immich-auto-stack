@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
 from typing import TYPE_CHECKING, Any, TypeVar, cast
 
@@ -9,6 +11,7 @@ if TYPE_CHECKING:
     from ..models.duplicate_detection_config import DuplicateDetectionConfig
     from ..models.facial_recognition_config import FacialRecognitionConfig
     from ..models.machine_learning_availability_checks_dto import MachineLearningAvailabilityChecksDto
+    from ..models.ocr_config import OcrConfig
 
 
 T = TypeVar("T", bound="SystemConfigMachineLearningDto")
@@ -23,14 +26,16 @@ class SystemConfigMachineLearningDto:
         duplicate_detection (DuplicateDetectionConfig):
         enabled (bool):
         facial_recognition (FacialRecognitionConfig):
+        ocr (OcrConfig):
         urls (list[str]):
     """
 
-    availability_checks: "MachineLearningAvailabilityChecksDto"
-    clip: "CLIPConfig"
-    duplicate_detection: "DuplicateDetectionConfig"
+    availability_checks: MachineLearningAvailabilityChecksDto
+    clip: CLIPConfig
+    duplicate_detection: DuplicateDetectionConfig
     enabled: bool
-    facial_recognition: "FacialRecognitionConfig"
+    facial_recognition: FacialRecognitionConfig
+    ocr: OcrConfig
     urls: list[str]
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -45,6 +50,8 @@ class SystemConfigMachineLearningDto:
 
         facial_recognition = self.facial_recognition.to_dict()
 
+        ocr = self.ocr.to_dict()
+
         urls = self.urls
 
         field_dict: dict[str, Any] = {}
@@ -56,6 +63,7 @@ class SystemConfigMachineLearningDto:
                 "duplicateDetection": duplicate_detection,
                 "enabled": enabled,
                 "facialRecognition": facial_recognition,
+                "ocr": ocr,
                 "urls": urls,
             }
         )
@@ -68,6 +76,7 @@ class SystemConfigMachineLearningDto:
         from ..models.duplicate_detection_config import DuplicateDetectionConfig
         from ..models.facial_recognition_config import FacialRecognitionConfig
         from ..models.machine_learning_availability_checks_dto import MachineLearningAvailabilityChecksDto
+        from ..models.ocr_config import OcrConfig
 
         d = dict(src_dict)
         availability_checks = MachineLearningAvailabilityChecksDto.from_dict(d.pop("availabilityChecks"))
@@ -80,6 +89,8 @@ class SystemConfigMachineLearningDto:
 
         facial_recognition = FacialRecognitionConfig.from_dict(d.pop("facialRecognition"))
 
+        ocr = OcrConfig.from_dict(d.pop("ocr"))
+
         urls = cast(list[str], d.pop("urls"))
 
         system_config_machine_learning_dto = cls(
@@ -88,6 +99,7 @@ class SystemConfigMachineLearningDto:
             duplicate_detection=duplicate_detection,
             enabled=enabled,
             facial_recognition=facial_recognition,
+            ocr=ocr,
             urls=urls,
         )
 

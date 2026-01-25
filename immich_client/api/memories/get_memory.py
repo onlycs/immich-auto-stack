@@ -1,5 +1,6 @@
 from http import HTTPStatus
-from typing import Any, Optional, Union
+from typing import Any
+from urllib.parse import quote
 from uuid import UUID
 
 import httpx
@@ -15,15 +16,15 @@ def _get_kwargs(
 ) -> dict[str, Any]:
     _kwargs: dict[str, Any] = {
         "method": "get",
-        "url": f"/memories/{id}",
+        "url": "/memories/{id}".format(
+            id=quote(str(id), safe=""),
+        ),
     }
 
     return _kwargs
 
 
-def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[MemoryResponseDto]:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> MemoryResponseDto | None:
     if response.status_code == 200:
         response_200 = MemoryResponseDto.from_dict(response.json())
 
@@ -35,9 +36,7 @@ def _parse_response(
         return None
 
 
-def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[MemoryResponseDto]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[MemoryResponseDto]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -51,7 +50,9 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[MemoryResponseDto]:
-    """This endpoint requires the `memory.read` permission.
+    """Retrieve a memory
+
+     Retrieve a specific memory by its ID.
 
     Args:
         id (UUID):
@@ -79,8 +80,10 @@ def sync(
     id: UUID,
     *,
     client: AuthenticatedClient,
-) -> Optional[MemoryResponseDto]:
-    """This endpoint requires the `memory.read` permission.
+) -> MemoryResponseDto | None:
+    """Retrieve a memory
+
+     Retrieve a specific memory by its ID.
 
     Args:
         id (UUID):
@@ -104,7 +107,9 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[MemoryResponseDto]:
-    """This endpoint requires the `memory.read` permission.
+    """Retrieve a memory
+
+     Retrieve a specific memory by its ID.
 
     Args:
         id (UUID):
@@ -130,8 +135,10 @@ async def asyncio(
     id: UUID,
     *,
     client: AuthenticatedClient,
-) -> Optional[MemoryResponseDto]:
-    """This endpoint requires the `memory.read` permission.
+) -> MemoryResponseDto | None:
+    """Retrieve a memory
+
+     Retrieve a specific memory by its ID.
 
     Args:
         id (UUID):

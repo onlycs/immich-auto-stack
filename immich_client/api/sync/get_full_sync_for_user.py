@@ -1,5 +1,5 @@
 from http import HTTPStatus
-from typing import Any, Optional, Union
+from typing import Any
 
 import httpx
 
@@ -29,9 +29,7 @@ def _get_kwargs(
     return _kwargs
 
 
-def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[list["AssetResponseDto"]]:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> list[AssetResponseDto] | None:
     if response.status_code == 200:
         response_200 = []
         _response_200 = response.json()
@@ -49,8 +47,8 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[list["AssetResponseDto"]]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[list[AssetResponseDto]]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -63,8 +61,11 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     body: AssetFullSyncDto,
-) -> Response[list["AssetResponseDto"]]:
-    """
+) -> Response[list[AssetResponseDto]]:
+    """Get full sync for user
+
+     Retrieve all assets for a full synchronization for the authenticated user.
+
     Args:
         body (AssetFullSyncDto):
 
@@ -73,7 +74,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[list['AssetResponseDto']]
+        Response[list[AssetResponseDto]]
     """
 
     kwargs = _get_kwargs(
@@ -91,8 +92,11 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: AssetFullSyncDto,
-) -> Optional[list["AssetResponseDto"]]:
-    """
+) -> list[AssetResponseDto] | None:
+    """Get full sync for user
+
+     Retrieve all assets for a full synchronization for the authenticated user.
+
     Args:
         body (AssetFullSyncDto):
 
@@ -101,7 +105,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        list['AssetResponseDto']
+        list[AssetResponseDto]
     """
 
     return sync_detailed(
@@ -114,8 +118,11 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     body: AssetFullSyncDto,
-) -> Response[list["AssetResponseDto"]]:
-    """
+) -> Response[list[AssetResponseDto]]:
+    """Get full sync for user
+
+     Retrieve all assets for a full synchronization for the authenticated user.
+
     Args:
         body (AssetFullSyncDto):
 
@@ -124,7 +131,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[list['AssetResponseDto']]
+        Response[list[AssetResponseDto]]
     """
 
     kwargs = _get_kwargs(
@@ -140,8 +147,11 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: AssetFullSyncDto,
-) -> Optional[list["AssetResponseDto"]]:
-    """
+) -> list[AssetResponseDto] | None:
+    """Get full sync for user
+
+     Retrieve all assets for a full synchronization for the authenticated user.
+
     Args:
         body (AssetFullSyncDto):
 
@@ -150,7 +160,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        list['AssetResponseDto']
+        list[AssetResponseDto]
     """
 
     return (

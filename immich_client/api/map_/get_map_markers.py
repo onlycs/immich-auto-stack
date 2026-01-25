@@ -1,6 +1,6 @@
 import datetime
 from http import HTTPStatus
-from typing import Any, Optional, Union
+from typing import Any
 
 import httpx
 
@@ -12,28 +12,28 @@ from ...types import UNSET, Response, Unset
 
 def _get_kwargs(
     *,
-    is_archived: Union[Unset, bool] = UNSET,
-    is_favorite: Union[Unset, bool] = UNSET,
-    file_created_after: Union[Unset, datetime.datetime] = UNSET,
-    file_created_before: Union[Unset, datetime.datetime] = UNSET,
-    with_partners: Union[Unset, bool] = UNSET,
-    with_shared_albums: Union[Unset, bool] = UNSET,
+    file_created_after: datetime.datetime | Unset = UNSET,
+    file_created_before: datetime.datetime | Unset = UNSET,
+    is_archived: bool | Unset = UNSET,
+    is_favorite: bool | Unset = UNSET,
+    with_partners: bool | Unset = UNSET,
+    with_shared_albums: bool | Unset = UNSET,
 ) -> dict[str, Any]:
     params: dict[str, Any] = {}
 
-    params["isArchived"] = is_archived
-
-    params["isFavorite"] = is_favorite
-
-    json_file_created_after: Union[Unset, str] = UNSET
+    json_file_created_after: str | Unset = UNSET
     if not isinstance(file_created_after, Unset):
         json_file_created_after = file_created_after.isoformat()
     params["fileCreatedAfter"] = json_file_created_after
 
-    json_file_created_before: Union[Unset, str] = UNSET
+    json_file_created_before: str | Unset = UNSET
     if not isinstance(file_created_before, Unset):
         json_file_created_before = file_created_before.isoformat()
     params["fileCreatedBefore"] = json_file_created_before
+
+    params["isArchived"] = is_archived
+
+    params["isFavorite"] = is_favorite
 
     params["withPartners"] = with_partners
 
@@ -51,8 +51,8 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[list["MapMarkerResponseDto"]]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> list[MapMarkerResponseDto] | None:
     if response.status_code == 200:
         response_200 = []
         _response_200 = response.json()
@@ -70,8 +70,8 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[list["MapMarkerResponseDto"]]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[list[MapMarkerResponseDto]]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -83,35 +83,38 @@ def _build_response(
 def sync_detailed(
     *,
     client: AuthenticatedClient,
-    is_archived: Union[Unset, bool] = UNSET,
-    is_favorite: Union[Unset, bool] = UNSET,
-    file_created_after: Union[Unset, datetime.datetime] = UNSET,
-    file_created_before: Union[Unset, datetime.datetime] = UNSET,
-    with_partners: Union[Unset, bool] = UNSET,
-    with_shared_albums: Union[Unset, bool] = UNSET,
-) -> Response[list["MapMarkerResponseDto"]]:
-    """
+    file_created_after: datetime.datetime | Unset = UNSET,
+    file_created_before: datetime.datetime | Unset = UNSET,
+    is_archived: bool | Unset = UNSET,
+    is_favorite: bool | Unset = UNSET,
+    with_partners: bool | Unset = UNSET,
+    with_shared_albums: bool | Unset = UNSET,
+) -> Response[list[MapMarkerResponseDto]]:
+    """Retrieve map markers
+
+     Retrieve a list of latitude and longitude coordinates for every asset with location data.
+
     Args:
-        is_archived (Union[Unset, bool]):
-        is_favorite (Union[Unset, bool]):
-        file_created_after (Union[Unset, datetime.datetime]):
-        file_created_before (Union[Unset, datetime.datetime]):
-        with_partners (Union[Unset, bool]):
-        with_shared_albums (Union[Unset, bool]):
+        file_created_after (datetime.datetime | Unset):
+        file_created_before (datetime.datetime | Unset):
+        is_archived (bool | Unset):
+        is_favorite (bool | Unset):
+        with_partners (bool | Unset):
+        with_shared_albums (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[list['MapMarkerResponseDto']]
+        Response[list[MapMarkerResponseDto]]
     """
 
     kwargs = _get_kwargs(
-        is_archived=is_archived,
-        is_favorite=is_favorite,
         file_created_after=file_created_after,
         file_created_before=file_created_before,
+        is_archived=is_archived,
+        is_favorite=is_favorite,
         with_partners=with_partners,
         with_shared_albums=with_shared_albums,
     )
@@ -126,36 +129,39 @@ def sync_detailed(
 def sync(
     *,
     client: AuthenticatedClient,
-    is_archived: Union[Unset, bool] = UNSET,
-    is_favorite: Union[Unset, bool] = UNSET,
-    file_created_after: Union[Unset, datetime.datetime] = UNSET,
-    file_created_before: Union[Unset, datetime.datetime] = UNSET,
-    with_partners: Union[Unset, bool] = UNSET,
-    with_shared_albums: Union[Unset, bool] = UNSET,
-) -> Optional[list["MapMarkerResponseDto"]]:
-    """
+    file_created_after: datetime.datetime | Unset = UNSET,
+    file_created_before: datetime.datetime | Unset = UNSET,
+    is_archived: bool | Unset = UNSET,
+    is_favorite: bool | Unset = UNSET,
+    with_partners: bool | Unset = UNSET,
+    with_shared_albums: bool | Unset = UNSET,
+) -> list[MapMarkerResponseDto] | None:
+    """Retrieve map markers
+
+     Retrieve a list of latitude and longitude coordinates for every asset with location data.
+
     Args:
-        is_archived (Union[Unset, bool]):
-        is_favorite (Union[Unset, bool]):
-        file_created_after (Union[Unset, datetime.datetime]):
-        file_created_before (Union[Unset, datetime.datetime]):
-        with_partners (Union[Unset, bool]):
-        with_shared_albums (Union[Unset, bool]):
+        file_created_after (datetime.datetime | Unset):
+        file_created_before (datetime.datetime | Unset):
+        is_archived (bool | Unset):
+        is_favorite (bool | Unset):
+        with_partners (bool | Unset):
+        with_shared_albums (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        list['MapMarkerResponseDto']
+        list[MapMarkerResponseDto]
     """
 
     return sync_detailed(
         client=client,
-        is_archived=is_archived,
-        is_favorite=is_favorite,
         file_created_after=file_created_after,
         file_created_before=file_created_before,
+        is_archived=is_archived,
+        is_favorite=is_favorite,
         with_partners=with_partners,
         with_shared_albums=with_shared_albums,
     ).parsed
@@ -164,35 +170,38 @@ def sync(
 async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
-    is_archived: Union[Unset, bool] = UNSET,
-    is_favorite: Union[Unset, bool] = UNSET,
-    file_created_after: Union[Unset, datetime.datetime] = UNSET,
-    file_created_before: Union[Unset, datetime.datetime] = UNSET,
-    with_partners: Union[Unset, bool] = UNSET,
-    with_shared_albums: Union[Unset, bool] = UNSET,
-) -> Response[list["MapMarkerResponseDto"]]:
-    """
+    file_created_after: datetime.datetime | Unset = UNSET,
+    file_created_before: datetime.datetime | Unset = UNSET,
+    is_archived: bool | Unset = UNSET,
+    is_favorite: bool | Unset = UNSET,
+    with_partners: bool | Unset = UNSET,
+    with_shared_albums: bool | Unset = UNSET,
+) -> Response[list[MapMarkerResponseDto]]:
+    """Retrieve map markers
+
+     Retrieve a list of latitude and longitude coordinates for every asset with location data.
+
     Args:
-        is_archived (Union[Unset, bool]):
-        is_favorite (Union[Unset, bool]):
-        file_created_after (Union[Unset, datetime.datetime]):
-        file_created_before (Union[Unset, datetime.datetime]):
-        with_partners (Union[Unset, bool]):
-        with_shared_albums (Union[Unset, bool]):
+        file_created_after (datetime.datetime | Unset):
+        file_created_before (datetime.datetime | Unset):
+        is_archived (bool | Unset):
+        is_favorite (bool | Unset):
+        with_partners (bool | Unset):
+        with_shared_albums (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[list['MapMarkerResponseDto']]
+        Response[list[MapMarkerResponseDto]]
     """
 
     kwargs = _get_kwargs(
-        is_archived=is_archived,
-        is_favorite=is_favorite,
         file_created_after=file_created_after,
         file_created_before=file_created_before,
+        is_archived=is_archived,
+        is_favorite=is_favorite,
         with_partners=with_partners,
         with_shared_albums=with_shared_albums,
     )
@@ -205,37 +214,40 @@ async def asyncio_detailed(
 async def asyncio(
     *,
     client: AuthenticatedClient,
-    is_archived: Union[Unset, bool] = UNSET,
-    is_favorite: Union[Unset, bool] = UNSET,
-    file_created_after: Union[Unset, datetime.datetime] = UNSET,
-    file_created_before: Union[Unset, datetime.datetime] = UNSET,
-    with_partners: Union[Unset, bool] = UNSET,
-    with_shared_albums: Union[Unset, bool] = UNSET,
-) -> Optional[list["MapMarkerResponseDto"]]:
-    """
+    file_created_after: datetime.datetime | Unset = UNSET,
+    file_created_before: datetime.datetime | Unset = UNSET,
+    is_archived: bool | Unset = UNSET,
+    is_favorite: bool | Unset = UNSET,
+    with_partners: bool | Unset = UNSET,
+    with_shared_albums: bool | Unset = UNSET,
+) -> list[MapMarkerResponseDto] | None:
+    """Retrieve map markers
+
+     Retrieve a list of latitude and longitude coordinates for every asset with location data.
+
     Args:
-        is_archived (Union[Unset, bool]):
-        is_favorite (Union[Unset, bool]):
-        file_created_after (Union[Unset, datetime.datetime]):
-        file_created_before (Union[Unset, datetime.datetime]):
-        with_partners (Union[Unset, bool]):
-        with_shared_albums (Union[Unset, bool]):
+        file_created_after (datetime.datetime | Unset):
+        file_created_before (datetime.datetime | Unset):
+        is_archived (bool | Unset):
+        is_favorite (bool | Unset):
+        with_partners (bool | Unset):
+        with_shared_albums (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        list['MapMarkerResponseDto']
+        list[MapMarkerResponseDto]
     """
 
     return (
         await asyncio_detailed(
             client=client,
-            is_archived=is_archived,
-            is_favorite=is_favorite,
             file_created_after=file_created_after,
             file_created_before=file_created_before,
+            is_archived=is_archived,
+            is_favorite=is_favorite,
             with_partners=with_partners,
             with_shared_albums=with_shared_albums,
         )

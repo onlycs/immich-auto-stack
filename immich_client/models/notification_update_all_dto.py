@@ -1,6 +1,8 @@
+from __future__ import annotations
+
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -17,11 +19,11 @@ class NotificationUpdateAllDto:
     """
     Attributes:
         ids (list[UUID]):
-        read_at (Union[None, Unset, datetime.datetime]):
+        read_at (datetime.datetime | None | Unset):
     """
 
     ids: list[UUID]
-    read_at: Union[None, Unset, datetime.datetime] = UNSET
+    read_at: datetime.datetime | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -30,7 +32,7 @@ class NotificationUpdateAllDto:
             ids_item = str(ids_item_data)
             ids.append(ids_item)
 
-        read_at: Union[None, Unset, str]
+        read_at: None | str | Unset
         if isinstance(self.read_at, Unset):
             read_at = UNSET
         elif isinstance(self.read_at, datetime.datetime):
@@ -60,7 +62,7 @@ class NotificationUpdateAllDto:
 
             ids.append(ids_item)
 
-        def _parse_read_at(data: object) -> Union[None, Unset, datetime.datetime]:
+        def _parse_read_at(data: object) -> datetime.datetime | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -71,9 +73,9 @@ class NotificationUpdateAllDto:
                 read_at_type_0 = isoparse(data)
 
                 return read_at_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, Unset, datetime.datetime], data)
+            return cast(datetime.datetime | None | Unset, data)
 
         read_at = _parse_read_at(d.pop("readAt", UNSET))
 

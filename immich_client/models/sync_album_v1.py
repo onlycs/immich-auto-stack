@@ -1,6 +1,8 @@
+from __future__ import annotations
+
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -22,7 +24,7 @@ class SyncAlbumV1:
         name (str):
         order (AssetOrder):
         owner_id (str):
-        thumbnail_asset_id (Union[None, str]):
+        thumbnail_asset_id (None | str):
         updated_at (datetime.datetime):
     """
 
@@ -33,7 +35,7 @@ class SyncAlbumV1:
     name: str
     order: AssetOrder
     owner_id: str
-    thumbnail_asset_id: Union[None, str]
+    thumbnail_asset_id: None | str
     updated_at: datetime.datetime
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -52,7 +54,7 @@ class SyncAlbumV1:
 
         owner_id = self.owner_id
 
-        thumbnail_asset_id: Union[None, str]
+        thumbnail_asset_id: None | str
         thumbnail_asset_id = self.thumbnail_asset_id
 
         updated_at = self.updated_at.isoformat()
@@ -92,10 +94,10 @@ class SyncAlbumV1:
 
         owner_id = d.pop("ownerId")
 
-        def _parse_thumbnail_asset_id(data: object) -> Union[None, str]:
+        def _parse_thumbnail_asset_id(data: object) -> None | str:
             if data is None:
                 return data
-            return cast(Union[None, str], data)
+            return cast(None | str, data)
 
         thumbnail_asset_id = _parse_thumbnail_asset_id(d.pop("thumbnailAssetId"))
 

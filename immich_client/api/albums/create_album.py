@@ -1,5 +1,5 @@
 from http import HTTPStatus
-from typing import Any, Optional, Union
+from typing import Any
 
 import httpx
 
@@ -29,9 +29,7 @@ def _get_kwargs(
     return _kwargs
 
 
-def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[AlbumResponseDto]:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> AlbumResponseDto | None:
     if response.status_code == 201:
         response_201 = AlbumResponseDto.from_dict(response.json())
 
@@ -43,9 +41,7 @@ def _parse_response(
         return None
 
 
-def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[AlbumResponseDto]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[AlbumResponseDto]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -59,7 +55,9 @@ def sync_detailed(
     client: AuthenticatedClient,
     body: CreateAlbumDto,
 ) -> Response[AlbumResponseDto]:
-    """This endpoint requires the `album.create` permission.
+    """Create an album
+
+     Create a new album. The album can also be created with initial users and assets.
 
     Args:
         body (CreateAlbumDto):
@@ -87,8 +85,10 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: CreateAlbumDto,
-) -> Optional[AlbumResponseDto]:
-    """This endpoint requires the `album.create` permission.
+) -> AlbumResponseDto | None:
+    """Create an album
+
+     Create a new album. The album can also be created with initial users and assets.
 
     Args:
         body (CreateAlbumDto):
@@ -112,7 +112,9 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     body: CreateAlbumDto,
 ) -> Response[AlbumResponseDto]:
-    """This endpoint requires the `album.create` permission.
+    """Create an album
+
+     Create a new album. The album can also be created with initial users and assets.
 
     Args:
         body (CreateAlbumDto):
@@ -138,8 +140,10 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: CreateAlbumDto,
-) -> Optional[AlbumResponseDto]:
-    """This endpoint requires the `album.create` permission.
+) -> AlbumResponseDto | None:
+    """Create an album
+
+     Create a new album. The album can also be created with initial users and assets.
 
     Args:
         body (CreateAlbumDto):

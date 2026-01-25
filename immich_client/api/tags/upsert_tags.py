@@ -1,5 +1,5 @@
 from http import HTTPStatus
-from typing import Any, Optional, Union
+from typing import Any
 
 import httpx
 
@@ -29,9 +29,7 @@ def _get_kwargs(
     return _kwargs
 
 
-def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[list["TagResponseDto"]]:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> list[TagResponseDto] | None:
     if response.status_code == 200:
         response_200 = []
         _response_200 = response.json()
@@ -49,8 +47,8 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[list["TagResponseDto"]]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[list[TagResponseDto]]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -63,8 +61,10 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     body: TagUpsertDto,
-) -> Response[list["TagResponseDto"]]:
-    """This endpoint requires the `tag.create` permission.
+) -> Response[list[TagResponseDto]]:
+    """Upsert tags
+
+     Create or update multiple tags in a single request.
 
     Args:
         body (TagUpsertDto):
@@ -74,7 +74,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[list['TagResponseDto']]
+        Response[list[TagResponseDto]]
     """
 
     kwargs = _get_kwargs(
@@ -92,8 +92,10 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: TagUpsertDto,
-) -> Optional[list["TagResponseDto"]]:
-    """This endpoint requires the `tag.create` permission.
+) -> list[TagResponseDto] | None:
+    """Upsert tags
+
+     Create or update multiple tags in a single request.
 
     Args:
         body (TagUpsertDto):
@@ -103,7 +105,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        list['TagResponseDto']
+        list[TagResponseDto]
     """
 
     return sync_detailed(
@@ -116,8 +118,10 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     body: TagUpsertDto,
-) -> Response[list["TagResponseDto"]]:
-    """This endpoint requires the `tag.create` permission.
+) -> Response[list[TagResponseDto]]:
+    """Upsert tags
+
+     Create or update multiple tags in a single request.
 
     Args:
         body (TagUpsertDto):
@@ -127,7 +131,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[list['TagResponseDto']]
+        Response[list[TagResponseDto]]
     """
 
     kwargs = _get_kwargs(
@@ -143,8 +147,10 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: TagUpsertDto,
-) -> Optional[list["TagResponseDto"]]:
-    """This endpoint requires the `tag.create` permission.
+) -> list[TagResponseDto] | None:
+    """Upsert tags
+
+     Create or update multiple tags in a single request.
 
     Args:
         body (TagUpsertDto):
@@ -154,7 +160,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        list['TagResponseDto']
+        list[TagResponseDto]
     """
 
     return (

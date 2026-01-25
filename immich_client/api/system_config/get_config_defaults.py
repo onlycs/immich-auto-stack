@@ -1,5 +1,5 @@
 from http import HTTPStatus
-from typing import Any, Optional, Union
+from typing import Any
 
 import httpx
 
@@ -18,9 +18,7 @@ def _get_kwargs() -> dict[str, Any]:
     return _kwargs
 
 
-def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[SystemConfigDto]:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> SystemConfigDto | None:
     if response.status_code == 200:
         response_200 = SystemConfigDto.from_dict(response.json())
 
@@ -32,9 +30,7 @@ def _parse_response(
         return None
 
 
-def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[SystemConfigDto]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[SystemConfigDto]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -47,7 +43,9 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[SystemConfigDto]:
-    """This endpoint is an admin-only route, and requires the `systemConfig.read` permission.
+    """Get system configuration defaults
+
+     Retrieve the default values for the system configuration.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -69,8 +67,10 @@ def sync_detailed(
 def sync(
     *,
     client: AuthenticatedClient,
-) -> Optional[SystemConfigDto]:
-    """This endpoint is an admin-only route, and requires the `systemConfig.read` permission.
+) -> SystemConfigDto | None:
+    """Get system configuration defaults
+
+     Retrieve the default values for the system configuration.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -89,7 +89,9 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[SystemConfigDto]:
-    """This endpoint is an admin-only route, and requires the `systemConfig.read` permission.
+    """Get system configuration defaults
+
+     Retrieve the default values for the system configuration.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -109,8 +111,10 @@ async def asyncio_detailed(
 async def asyncio(
     *,
     client: AuthenticatedClient,
-) -> Optional[SystemConfigDto]:
-    """This endpoint is an admin-only route, and requires the `systemConfig.read` permission.
+) -> SystemConfigDto | None:
+    """Get system configuration defaults
+
+     Retrieve the default values for the system configuration.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

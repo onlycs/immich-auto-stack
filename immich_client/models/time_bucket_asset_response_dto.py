@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -14,68 +16,68 @@ T = TypeVar("T", bound="TimeBucketAssetResponseDto")
 class TimeBucketAssetResponseDto:
     """
     Attributes:
-        city (list[Union[None, str]]): Array of city names extracted from EXIF GPS data
-        country (list[Union[None, str]]): Array of country names extracted from EXIF GPS data
-        duration (list[Union[None, str]]): Array of video durations in HH:MM:SS format (null for images)
+        city (list[None | str]): Array of city names extracted from EXIF GPS data
+        country (list[None | str]): Array of country names extracted from EXIF GPS data
+        duration (list[None | str]): Array of video durations in HH:MM:SS format (null for images)
         file_created_at (list[str]): Array of file creation timestamps in UTC (ISO 8601 format, without timezone)
         id (list[str]): Array of asset IDs in the time bucket
         is_favorite (list[bool]): Array indicating whether each asset is favorited
         is_image (list[bool]): Array indicating whether each asset is an image (false for videos)
         is_trashed (list[bool]): Array indicating whether each asset is in the trash
-        live_photo_video_id (list[Union[None, str]]): Array of live photo video asset IDs (null for non-live photos)
+        live_photo_video_id (list[None | str]): Array of live photo video asset IDs (null for non-live photos)
         local_offset_hours (list[float]): Array of UTC offset hours at the time each photo was taken. Positive values
             are east of UTC, negative values are west of UTC. Values may be fractional (e.g., 5.5 for +05:30, -9.75 for
             -09:45). Applying this offset to 'fileCreatedAt' will give you the time the photo was taken from the
             photographer's perspective.
         owner_id (list[str]): Array of owner IDs for each asset
-        projection_type (list[Union[None, str]]): Array of projection types for 360° content (e.g., "EQUIRECTANGULAR",
+        projection_type (list[None | str]): Array of projection types for 360° content (e.g., "EQUIRECTANGULAR",
             "CUBEFACE", "CYLINDRICAL")
         ratio (list[float]): Array of aspect ratios (width/height) for each asset
-        thumbhash (list[Union[None, str]]): Array of BlurHash strings for generating asset previews (base64 encoded)
+        thumbhash (list[None | str]): Array of BlurHash strings for generating asset previews (base64 encoded)
         visibility (list[AssetVisibility]): Array of visibility statuses for each asset (e.g., ARCHIVE, TIMELINE,
             HIDDEN, LOCKED)
-        latitude (Union[Unset, list[Union[None, float]]]): Array of latitude coordinates extracted from EXIF GPS data
-        longitude (Union[Unset, list[Union[None, float]]]): Array of longitude coordinates extracted from EXIF GPS data
-        stack (Union[Unset, list[Union[None, list[str]]]]): Array of stack information as [stackId, assetCount] tuples
-            (null for non-stacked assets)
+        latitude (list[float | None] | Unset): Array of latitude coordinates extracted from EXIF GPS data
+        longitude (list[float | None] | Unset): Array of longitude coordinates extracted from EXIF GPS data
+        stack (list[list[str] | None] | Unset): Array of stack information as [stackId, assetCount] tuples (null for
+            non-stacked assets)
     """
 
-    city: list[Union[None, str]]
-    country: list[Union[None, str]]
-    duration: list[Union[None, str]]
+    city: list[None | str]
+    country: list[None | str]
+    duration: list[None | str]
     file_created_at: list[str]
     id: list[str]
     is_favorite: list[bool]
     is_image: list[bool]
     is_trashed: list[bool]
-    live_photo_video_id: list[Union[None, str]]
+    live_photo_video_id: list[None | str]
     local_offset_hours: list[float]
     owner_id: list[str]
-    projection_type: list[Union[None, str]]
+    projection_type: list[None | str]
     ratio: list[float]
-    thumbhash: list[Union[None, str]]
+    thumbhash: list[None | str]
     visibility: list[AssetVisibility]
-    latitude: Union[Unset, list[Union[None, float]]] = UNSET
-    longitude: Union[Unset, list[Union[None, float]]] = UNSET
-    stack: Union[Unset, list[Union[None, list[str]]]] = UNSET
+    latitude: list[float | None] | Unset = UNSET
+    longitude: list[float | None] | Unset = UNSET
+    stack: list[list[str] | None] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         city = []
         for city_item_data in self.city:
-            city_item: Union[None, str]
+            city_item: None | str
             city_item = city_item_data
             city.append(city_item)
 
         country = []
         for country_item_data in self.country:
-            country_item: Union[None, str]
+            country_item: None | str
             country_item = country_item_data
             country.append(country_item)
 
         duration = []
         for duration_item_data in self.duration:
-            duration_item: Union[None, str]
+            duration_item: None | str
             duration_item = duration_item_data
             duration.append(duration_item)
 
@@ -91,7 +93,7 @@ class TimeBucketAssetResponseDto:
 
         live_photo_video_id = []
         for live_photo_video_id_item_data in self.live_photo_video_id:
-            live_photo_video_id_item: Union[None, str]
+            live_photo_video_id_item: None | str
             live_photo_video_id_item = live_photo_video_id_item_data
             live_photo_video_id.append(live_photo_video_id_item)
 
@@ -101,7 +103,7 @@ class TimeBucketAssetResponseDto:
 
         projection_type = []
         for projection_type_item_data in self.projection_type:
-            projection_type_item: Union[None, str]
+            projection_type_item: None | str
             projection_type_item = projection_type_item_data
             projection_type.append(projection_type_item)
 
@@ -109,7 +111,7 @@ class TimeBucketAssetResponseDto:
 
         thumbhash = []
         for thumbhash_item_data in self.thumbhash:
-            thumbhash_item: Union[None, str]
+            thumbhash_item: None | str
             thumbhash_item = thumbhash_item_data
             thumbhash.append(thumbhash_item)
 
@@ -118,27 +120,27 @@ class TimeBucketAssetResponseDto:
             visibility_item = visibility_item_data.value
             visibility.append(visibility_item)
 
-        latitude: Union[Unset, list[Union[None, float]]] = UNSET
+        latitude: list[float | None] | Unset = UNSET
         if not isinstance(self.latitude, Unset):
             latitude = []
             for latitude_item_data in self.latitude:
-                latitude_item: Union[None, float]
+                latitude_item: float | None
                 latitude_item = latitude_item_data
                 latitude.append(latitude_item)
 
-        longitude: Union[Unset, list[Union[None, float]]] = UNSET
+        longitude: list[float | None] | Unset = UNSET
         if not isinstance(self.longitude, Unset):
             longitude = []
             for longitude_item_data in self.longitude:
-                longitude_item: Union[None, float]
+                longitude_item: float | None
                 longitude_item = longitude_item_data
                 longitude.append(longitude_item)
 
-        stack: Union[Unset, list[Union[None, list[str]]]] = UNSET
+        stack: list[list[str] | None] | Unset = UNSET
         if not isinstance(self.stack, Unset):
             stack = []
             for stack_item_data in self.stack:
-                stack_item: Union[None, list[str]]
+                stack_item: list[str] | None
                 if isinstance(stack_item_data, list):
                     stack_item = stack_item_data
 
@@ -183,10 +185,10 @@ class TimeBucketAssetResponseDto:
         _city = d.pop("city")
         for city_item_data in _city:
 
-            def _parse_city_item(data: object) -> Union[None, str]:
+            def _parse_city_item(data: object) -> None | str:
                 if data is None:
                     return data
-                return cast(Union[None, str], data)
+                return cast(None | str, data)
 
             city_item = _parse_city_item(city_item_data)
 
@@ -196,10 +198,10 @@ class TimeBucketAssetResponseDto:
         _country = d.pop("country")
         for country_item_data in _country:
 
-            def _parse_country_item(data: object) -> Union[None, str]:
+            def _parse_country_item(data: object) -> None | str:
                 if data is None:
                     return data
-                return cast(Union[None, str], data)
+                return cast(None | str, data)
 
             country_item = _parse_country_item(country_item_data)
 
@@ -209,10 +211,10 @@ class TimeBucketAssetResponseDto:
         _duration = d.pop("duration")
         for duration_item_data in _duration:
 
-            def _parse_duration_item(data: object) -> Union[None, str]:
+            def _parse_duration_item(data: object) -> None | str:
                 if data is None:
                     return data
-                return cast(Union[None, str], data)
+                return cast(None | str, data)
 
             duration_item = _parse_duration_item(duration_item_data)
 
@@ -232,10 +234,10 @@ class TimeBucketAssetResponseDto:
         _live_photo_video_id = d.pop("livePhotoVideoId")
         for live_photo_video_id_item_data in _live_photo_video_id:
 
-            def _parse_live_photo_video_id_item(data: object) -> Union[None, str]:
+            def _parse_live_photo_video_id_item(data: object) -> None | str:
                 if data is None:
                     return data
-                return cast(Union[None, str], data)
+                return cast(None | str, data)
 
             live_photo_video_id_item = _parse_live_photo_video_id_item(live_photo_video_id_item_data)
 
@@ -249,10 +251,10 @@ class TimeBucketAssetResponseDto:
         _projection_type = d.pop("projectionType")
         for projection_type_item_data in _projection_type:
 
-            def _parse_projection_type_item(data: object) -> Union[None, str]:
+            def _parse_projection_type_item(data: object) -> None | str:
                 if data is None:
                     return data
-                return cast(Union[None, str], data)
+                return cast(None | str, data)
 
             projection_type_item = _parse_projection_type_item(projection_type_item_data)
 
@@ -264,10 +266,10 @@ class TimeBucketAssetResponseDto:
         _thumbhash = d.pop("thumbhash")
         for thumbhash_item_data in _thumbhash:
 
-            def _parse_thumbhash_item(data: object) -> Union[None, str]:
+            def _parse_thumbhash_item(data: object) -> None | str:
                 if data is None:
                     return data
-                return cast(Union[None, str], data)
+                return cast(None | str, data)
 
             thumbhash_item = _parse_thumbhash_item(thumbhash_item_data)
 
@@ -280,52 +282,58 @@ class TimeBucketAssetResponseDto:
 
             visibility.append(visibility_item)
 
-        latitude = []
         _latitude = d.pop("latitude", UNSET)
-        for latitude_item_data in _latitude or []:
+        latitude: list[float | None] | Unset = UNSET
+        if _latitude is not UNSET:
+            latitude = []
+            for latitude_item_data in _latitude:
 
-            def _parse_latitude_item(data: object) -> Union[None, float]:
-                if data is None:
-                    return data
-                return cast(Union[None, float], data)
+                def _parse_latitude_item(data: object) -> float | None:
+                    if data is None:
+                        return data
+                    return cast(float | None, data)
 
-            latitude_item = _parse_latitude_item(latitude_item_data)
+                latitude_item = _parse_latitude_item(latitude_item_data)
 
-            latitude.append(latitude_item)
+                latitude.append(latitude_item)
 
-        longitude = []
         _longitude = d.pop("longitude", UNSET)
-        for longitude_item_data in _longitude or []:
+        longitude: list[float | None] | Unset = UNSET
+        if _longitude is not UNSET:
+            longitude = []
+            for longitude_item_data in _longitude:
 
-            def _parse_longitude_item(data: object) -> Union[None, float]:
-                if data is None:
-                    return data
-                return cast(Union[None, float], data)
+                def _parse_longitude_item(data: object) -> float | None:
+                    if data is None:
+                        return data
+                    return cast(float | None, data)
 
-            longitude_item = _parse_longitude_item(longitude_item_data)
+                longitude_item = _parse_longitude_item(longitude_item_data)
 
-            longitude.append(longitude_item)
+                longitude.append(longitude_item)
 
-        stack = []
         _stack = d.pop("stack", UNSET)
-        for stack_item_data in _stack or []:
+        stack: list[list[str] | None] | Unset = UNSET
+        if _stack is not UNSET:
+            stack = []
+            for stack_item_data in _stack:
 
-            def _parse_stack_item(data: object) -> Union[None, list[str]]:
-                if data is None:
-                    return data
-                try:
-                    if not isinstance(data, list):
-                        raise TypeError()
-                    stack_item_type_0 = cast(list[str], data)
+                def _parse_stack_item(data: object) -> list[str] | None:
+                    if data is None:
+                        return data
+                    try:
+                        if not isinstance(data, list):
+                            raise TypeError()
+                        stack_item_type_0 = cast(list[str], data)
 
-                    return stack_item_type_0
-                except:  # noqa: E722
-                    pass
-                return cast(Union[None, list[str]], data)
+                        return stack_item_type_0
+                    except (TypeError, ValueError, AttributeError, KeyError):
+                        pass
+                    return cast(list[str] | None, data)
 
-            stack_item = _parse_stack_item(stack_item_data)
+                stack_item = _parse_stack_item(stack_item_data)
 
-            stack.append(stack_item)
+                stack.append(stack_item)
 
         time_bucket_asset_response_dto = cls(
             city=city,

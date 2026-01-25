@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -26,8 +28,8 @@ class AssetFaceResponseDto:
         id (UUID):
         image_height (int):
         image_width (int):
-        person (Union['PersonResponseDto', None]):
-        source_type (Union[Unset, SourceType]):
+        person (None | PersonResponseDto):
+        source_type (SourceType | Unset):
     """
 
     bounding_box_x1: int
@@ -37,8 +39,8 @@ class AssetFaceResponseDto:
     id: UUID
     image_height: int
     image_width: int
-    person: Union["PersonResponseDto", None]
-    source_type: Union[Unset, SourceType] = UNSET
+    person: None | PersonResponseDto
+    source_type: SourceType | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -58,13 +60,13 @@ class AssetFaceResponseDto:
 
         image_width = self.image_width
 
-        person: Union[None, dict[str, Any]]
+        person: dict[str, Any] | None
         if isinstance(self.person, PersonResponseDto):
             person = self.person.to_dict()
         else:
             person = self.person
 
-        source_type: Union[Unset, str] = UNSET
+        source_type: str | Unset = UNSET
         if not isinstance(self.source_type, Unset):
             source_type = self.source_type.value
 
@@ -106,7 +108,7 @@ class AssetFaceResponseDto:
 
         image_width = d.pop("imageWidth")
 
-        def _parse_person(data: object) -> Union["PersonResponseDto", None]:
+        def _parse_person(data: object) -> None | PersonResponseDto:
             if data is None:
                 return data
             try:
@@ -115,14 +117,14 @@ class AssetFaceResponseDto:
                 person_type_1 = PersonResponseDto.from_dict(data)
 
                 return person_type_1
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union["PersonResponseDto", None], data)
+            return cast(None | PersonResponseDto, data)
 
         person = _parse_person(d.pop("person"))
 
         _source_type = d.pop("sourceType", UNSET)
-        source_type: Union[Unset, SourceType]
+        source_type: SourceType | Unset
         if isinstance(_source_type, Unset):
             source_type = UNSET
         else:

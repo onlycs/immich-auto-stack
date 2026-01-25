@@ -1,5 +1,6 @@
 from http import HTTPStatus
-from typing import Any, Optional, Union
+from typing import Any
+from urllib.parse import quote
 from uuid import UUID
 
 import httpx
@@ -15,15 +16,15 @@ def _get_kwargs(
 ) -> dict[str, Any]:
     _kwargs: dict[str, Any] = {
         "method": "get",
-        "url": f"/stacks/{id}",
+        "url": "/stacks/{id}".format(
+            id=quote(str(id), safe=""),
+        ),
     }
 
     return _kwargs
 
 
-def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[StackResponseDto]:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> StackResponseDto | None:
     if response.status_code == 200:
         response_200 = StackResponseDto.from_dict(response.json())
 
@@ -35,9 +36,7 @@ def _parse_response(
         return None
 
 
-def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[StackResponseDto]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[StackResponseDto]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -51,7 +50,9 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[StackResponseDto]:
-    """This endpoint requires the `stack.read` permission.
+    """Retrieve a stack
+
+     Retrieve a specific stack by its ID.
 
     Args:
         id (UUID):
@@ -79,8 +80,10 @@ def sync(
     id: UUID,
     *,
     client: AuthenticatedClient,
-) -> Optional[StackResponseDto]:
-    """This endpoint requires the `stack.read` permission.
+) -> StackResponseDto | None:
+    """Retrieve a stack
+
+     Retrieve a specific stack by its ID.
 
     Args:
         id (UUID):
@@ -104,7 +107,9 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[StackResponseDto]:
-    """This endpoint requires the `stack.read` permission.
+    """Retrieve a stack
+
+     Retrieve a specific stack by its ID.
 
     Args:
         id (UUID):
@@ -130,8 +135,10 @@ async def asyncio(
     id: UUID,
     *,
     client: AuthenticatedClient,
-) -> Optional[StackResponseDto]:
-    """This endpoint requires the `stack.read` permission.
+) -> StackResponseDto | None:
+    """Retrieve a stack
+
+     Retrieve a specific stack by its ID.
 
     Args:
         id (UUID):

@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -16,29 +18,29 @@ class AssetBulkUpdateDto:
     """
     Attributes:
         ids (list[UUID]):
-        date_time_original (Union[Unset, str]):
-        date_time_relative (Union[Unset, float]):
-        description (Union[Unset, str]):
-        duplicate_id (Union[None, Unset, str]):
-        is_favorite (Union[Unset, bool]):
-        latitude (Union[Unset, float]):
-        longitude (Union[Unset, float]):
-        rating (Union[Unset, float]):
-        time_zone (Union[Unset, str]):
-        visibility (Union[Unset, AssetVisibility]):
+        date_time_original (str | Unset):
+        date_time_relative (float | Unset):
+        description (str | Unset):
+        duplicate_id (None | str | Unset):
+        is_favorite (bool | Unset):
+        latitude (float | Unset):
+        longitude (float | Unset):
+        rating (float | Unset):
+        time_zone (str | Unset):
+        visibility (AssetVisibility | Unset):
     """
 
     ids: list[UUID]
-    date_time_original: Union[Unset, str] = UNSET
-    date_time_relative: Union[Unset, float] = UNSET
-    description: Union[Unset, str] = UNSET
-    duplicate_id: Union[None, Unset, str] = UNSET
-    is_favorite: Union[Unset, bool] = UNSET
-    latitude: Union[Unset, float] = UNSET
-    longitude: Union[Unset, float] = UNSET
-    rating: Union[Unset, float] = UNSET
-    time_zone: Union[Unset, str] = UNSET
-    visibility: Union[Unset, AssetVisibility] = UNSET
+    date_time_original: str | Unset = UNSET
+    date_time_relative: float | Unset = UNSET
+    description: str | Unset = UNSET
+    duplicate_id: None | str | Unset = UNSET
+    is_favorite: bool | Unset = UNSET
+    latitude: float | Unset = UNSET
+    longitude: float | Unset = UNSET
+    rating: float | Unset = UNSET
+    time_zone: str | Unset = UNSET
+    visibility: AssetVisibility | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -53,7 +55,7 @@ class AssetBulkUpdateDto:
 
         description = self.description
 
-        duplicate_id: Union[None, Unset, str]
+        duplicate_id: None | str | Unset
         if isinstance(self.duplicate_id, Unset):
             duplicate_id = UNSET
         else:
@@ -69,7 +71,7 @@ class AssetBulkUpdateDto:
 
         time_zone = self.time_zone
 
-        visibility: Union[Unset, str] = UNSET
+        visibility: str | Unset = UNSET
         if not isinstance(self.visibility, Unset):
             visibility = self.visibility.value
 
@@ -119,12 +121,12 @@ class AssetBulkUpdateDto:
 
         description = d.pop("description", UNSET)
 
-        def _parse_duplicate_id(data: object) -> Union[None, Unset, str]:
+        def _parse_duplicate_id(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         duplicate_id = _parse_duplicate_id(d.pop("duplicateId", UNSET))
 
@@ -139,7 +141,7 @@ class AssetBulkUpdateDto:
         time_zone = d.pop("timeZone", UNSET)
 
         _visibility = d.pop("visibility", UNSET)
-        visibility: Union[Unset, AssetVisibility]
+        visibility: AssetVisibility | Unset
         if isinstance(_visibility, Unset):
             visibility = UNSET
         else:

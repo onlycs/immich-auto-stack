@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -15,24 +17,24 @@ T = TypeVar("T", bound="UpdateAssetDto")
 class UpdateAssetDto:
     """
     Attributes:
-        date_time_original (Union[Unset, str]):
-        description (Union[Unset, str]):
-        is_favorite (Union[Unset, bool]):
-        latitude (Union[Unset, float]):
-        live_photo_video_id (Union[None, UUID, Unset]):
-        longitude (Union[Unset, float]):
-        rating (Union[Unset, float]):
-        visibility (Union[Unset, AssetVisibility]):
+        date_time_original (str | Unset):
+        description (str | Unset):
+        is_favorite (bool | Unset):
+        latitude (float | Unset):
+        live_photo_video_id (None | Unset | UUID):
+        longitude (float | Unset):
+        rating (float | Unset):
+        visibility (AssetVisibility | Unset):
     """
 
-    date_time_original: Union[Unset, str] = UNSET
-    description: Union[Unset, str] = UNSET
-    is_favorite: Union[Unset, bool] = UNSET
-    latitude: Union[Unset, float] = UNSET
-    live_photo_video_id: Union[None, UUID, Unset] = UNSET
-    longitude: Union[Unset, float] = UNSET
-    rating: Union[Unset, float] = UNSET
-    visibility: Union[Unset, AssetVisibility] = UNSET
+    date_time_original: str | Unset = UNSET
+    description: str | Unset = UNSET
+    is_favorite: bool | Unset = UNSET
+    latitude: float | Unset = UNSET
+    live_photo_video_id: None | Unset | UUID = UNSET
+    longitude: float | Unset = UNSET
+    rating: float | Unset = UNSET
+    visibility: AssetVisibility | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -44,7 +46,7 @@ class UpdateAssetDto:
 
         latitude = self.latitude
 
-        live_photo_video_id: Union[None, Unset, str]
+        live_photo_video_id: None | str | Unset
         if isinstance(self.live_photo_video_id, Unset):
             live_photo_video_id = UNSET
         elif isinstance(self.live_photo_video_id, UUID):
@@ -56,7 +58,7 @@ class UpdateAssetDto:
 
         rating = self.rating
 
-        visibility: Union[Unset, str] = UNSET
+        visibility: str | Unset = UNSET
         if not isinstance(self.visibility, Unset):
             visibility = self.visibility.value
 
@@ -93,7 +95,7 @@ class UpdateAssetDto:
 
         latitude = d.pop("latitude", UNSET)
 
-        def _parse_live_photo_video_id(data: object) -> Union[None, UUID, Unset]:
+        def _parse_live_photo_video_id(data: object) -> None | Unset | UUID:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -104,9 +106,9 @@ class UpdateAssetDto:
                 live_photo_video_id_type_0 = UUID(data)
 
                 return live_photo_video_id_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, UUID, Unset], data)
+            return cast(None | Unset | UUID, data)
 
         live_photo_video_id = _parse_live_photo_video_id(d.pop("livePhotoVideoId", UNSET))
 
@@ -115,7 +117,7 @@ class UpdateAssetDto:
         rating = d.pop("rating", UNSET)
 
         _visibility = d.pop("visibility", UNSET)
-        visibility: Union[Unset, AssetVisibility]
+        visibility: AssetVisibility | Unset
         if isinstance(_visibility, Unset):
             visibility = UNSET
         else:

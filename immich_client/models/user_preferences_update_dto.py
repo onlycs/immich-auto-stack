@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -28,80 +30,80 @@ T = TypeVar("T", bound="UserPreferencesUpdateDto")
 class UserPreferencesUpdateDto:
     """
     Attributes:
-        albums (Union[Unset, AlbumsUpdate]):
-        avatar (Union[Unset, AvatarUpdate]):
-        cast (Union[Unset, CastUpdate]):
-        download (Union[Unset, DownloadUpdate]):
-        email_notifications (Union[Unset, EmailNotificationsUpdate]):
-        folders (Union[Unset, FoldersUpdate]):
-        memories (Union[Unset, MemoriesUpdate]):
-        people (Union[Unset, PeopleUpdate]):
-        purchase (Union[Unset, PurchaseUpdate]):
-        ratings (Union[Unset, RatingsUpdate]):
-        shared_links (Union[Unset, SharedLinksUpdate]):
-        tags (Union[Unset, TagsUpdate]):
+        albums (AlbumsUpdate | Unset):
+        avatar (AvatarUpdate | Unset):
+        cast (CastUpdate | Unset):
+        download (DownloadUpdate | Unset):
+        email_notifications (EmailNotificationsUpdate | Unset):
+        folders (FoldersUpdate | Unset):
+        memories (MemoriesUpdate | Unset):
+        people (PeopleUpdate | Unset):
+        purchase (PurchaseUpdate | Unset):
+        ratings (RatingsUpdate | Unset):
+        shared_links (SharedLinksUpdate | Unset):
+        tags (TagsUpdate | Unset):
     """
 
-    albums: Union[Unset, "AlbumsUpdate"] = UNSET
-    avatar: Union[Unset, "AvatarUpdate"] = UNSET
-    cast: Union[Unset, "CastUpdate"] = UNSET
-    download: Union[Unset, "DownloadUpdate"] = UNSET
-    email_notifications: Union[Unset, "EmailNotificationsUpdate"] = UNSET
-    folders: Union[Unset, "FoldersUpdate"] = UNSET
-    memories: Union[Unset, "MemoriesUpdate"] = UNSET
-    people: Union[Unset, "PeopleUpdate"] = UNSET
-    purchase: Union[Unset, "PurchaseUpdate"] = UNSET
-    ratings: Union[Unset, "RatingsUpdate"] = UNSET
-    shared_links: Union[Unset, "SharedLinksUpdate"] = UNSET
-    tags: Union[Unset, "TagsUpdate"] = UNSET
+    albums: AlbumsUpdate | Unset = UNSET
+    avatar: AvatarUpdate | Unset = UNSET
+    cast: CastUpdate | Unset = UNSET
+    download: DownloadUpdate | Unset = UNSET
+    email_notifications: EmailNotificationsUpdate | Unset = UNSET
+    folders: FoldersUpdate | Unset = UNSET
+    memories: MemoriesUpdate | Unset = UNSET
+    people: PeopleUpdate | Unset = UNSET
+    purchase: PurchaseUpdate | Unset = UNSET
+    ratings: RatingsUpdate | Unset = UNSET
+    shared_links: SharedLinksUpdate | Unset = UNSET
+    tags: TagsUpdate | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        albums: Union[Unset, dict[str, Any]] = UNSET
+        albums: dict[str, Any] | Unset = UNSET
         if not isinstance(self.albums, Unset):
             albums = self.albums.to_dict()
 
-        avatar: Union[Unset, dict[str, Any]] = UNSET
+        avatar: dict[str, Any] | Unset = UNSET
         if not isinstance(self.avatar, Unset):
             avatar = self.avatar.to_dict()
 
-        cast: Union[Unset, dict[str, Any]] = UNSET
+        cast: dict[str, Any] | Unset = UNSET
         if not isinstance(self.cast, Unset):
             cast = self.cast.to_dict()
 
-        download: Union[Unset, dict[str, Any]] = UNSET
+        download: dict[str, Any] | Unset = UNSET
         if not isinstance(self.download, Unset):
             download = self.download.to_dict()
 
-        email_notifications: Union[Unset, dict[str, Any]] = UNSET
+        email_notifications: dict[str, Any] | Unset = UNSET
         if not isinstance(self.email_notifications, Unset):
             email_notifications = self.email_notifications.to_dict()
 
-        folders: Union[Unset, dict[str, Any]] = UNSET
+        folders: dict[str, Any] | Unset = UNSET
         if not isinstance(self.folders, Unset):
             folders = self.folders.to_dict()
 
-        memories: Union[Unset, dict[str, Any]] = UNSET
+        memories: dict[str, Any] | Unset = UNSET
         if not isinstance(self.memories, Unset):
             memories = self.memories.to_dict()
 
-        people: Union[Unset, dict[str, Any]] = UNSET
+        people: dict[str, Any] | Unset = UNSET
         if not isinstance(self.people, Unset):
             people = self.people.to_dict()
 
-        purchase: Union[Unset, dict[str, Any]] = UNSET
+        purchase: dict[str, Any] | Unset = UNSET
         if not isinstance(self.purchase, Unset):
             purchase = self.purchase.to_dict()
 
-        ratings: Union[Unset, dict[str, Any]] = UNSET
+        ratings: dict[str, Any] | Unset = UNSET
         if not isinstance(self.ratings, Unset):
             ratings = self.ratings.to_dict()
 
-        shared_links: Union[Unset, dict[str, Any]] = UNSET
+        shared_links: dict[str, Any] | Unset = UNSET
         if not isinstance(self.shared_links, Unset):
             shared_links = self.shared_links.to_dict()
 
-        tags: Union[Unset, dict[str, Any]] = UNSET
+        tags: dict[str, Any] | Unset = UNSET
         if not isinstance(self.tags, Unset):
             tags = self.tags.to_dict()
 
@@ -152,84 +154,84 @@ class UserPreferencesUpdateDto:
 
         d = dict(src_dict)
         _albums = d.pop("albums", UNSET)
-        albums: Union[Unset, AlbumsUpdate]
+        albums: AlbumsUpdate | Unset
         if isinstance(_albums, Unset):
             albums = UNSET
         else:
             albums = AlbumsUpdate.from_dict(_albums)
 
         _avatar = d.pop("avatar", UNSET)
-        avatar: Union[Unset, AvatarUpdate]
+        avatar: AvatarUpdate | Unset
         if isinstance(_avatar, Unset):
             avatar = UNSET
         else:
             avatar = AvatarUpdate.from_dict(_avatar)
 
         _cast = d.pop("cast", UNSET)
-        cast: Union[Unset, CastUpdate]
+        cast: CastUpdate | Unset
         if isinstance(_cast, Unset):
             cast = UNSET
         else:
             cast = CastUpdate.from_dict(_cast)
 
         _download = d.pop("download", UNSET)
-        download: Union[Unset, DownloadUpdate]
+        download: DownloadUpdate | Unset
         if isinstance(_download, Unset):
             download = UNSET
         else:
             download = DownloadUpdate.from_dict(_download)
 
         _email_notifications = d.pop("emailNotifications", UNSET)
-        email_notifications: Union[Unset, EmailNotificationsUpdate]
+        email_notifications: EmailNotificationsUpdate | Unset
         if isinstance(_email_notifications, Unset):
             email_notifications = UNSET
         else:
             email_notifications = EmailNotificationsUpdate.from_dict(_email_notifications)
 
         _folders = d.pop("folders", UNSET)
-        folders: Union[Unset, FoldersUpdate]
+        folders: FoldersUpdate | Unset
         if isinstance(_folders, Unset):
             folders = UNSET
         else:
             folders = FoldersUpdate.from_dict(_folders)
 
         _memories = d.pop("memories", UNSET)
-        memories: Union[Unset, MemoriesUpdate]
+        memories: MemoriesUpdate | Unset
         if isinstance(_memories, Unset):
             memories = UNSET
         else:
             memories = MemoriesUpdate.from_dict(_memories)
 
         _people = d.pop("people", UNSET)
-        people: Union[Unset, PeopleUpdate]
+        people: PeopleUpdate | Unset
         if isinstance(_people, Unset):
             people = UNSET
         else:
             people = PeopleUpdate.from_dict(_people)
 
         _purchase = d.pop("purchase", UNSET)
-        purchase: Union[Unset, PurchaseUpdate]
+        purchase: PurchaseUpdate | Unset
         if isinstance(_purchase, Unset):
             purchase = UNSET
         else:
             purchase = PurchaseUpdate.from_dict(_purchase)
 
         _ratings = d.pop("ratings", UNSET)
-        ratings: Union[Unset, RatingsUpdate]
+        ratings: RatingsUpdate | Unset
         if isinstance(_ratings, Unset):
             ratings = UNSET
         else:
             ratings = RatingsUpdate.from_dict(_ratings)
 
         _shared_links = d.pop("sharedLinks", UNSET)
-        shared_links: Union[Unset, SharedLinksUpdate]
+        shared_links: SharedLinksUpdate | Unset
         if isinstance(_shared_links, Unset):
             shared_links = UNSET
         else:
             shared_links = SharedLinksUpdate.from_dict(_shared_links)
 
         _tags = d.pop("tags", UNSET)
-        tags: Union[Unset, TagsUpdate]
+        tags: TagsUpdate | Unset
         if isinstance(_tags, Unset):
             tags = UNSET
         else:

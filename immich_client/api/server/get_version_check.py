@@ -1,5 +1,5 @@
 from http import HTTPStatus
-from typing import Any, Optional, Union
+from typing import Any
 
 import httpx
 
@@ -19,8 +19,8 @@ def _get_kwargs() -> dict[str, Any]:
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[VersionCheckStateResponseDto]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> VersionCheckStateResponseDto | None:
     if response.status_code == 200:
         response_200 = VersionCheckStateResponseDto.from_dict(response.json())
 
@@ -33,7 +33,7 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx.Response
 ) -> Response[VersionCheckStateResponseDto]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -47,7 +47,9 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[VersionCheckStateResponseDto]:
-    """This endpoint requires the `server.versionCheck` permission.
+    """Get version check status
+
+     Retrieve information about the last time the version check ran.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -69,8 +71,10 @@ def sync_detailed(
 def sync(
     *,
     client: AuthenticatedClient,
-) -> Optional[VersionCheckStateResponseDto]:
-    """This endpoint requires the `server.versionCheck` permission.
+) -> VersionCheckStateResponseDto | None:
+    """Get version check status
+
+     Retrieve information about the last time the version check ran.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -89,7 +93,9 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[VersionCheckStateResponseDto]:
-    """This endpoint requires the `server.versionCheck` permission.
+    """Get version check status
+
+     Retrieve information about the last time the version check ran.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -109,8 +115,10 @@ async def asyncio_detailed(
 async def asyncio(
     *,
     client: AuthenticatedClient,
-) -> Optional[VersionCheckStateResponseDto]:
-    """This endpoint requires the `server.versionCheck` permission.
+) -> VersionCheckStateResponseDto | None:
+    """Get version check status
+
+     Retrieve information about the last time the version check ran.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -14,13 +16,13 @@ class PinCodeChangeDto:
     """
     Attributes:
         new_pin_code (str):  Example: 123456.
-        password (Union[Unset, str]):
-        pin_code (Union[Unset, str]):  Example: 123456.
+        password (str | Unset):
+        pin_code (str | Unset):  Example: 123456.
     """
 
     new_pin_code: str
-    password: Union[Unset, str] = UNSET
-    pin_code: Union[Unset, str] = UNSET
+    password: str | Unset = UNSET
+    pin_code: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:

@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
 from typing import Any, TypeVar
 
@@ -19,6 +21,7 @@ class ServerFeaturesDto:
         map_ (bool):
         oauth (bool):
         oauth_auto_launch (bool):
+        ocr (bool):
         password_login (bool):
         reverse_geocoding (bool):
         search (bool):
@@ -35,6 +38,7 @@ class ServerFeaturesDto:
     map_: bool
     oauth: bool
     oauth_auto_launch: bool
+    ocr: bool
     password_login: bool
     reverse_geocoding: bool
     search: bool
@@ -60,6 +64,8 @@ class ServerFeaturesDto:
 
         oauth_auto_launch = self.oauth_auto_launch
 
+        ocr = self.ocr
+
         password_login = self.password_login
 
         reverse_geocoding = self.reverse_geocoding
@@ -84,6 +90,7 @@ class ServerFeaturesDto:
                 "map": map_,
                 "oauth": oauth,
                 "oauthAutoLaunch": oauth_auto_launch,
+                "ocr": ocr,
                 "passwordLogin": password_login,
                 "reverseGeocoding": reverse_geocoding,
                 "search": search,
@@ -114,6 +121,8 @@ class ServerFeaturesDto:
 
         oauth_auto_launch = d.pop("oauthAutoLaunch")
 
+        ocr = d.pop("ocr")
+
         password_login = d.pop("passwordLogin")
 
         reverse_geocoding = d.pop("reverseGeocoding")
@@ -135,6 +144,7 @@ class ServerFeaturesDto:
             map_=map_,
             oauth=oauth,
             oauth_auto_launch=oauth_auto_launch,
+            ocr=ocr,
             password_login=password_login,
             reverse_geocoding=reverse_geocoding,
             search=search,

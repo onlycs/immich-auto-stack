@@ -1,5 +1,6 @@
 from http import HTTPStatus
-from typing import Any, Optional, Union, cast
+from typing import Any, cast
+from urllib.parse import quote
 
 import httpx
 
@@ -13,13 +14,15 @@ def _get_kwargs(
 ) -> dict[str, Any]:
     _kwargs: dict[str, Any] = {
         "method": "get",
-        "url": f"/assets/device/{device_id}",
+        "url": "/assets/device/{device_id}".format(
+            device_id=quote(str(device_id), safe=""),
+        ),
     }
 
     return _kwargs
 
 
-def _parse_response(*, client: Union[AuthenticatedClient, Client], response: httpx.Response) -> Optional[list[str]]:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> list[str] | None:
     if response.status_code == 200:
         response_200 = cast(list[str], response.json())
 
@@ -31,7 +34,7 @@ def _parse_response(*, client: Union[AuthenticatedClient, Client], response: htt
         return None
 
 
-def _build_response(*, client: Union[AuthenticatedClient, Client], response: httpx.Response) -> Response[list[str]]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[list[str]]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -45,7 +48,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[list[str]]:
-    """getAllUserAssetsByDeviceId
+    """Retrieve assets by device ID
 
      Get all asset of a device that are in the database, ID only.
 
@@ -75,8 +78,8 @@ def sync(
     device_id: str,
     *,
     client: AuthenticatedClient,
-) -> Optional[list[str]]:
-    """getAllUserAssetsByDeviceId
+) -> list[str] | None:
+    """Retrieve assets by device ID
 
      Get all asset of a device that are in the database, ID only.
 
@@ -102,7 +105,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[list[str]]:
-    """getAllUserAssetsByDeviceId
+    """Retrieve assets by device ID
 
      Get all asset of a device that are in the database, ID only.
 
@@ -130,8 +133,8 @@ async def asyncio(
     device_id: str,
     *,
     client: AuthenticatedClient,
-) -> Optional[list[str]]:
-    """getAllUserAssetsByDeviceId
+) -> list[str] | None:
+    """Retrieve assets by device ID
 
      Get all asset of a device that are in the database, ID only.
 

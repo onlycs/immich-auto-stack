@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
 from typing import TYPE_CHECKING, Any, TypeVar
 
@@ -15,11 +17,11 @@ T = TypeVar("T", bound="SearchFacetResponseDto")
 class SearchFacetResponseDto:
     """
     Attributes:
-        counts (list['SearchFacetCountResponseDto']):
+        counts (list[SearchFacetCountResponseDto]):
         field_name (str):
     """
 
-    counts: list["SearchFacetCountResponseDto"]
+    counts: list[SearchFacetCountResponseDto]
     field_name: str
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 

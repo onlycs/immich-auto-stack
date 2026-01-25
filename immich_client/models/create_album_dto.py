@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -19,28 +21,28 @@ class CreateAlbumDto:
     """
     Attributes:
         album_name (str):
-        album_users (Union[Unset, list['AlbumUserCreateDto']]):
-        asset_ids (Union[Unset, list[UUID]]):
-        description (Union[Unset, str]):
+        album_users (list[AlbumUserCreateDto] | Unset):
+        asset_ids (list[UUID] | Unset):
+        description (str | Unset):
     """
 
     album_name: str
-    album_users: Union[Unset, list["AlbumUserCreateDto"]] = UNSET
-    asset_ids: Union[Unset, list[UUID]] = UNSET
-    description: Union[Unset, str] = UNSET
+    album_users: list[AlbumUserCreateDto] | Unset = UNSET
+    asset_ids: list[UUID] | Unset = UNSET
+    description: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         album_name = self.album_name
 
-        album_users: Union[Unset, list[dict[str, Any]]] = UNSET
+        album_users: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.album_users, Unset):
             album_users = []
             for album_users_item_data in self.album_users:
                 album_users_item = album_users_item_data.to_dict()
                 album_users.append(album_users_item)
 
-        asset_ids: Union[Unset, list[str]] = UNSET
+        asset_ids: list[str] | Unset = UNSET
         if not isinstance(self.asset_ids, Unset):
             asset_ids = []
             for asset_ids_item_data in self.asset_ids:
@@ -72,19 +74,23 @@ class CreateAlbumDto:
         d = dict(src_dict)
         album_name = d.pop("albumName")
 
-        album_users = []
         _album_users = d.pop("albumUsers", UNSET)
-        for album_users_item_data in _album_users or []:
-            album_users_item = AlbumUserCreateDto.from_dict(album_users_item_data)
+        album_users: list[AlbumUserCreateDto] | Unset = UNSET
+        if _album_users is not UNSET:
+            album_users = []
+            for album_users_item_data in _album_users:
+                album_users_item = AlbumUserCreateDto.from_dict(album_users_item_data)
 
-            album_users.append(album_users_item)
+                album_users.append(album_users_item)
 
-        asset_ids = []
         _asset_ids = d.pop("assetIds", UNSET)
-        for asset_ids_item_data in _asset_ids or []:
-            asset_ids_item = UUID(asset_ids_item_data)
+        asset_ids: list[UUID] | Unset = UNSET
+        if _asset_ids is not UNSET:
+            asset_ids = []
+            for asset_ids_item_data in _asset_ids:
+                asset_ids_item = UUID(asset_ids_item_data)
 
-            asset_ids.append(asset_ids_item)
+                asset_ids.append(asset_ids_item)
 
         description = d.pop("description", UNSET)
 

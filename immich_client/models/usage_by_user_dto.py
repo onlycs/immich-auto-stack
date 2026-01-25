@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -12,7 +14,7 @@ class UsageByUserDto:
     """
     Attributes:
         photos (int):
-        quota_size_in_bytes (Union[None, int]):
+        quota_size_in_bytes (int | None):
         usage (int):
         usage_photos (int):
         usage_videos (int):
@@ -22,7 +24,7 @@ class UsageByUserDto:
     """
 
     photos: int
-    quota_size_in_bytes: Union[None, int]
+    quota_size_in_bytes: int | None
     usage: int
     usage_photos: int
     usage_videos: int
@@ -34,7 +36,7 @@ class UsageByUserDto:
     def to_dict(self) -> dict[str, Any]:
         photos = self.photos
 
-        quota_size_in_bytes: Union[None, int]
+        quota_size_in_bytes: int | None
         quota_size_in_bytes = self.quota_size_in_bytes
 
         usage = self.usage
@@ -71,10 +73,10 @@ class UsageByUserDto:
         d = dict(src_dict)
         photos = d.pop("photos")
 
-        def _parse_quota_size_in_bytes(data: object) -> Union[None, int]:
+        def _parse_quota_size_in_bytes(data: object) -> int | None:
             if data is None:
                 return data
-            return cast(Union[None, int], data)
+            return cast(int | None, data)
 
         quota_size_in_bytes = _parse_quota_size_in_bytes(d.pop("quotaSizeInBytes"))
 

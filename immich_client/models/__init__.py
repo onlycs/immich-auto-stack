@@ -15,7 +15,6 @@ from .albums_add_assets_dto import AlbumsAddAssetsDto
 from .albums_add_assets_response_dto import AlbumsAddAssetsResponseDto
 from .albums_response import AlbumsResponse
 from .albums_update import AlbumsUpdate
-from .all_job_status_response_dto import AllJobStatusResponseDto
 from .api_key_create_dto import APIKeyCreateDto
 from .api_key_create_response_dto import APIKeyCreateResponseDto
 from .api_key_response_dto import APIKeyResponseDto
@@ -28,6 +27,7 @@ from .asset_bulk_upload_check_response_dto import AssetBulkUploadCheckResponseDt
 from .asset_bulk_upload_check_result import AssetBulkUploadCheckResult
 from .asset_bulk_upload_check_result_action import AssetBulkUploadCheckResultAction
 from .asset_bulk_upload_check_result_reason import AssetBulkUploadCheckResultReason
+from .asset_copy_dto import AssetCopyDto
 from .asset_delta_sync_dto import AssetDeltaSyncDto
 from .asset_delta_sync_response_dto import AssetDeltaSyncResponseDto
 from .asset_face_create_dto import AssetFaceCreateDto
@@ -53,6 +53,7 @@ from .asset_metadata_response_dto_value import AssetMetadataResponseDtoValue
 from .asset_metadata_upsert_dto import AssetMetadataUpsertDto
 from .asset_metadata_upsert_item_dto import AssetMetadataUpsertItemDto
 from .asset_metadata_upsert_item_dto_value import AssetMetadataUpsertItemDtoValue
+from .asset_ocr_response_dto import AssetOcrResponseDto
 from .asset_order import AssetOrder
 from .asset_response_dto import AssetResponseDto
 from .asset_stack_response_dto import AssetStackResponseDto
@@ -73,6 +74,7 @@ from .check_existing_assets_dto import CheckExistingAssetsDto
 from .check_existing_assets_response_dto import CheckExistingAssetsResponseDto
 from .clip_config import CLIPConfig
 from .colorspace import Colorspace
+from .contributor_count_response_dto import ContributorCountResponseDto
 from .cq_mode import CQMode
 from .create_album_dto import CreateAlbumDto
 from .create_library_dto import CreateLibraryDto
@@ -94,13 +96,9 @@ from .facial_recognition_config import FacialRecognitionConfig
 from .folders_response import FoldersResponse
 from .folders_update import FoldersUpdate
 from .image_format import ImageFormat
-from .job_command import JobCommand
-from .job_command_dto import JobCommandDto
-from .job_counts_dto import JobCountsDto
 from .job_create_dto import JobCreateDto
 from .job_name import JobName
 from .job_settings_dto import JobSettingsDto
-from .job_status_dto import JobStatusDto
 from .library_response_dto import LibraryResponseDto
 from .library_stats_response_dto import LibraryStatsResponseDto
 from .license_key_dto import LicenseKeyDto
@@ -110,6 +108,9 @@ from .login_credential_dto import LoginCredentialDto
 from .login_response_dto import LoginResponseDto
 from .logout_response_dto import LogoutResponseDto
 from .machine_learning_availability_checks_dto import MachineLearningAvailabilityChecksDto
+from .maintenance_action import MaintenanceAction
+from .maintenance_auth_dto import MaintenanceAuthDto
+from .maintenance_login_dto import MaintenanceLoginDto
 from .manual_job_name import ManualJobName
 from .map_marker_response_dto import MapMarkerResponseDto
 from .map_reverse_geocode_response_dto import MapReverseGeocodeResponseDto
@@ -117,6 +118,7 @@ from .memories_response import MemoriesResponse
 from .memories_update import MemoriesUpdate
 from .memory_create_dto import MemoryCreateDto
 from .memory_response_dto import MemoryResponseDto
+from .memory_search_order import MemorySearchOrder
 from .memory_statistics_response_dto import MemoryStatisticsResponseDto
 from .memory_type import MemoryType
 from .memory_update_dto import MemoryUpdateDto
@@ -135,6 +137,7 @@ from .o_auth_authorize_response_dto import OAuthAuthorizeResponseDto
 from .o_auth_callback_dto import OAuthCallbackDto
 from .o_auth_config_dto import OAuthConfigDto
 from .o_auth_token_endpoint_auth_method import OAuthTokenEndpointAuthMethod
+from .ocr_config import OcrConfig
 from .on_this_day_dto import OnThisDayDto
 from .onboarding_dto import OnboardingDto
 from .onboarding_response_dto import OnboardingResponseDto
@@ -157,9 +160,28 @@ from .pin_code_change_dto import PinCodeChangeDto
 from .pin_code_reset_dto import PinCodeResetDto
 from .pin_code_setup_dto import PinCodeSetupDto
 from .places_response_dto import PlacesResponseDto
+from .plugin_action_response_dto import PluginActionResponseDto
+from .plugin_action_response_dto_schema_type_0 import PluginActionResponseDtoSchemaType0
+from .plugin_context import PluginContext
+from .plugin_filter_response_dto import PluginFilterResponseDto
+from .plugin_filter_response_dto_schema_type_0 import PluginFilterResponseDtoSchemaType0
+from .plugin_response_dto import PluginResponseDto
+from .plugin_trigger_type import PluginTriggerType
 from .purchase_response import PurchaseResponse
 from .purchase_update import PurchaseUpdate
-from .queue_status_dto import QueueStatusDto
+from .queue_command import QueueCommand
+from .queue_command_dto import QueueCommandDto
+from .queue_delete_dto import QueueDeleteDto
+from .queue_job_response_dto import QueueJobResponseDto
+from .queue_job_response_dto_data import QueueJobResponseDtoData
+from .queue_job_status import QueueJobStatus
+from .queue_name import QueueName
+from .queue_response_dto import QueueResponseDto
+from .queue_response_legacy_dto import QueueResponseLegacyDto
+from .queue_statistics_dto import QueueStatisticsDto
+from .queue_status_legacy_dto import QueueStatusLegacyDto
+from .queue_update_dto import QueueUpdateDto
+from .queues_response_legacy_dto import QueuesResponseLegacyDto
 from .random_search_dto import RandomSearchDto
 from .ratings_response import RatingsResponse
 from .ratings_update import RatingsUpdate
@@ -191,6 +213,7 @@ from .session_create_response_dto import SessionCreateResponseDto
 from .session_response_dto import SessionResponseDto
 from .session_unlock_dto import SessionUnlockDto
 from .session_update_dto import SessionUpdateDto
+from .set_maintenance_mode_dto import SetMaintenanceModeDto
 from .shared_link_create_dto import SharedLinkCreateDto
 from .shared_link_edit_dto import SharedLinkEditDto
 from .shared_link_response_dto import SharedLinkResponseDto
@@ -316,6 +339,18 @@ from .validate_library_response_dto import ValidateLibraryResponseDto
 from .version_check_state_response_dto import VersionCheckStateResponseDto
 from .video_codec import VideoCodec
 from .video_container import VideoContainer
+from .workflow_action_item_dto import WorkflowActionItemDto
+from .workflow_action_item_dto_action_config import WorkflowActionItemDtoActionConfig
+from .workflow_action_response_dto import WorkflowActionResponseDto
+from .workflow_action_response_dto_action_config_type_0 import WorkflowActionResponseDtoActionConfigType0
+from .workflow_create_dto import WorkflowCreateDto
+from .workflow_filter_item_dto import WorkflowFilterItemDto
+from .workflow_filter_item_dto_filter_config import WorkflowFilterItemDtoFilterConfig
+from .workflow_filter_response_dto import WorkflowFilterResponseDto
+from .workflow_filter_response_dto_filter_config_type_0 import WorkflowFilterResponseDtoFilterConfigType0
+from .workflow_response_dto import WorkflowResponseDto
+from .workflow_response_dto_trigger_type import WorkflowResponseDtoTriggerType
+from .workflow_update_dto import WorkflowUpdateDto
 
 __all__ = (
     "ActivityCreateDto",
@@ -333,7 +368,6 @@ __all__ = (
     "AlbumUserCreateDto",
     "AlbumUserResponseDto",
     "AlbumUserRole",
-    "AllJobStatusResponseDto",
     "APIKeyCreateDto",
     "APIKeyCreateResponseDto",
     "APIKeyResponseDto",
@@ -346,6 +380,7 @@ __all__ = (
     "AssetBulkUploadCheckResult",
     "AssetBulkUploadCheckResultAction",
     "AssetBulkUploadCheckResultReason",
+    "AssetCopyDto",
     "AssetDeltaSyncDto",
     "AssetDeltaSyncResponseDto",
     "AssetFaceCreateDto",
@@ -371,6 +406,7 @@ __all__ = (
     "AssetMetadataUpsertDto",
     "AssetMetadataUpsertItemDto",
     "AssetMetadataUpsertItemDtoValue",
+    "AssetOcrResponseDto",
     "AssetOrder",
     "AssetResponseDto",
     "AssetStackResponseDto",
@@ -391,6 +427,7 @@ __all__ = (
     "CheckExistingAssetsResponseDto",
     "CLIPConfig",
     "Colorspace",
+    "ContributorCountResponseDto",
     "CQMode",
     "CreateAlbumDto",
     "CreateLibraryDto",
@@ -412,13 +449,9 @@ __all__ = (
     "FoldersResponse",
     "FoldersUpdate",
     "ImageFormat",
-    "JobCommand",
-    "JobCommandDto",
-    "JobCountsDto",
     "JobCreateDto",
     "JobName",
     "JobSettingsDto",
-    "JobStatusDto",
     "LibraryResponseDto",
     "LibraryStatsResponseDto",
     "LicenseKeyDto",
@@ -428,6 +461,9 @@ __all__ = (
     "LogLevel",
     "LogoutResponseDto",
     "MachineLearningAvailabilityChecksDto",
+    "MaintenanceAction",
+    "MaintenanceAuthDto",
+    "MaintenanceLoginDto",
     "ManualJobName",
     "MapMarkerResponseDto",
     "MapReverseGeocodeResponseDto",
@@ -435,6 +471,7 @@ __all__ = (
     "MemoriesUpdate",
     "MemoryCreateDto",
     "MemoryResponseDto",
+    "MemorySearchOrder",
     "MemoryStatisticsResponseDto",
     "MemoryType",
     "MemoryUpdateDto",
@@ -453,6 +490,7 @@ __all__ = (
     "OAuthCallbackDto",
     "OAuthConfigDto",
     "OAuthTokenEndpointAuthMethod",
+    "OcrConfig",
     "OnboardingDto",
     "OnboardingResponseDto",
     "OnThisDayDto",
@@ -475,9 +513,28 @@ __all__ = (
     "PinCodeResetDto",
     "PinCodeSetupDto",
     "PlacesResponseDto",
+    "PluginActionResponseDto",
+    "PluginActionResponseDtoSchemaType0",
+    "PluginContext",
+    "PluginFilterResponseDto",
+    "PluginFilterResponseDtoSchemaType0",
+    "PluginResponseDto",
+    "PluginTriggerType",
     "PurchaseResponse",
     "PurchaseUpdate",
-    "QueueStatusDto",
+    "QueueCommand",
+    "QueueCommandDto",
+    "QueueDeleteDto",
+    "QueueJobResponseDto",
+    "QueueJobResponseDtoData",
+    "QueueJobStatus",
+    "QueueName",
+    "QueueResponseDto",
+    "QueueResponseLegacyDto",
+    "QueuesResponseLegacyDto",
+    "QueueStatisticsDto",
+    "QueueStatusLegacyDto",
+    "QueueUpdateDto",
     "RandomSearchDto",
     "RatingsResponse",
     "RatingsUpdate",
@@ -509,6 +566,7 @@ __all__ = (
     "SessionResponseDto",
     "SessionUnlockDto",
     "SessionUpdateDto",
+    "SetMaintenanceModeDto",
     "SharedLinkCreateDto",
     "SharedLinkEditDto",
     "SharedLinkResponseDto",
@@ -634,4 +692,16 @@ __all__ = (
     "VersionCheckStateResponseDto",
     "VideoCodec",
     "VideoContainer",
+    "WorkflowActionItemDto",
+    "WorkflowActionItemDtoActionConfig",
+    "WorkflowActionResponseDto",
+    "WorkflowActionResponseDtoActionConfigType0",
+    "WorkflowCreateDto",
+    "WorkflowFilterItemDto",
+    "WorkflowFilterItemDtoFilterConfig",
+    "WorkflowFilterResponseDto",
+    "WorkflowFilterResponseDtoFilterConfigType0",
+    "WorkflowResponseDto",
+    "WorkflowResponseDtoTriggerType",
+    "WorkflowUpdateDto",
 )

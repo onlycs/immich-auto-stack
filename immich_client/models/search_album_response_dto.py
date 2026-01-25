@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
 from typing import TYPE_CHECKING, Any, TypeVar
 
@@ -17,14 +19,14 @@ class SearchAlbumResponseDto:
     """
     Attributes:
         count (int):
-        facets (list['SearchFacetResponseDto']):
-        items (list['AlbumResponseDto']):
+        facets (list[SearchFacetResponseDto]):
+        items (list[AlbumResponseDto]):
         total (int):
     """
 
     count: int
-    facets: list["SearchFacetResponseDto"]
-    items: list["AlbumResponseDto"]
+    facets: list[SearchFacetResponseDto]
+    items: list[AlbumResponseDto]
     total: int
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 

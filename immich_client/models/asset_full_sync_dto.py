@@ -1,6 +1,8 @@
+from __future__ import annotations
+
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -18,14 +20,14 @@ class AssetFullSyncDto:
     Attributes:
         limit (int):
         updated_until (datetime.datetime):
-        last_id (Union[Unset, UUID]):
-        user_id (Union[Unset, UUID]):
+        last_id (UUID | Unset):
+        user_id (UUID | Unset):
     """
 
     limit: int
     updated_until: datetime.datetime
-    last_id: Union[Unset, UUID] = UNSET
-    user_id: Union[Unset, UUID] = UNSET
+    last_id: UUID | Unset = UNSET
+    user_id: UUID | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -33,11 +35,11 @@ class AssetFullSyncDto:
 
         updated_until = self.updated_until.isoformat()
 
-        last_id: Union[Unset, str] = UNSET
+        last_id: str | Unset = UNSET
         if not isinstance(self.last_id, Unset):
             last_id = str(self.last_id)
 
-        user_id: Union[Unset, str] = UNSET
+        user_id: str | Unset = UNSET
         if not isinstance(self.user_id, Unset):
             user_id = str(self.user_id)
 
@@ -64,14 +66,14 @@ class AssetFullSyncDto:
         updated_until = isoparse(d.pop("updatedUntil"))
 
         _last_id = d.pop("lastId", UNSET)
-        last_id: Union[Unset, UUID]
+        last_id: UUID | Unset
         if isinstance(_last_id, Unset):
             last_id = UNSET
         else:
             last_id = UUID(_last_id)
 
         _user_id = d.pop("userId", UNSET)
-        user_id: Union[Unset, UUID]
+        user_id: UUID | Unset
         if isinstance(_user_id, Unset):
             user_id = UNSET
         else:

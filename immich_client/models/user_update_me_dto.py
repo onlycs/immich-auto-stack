@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -14,20 +16,20 @@ T = TypeVar("T", bound="UserUpdateMeDto")
 class UserUpdateMeDto:
     """
     Attributes:
-        avatar_color (Union[None, Unset, UserAvatarColor]):
-        email (Union[Unset, str]):
-        name (Union[Unset, str]):
-        password (Union[Unset, str]):
+        avatar_color (None | Unset | UserAvatarColor):
+        email (str | Unset):
+        name (str | Unset):
+        password (str | Unset):
     """
 
-    avatar_color: Union[None, Unset, UserAvatarColor] = UNSET
-    email: Union[Unset, str] = UNSET
-    name: Union[Unset, str] = UNSET
-    password: Union[Unset, str] = UNSET
+    avatar_color: None | Unset | UserAvatarColor = UNSET
+    email: str | Unset = UNSET
+    name: str | Unset = UNSET
+    password: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        avatar_color: Union[None, Unset, str]
+        avatar_color: None | str | Unset
         if isinstance(self.avatar_color, Unset):
             avatar_color = UNSET
         elif isinstance(self.avatar_color, UserAvatarColor):
@@ -59,7 +61,7 @@ class UserUpdateMeDto:
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
 
-        def _parse_avatar_color(data: object) -> Union[None, Unset, UserAvatarColor]:
+        def _parse_avatar_color(data: object) -> None | Unset | UserAvatarColor:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -70,9 +72,9 @@ class UserUpdateMeDto:
                 avatar_color_type_1 = UserAvatarColor(data)
 
                 return avatar_color_type_1
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, Unset, UserAvatarColor], data)
+            return cast(None | Unset | UserAvatarColor, data)
 
         avatar_color = _parse_avatar_color(d.pop("avatarColor", UNSET))
 

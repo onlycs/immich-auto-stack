@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -15,24 +17,24 @@ T = TypeVar("T", bound="UpdateAlbumDto")
 class UpdateAlbumDto:
     """
     Attributes:
-        album_name (Union[Unset, str]):
-        album_thumbnail_asset_id (Union[Unset, UUID]):
-        description (Union[Unset, str]):
-        is_activity_enabled (Union[Unset, bool]):
-        order (Union[Unset, AssetOrder]):
+        album_name (str | Unset):
+        album_thumbnail_asset_id (UUID | Unset):
+        description (str | Unset):
+        is_activity_enabled (bool | Unset):
+        order (AssetOrder | Unset):
     """
 
-    album_name: Union[Unset, str] = UNSET
-    album_thumbnail_asset_id: Union[Unset, UUID] = UNSET
-    description: Union[Unset, str] = UNSET
-    is_activity_enabled: Union[Unset, bool] = UNSET
-    order: Union[Unset, AssetOrder] = UNSET
+    album_name: str | Unset = UNSET
+    album_thumbnail_asset_id: UUID | Unset = UNSET
+    description: str | Unset = UNSET
+    is_activity_enabled: bool | Unset = UNSET
+    order: AssetOrder | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         album_name = self.album_name
 
-        album_thumbnail_asset_id: Union[Unset, str] = UNSET
+        album_thumbnail_asset_id: str | Unset = UNSET
         if not isinstance(self.album_thumbnail_asset_id, Unset):
             album_thumbnail_asset_id = str(self.album_thumbnail_asset_id)
 
@@ -40,7 +42,7 @@ class UpdateAlbumDto:
 
         is_activity_enabled = self.is_activity_enabled
 
-        order: Union[Unset, str] = UNSET
+        order: str | Unset = UNSET
         if not isinstance(self.order, Unset):
             order = self.order.value
 
@@ -66,7 +68,7 @@ class UpdateAlbumDto:
         album_name = d.pop("albumName", UNSET)
 
         _album_thumbnail_asset_id = d.pop("albumThumbnailAssetId", UNSET)
-        album_thumbnail_asset_id: Union[Unset, UUID]
+        album_thumbnail_asset_id: UUID | Unset
         if isinstance(_album_thumbnail_asset_id, Unset):
             album_thumbnail_asset_id = UNSET
         else:
@@ -77,7 +79,7 @@ class UpdateAlbumDto:
         is_activity_enabled = d.pop("isActivityEnabled", UNSET)
 
         _order = d.pop("order", UNSET)
-        order: Union[Unset, AssetOrder]
+        order: AssetOrder | Unset
         if isinstance(_order, Unset):
             order = UNSET
         else:

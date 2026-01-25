@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
 from typing import Any, TypeVar
 
@@ -15,6 +17,7 @@ class ServerConfigDto:
         is_initialized (bool):
         is_onboarded (bool):
         login_page_message (str):
+        maintenance_mode (bool):
         map_dark_style_url (str):
         map_light_style_url (str):
         oauth_button_text (str):
@@ -27,6 +30,7 @@ class ServerConfigDto:
     is_initialized: bool
     is_onboarded: bool
     login_page_message: str
+    maintenance_mode: bool
     map_dark_style_url: str
     map_light_style_url: str
     oauth_button_text: str
@@ -43,6 +47,8 @@ class ServerConfigDto:
         is_onboarded = self.is_onboarded
 
         login_page_message = self.login_page_message
+
+        maintenance_mode = self.maintenance_mode
 
         map_dark_style_url = self.map_dark_style_url
 
@@ -64,6 +70,7 @@ class ServerConfigDto:
                 "isInitialized": is_initialized,
                 "isOnboarded": is_onboarded,
                 "loginPageMessage": login_page_message,
+                "maintenanceMode": maintenance_mode,
                 "mapDarkStyleUrl": map_dark_style_url,
                 "mapLightStyleUrl": map_light_style_url,
                 "oauthButtonText": oauth_button_text,
@@ -86,6 +93,8 @@ class ServerConfigDto:
 
         login_page_message = d.pop("loginPageMessage")
 
+        maintenance_mode = d.pop("maintenanceMode")
+
         map_dark_style_url = d.pop("mapDarkStyleUrl")
 
         map_light_style_url = d.pop("mapLightStyleUrl")
@@ -103,6 +112,7 @@ class ServerConfigDto:
             is_initialized=is_initialized,
             is_onboarded=is_onboarded,
             login_page_message=login_page_message,
+            maintenance_mode=maintenance_mode,
             map_dark_style_url=map_dark_style_url,
             map_light_style_url=map_light_style_url,
             oauth_button_text=oauth_button_text,

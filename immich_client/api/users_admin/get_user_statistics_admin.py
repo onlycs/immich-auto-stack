@@ -1,5 +1,6 @@
 from http import HTTPStatus
-from typing import Any, Optional, Union
+from typing import Any
+from urllib.parse import quote
 from uuid import UUID
 
 import httpx
@@ -14,9 +15,9 @@ from ...types import UNSET, Response, Unset
 def _get_kwargs(
     id: UUID,
     *,
-    is_favorite: Union[Unset, bool] = UNSET,
-    is_trashed: Union[Unset, bool] = UNSET,
-    visibility: Union[Unset, AssetVisibility] = UNSET,
+    is_favorite: bool | Unset = UNSET,
+    is_trashed: bool | Unset = UNSET,
+    visibility: AssetVisibility | Unset = UNSET,
 ) -> dict[str, Any]:
     params: dict[str, Any] = {}
 
@@ -24,7 +25,7 @@ def _get_kwargs(
 
     params["isTrashed"] = is_trashed
 
-    json_visibility: Union[Unset, str] = UNSET
+    json_visibility: str | Unset = UNSET
     if not isinstance(visibility, Unset):
         json_visibility = visibility.value
 
@@ -34,16 +35,16 @@ def _get_kwargs(
 
     _kwargs: dict[str, Any] = {
         "method": "get",
-        "url": f"/admin/users/{id}/statistics",
+        "url": "/admin/users/{id}/statistics".format(
+            id=quote(str(id), safe=""),
+        ),
         "params": params,
     }
 
     return _kwargs
 
 
-def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[AssetStatsResponseDto]:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> AssetStatsResponseDto | None:
     if response.status_code == 200:
         response_200 = AssetStatsResponseDto.from_dict(response.json())
 
@@ -56,7 +57,7 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx.Response
 ) -> Response[AssetStatsResponseDto]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -70,17 +71,19 @@ def sync_detailed(
     id: UUID,
     *,
     client: AuthenticatedClient,
-    is_favorite: Union[Unset, bool] = UNSET,
-    is_trashed: Union[Unset, bool] = UNSET,
-    visibility: Union[Unset, AssetVisibility] = UNSET,
+    is_favorite: bool | Unset = UNSET,
+    is_trashed: bool | Unset = UNSET,
+    visibility: AssetVisibility | Unset = UNSET,
 ) -> Response[AssetStatsResponseDto]:
-    """This endpoint is an admin-only route, and requires the `adminUser.read` permission.
+    """Retrieve user statistics
+
+     Retrieve asset statistics for a specific user.
 
     Args:
         id (UUID):
-        is_favorite (Union[Unset, bool]):
-        is_trashed (Union[Unset, bool]):
-        visibility (Union[Unset, AssetVisibility]):
+        is_favorite (bool | Unset):
+        is_trashed (bool | Unset):
+        visibility (AssetVisibility | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -108,17 +111,19 @@ def sync(
     id: UUID,
     *,
     client: AuthenticatedClient,
-    is_favorite: Union[Unset, bool] = UNSET,
-    is_trashed: Union[Unset, bool] = UNSET,
-    visibility: Union[Unset, AssetVisibility] = UNSET,
-) -> Optional[AssetStatsResponseDto]:
-    """This endpoint is an admin-only route, and requires the `adminUser.read` permission.
+    is_favorite: bool | Unset = UNSET,
+    is_trashed: bool | Unset = UNSET,
+    visibility: AssetVisibility | Unset = UNSET,
+) -> AssetStatsResponseDto | None:
+    """Retrieve user statistics
+
+     Retrieve asset statistics for a specific user.
 
     Args:
         id (UUID):
-        is_favorite (Union[Unset, bool]):
-        is_trashed (Union[Unset, bool]):
-        visibility (Union[Unset, AssetVisibility]):
+        is_favorite (bool | Unset):
+        is_trashed (bool | Unset):
+        visibility (AssetVisibility | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -141,17 +146,19 @@ async def asyncio_detailed(
     id: UUID,
     *,
     client: AuthenticatedClient,
-    is_favorite: Union[Unset, bool] = UNSET,
-    is_trashed: Union[Unset, bool] = UNSET,
-    visibility: Union[Unset, AssetVisibility] = UNSET,
+    is_favorite: bool | Unset = UNSET,
+    is_trashed: bool | Unset = UNSET,
+    visibility: AssetVisibility | Unset = UNSET,
 ) -> Response[AssetStatsResponseDto]:
-    """This endpoint is an admin-only route, and requires the `adminUser.read` permission.
+    """Retrieve user statistics
+
+     Retrieve asset statistics for a specific user.
 
     Args:
         id (UUID):
-        is_favorite (Union[Unset, bool]):
-        is_trashed (Union[Unset, bool]):
-        visibility (Union[Unset, AssetVisibility]):
+        is_favorite (bool | Unset):
+        is_trashed (bool | Unset):
+        visibility (AssetVisibility | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -177,17 +184,19 @@ async def asyncio(
     id: UUID,
     *,
     client: AuthenticatedClient,
-    is_favorite: Union[Unset, bool] = UNSET,
-    is_trashed: Union[Unset, bool] = UNSET,
-    visibility: Union[Unset, AssetVisibility] = UNSET,
-) -> Optional[AssetStatsResponseDto]:
-    """This endpoint is an admin-only route, and requires the `adminUser.read` permission.
+    is_favorite: bool | Unset = UNSET,
+    is_trashed: bool | Unset = UNSET,
+    visibility: AssetVisibility | Unset = UNSET,
+) -> AssetStatsResponseDto | None:
+    """Retrieve user statistics
+
+     Retrieve asset statistics for a specific user.
 
     Args:
         id (UUID):
-        is_favorite (Union[Unset, bool]):
-        is_trashed (Union[Unset, bool]):
-        visibility (Union[Unset, AssetVisibility]):
+        is_favorite (bool | Unset):
+        is_trashed (bool | Unset):
+        visibility (AssetVisibility | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

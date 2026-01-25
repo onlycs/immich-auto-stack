@@ -1,5 +1,5 @@
 from http import HTTPStatus
-from typing import Any, Optional, Union
+from typing import Any
 
 import httpx
 
@@ -13,9 +13,9 @@ from ...types import UNSET, Response, Unset
 def _get_kwargs(
     *,
     body: AssetMediaCreateDto,
-    key: Union[Unset, str] = UNSET,
-    slug: Union[Unset, str] = UNSET,
-    x_immich_checksum: Union[Unset, str] = UNSET,
+    key: str | Unset = UNSET,
+    slug: str | Unset = UNSET,
+    x_immich_checksum: str | Unset = UNSET,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
     if not isinstance(x_immich_checksum, Unset):
@@ -41,9 +41,7 @@ def _get_kwargs(
     return _kwargs
 
 
-def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[AssetMediaResponseDto]:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> AssetMediaResponseDto | None:
     if response.status_code == 201:
         response_201 = AssetMediaResponseDto.from_dict(response.json())
 
@@ -56,7 +54,7 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx.Response
 ) -> Response[AssetMediaResponseDto]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -70,16 +68,18 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     body: AssetMediaCreateDto,
-    key: Union[Unset, str] = UNSET,
-    slug: Union[Unset, str] = UNSET,
-    x_immich_checksum: Union[Unset, str] = UNSET,
+    key: str | Unset = UNSET,
+    slug: str | Unset = UNSET,
+    x_immich_checksum: str | Unset = UNSET,
 ) -> Response[AssetMediaResponseDto]:
-    """This endpoint requires the `asset.upload` permission.
+    """Upload asset
+
+     Uploads a new asset to the server.
 
     Args:
-        key (Union[Unset, str]):
-        slug (Union[Unset, str]):
-        x_immich_checksum (Union[Unset, str]):
+        key (str | Unset):
+        slug (str | Unset):
+        x_immich_checksum (str | Unset):
         body (AssetMediaCreateDto):
 
     Raises:
@@ -108,16 +108,18 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: AssetMediaCreateDto,
-    key: Union[Unset, str] = UNSET,
-    slug: Union[Unset, str] = UNSET,
-    x_immich_checksum: Union[Unset, str] = UNSET,
-) -> Optional[AssetMediaResponseDto]:
-    """This endpoint requires the `asset.upload` permission.
+    key: str | Unset = UNSET,
+    slug: str | Unset = UNSET,
+    x_immich_checksum: str | Unset = UNSET,
+) -> AssetMediaResponseDto | None:
+    """Upload asset
+
+     Uploads a new asset to the server.
 
     Args:
-        key (Union[Unset, str]):
-        slug (Union[Unset, str]):
-        x_immich_checksum (Union[Unset, str]):
+        key (str | Unset):
+        slug (str | Unset):
+        x_immich_checksum (str | Unset):
         body (AssetMediaCreateDto):
 
     Raises:
@@ -141,16 +143,18 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     body: AssetMediaCreateDto,
-    key: Union[Unset, str] = UNSET,
-    slug: Union[Unset, str] = UNSET,
-    x_immich_checksum: Union[Unset, str] = UNSET,
+    key: str | Unset = UNSET,
+    slug: str | Unset = UNSET,
+    x_immich_checksum: str | Unset = UNSET,
 ) -> Response[AssetMediaResponseDto]:
-    """This endpoint requires the `asset.upload` permission.
+    """Upload asset
+
+     Uploads a new asset to the server.
 
     Args:
-        key (Union[Unset, str]):
-        slug (Union[Unset, str]):
-        x_immich_checksum (Union[Unset, str]):
+        key (str | Unset):
+        slug (str | Unset):
+        x_immich_checksum (str | Unset):
         body (AssetMediaCreateDto):
 
     Raises:
@@ -177,16 +181,18 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: AssetMediaCreateDto,
-    key: Union[Unset, str] = UNSET,
-    slug: Union[Unset, str] = UNSET,
-    x_immich_checksum: Union[Unset, str] = UNSET,
-) -> Optional[AssetMediaResponseDto]:
-    """This endpoint requires the `asset.upload` permission.
+    key: str | Unset = UNSET,
+    slug: str | Unset = UNSET,
+    x_immich_checksum: str | Unset = UNSET,
+) -> AssetMediaResponseDto | None:
+    """Upload asset
+
+     Uploads a new asset to the server.
 
     Args:
-        key (Union[Unset, str]):
-        slug (Union[Unset, str]):
-        x_immich_checksum (Union[Unset, str]):
+        key (str | Unset):
+        slug (str | Unset):
+        x_immich_checksum (str | Unset):
         body (AssetMediaCreateDto):
 
     Raises:

@@ -1,5 +1,6 @@
 from http import HTTPStatus
-from typing import Any, Optional, Union
+from typing import Any
+from urllib.parse import quote
 from uuid import UUID
 
 import httpx
@@ -15,15 +16,15 @@ def _get_kwargs(
 ) -> dict[str, Any]:
     _kwargs: dict[str, Any] = {
         "method": "post",
-        "url": f"/partners/{id}",
+        "url": "/partners/{id}".format(
+            id=quote(str(id), safe=""),
+        ),
     }
 
     return _kwargs
 
 
-def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[PartnerResponseDto]:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> PartnerResponseDto | None:
     if response.status_code == 201:
         response_201 = PartnerResponseDto.from_dict(response.json())
 
@@ -35,9 +36,7 @@ def _parse_response(
         return None
 
 
-def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[PartnerResponseDto]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[PartnerResponseDto]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -51,7 +50,9 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[PartnerResponseDto]:
-    """This property was deprecated in v1.141.0. This endpoint requires the `partner.create` permission.
+    """Create a partner
+
+     Create a new partner to share assets with.
 
     Args:
         id (UUID):
@@ -79,8 +80,10 @@ def sync(
     id: UUID,
     *,
     client: AuthenticatedClient,
-) -> Optional[PartnerResponseDto]:
-    """This property was deprecated in v1.141.0. This endpoint requires the `partner.create` permission.
+) -> PartnerResponseDto | None:
+    """Create a partner
+
+     Create a new partner to share assets with.
 
     Args:
         id (UUID):
@@ -104,7 +107,9 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[PartnerResponseDto]:
-    """This property was deprecated in v1.141.0. This endpoint requires the `partner.create` permission.
+    """Create a partner
+
+     Create a new partner to share assets with.
 
     Args:
         id (UUID):
@@ -130,8 +135,10 @@ async def asyncio(
     id: UUID,
     *,
     client: AuthenticatedClient,
-) -> Optional[PartnerResponseDto]:
-    """This property was deprecated in v1.141.0. This endpoint requires the `partner.create` permission.
+) -> PartnerResponseDto | None:
+    """Create a partner
+
+     Create a new partner to share assets with.
 
     Args:
         id (UUID):

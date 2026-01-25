@@ -1,11 +1,10 @@
-FROM python:3.12-alpine
+FROM python:3.13-alpine
 
-COPY *.sh *.py *.txt /script/
+COPY immich_auto_stack.py requirements.txt /script/
 
 RUN pip install --no-cache-dir -r /script/requirements.txt \
-    && chmod +x /script/*.sh \
     && chmod +x /script/*.py \
     && rm -rf /tmp/* /var/tmp/* /var/cache/apk/* /var/cache/distfiles/*
 
 WORKDIR /script
-CMD ["sh", "-c", "/script/setup_cron.sh && crond -f"]
+CMD ["python", "/script/immich_auto_stack.py"]

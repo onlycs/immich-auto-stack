@@ -1,5 +1,5 @@
 from http import HTTPStatus
-from typing import Any, Optional, Union
+from typing import Any
 from uuid import UUID
 
 import httpx
@@ -12,20 +12,20 @@ from ...types import UNSET, Response, Unset
 
 def _get_kwargs(
     *,
-    closest_asset_id: Union[Unset, UUID] = UNSET,
-    closest_person_id: Union[Unset, UUID] = UNSET,
-    page: Union[Unset, float] = 1.0,
-    size: Union[Unset, float] = 500.0,
-    with_hidden: Union[Unset, bool] = UNSET,
+    closest_asset_id: UUID | Unset = UNSET,
+    closest_person_id: UUID | Unset = UNSET,
+    page: float | Unset = 1.0,
+    size: float | Unset = 500.0,
+    with_hidden: bool | Unset = UNSET,
 ) -> dict[str, Any]:
     params: dict[str, Any] = {}
 
-    json_closest_asset_id: Union[Unset, str] = UNSET
+    json_closest_asset_id: str | Unset = UNSET
     if not isinstance(closest_asset_id, Unset):
         json_closest_asset_id = str(closest_asset_id)
     params["closestAssetId"] = json_closest_asset_id
 
-    json_closest_person_id: Union[Unset, str] = UNSET
+    json_closest_person_id: str | Unset = UNSET
     if not isinstance(closest_person_id, Unset):
         json_closest_person_id = str(closest_person_id)
     params["closestPersonId"] = json_closest_person_id
@@ -47,9 +47,7 @@ def _get_kwargs(
     return _kwargs
 
 
-def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[PeopleResponseDto]:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> PeopleResponseDto | None:
     if response.status_code == 200:
         response_200 = PeopleResponseDto.from_dict(response.json())
 
@@ -61,9 +59,7 @@ def _parse_response(
         return None
 
 
-def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[PeopleResponseDto]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[PeopleResponseDto]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -75,20 +71,22 @@ def _build_response(
 def sync_detailed(
     *,
     client: AuthenticatedClient,
-    closest_asset_id: Union[Unset, UUID] = UNSET,
-    closest_person_id: Union[Unset, UUID] = UNSET,
-    page: Union[Unset, float] = 1.0,
-    size: Union[Unset, float] = 500.0,
-    with_hidden: Union[Unset, bool] = UNSET,
+    closest_asset_id: UUID | Unset = UNSET,
+    closest_person_id: UUID | Unset = UNSET,
+    page: float | Unset = 1.0,
+    size: float | Unset = 500.0,
+    with_hidden: bool | Unset = UNSET,
 ) -> Response[PeopleResponseDto]:
-    """This endpoint requires the `person.read` permission.
+    """Get all people
+
+     Retrieve a list of all people.
 
     Args:
-        closest_asset_id (Union[Unset, UUID]):
-        closest_person_id (Union[Unset, UUID]):
-        page (Union[Unset, float]):  Default: 1.0.
-        size (Union[Unset, float]):  Default: 500.0.
-        with_hidden (Union[Unset, bool]):
+        closest_asset_id (UUID | Unset):
+        closest_person_id (UUID | Unset):
+        page (float | Unset):  Default: 1.0.
+        size (float | Unset):  Default: 500.0.
+        with_hidden (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -116,20 +114,22 @@ def sync_detailed(
 def sync(
     *,
     client: AuthenticatedClient,
-    closest_asset_id: Union[Unset, UUID] = UNSET,
-    closest_person_id: Union[Unset, UUID] = UNSET,
-    page: Union[Unset, float] = 1.0,
-    size: Union[Unset, float] = 500.0,
-    with_hidden: Union[Unset, bool] = UNSET,
-) -> Optional[PeopleResponseDto]:
-    """This endpoint requires the `person.read` permission.
+    closest_asset_id: UUID | Unset = UNSET,
+    closest_person_id: UUID | Unset = UNSET,
+    page: float | Unset = 1.0,
+    size: float | Unset = 500.0,
+    with_hidden: bool | Unset = UNSET,
+) -> PeopleResponseDto | None:
+    """Get all people
+
+     Retrieve a list of all people.
 
     Args:
-        closest_asset_id (Union[Unset, UUID]):
-        closest_person_id (Union[Unset, UUID]):
-        page (Union[Unset, float]):  Default: 1.0.
-        size (Union[Unset, float]):  Default: 500.0.
-        with_hidden (Union[Unset, bool]):
+        closest_asset_id (UUID | Unset):
+        closest_person_id (UUID | Unset):
+        page (float | Unset):  Default: 1.0.
+        size (float | Unset):  Default: 500.0.
+        with_hidden (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -152,20 +152,22 @@ def sync(
 async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
-    closest_asset_id: Union[Unset, UUID] = UNSET,
-    closest_person_id: Union[Unset, UUID] = UNSET,
-    page: Union[Unset, float] = 1.0,
-    size: Union[Unset, float] = 500.0,
-    with_hidden: Union[Unset, bool] = UNSET,
+    closest_asset_id: UUID | Unset = UNSET,
+    closest_person_id: UUID | Unset = UNSET,
+    page: float | Unset = 1.0,
+    size: float | Unset = 500.0,
+    with_hidden: bool | Unset = UNSET,
 ) -> Response[PeopleResponseDto]:
-    """This endpoint requires the `person.read` permission.
+    """Get all people
+
+     Retrieve a list of all people.
 
     Args:
-        closest_asset_id (Union[Unset, UUID]):
-        closest_person_id (Union[Unset, UUID]):
-        page (Union[Unset, float]):  Default: 1.0.
-        size (Union[Unset, float]):  Default: 500.0.
-        with_hidden (Union[Unset, bool]):
+        closest_asset_id (UUID | Unset):
+        closest_person_id (UUID | Unset):
+        page (float | Unset):  Default: 1.0.
+        size (float | Unset):  Default: 500.0.
+        with_hidden (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -191,20 +193,22 @@ async def asyncio_detailed(
 async def asyncio(
     *,
     client: AuthenticatedClient,
-    closest_asset_id: Union[Unset, UUID] = UNSET,
-    closest_person_id: Union[Unset, UUID] = UNSET,
-    page: Union[Unset, float] = 1.0,
-    size: Union[Unset, float] = 500.0,
-    with_hidden: Union[Unset, bool] = UNSET,
-) -> Optional[PeopleResponseDto]:
-    """This endpoint requires the `person.read` permission.
+    closest_asset_id: UUID | Unset = UNSET,
+    closest_person_id: UUID | Unset = UNSET,
+    page: float | Unset = 1.0,
+    size: float | Unset = 500.0,
+    with_hidden: bool | Unset = UNSET,
+) -> PeopleResponseDto | None:
+    """Get all people
+
+     Retrieve a list of all people.
 
     Args:
-        closest_asset_id (Union[Unset, UUID]):
-        closest_person_id (Union[Unset, UUID]):
-        page (Union[Unset, float]):  Default: 1.0.
-        size (Union[Unset, float]):  Default: 500.0.
-        with_hidden (Union[Unset, bool]):
+        closest_asset_id (UUID | Unset):
+        closest_person_id (UUID | Unset):
+        page (float | Unset):  Default: 1.0.
+        size (float | Unset):  Default: 500.0.
+        with_hidden (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

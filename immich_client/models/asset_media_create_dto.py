@@ -1,8 +1,11 @@
+from __future__ import annotations
+
 import datetime
 import json
 from collections.abc import Mapping
 from io import BytesIO
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, TypeVar
+from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -28,13 +31,13 @@ class AssetMediaCreateDto:
         device_id (str):
         file_created_at (datetime.datetime):
         file_modified_at (datetime.datetime):
-        metadata (list['AssetMetadataUpsertItemDto']):
-        duration (Union[Unset, str]):
-        filename (Union[Unset, str]):
-        is_favorite (Union[Unset, bool]):
-        live_photo_video_id (Union[Unset, str]):
-        sidecar_data (Union[Unset, File]):
-        visibility (Union[Unset, AssetVisibility]):
+        metadata (list[AssetMetadataUpsertItemDto]):
+        duration (str | Unset):
+        filename (str | Unset):
+        is_favorite (bool | Unset):
+        live_photo_video_id (UUID | Unset):
+        sidecar_data (File | Unset):
+        visibility (AssetVisibility | Unset):
     """
 
     asset_data: File
@@ -42,13 +45,13 @@ class AssetMediaCreateDto:
     device_id: str
     file_created_at: datetime.datetime
     file_modified_at: datetime.datetime
-    metadata: list["AssetMetadataUpsertItemDto"]
-    duration: Union[Unset, str] = UNSET
-    filename: Union[Unset, str] = UNSET
-    is_favorite: Union[Unset, bool] = UNSET
-    live_photo_video_id: Union[Unset, str] = UNSET
-    sidecar_data: Union[Unset, File] = UNSET
-    visibility: Union[Unset, AssetVisibility] = UNSET
+    metadata: list[AssetMetadataUpsertItemDto]
+    duration: str | Unset = UNSET
+    filename: str | Unset = UNSET
+    is_favorite: bool | Unset = UNSET
+    live_photo_video_id: UUID | Unset = UNSET
+    sidecar_data: File | Unset = UNSET
+    visibility: AssetVisibility | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -73,13 +76,15 @@ class AssetMediaCreateDto:
 
         is_favorite = self.is_favorite
 
-        live_photo_video_id = self.live_photo_video_id
+        live_photo_video_id: str | Unset = UNSET
+        if not isinstance(self.live_photo_video_id, Unset):
+            live_photo_video_id = str(self.live_photo_video_id)
 
-        sidecar_data: Union[Unset, FileTypes] = UNSET
+        sidecar_data: FileTypes | Unset = UNSET
         if not isinstance(self.sidecar_data, Unset):
             sidecar_data = self.sidecar_data.to_tuple()
 
-        visibility: Union[Unset, str] = UNSET
+        visibility: str | Unset = UNSET
         if not isinstance(self.visibility, Unset):
             visibility = self.visibility.value
 
@@ -136,7 +141,7 @@ class AssetMediaCreateDto:
             files.append(("isFavorite", (None, str(self.is_favorite).encode(), "text/plain")))
 
         if not isinstance(self.live_photo_video_id, Unset):
-            files.append(("livePhotoVideoId", (None, str(self.live_photo_video_id).encode(), "text/plain")))
+            files.append(("livePhotoVideoId", (None, str(self.live_photo_video_id), "text/plain")))
 
         if not isinstance(self.sidecar_data, Unset):
             files.append(("sidecarData", self.sidecar_data.to_tuple()))
@@ -177,17 +182,22 @@ class AssetMediaCreateDto:
 
         is_favorite = d.pop("isFavorite", UNSET)
 
-        live_photo_video_id = d.pop("livePhotoVideoId", UNSET)
+        _live_photo_video_id = d.pop("livePhotoVideoId", UNSET)
+        live_photo_video_id: UUID | Unset
+        if isinstance(_live_photo_video_id, Unset):
+            live_photo_video_id = UNSET
+        else:
+            live_photo_video_id = UUID(_live_photo_video_id)
 
         _sidecar_data = d.pop("sidecarData", UNSET)
-        sidecar_data: Union[Unset, File]
+        sidecar_data: File | Unset
         if isinstance(_sidecar_data, Unset):
             sidecar_data = UNSET
         else:
             sidecar_data = File(payload=BytesIO(_sidecar_data))
 
         _visibility = d.pop("visibility", UNSET)
-        visibility: Union[Unset, AssetVisibility]
+        visibility: AssetVisibility | Unset
         if isinstance(_visibility, Unset):
             visibility = UNSET
         else:

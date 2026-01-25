@@ -1,6 +1,8 @@
+from __future__ import annotations
+
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -15,8 +17,8 @@ T = TypeVar("T", bound="SyncUserV1")
 class SyncUserV1:
     """
     Attributes:
-        avatar_color (Union[None, UserAvatarColor]):
-        deleted_at (Union[None, datetime.datetime]):
+        avatar_color (None | UserAvatarColor):
+        deleted_at (datetime.datetime | None):
         email (str):
         has_profile_image (bool):
         id (str):
@@ -24,8 +26,8 @@ class SyncUserV1:
         profile_changed_at (datetime.datetime):
     """
 
-    avatar_color: Union[None, UserAvatarColor]
-    deleted_at: Union[None, datetime.datetime]
+    avatar_color: None | UserAvatarColor
+    deleted_at: datetime.datetime | None
     email: str
     has_profile_image: bool
     id: str
@@ -34,13 +36,13 @@ class SyncUserV1:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        avatar_color: Union[None, str]
+        avatar_color: None | str
         if isinstance(self.avatar_color, UserAvatarColor):
             avatar_color = self.avatar_color.value
         else:
             avatar_color = self.avatar_color
 
-        deleted_at: Union[None, str]
+        deleted_at: None | str
         if isinstance(self.deleted_at, datetime.datetime):
             deleted_at = self.deleted_at.isoformat()
         else:
@@ -76,7 +78,7 @@ class SyncUserV1:
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
 
-        def _parse_avatar_color(data: object) -> Union[None, UserAvatarColor]:
+        def _parse_avatar_color(data: object) -> None | UserAvatarColor:
             if data is None:
                 return data
             try:
@@ -85,13 +87,13 @@ class SyncUserV1:
                 avatar_color_type_1 = UserAvatarColor(data)
 
                 return avatar_color_type_1
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, UserAvatarColor], data)
+            return cast(None | UserAvatarColor, data)
 
         avatar_color = _parse_avatar_color(d.pop("avatarColor"))
 
-        def _parse_deleted_at(data: object) -> Union[None, datetime.datetime]:
+        def _parse_deleted_at(data: object) -> datetime.datetime | None:
             if data is None:
                 return data
             try:
@@ -100,9 +102,9 @@ class SyncUserV1:
                 deleted_at_type_0 = isoparse(data)
 
                 return deleted_at_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, datetime.datetime], data)
+            return cast(datetime.datetime | None, data)
 
         deleted_at = _parse_deleted_at(d.pop("deletedAt"))
 

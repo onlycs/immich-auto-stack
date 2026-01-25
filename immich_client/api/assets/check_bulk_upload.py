@@ -1,5 +1,5 @@
 from http import HTTPStatus
-from typing import Any, Optional, Union
+from typing import Any
 
 import httpx
 
@@ -30,8 +30,8 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[AssetBulkUploadCheckResponseDto]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> AssetBulkUploadCheckResponseDto | None:
     if response.status_code == 200:
         response_200 = AssetBulkUploadCheckResponseDto.from_dict(response.json())
 
@@ -44,7 +44,7 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx.Response
 ) -> Response[AssetBulkUploadCheckResponseDto]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -59,9 +59,9 @@ def sync_detailed(
     client: AuthenticatedClient,
     body: AssetBulkUploadCheckDto,
 ) -> Response[AssetBulkUploadCheckResponseDto]:
-    """checkBulkUpload
+    """Check bulk upload
 
-     Checks if assets exist by checksums. This endpoint requires the `asset.upload` permission.
+     Determine which assets have already been uploaded to the server based on their SHA1 checksums.
 
     Args:
         body (AssetBulkUploadCheckDto):
@@ -89,10 +89,10 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: AssetBulkUploadCheckDto,
-) -> Optional[AssetBulkUploadCheckResponseDto]:
-    """checkBulkUpload
+) -> AssetBulkUploadCheckResponseDto | None:
+    """Check bulk upload
 
-     Checks if assets exist by checksums. This endpoint requires the `asset.upload` permission.
+     Determine which assets have already been uploaded to the server based on their SHA1 checksums.
 
     Args:
         body (AssetBulkUploadCheckDto):
@@ -116,9 +116,9 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     body: AssetBulkUploadCheckDto,
 ) -> Response[AssetBulkUploadCheckResponseDto]:
-    """checkBulkUpload
+    """Check bulk upload
 
-     Checks if assets exist by checksums. This endpoint requires the `asset.upload` permission.
+     Determine which assets have already been uploaded to the server based on their SHA1 checksums.
 
     Args:
         body (AssetBulkUploadCheckDto):
@@ -144,10 +144,10 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: AssetBulkUploadCheckDto,
-) -> Optional[AssetBulkUploadCheckResponseDto]:
-    """checkBulkUpload
+) -> AssetBulkUploadCheckResponseDto | None:
+    """Check bulk upload
 
-     Checks if assets exist by checksums. This endpoint requires the `asset.upload` permission.
+     Determine which assets have already been uploaded to the server based on their SHA1 checksums.
 
     Args:
         body (AssetBulkUploadCheckDto):

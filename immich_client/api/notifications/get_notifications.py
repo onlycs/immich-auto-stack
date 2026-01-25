@@ -1,5 +1,5 @@
 from http import HTTPStatus
-from typing import Any, Optional, Union
+from typing import Any
 from uuid import UUID
 
 import httpx
@@ -14,25 +14,25 @@ from ...types import UNSET, Response, Unset
 
 def _get_kwargs(
     *,
-    id: Union[Unset, UUID] = UNSET,
-    level: Union[Unset, NotificationLevel] = UNSET,
-    type_: Union[Unset, NotificationType] = UNSET,
-    unread: Union[Unset, bool] = UNSET,
+    id: UUID | Unset = UNSET,
+    level: NotificationLevel | Unset = UNSET,
+    type_: NotificationType | Unset = UNSET,
+    unread: bool | Unset = UNSET,
 ) -> dict[str, Any]:
     params: dict[str, Any] = {}
 
-    json_id: Union[Unset, str] = UNSET
+    json_id: str | Unset = UNSET
     if not isinstance(id, Unset):
         json_id = str(id)
     params["id"] = json_id
 
-    json_level: Union[Unset, str] = UNSET
+    json_level: str | Unset = UNSET
     if not isinstance(level, Unset):
         json_level = level.value
 
     params["level"] = json_level
 
-    json_type_: Union[Unset, str] = UNSET
+    json_type_: str | Unset = UNSET
     if not isinstance(type_, Unset):
         json_type_ = type_.value
 
@@ -51,9 +51,7 @@ def _get_kwargs(
     return _kwargs
 
 
-def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[list["NotificationDto"]]:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> list[NotificationDto] | None:
     if response.status_code == 200:
         response_200 = []
         _response_200 = response.json()
@@ -71,8 +69,8 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[list["NotificationDto"]]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[list[NotificationDto]]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -84,25 +82,27 @@ def _build_response(
 def sync_detailed(
     *,
     client: AuthenticatedClient,
-    id: Union[Unset, UUID] = UNSET,
-    level: Union[Unset, NotificationLevel] = UNSET,
-    type_: Union[Unset, NotificationType] = UNSET,
-    unread: Union[Unset, bool] = UNSET,
-) -> Response[list["NotificationDto"]]:
-    """This endpoint requires the `notification.read` permission.
+    id: UUID | Unset = UNSET,
+    level: NotificationLevel | Unset = UNSET,
+    type_: NotificationType | Unset = UNSET,
+    unread: bool | Unset = UNSET,
+) -> Response[list[NotificationDto]]:
+    """Retrieve notifications
+
+     Retrieve a list of notifications.
 
     Args:
-        id (Union[Unset, UUID]):
-        level (Union[Unset, NotificationLevel]):
-        type_ (Union[Unset, NotificationType]):
-        unread (Union[Unset, bool]):
+        id (UUID | Unset):
+        level (NotificationLevel | Unset):
+        type_ (NotificationType | Unset):
+        unread (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[list['NotificationDto']]
+        Response[list[NotificationDto]]
     """
 
     kwargs = _get_kwargs(
@@ -122,25 +122,27 @@ def sync_detailed(
 def sync(
     *,
     client: AuthenticatedClient,
-    id: Union[Unset, UUID] = UNSET,
-    level: Union[Unset, NotificationLevel] = UNSET,
-    type_: Union[Unset, NotificationType] = UNSET,
-    unread: Union[Unset, bool] = UNSET,
-) -> Optional[list["NotificationDto"]]:
-    """This endpoint requires the `notification.read` permission.
+    id: UUID | Unset = UNSET,
+    level: NotificationLevel | Unset = UNSET,
+    type_: NotificationType | Unset = UNSET,
+    unread: bool | Unset = UNSET,
+) -> list[NotificationDto] | None:
+    """Retrieve notifications
+
+     Retrieve a list of notifications.
 
     Args:
-        id (Union[Unset, UUID]):
-        level (Union[Unset, NotificationLevel]):
-        type_ (Union[Unset, NotificationType]):
-        unread (Union[Unset, bool]):
+        id (UUID | Unset):
+        level (NotificationLevel | Unset):
+        type_ (NotificationType | Unset):
+        unread (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        list['NotificationDto']
+        list[NotificationDto]
     """
 
     return sync_detailed(
@@ -155,25 +157,27 @@ def sync(
 async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
-    id: Union[Unset, UUID] = UNSET,
-    level: Union[Unset, NotificationLevel] = UNSET,
-    type_: Union[Unset, NotificationType] = UNSET,
-    unread: Union[Unset, bool] = UNSET,
-) -> Response[list["NotificationDto"]]:
-    """This endpoint requires the `notification.read` permission.
+    id: UUID | Unset = UNSET,
+    level: NotificationLevel | Unset = UNSET,
+    type_: NotificationType | Unset = UNSET,
+    unread: bool | Unset = UNSET,
+) -> Response[list[NotificationDto]]:
+    """Retrieve notifications
+
+     Retrieve a list of notifications.
 
     Args:
-        id (Union[Unset, UUID]):
-        level (Union[Unset, NotificationLevel]):
-        type_ (Union[Unset, NotificationType]):
-        unread (Union[Unset, bool]):
+        id (UUID | Unset):
+        level (NotificationLevel | Unset):
+        type_ (NotificationType | Unset):
+        unread (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[list['NotificationDto']]
+        Response[list[NotificationDto]]
     """
 
     kwargs = _get_kwargs(
@@ -191,25 +195,27 @@ async def asyncio_detailed(
 async def asyncio(
     *,
     client: AuthenticatedClient,
-    id: Union[Unset, UUID] = UNSET,
-    level: Union[Unset, NotificationLevel] = UNSET,
-    type_: Union[Unset, NotificationType] = UNSET,
-    unread: Union[Unset, bool] = UNSET,
-) -> Optional[list["NotificationDto"]]:
-    """This endpoint requires the `notification.read` permission.
+    id: UUID | Unset = UNSET,
+    level: NotificationLevel | Unset = UNSET,
+    type_: NotificationType | Unset = UNSET,
+    unread: bool | Unset = UNSET,
+) -> list[NotificationDto] | None:
+    """Retrieve notifications
+
+     Retrieve a list of notifications.
 
     Args:
-        id (Union[Unset, UUID]):
-        level (Union[Unset, NotificationLevel]):
-        type_ (Union[Unset, NotificationType]):
-        unread (Union[Unset, bool]):
+        id (UUID | Unset):
+        level (NotificationLevel | Unset):
+        type_ (NotificationType | Unset):
+        unread (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        list['NotificationDto']
+        list[NotificationDto]
     """
 
     return (

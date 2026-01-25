@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -14,18 +16,18 @@ T = TypeVar("T", bound="APIKeyUpdateDto")
 class APIKeyUpdateDto:
     """
     Attributes:
-        name (Union[Unset, str]):
-        permissions (Union[Unset, list[Permission]]):
+        name (str | Unset):
+        permissions (list[Permission] | Unset):
     """
 
-    name: Union[Unset, str] = UNSET
-    permissions: Union[Unset, list[Permission]] = UNSET
+    name: str | Unset = UNSET
+    permissions: list[Permission] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         name = self.name
 
-        permissions: Union[Unset, list[str]] = UNSET
+        permissions: list[str] | Unset = UNSET
         if not isinstance(self.permissions, Unset):
             permissions = []
             for permissions_item_data in self.permissions:
@@ -47,12 +49,14 @@ class APIKeyUpdateDto:
         d = dict(src_dict)
         name = d.pop("name", UNSET)
 
-        permissions = []
         _permissions = d.pop("permissions", UNSET)
-        for permissions_item_data in _permissions or []:
-            permissions_item = Permission(permissions_item_data)
+        permissions: list[Permission] | Unset = UNSET
+        if _permissions is not UNSET:
+            permissions = []
+            for permissions_item_data in _permissions:
+                permissions_item = Permission(permissions_item_data)
 
-            permissions.append(permissions_item)
+                permissions.append(permissions_item)
 
         api_key_update_dto = cls(
             name=name,

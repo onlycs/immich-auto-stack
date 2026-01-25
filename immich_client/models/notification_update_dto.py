@@ -1,6 +1,8 @@
+from __future__ import annotations
+
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -15,14 +17,14 @@ T = TypeVar("T", bound="NotificationUpdateDto")
 class NotificationUpdateDto:
     """
     Attributes:
-        read_at (Union[None, Unset, datetime.datetime]):
+        read_at (datetime.datetime | None | Unset):
     """
 
-    read_at: Union[None, Unset, datetime.datetime] = UNSET
+    read_at: datetime.datetime | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        read_at: Union[None, Unset, str]
+        read_at: None | str | Unset
         if isinstance(self.read_at, Unset):
             read_at = UNSET
         elif isinstance(self.read_at, datetime.datetime):
@@ -42,7 +44,7 @@ class NotificationUpdateDto:
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
 
-        def _parse_read_at(data: object) -> Union[None, Unset, datetime.datetime]:
+        def _parse_read_at(data: object) -> datetime.datetime | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -53,9 +55,9 @@ class NotificationUpdateDto:
                 read_at_type_0 = isoparse(data)
 
                 return read_at_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, Unset, datetime.datetime], data)
+            return cast(datetime.datetime | None | Unset, data)
 
         read_at = _parse_read_at(d.pop("readAt", UNSET))
 

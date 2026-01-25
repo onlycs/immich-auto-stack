@@ -1,11 +1,12 @@
 import datetime
 from http import HTTPStatus
-from typing import Any, Optional, Union
+from typing import Any
 
 import httpx
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...models.memory_search_order import MemorySearchOrder
 from ...models.memory_statistics_response_dto import MemoryStatisticsResponseDto
 from ...models.memory_type import MemoryType
 from ...types import UNSET, Response, Unset
@@ -13,14 +14,16 @@ from ...types import UNSET, Response, Unset
 
 def _get_kwargs(
     *,
-    for_: Union[Unset, datetime.datetime] = UNSET,
-    is_saved: Union[Unset, bool] = UNSET,
-    is_trashed: Union[Unset, bool] = UNSET,
-    type_: Union[Unset, MemoryType] = UNSET,
+    for_: datetime.datetime | Unset = UNSET,
+    is_saved: bool | Unset = UNSET,
+    is_trashed: bool | Unset = UNSET,
+    order: MemorySearchOrder | Unset = UNSET,
+    size: int | Unset = UNSET,
+    type_: MemoryType | Unset = UNSET,
 ) -> dict[str, Any]:
     params: dict[str, Any] = {}
 
-    json_for_: Union[Unset, str] = UNSET
+    json_for_: str | Unset = UNSET
     if not isinstance(for_, Unset):
         json_for_ = for_.isoformat()
     params["for"] = json_for_
@@ -29,7 +32,15 @@ def _get_kwargs(
 
     params["isTrashed"] = is_trashed
 
-    json_type_: Union[Unset, str] = UNSET
+    json_order: str | Unset = UNSET
+    if not isinstance(order, Unset):
+        json_order = order.value
+
+    params["order"] = json_order
+
+    params["size"] = size
+
+    json_type_: str | Unset = UNSET
     if not isinstance(type_, Unset):
         json_type_ = type_.value
 
@@ -47,8 +58,8 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[MemoryStatisticsResponseDto]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> MemoryStatisticsResponseDto | None:
     if response.status_code == 200:
         response_200 = MemoryStatisticsResponseDto.from_dict(response.json())
 
@@ -61,7 +72,7 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx.Response
 ) -> Response[MemoryStatisticsResponseDto]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -74,18 +85,24 @@ def _build_response(
 def sync_detailed(
     *,
     client: AuthenticatedClient,
-    for_: Union[Unset, datetime.datetime] = UNSET,
-    is_saved: Union[Unset, bool] = UNSET,
-    is_trashed: Union[Unset, bool] = UNSET,
-    type_: Union[Unset, MemoryType] = UNSET,
+    for_: datetime.datetime | Unset = UNSET,
+    is_saved: bool | Unset = UNSET,
+    is_trashed: bool | Unset = UNSET,
+    order: MemorySearchOrder | Unset = UNSET,
+    size: int | Unset = UNSET,
+    type_: MemoryType | Unset = UNSET,
 ) -> Response[MemoryStatisticsResponseDto]:
-    """This endpoint requires the `memory.statistics` permission.
+    """Retrieve memories statistics
+
+     Retrieve statistics about memories, such as total count and other relevant metrics.
 
     Args:
-        for_ (Union[Unset, datetime.datetime]):
-        is_saved (Union[Unset, bool]):
-        is_trashed (Union[Unset, bool]):
-        type_ (Union[Unset, MemoryType]):
+        for_ (datetime.datetime | Unset):
+        is_saved (bool | Unset):
+        is_trashed (bool | Unset):
+        order (MemorySearchOrder | Unset):
+        size (int | Unset):
+        type_ (MemoryType | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -99,6 +116,8 @@ def sync_detailed(
         for_=for_,
         is_saved=is_saved,
         is_trashed=is_trashed,
+        order=order,
+        size=size,
         type_=type_,
     )
 
@@ -112,18 +131,24 @@ def sync_detailed(
 def sync(
     *,
     client: AuthenticatedClient,
-    for_: Union[Unset, datetime.datetime] = UNSET,
-    is_saved: Union[Unset, bool] = UNSET,
-    is_trashed: Union[Unset, bool] = UNSET,
-    type_: Union[Unset, MemoryType] = UNSET,
-) -> Optional[MemoryStatisticsResponseDto]:
-    """This endpoint requires the `memory.statistics` permission.
+    for_: datetime.datetime | Unset = UNSET,
+    is_saved: bool | Unset = UNSET,
+    is_trashed: bool | Unset = UNSET,
+    order: MemorySearchOrder | Unset = UNSET,
+    size: int | Unset = UNSET,
+    type_: MemoryType | Unset = UNSET,
+) -> MemoryStatisticsResponseDto | None:
+    """Retrieve memories statistics
+
+     Retrieve statistics about memories, such as total count and other relevant metrics.
 
     Args:
-        for_ (Union[Unset, datetime.datetime]):
-        is_saved (Union[Unset, bool]):
-        is_trashed (Union[Unset, bool]):
-        type_ (Union[Unset, MemoryType]):
+        for_ (datetime.datetime | Unset):
+        is_saved (bool | Unset):
+        is_trashed (bool | Unset):
+        order (MemorySearchOrder | Unset):
+        size (int | Unset):
+        type_ (MemoryType | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -138,6 +163,8 @@ def sync(
         for_=for_,
         is_saved=is_saved,
         is_trashed=is_trashed,
+        order=order,
+        size=size,
         type_=type_,
     ).parsed
 
@@ -145,18 +172,24 @@ def sync(
 async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
-    for_: Union[Unset, datetime.datetime] = UNSET,
-    is_saved: Union[Unset, bool] = UNSET,
-    is_trashed: Union[Unset, bool] = UNSET,
-    type_: Union[Unset, MemoryType] = UNSET,
+    for_: datetime.datetime | Unset = UNSET,
+    is_saved: bool | Unset = UNSET,
+    is_trashed: bool | Unset = UNSET,
+    order: MemorySearchOrder | Unset = UNSET,
+    size: int | Unset = UNSET,
+    type_: MemoryType | Unset = UNSET,
 ) -> Response[MemoryStatisticsResponseDto]:
-    """This endpoint requires the `memory.statistics` permission.
+    """Retrieve memories statistics
+
+     Retrieve statistics about memories, such as total count and other relevant metrics.
 
     Args:
-        for_ (Union[Unset, datetime.datetime]):
-        is_saved (Union[Unset, bool]):
-        is_trashed (Union[Unset, bool]):
-        type_ (Union[Unset, MemoryType]):
+        for_ (datetime.datetime | Unset):
+        is_saved (bool | Unset):
+        is_trashed (bool | Unset):
+        order (MemorySearchOrder | Unset):
+        size (int | Unset):
+        type_ (MemoryType | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -170,6 +203,8 @@ async def asyncio_detailed(
         for_=for_,
         is_saved=is_saved,
         is_trashed=is_trashed,
+        order=order,
+        size=size,
         type_=type_,
     )
 
@@ -181,18 +216,24 @@ async def asyncio_detailed(
 async def asyncio(
     *,
     client: AuthenticatedClient,
-    for_: Union[Unset, datetime.datetime] = UNSET,
-    is_saved: Union[Unset, bool] = UNSET,
-    is_trashed: Union[Unset, bool] = UNSET,
-    type_: Union[Unset, MemoryType] = UNSET,
-) -> Optional[MemoryStatisticsResponseDto]:
-    """This endpoint requires the `memory.statistics` permission.
+    for_: datetime.datetime | Unset = UNSET,
+    is_saved: bool | Unset = UNSET,
+    is_trashed: bool | Unset = UNSET,
+    order: MemorySearchOrder | Unset = UNSET,
+    size: int | Unset = UNSET,
+    type_: MemoryType | Unset = UNSET,
+) -> MemoryStatisticsResponseDto | None:
+    """Retrieve memories statistics
+
+     Retrieve statistics about memories, such as total count and other relevant metrics.
 
     Args:
-        for_ (Union[Unset, datetime.datetime]):
-        is_saved (Union[Unset, bool]):
-        is_trashed (Union[Unset, bool]):
-        type_ (Union[Unset, MemoryType]):
+        for_ (datetime.datetime | Unset):
+        is_saved (bool | Unset):
+        is_trashed (bool | Unset):
+        order (MemorySearchOrder | Unset):
+        size (int | Unset):
+        type_ (MemoryType | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -208,6 +249,8 @@ async def asyncio(
             for_=for_,
             is_saved=is_saved,
             is_trashed=is_trashed,
+            order=order,
+            size=size,
             type_=type_,
         )
     ).parsed

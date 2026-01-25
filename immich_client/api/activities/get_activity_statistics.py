@@ -1,5 +1,5 @@
 from http import HTTPStatus
-from typing import Any, Optional, Union
+from typing import Any
 from uuid import UUID
 
 import httpx
@@ -13,14 +13,14 @@ from ...types import UNSET, Response, Unset
 def _get_kwargs(
     *,
     album_id: UUID,
-    asset_id: Union[Unset, UUID] = UNSET,
+    asset_id: UUID | Unset = UNSET,
 ) -> dict[str, Any]:
     params: dict[str, Any] = {}
 
     json_album_id = str(album_id)
     params["albumId"] = json_album_id
 
-    json_asset_id: Union[Unset, str] = UNSET
+    json_asset_id: str | Unset = UNSET
     if not isinstance(asset_id, Unset):
         json_asset_id = str(asset_id)
     params["assetId"] = json_asset_id
@@ -37,8 +37,8 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[ActivityStatisticsResponseDto]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> ActivityStatisticsResponseDto | None:
     if response.status_code == 200:
         response_200 = ActivityStatisticsResponseDto.from_dict(response.json())
 
@@ -51,7 +51,7 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx.Response
 ) -> Response[ActivityStatisticsResponseDto]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -65,13 +65,15 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     album_id: UUID,
-    asset_id: Union[Unset, UUID] = UNSET,
+    asset_id: UUID | Unset = UNSET,
 ) -> Response[ActivityStatisticsResponseDto]:
-    """This endpoint requires the `activity.statistics` permission.
+    """Retrieve activity statistics
+
+     Returns the number of likes and comments for a given album or asset in an album.
 
     Args:
         album_id (UUID):
-        asset_id (Union[Unset, UUID]):
+        asset_id (UUID | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -97,13 +99,15 @@ def sync(
     *,
     client: AuthenticatedClient,
     album_id: UUID,
-    asset_id: Union[Unset, UUID] = UNSET,
-) -> Optional[ActivityStatisticsResponseDto]:
-    """This endpoint requires the `activity.statistics` permission.
+    asset_id: UUID | Unset = UNSET,
+) -> ActivityStatisticsResponseDto | None:
+    """Retrieve activity statistics
+
+     Returns the number of likes and comments for a given album or asset in an album.
 
     Args:
         album_id (UUID):
-        asset_id (Union[Unset, UUID]):
+        asset_id (UUID | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -124,13 +128,15 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     album_id: UUID,
-    asset_id: Union[Unset, UUID] = UNSET,
+    asset_id: UUID | Unset = UNSET,
 ) -> Response[ActivityStatisticsResponseDto]:
-    """This endpoint requires the `activity.statistics` permission.
+    """Retrieve activity statistics
+
+     Returns the number of likes and comments for a given album or asset in an album.
 
     Args:
         album_id (UUID):
-        asset_id (Union[Unset, UUID]):
+        asset_id (UUID | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -154,13 +160,15 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     album_id: UUID,
-    asset_id: Union[Unset, UUID] = UNSET,
-) -> Optional[ActivityStatisticsResponseDto]:
-    """This endpoint requires the `activity.statistics` permission.
+    asset_id: UUID | Unset = UNSET,
+) -> ActivityStatisticsResponseDto | None:
+    """Retrieve activity statistics
+
+     Returns the number of likes and comments for a given album or asset in an album.
 
     Args:
         album_id (UUID):
-        asset_id (Union[Unset, UUID]):
+        asset_id (UUID | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

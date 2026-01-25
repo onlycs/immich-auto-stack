@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -15,25 +17,25 @@ class CreateLibraryDto:
     """
     Attributes:
         owner_id (UUID):
-        exclusion_patterns (Union[Unset, list[str]]):
-        import_paths (Union[Unset, list[str]]):
-        name (Union[Unset, str]):
+        exclusion_patterns (list[str] | Unset):
+        import_paths (list[str] | Unset):
+        name (str | Unset):
     """
 
     owner_id: UUID
-    exclusion_patterns: Union[Unset, list[str]] = UNSET
-    import_paths: Union[Unset, list[str]] = UNSET
-    name: Union[Unset, str] = UNSET
+    exclusion_patterns: list[str] | Unset = UNSET
+    import_paths: list[str] | Unset = UNSET
+    name: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         owner_id = str(self.owner_id)
 
-        exclusion_patterns: Union[Unset, list[str]] = UNSET
+        exclusion_patterns: list[str] | Unset = UNSET
         if not isinstance(self.exclusion_patterns, Unset):
             exclusion_patterns = self.exclusion_patterns
 
-        import_paths: Union[Unset, list[str]] = UNSET
+        import_paths: list[str] | Unset = UNSET
         if not isinstance(self.import_paths, Unset):
             import_paths = self.import_paths
 

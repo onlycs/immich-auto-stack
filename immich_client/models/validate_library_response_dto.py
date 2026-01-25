@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -17,14 +19,14 @@ T = TypeVar("T", bound="ValidateLibraryResponseDto")
 class ValidateLibraryResponseDto:
     """
     Attributes:
-        import_paths (Union[Unset, list['ValidateLibraryImportPathResponseDto']]):
+        import_paths (list[ValidateLibraryImportPathResponseDto] | Unset):
     """
 
-    import_paths: Union[Unset, list["ValidateLibraryImportPathResponseDto"]] = UNSET
+    import_paths: list[ValidateLibraryImportPathResponseDto] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        import_paths: Union[Unset, list[dict[str, Any]]] = UNSET
+        import_paths: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.import_paths, Unset):
             import_paths = []
             for import_paths_item_data in self.import_paths:
@@ -44,12 +46,14 @@ class ValidateLibraryResponseDto:
         from ..models.validate_library_import_path_response_dto import ValidateLibraryImportPathResponseDto
 
         d = dict(src_dict)
-        import_paths = []
         _import_paths = d.pop("importPaths", UNSET)
-        for import_paths_item_data in _import_paths or []:
-            import_paths_item = ValidateLibraryImportPathResponseDto.from_dict(import_paths_item_data)
+        import_paths: list[ValidateLibraryImportPathResponseDto] | Unset = UNSET
+        if _import_paths is not UNSET:
+            import_paths = []
+            for import_paths_item_data in _import_paths:
+                import_paths_item = ValidateLibraryImportPathResponseDto.from_dict(import_paths_item_data)
 
-            import_paths.append(import_paths_item)
+                import_paths.append(import_paths_item)
 
         validate_library_response_dto = cls(
             import_paths=import_paths,

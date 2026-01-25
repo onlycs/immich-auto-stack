@@ -1,5 +1,6 @@
 from http import HTTPStatus
-from typing import Any, Optional, Union
+from typing import Any
+from urllib.parse import quote
 from uuid import UUID
 
 import httpx
@@ -15,8 +16,8 @@ def _get_kwargs(
     id: UUID,
     *,
     body: AssetIdsDto,
-    key: Union[Unset, str] = UNSET,
-    slug: Union[Unset, str] = UNSET,
+    key: str | Unset = UNSET,
+    slug: str | Unset = UNSET,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
 
@@ -30,7 +31,9 @@ def _get_kwargs(
 
     _kwargs: dict[str, Any] = {
         "method": "delete",
-        "url": f"/shared-links/{id}/assets",
+        "url": "/shared-links/{id}/assets".format(
+            id=quote(str(id), safe=""),
+        ),
         "params": params,
     }
 
@@ -43,8 +46,8 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[list["AssetIdsResponseDto"]]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> list[AssetIdsResponseDto] | None:
     if response.status_code == 200:
         response_200 = []
         _response_200 = response.json()
@@ -62,8 +65,8 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[list["AssetIdsResponseDto"]]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[list[AssetIdsResponseDto]]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -77,14 +80,18 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     body: AssetIdsDto,
-    key: Union[Unset, str] = UNSET,
-    slug: Union[Unset, str] = UNSET,
-) -> Response[list["AssetIdsResponseDto"]]:
-    """
+    key: str | Unset = UNSET,
+    slug: str | Unset = UNSET,
+) -> Response[list[AssetIdsResponseDto]]:
+    """Remove assets from a shared link
+
+     Remove assets from a specific shared link by its ID. This endpoint is only relevant for shared link
+    of type individual.
+
     Args:
         id (UUID):
-        key (Union[Unset, str]):
-        slug (Union[Unset, str]):
+        key (str | Unset):
+        slug (str | Unset):
         body (AssetIdsDto):
 
     Raises:
@@ -92,7 +99,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[list['AssetIdsResponseDto']]
+        Response[list[AssetIdsResponseDto]]
     """
 
     kwargs = _get_kwargs(
@@ -114,14 +121,18 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: AssetIdsDto,
-    key: Union[Unset, str] = UNSET,
-    slug: Union[Unset, str] = UNSET,
-) -> Optional[list["AssetIdsResponseDto"]]:
-    """
+    key: str | Unset = UNSET,
+    slug: str | Unset = UNSET,
+) -> list[AssetIdsResponseDto] | None:
+    """Remove assets from a shared link
+
+     Remove assets from a specific shared link by its ID. This endpoint is only relevant for shared link
+    of type individual.
+
     Args:
         id (UUID):
-        key (Union[Unset, str]):
-        slug (Union[Unset, str]):
+        key (str | Unset):
+        slug (str | Unset):
         body (AssetIdsDto):
 
     Raises:
@@ -129,7 +140,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        list['AssetIdsResponseDto']
+        list[AssetIdsResponseDto]
     """
 
     return sync_detailed(
@@ -146,14 +157,18 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     body: AssetIdsDto,
-    key: Union[Unset, str] = UNSET,
-    slug: Union[Unset, str] = UNSET,
-) -> Response[list["AssetIdsResponseDto"]]:
-    """
+    key: str | Unset = UNSET,
+    slug: str | Unset = UNSET,
+) -> Response[list[AssetIdsResponseDto]]:
+    """Remove assets from a shared link
+
+     Remove assets from a specific shared link by its ID. This endpoint is only relevant for shared link
+    of type individual.
+
     Args:
         id (UUID):
-        key (Union[Unset, str]):
-        slug (Union[Unset, str]):
+        key (str | Unset):
+        slug (str | Unset):
         body (AssetIdsDto):
 
     Raises:
@@ -161,7 +176,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[list['AssetIdsResponseDto']]
+        Response[list[AssetIdsResponseDto]]
     """
 
     kwargs = _get_kwargs(
@@ -181,14 +196,18 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: AssetIdsDto,
-    key: Union[Unset, str] = UNSET,
-    slug: Union[Unset, str] = UNSET,
-) -> Optional[list["AssetIdsResponseDto"]]:
-    """
+    key: str | Unset = UNSET,
+    slug: str | Unset = UNSET,
+) -> list[AssetIdsResponseDto] | None:
+    """Remove assets from a shared link
+
+     Remove assets from a specific shared link by its ID. This endpoint is only relevant for shared link
+    of type individual.
+
     Args:
         id (UUID):
-        key (Union[Unset, str]):
-        slug (Union[Unset, str]):
+        key (str | Unset):
+        slug (str | Unset):
         body (AssetIdsDto):
 
     Raises:
@@ -196,7 +215,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        list['AssetIdsResponseDto']
+        list[AssetIdsResponseDto]
     """
 
     return (

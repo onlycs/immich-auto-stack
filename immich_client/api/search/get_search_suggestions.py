@@ -1,5 +1,5 @@
 from http import HTTPStatus
-from typing import Any, Optional, Union, cast
+from typing import Any, cast
 
 import httpx
 
@@ -11,11 +11,12 @@ from ...types import UNSET, Response, Unset
 
 def _get_kwargs(
     *,
-    country: Union[Unset, str] = UNSET,
-    include_null: Union[Unset, bool] = UNSET,
-    make: Union[Unset, str] = UNSET,
-    model: Union[Unset, str] = UNSET,
-    state: Union[Unset, str] = UNSET,
+    country: str | Unset = UNSET,
+    include_null: bool | Unset = UNSET,
+    lens_model: str | Unset = UNSET,
+    make: str | Unset = UNSET,
+    model: str | Unset = UNSET,
+    state: str | Unset = UNSET,
     type_: SearchSuggestionType,
 ) -> dict[str, Any]:
     params: dict[str, Any] = {}
@@ -23,6 +24,8 @@ def _get_kwargs(
     params["country"] = country
 
     params["includeNull"] = include_null
+
+    params["lensModel"] = lens_model
 
     params["make"] = make
 
@@ -44,7 +47,7 @@ def _get_kwargs(
     return _kwargs
 
 
-def _parse_response(*, client: Union[AuthenticatedClient, Client], response: httpx.Response) -> Optional[list[str]]:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> list[str] | None:
     if response.status_code == 200:
         response_200 = cast(list[str], response.json())
 
@@ -56,7 +59,7 @@ def _parse_response(*, client: Union[AuthenticatedClient, Client], response: htt
         return None
 
 
-def _build_response(*, client: Union[AuthenticatedClient, Client], response: httpx.Response) -> Response[list[str]]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[list[str]]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -68,21 +71,26 @@ def _build_response(*, client: Union[AuthenticatedClient, Client], response: htt
 def sync_detailed(
     *,
     client: AuthenticatedClient,
-    country: Union[Unset, str] = UNSET,
-    include_null: Union[Unset, bool] = UNSET,
-    make: Union[Unset, str] = UNSET,
-    model: Union[Unset, str] = UNSET,
-    state: Union[Unset, str] = UNSET,
+    country: str | Unset = UNSET,
+    include_null: bool | Unset = UNSET,
+    lens_model: str | Unset = UNSET,
+    make: str | Unset = UNSET,
+    model: str | Unset = UNSET,
+    state: str | Unset = UNSET,
     type_: SearchSuggestionType,
 ) -> Response[list[str]]:
-    """This endpoint requires the `asset.read` permission.
+    """Retrieve search suggestions
+
+     Retrieve search suggestions based on partial input. This endpoint is used for typeahead search
+    features.
 
     Args:
-        country (Union[Unset, str]):
-        include_null (Union[Unset, bool]):
-        make (Union[Unset, str]):
-        model (Union[Unset, str]):
-        state (Union[Unset, str]):
+        country (str | Unset):
+        include_null (bool | Unset):
+        lens_model (str | Unset):
+        make (str | Unset):
+        model (str | Unset):
+        state (str | Unset):
         type_ (SearchSuggestionType):
 
     Raises:
@@ -96,6 +104,7 @@ def sync_detailed(
     kwargs = _get_kwargs(
         country=country,
         include_null=include_null,
+        lens_model=lens_model,
         make=make,
         model=model,
         state=state,
@@ -112,21 +121,26 @@ def sync_detailed(
 def sync(
     *,
     client: AuthenticatedClient,
-    country: Union[Unset, str] = UNSET,
-    include_null: Union[Unset, bool] = UNSET,
-    make: Union[Unset, str] = UNSET,
-    model: Union[Unset, str] = UNSET,
-    state: Union[Unset, str] = UNSET,
+    country: str | Unset = UNSET,
+    include_null: bool | Unset = UNSET,
+    lens_model: str | Unset = UNSET,
+    make: str | Unset = UNSET,
+    model: str | Unset = UNSET,
+    state: str | Unset = UNSET,
     type_: SearchSuggestionType,
-) -> Optional[list[str]]:
-    """This endpoint requires the `asset.read` permission.
+) -> list[str] | None:
+    """Retrieve search suggestions
+
+     Retrieve search suggestions based on partial input. This endpoint is used for typeahead search
+    features.
 
     Args:
-        country (Union[Unset, str]):
-        include_null (Union[Unset, bool]):
-        make (Union[Unset, str]):
-        model (Union[Unset, str]):
-        state (Union[Unset, str]):
+        country (str | Unset):
+        include_null (bool | Unset):
+        lens_model (str | Unset):
+        make (str | Unset):
+        model (str | Unset):
+        state (str | Unset):
         type_ (SearchSuggestionType):
 
     Raises:
@@ -141,6 +155,7 @@ def sync(
         client=client,
         country=country,
         include_null=include_null,
+        lens_model=lens_model,
         make=make,
         model=model,
         state=state,
@@ -151,21 +166,26 @@ def sync(
 async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
-    country: Union[Unset, str] = UNSET,
-    include_null: Union[Unset, bool] = UNSET,
-    make: Union[Unset, str] = UNSET,
-    model: Union[Unset, str] = UNSET,
-    state: Union[Unset, str] = UNSET,
+    country: str | Unset = UNSET,
+    include_null: bool | Unset = UNSET,
+    lens_model: str | Unset = UNSET,
+    make: str | Unset = UNSET,
+    model: str | Unset = UNSET,
+    state: str | Unset = UNSET,
     type_: SearchSuggestionType,
 ) -> Response[list[str]]:
-    """This endpoint requires the `asset.read` permission.
+    """Retrieve search suggestions
+
+     Retrieve search suggestions based on partial input. This endpoint is used for typeahead search
+    features.
 
     Args:
-        country (Union[Unset, str]):
-        include_null (Union[Unset, bool]):
-        make (Union[Unset, str]):
-        model (Union[Unset, str]):
-        state (Union[Unset, str]):
+        country (str | Unset):
+        include_null (bool | Unset):
+        lens_model (str | Unset):
+        make (str | Unset):
+        model (str | Unset):
+        state (str | Unset):
         type_ (SearchSuggestionType):
 
     Raises:
@@ -179,6 +199,7 @@ async def asyncio_detailed(
     kwargs = _get_kwargs(
         country=country,
         include_null=include_null,
+        lens_model=lens_model,
         make=make,
         model=model,
         state=state,
@@ -193,21 +214,26 @@ async def asyncio_detailed(
 async def asyncio(
     *,
     client: AuthenticatedClient,
-    country: Union[Unset, str] = UNSET,
-    include_null: Union[Unset, bool] = UNSET,
-    make: Union[Unset, str] = UNSET,
-    model: Union[Unset, str] = UNSET,
-    state: Union[Unset, str] = UNSET,
+    country: str | Unset = UNSET,
+    include_null: bool | Unset = UNSET,
+    lens_model: str | Unset = UNSET,
+    make: str | Unset = UNSET,
+    model: str | Unset = UNSET,
+    state: str | Unset = UNSET,
     type_: SearchSuggestionType,
-) -> Optional[list[str]]:
-    """This endpoint requires the `asset.read` permission.
+) -> list[str] | None:
+    """Retrieve search suggestions
+
+     Retrieve search suggestions based on partial input. This endpoint is used for typeahead search
+    features.
 
     Args:
-        country (Union[Unset, str]):
-        include_null (Union[Unset, bool]):
-        make (Union[Unset, str]):
-        model (Union[Unset, str]):
-        state (Union[Unset, str]):
+        country (str | Unset):
+        include_null (bool | Unset):
+        lens_model (str | Unset):
+        make (str | Unset):
+        model (str | Unset):
+        state (str | Unset):
         type_ (SearchSuggestionType):
 
     Raises:
@@ -223,6 +249,7 @@ async def asyncio(
             client=client,
             country=country,
             include_null=include_null,
+            lens_model=lens_model,
             make=make,
             model=model,
             state=state,

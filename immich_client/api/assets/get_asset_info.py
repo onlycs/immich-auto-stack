@@ -1,5 +1,6 @@
 from http import HTTPStatus
-from typing import Any, Optional, Union
+from typing import Any
+from urllib.parse import quote
 from uuid import UUID
 
 import httpx
@@ -13,8 +14,8 @@ from ...types import UNSET, Response, Unset
 def _get_kwargs(
     id: UUID,
     *,
-    key: Union[Unset, str] = UNSET,
-    slug: Union[Unset, str] = UNSET,
+    key: str | Unset = UNSET,
+    slug: str | Unset = UNSET,
 ) -> dict[str, Any]:
     params: dict[str, Any] = {}
 
@@ -26,16 +27,16 @@ def _get_kwargs(
 
     _kwargs: dict[str, Any] = {
         "method": "get",
-        "url": f"/assets/{id}",
+        "url": "/assets/{id}".format(
+            id=quote(str(id), safe=""),
+        ),
         "params": params,
     }
 
     return _kwargs
 
 
-def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[AssetResponseDto]:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> AssetResponseDto | None:
     if response.status_code == 200:
         response_200 = AssetResponseDto.from_dict(response.json())
 
@@ -47,9 +48,7 @@ def _parse_response(
         return None
 
 
-def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[AssetResponseDto]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[AssetResponseDto]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -62,15 +61,17 @@ def sync_detailed(
     id: UUID,
     *,
     client: AuthenticatedClient,
-    key: Union[Unset, str] = UNSET,
-    slug: Union[Unset, str] = UNSET,
+    key: str | Unset = UNSET,
+    slug: str | Unset = UNSET,
 ) -> Response[AssetResponseDto]:
-    """This endpoint requires the `asset.read` permission.
+    """Retrieve an asset
+
+     Retrieve detailed information about a specific asset.
 
     Args:
         id (UUID):
-        key (Union[Unset, str]):
-        slug (Union[Unset, str]):
+        key (str | Unset):
+        slug (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -97,15 +98,17 @@ def sync(
     id: UUID,
     *,
     client: AuthenticatedClient,
-    key: Union[Unset, str] = UNSET,
-    slug: Union[Unset, str] = UNSET,
-) -> Optional[AssetResponseDto]:
-    """This endpoint requires the `asset.read` permission.
+    key: str | Unset = UNSET,
+    slug: str | Unset = UNSET,
+) -> AssetResponseDto | None:
+    """Retrieve an asset
+
+     Retrieve detailed information about a specific asset.
 
     Args:
         id (UUID):
-        key (Union[Unset, str]):
-        slug (Union[Unset, str]):
+        key (str | Unset):
+        slug (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -127,15 +130,17 @@ async def asyncio_detailed(
     id: UUID,
     *,
     client: AuthenticatedClient,
-    key: Union[Unset, str] = UNSET,
-    slug: Union[Unset, str] = UNSET,
+    key: str | Unset = UNSET,
+    slug: str | Unset = UNSET,
 ) -> Response[AssetResponseDto]:
-    """This endpoint requires the `asset.read` permission.
+    """Retrieve an asset
+
+     Retrieve detailed information about a specific asset.
 
     Args:
         id (UUID):
-        key (Union[Unset, str]):
-        slug (Union[Unset, str]):
+        key (str | Unset):
+        slug (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -160,15 +165,17 @@ async def asyncio(
     id: UUID,
     *,
     client: AuthenticatedClient,
-    key: Union[Unset, str] = UNSET,
-    slug: Union[Unset, str] = UNSET,
-) -> Optional[AssetResponseDto]:
-    """This endpoint requires the `asset.read` permission.
+    key: str | Unset = UNSET,
+    slug: str | Unset = UNSET,
+) -> AssetResponseDto | None:
+    """Retrieve an asset
+
+     Retrieve detailed information about a specific asset.
 
     Args:
         id (UUID):
-        key (Union[Unset, str]):
-        slug (Union[Unset, str]):
+        key (str | Unset):
+        slug (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

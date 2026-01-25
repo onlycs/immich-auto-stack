@@ -1,5 +1,5 @@
 from http import HTTPStatus
-from typing import Any, Optional, Union
+from typing import Any
 
 import httpx
 
@@ -19,8 +19,8 @@ def _get_kwargs() -> dict[str, Any]:
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[AlbumStatisticsResponseDto]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> AlbumStatisticsResponseDto | None:
     if response.status_code == 200:
         response_200 = AlbumStatisticsResponseDto.from_dict(response.json())
 
@@ -33,7 +33,7 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx.Response
 ) -> Response[AlbumStatisticsResponseDto]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -47,7 +47,9 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[AlbumStatisticsResponseDto]:
-    """This endpoint requires the `album.statistics` permission.
+    """Retrieve album statistics
+
+     Returns statistics about the albums available to the authenticated user.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -69,8 +71,10 @@ def sync_detailed(
 def sync(
     *,
     client: AuthenticatedClient,
-) -> Optional[AlbumStatisticsResponseDto]:
-    """This endpoint requires the `album.statistics` permission.
+) -> AlbumStatisticsResponseDto | None:
+    """Retrieve album statistics
+
+     Returns statistics about the albums available to the authenticated user.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -89,7 +93,9 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[AlbumStatisticsResponseDto]:
-    """This endpoint requires the `album.statistics` permission.
+    """Retrieve album statistics
+
+     Returns statistics about the albums available to the authenticated user.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -109,8 +115,10 @@ async def asyncio_detailed(
 async def asyncio(
     *,
     client: AuthenticatedClient,
-) -> Optional[AlbumStatisticsResponseDto]:
-    """This endpoint requires the `album.statistics` permission.
+) -> AlbumStatisticsResponseDto | None:
+    """Retrieve album statistics
+
+     Returns statistics about the albums available to the authenticated user.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

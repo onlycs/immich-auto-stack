@@ -1,5 +1,6 @@
 from http import HTTPStatus
-from typing import Any, Optional, Union
+from typing import Any
+from urllib.parse import quote
 from uuid import UUID
 
 import httpx
@@ -20,7 +21,9 @@ def _get_kwargs(
 
     _kwargs: dict[str, Any] = {
         "method": "put",
-        "url": f"/partners/{id}",
+        "url": "/partners/{id}".format(
+            id=quote(str(id), safe=""),
+        ),
     }
 
     _kwargs["json"] = body.to_dict()
@@ -31,9 +34,7 @@ def _get_kwargs(
     return _kwargs
 
 
-def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[PartnerResponseDto]:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> PartnerResponseDto | None:
     if response.status_code == 200:
         response_200 = PartnerResponseDto.from_dict(response.json())
 
@@ -45,9 +46,7 @@ def _parse_response(
         return None
 
 
-def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[PartnerResponseDto]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[PartnerResponseDto]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -62,7 +61,9 @@ def sync_detailed(
     client: AuthenticatedClient,
     body: PartnerUpdateDto,
 ) -> Response[PartnerResponseDto]:
-    """This endpoint requires the `partner.update` permission.
+    """Update a partner
+
+     Specify whether a partner's assets should appear in the user's timeline.
 
     Args:
         id (UUID):
@@ -93,8 +94,10 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: PartnerUpdateDto,
-) -> Optional[PartnerResponseDto]:
-    """This endpoint requires the `partner.update` permission.
+) -> PartnerResponseDto | None:
+    """Update a partner
+
+     Specify whether a partner's assets should appear in the user's timeline.
 
     Args:
         id (UUID):
@@ -121,7 +124,9 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     body: PartnerUpdateDto,
 ) -> Response[PartnerResponseDto]:
-    """This endpoint requires the `partner.update` permission.
+    """Update a partner
+
+     Specify whether a partner's assets should appear in the user's timeline.
 
     Args:
         id (UUID):
@@ -150,8 +155,10 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: PartnerUpdateDto,
-) -> Optional[PartnerResponseDto]:
-    """This endpoint requires the `partner.update` permission.
+) -> PartnerResponseDto | None:
+    """Update a partner
+
+     Specify whether a partner's assets should appear in the user's timeline.
 
     Args:
         id (UUID):

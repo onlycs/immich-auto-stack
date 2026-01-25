@@ -1,5 +1,6 @@
 from http import HTTPStatus
-from typing import Any, Optional, Union
+from typing import Any
+from urllib.parse import quote
 from uuid import UUID
 
 import httpx
@@ -13,9 +14,9 @@ from ...types import UNSET, Response, Unset
 def _get_kwargs(
     id: UUID,
     *,
-    key: Union[Unset, str] = UNSET,
-    slug: Union[Unset, str] = UNSET,
-    without_assets: Union[Unset, bool] = UNSET,
+    key: str | Unset = UNSET,
+    slug: str | Unset = UNSET,
+    without_assets: bool | Unset = UNSET,
 ) -> dict[str, Any]:
     params: dict[str, Any] = {}
 
@@ -29,16 +30,16 @@ def _get_kwargs(
 
     _kwargs: dict[str, Any] = {
         "method": "get",
-        "url": f"/albums/{id}",
+        "url": "/albums/{id}".format(
+            id=quote(str(id), safe=""),
+        ),
         "params": params,
     }
 
     return _kwargs
 
 
-def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[AlbumResponseDto]:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> AlbumResponseDto | None:
     if response.status_code == 200:
         response_200 = AlbumResponseDto.from_dict(response.json())
 
@@ -50,9 +51,7 @@ def _parse_response(
         return None
 
 
-def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[AlbumResponseDto]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[AlbumResponseDto]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -65,17 +64,19 @@ def sync_detailed(
     id: UUID,
     *,
     client: AuthenticatedClient,
-    key: Union[Unset, str] = UNSET,
-    slug: Union[Unset, str] = UNSET,
-    without_assets: Union[Unset, bool] = UNSET,
+    key: str | Unset = UNSET,
+    slug: str | Unset = UNSET,
+    without_assets: bool | Unset = UNSET,
 ) -> Response[AlbumResponseDto]:
-    """This endpoint requires the `album.read` permission.
+    """Retrieve an album
+
+     Retrieve information about a specific album by its ID.
 
     Args:
         id (UUID):
-        key (Union[Unset, str]):
-        slug (Union[Unset, str]):
-        without_assets (Union[Unset, bool]):
+        key (str | Unset):
+        slug (str | Unset):
+        without_assets (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -103,17 +104,19 @@ def sync(
     id: UUID,
     *,
     client: AuthenticatedClient,
-    key: Union[Unset, str] = UNSET,
-    slug: Union[Unset, str] = UNSET,
-    without_assets: Union[Unset, bool] = UNSET,
-) -> Optional[AlbumResponseDto]:
-    """This endpoint requires the `album.read` permission.
+    key: str | Unset = UNSET,
+    slug: str | Unset = UNSET,
+    without_assets: bool | Unset = UNSET,
+) -> AlbumResponseDto | None:
+    """Retrieve an album
+
+     Retrieve information about a specific album by its ID.
 
     Args:
         id (UUID):
-        key (Union[Unset, str]):
-        slug (Union[Unset, str]):
-        without_assets (Union[Unset, bool]):
+        key (str | Unset):
+        slug (str | Unset):
+        without_assets (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -136,17 +139,19 @@ async def asyncio_detailed(
     id: UUID,
     *,
     client: AuthenticatedClient,
-    key: Union[Unset, str] = UNSET,
-    slug: Union[Unset, str] = UNSET,
-    without_assets: Union[Unset, bool] = UNSET,
+    key: str | Unset = UNSET,
+    slug: str | Unset = UNSET,
+    without_assets: bool | Unset = UNSET,
 ) -> Response[AlbumResponseDto]:
-    """This endpoint requires the `album.read` permission.
+    """Retrieve an album
+
+     Retrieve information about a specific album by its ID.
 
     Args:
         id (UUID):
-        key (Union[Unset, str]):
-        slug (Union[Unset, str]):
-        without_assets (Union[Unset, bool]):
+        key (str | Unset):
+        slug (str | Unset):
+        without_assets (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -172,17 +177,19 @@ async def asyncio(
     id: UUID,
     *,
     client: AuthenticatedClient,
-    key: Union[Unset, str] = UNSET,
-    slug: Union[Unset, str] = UNSET,
-    without_assets: Union[Unset, bool] = UNSET,
-) -> Optional[AlbumResponseDto]:
-    """This endpoint requires the `album.read` permission.
+    key: str | Unset = UNSET,
+    slug: str | Unset = UNSET,
+    without_assets: bool | Unset = UNSET,
+) -> AlbumResponseDto | None:
+    """Retrieve an album
+
+     Retrieve information about a specific album by its ID.
 
     Args:
         id (UUID):
-        key (Union[Unset, str]):
-        slug (Union[Unset, str]):
-        without_assets (Union[Unset, bool]):
+        key (str | Unset):
+        slug (str | Unset):
+        without_assets (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

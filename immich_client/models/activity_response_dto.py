@@ -1,6 +1,8 @@
+from __future__ import annotations
+
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -20,24 +22,24 @@ T = TypeVar("T", bound="ActivityResponseDto")
 class ActivityResponseDto:
     """
     Attributes:
-        asset_id (Union[None, str]):
+        asset_id (None | str):
         created_at (datetime.datetime):
         id (str):
         type_ (ReactionType):
         user (UserResponseDto):
-        comment (Union[None, Unset, str]):
+        comment (None | str | Unset):
     """
 
-    asset_id: Union[None, str]
+    asset_id: None | str
     created_at: datetime.datetime
     id: str
     type_: ReactionType
-    user: "UserResponseDto"
-    comment: Union[None, Unset, str] = UNSET
+    user: UserResponseDto
+    comment: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        asset_id: Union[None, str]
+        asset_id: None | str
         asset_id = self.asset_id
 
         created_at = self.created_at.isoformat()
@@ -48,7 +50,7 @@ class ActivityResponseDto:
 
         user = self.user.to_dict()
 
-        comment: Union[None, Unset, str]
+        comment: None | str | Unset
         if isinstance(self.comment, Unset):
             comment = UNSET
         else:
@@ -76,10 +78,10 @@ class ActivityResponseDto:
 
         d = dict(src_dict)
 
-        def _parse_asset_id(data: object) -> Union[None, str]:
+        def _parse_asset_id(data: object) -> None | str:
             if data is None:
                 return data
-            return cast(Union[None, str], data)
+            return cast(None | str, data)
 
         asset_id = _parse_asset_id(d.pop("assetId"))
 
@@ -91,12 +93,12 @@ class ActivityResponseDto:
 
         user = UserResponseDto.from_dict(d.pop("user"))
 
-        def _parse_comment(data: object) -> Union[None, Unset, str]:
+        def _parse_comment(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         comment = _parse_comment(d.pop("comment", UNSET))
 

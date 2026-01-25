@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -15,11 +17,11 @@ class SyncStreamDto:
     """
     Attributes:
         types (list[SyncRequestType]):
-        reset (Union[Unset, bool]):
+        reset (bool | Unset):
     """
 
     types: list[SyncRequestType]
-    reset: Union[Unset, bool] = UNSET
+    reset: bool | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:

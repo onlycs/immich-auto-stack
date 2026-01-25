@@ -1,5 +1,5 @@
 from http import HTTPStatus
-from typing import Any, Optional, Union
+from typing import Any
 
 import httpx
 
@@ -18,9 +18,7 @@ def _get_kwargs() -> dict[str, Any]:
     return _kwargs
 
 
-def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[list["SyncAckDto"]]:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> list[SyncAckDto] | None:
     if response.status_code == 200:
         response_200 = []
         _response_200 = response.json()
@@ -37,9 +35,7 @@ def _parse_response(
         return None
 
 
-def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[list["SyncAckDto"]]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[list[SyncAckDto]]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -51,15 +47,17 @@ def _build_response(
 def sync_detailed(
     *,
     client: AuthenticatedClient,
-) -> Response[list["SyncAckDto"]]:
-    """This endpoint requires the `syncCheckpoint.read` permission.
+) -> Response[list[SyncAckDto]]:
+    """Retrieve acknowledgements
+
+     Retrieve the synchronization acknowledgments for the current session.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[list['SyncAckDto']]
+        Response[list[SyncAckDto]]
     """
 
     kwargs = _get_kwargs()
@@ -74,15 +72,17 @@ def sync_detailed(
 def sync(
     *,
     client: AuthenticatedClient,
-) -> Optional[list["SyncAckDto"]]:
-    """This endpoint requires the `syncCheckpoint.read` permission.
+) -> list[SyncAckDto] | None:
+    """Retrieve acknowledgements
+
+     Retrieve the synchronization acknowledgments for the current session.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        list['SyncAckDto']
+        list[SyncAckDto]
     """
 
     return sync_detailed(
@@ -93,15 +93,17 @@ def sync(
 async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
-) -> Response[list["SyncAckDto"]]:
-    """This endpoint requires the `syncCheckpoint.read` permission.
+) -> Response[list[SyncAckDto]]:
+    """Retrieve acknowledgements
+
+     Retrieve the synchronization acknowledgments for the current session.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[list['SyncAckDto']]
+        Response[list[SyncAckDto]]
     """
 
     kwargs = _get_kwargs()
@@ -114,15 +116,17 @@ async def asyncio_detailed(
 async def asyncio(
     *,
     client: AuthenticatedClient,
-) -> Optional[list["SyncAckDto"]]:
-    """This endpoint requires the `syncCheckpoint.read` permission.
+) -> list[SyncAckDto] | None:
+    """Retrieve acknowledgements
+
+     Retrieve the synchronization acknowledgments for the current session.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        list['SyncAckDto']
+        list[SyncAckDto]
     """
 
     return (

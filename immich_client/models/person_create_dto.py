@@ -1,6 +1,8 @@
+from __future__ import annotations
+
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -15,23 +17,23 @@ T = TypeVar("T", bound="PersonCreateDto")
 class PersonCreateDto:
     """
     Attributes:
-        birth_date (Union[None, Unset, datetime.date]): Person date of birth.
+        birth_date (datetime.date | None | Unset): Person date of birth.
             Note: the mobile app cannot currently set the birth date to null.
-        color (Union[None, Unset, str]):
-        is_favorite (Union[Unset, bool]):
-        is_hidden (Union[Unset, bool]): Person visibility
-        name (Union[Unset, str]): Person name.
+        color (None | str | Unset):
+        is_favorite (bool | Unset):
+        is_hidden (bool | Unset): Person visibility
+        name (str | Unset): Person name.
     """
 
-    birth_date: Union[None, Unset, datetime.date] = UNSET
-    color: Union[None, Unset, str] = UNSET
-    is_favorite: Union[Unset, bool] = UNSET
-    is_hidden: Union[Unset, bool] = UNSET
-    name: Union[Unset, str] = UNSET
+    birth_date: datetime.date | None | Unset = UNSET
+    color: None | str | Unset = UNSET
+    is_favorite: bool | Unset = UNSET
+    is_hidden: bool | Unset = UNSET
+    name: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        birth_date: Union[None, Unset, str]
+        birth_date: None | str | Unset
         if isinstance(self.birth_date, Unset):
             birth_date = UNSET
         elif isinstance(self.birth_date, datetime.date):
@@ -39,7 +41,7 @@ class PersonCreateDto:
         else:
             birth_date = self.birth_date
 
-        color: Union[None, Unset, str]
+        color: None | str | Unset
         if isinstance(self.color, Unset):
             color = UNSET
         else:
@@ -71,7 +73,7 @@ class PersonCreateDto:
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
 
-        def _parse_birth_date(data: object) -> Union[None, Unset, datetime.date]:
+        def _parse_birth_date(data: object) -> datetime.date | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -82,18 +84,18 @@ class PersonCreateDto:
                 birth_date_type_0 = isoparse(data).date()
 
                 return birth_date_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, Unset, datetime.date], data)
+            return cast(datetime.date | None | Unset, data)
 
         birth_date = _parse_birth_date(d.pop("birthDate", UNSET))
 
-        def _parse_color(data: object) -> Union[None, Unset, str]:
+        def _parse_color(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         color = _parse_color(d.pop("color", UNSET))
 

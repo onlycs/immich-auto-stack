@@ -1,5 +1,5 @@
 from http import HTTPStatus
-from typing import Any, Optional, Union
+from typing import Any
 from uuid import UUID
 
 import httpx
@@ -14,23 +14,23 @@ from ...types import UNSET, Response, Unset
 
 def _get_kwargs(
     *,
-    album_id: Union[Unset, UUID] = UNSET,
-    is_favorite: Union[Unset, bool] = UNSET,
-    is_trashed: Union[Unset, bool] = UNSET,
-    key: Union[Unset, str] = UNSET,
-    order: Union[Unset, AssetOrder] = UNSET,
-    person_id: Union[Unset, UUID] = UNSET,
-    slug: Union[Unset, str] = UNSET,
-    tag_id: Union[Unset, UUID] = UNSET,
-    user_id: Union[Unset, UUID] = UNSET,
-    visibility: Union[Unset, AssetVisibility] = UNSET,
-    with_coordinates: Union[Unset, bool] = UNSET,
-    with_partners: Union[Unset, bool] = UNSET,
-    with_stacked: Union[Unset, bool] = UNSET,
+    album_id: UUID | Unset = UNSET,
+    is_favorite: bool | Unset = UNSET,
+    is_trashed: bool | Unset = UNSET,
+    key: str | Unset = UNSET,
+    order: AssetOrder | Unset = UNSET,
+    person_id: UUID | Unset = UNSET,
+    slug: str | Unset = UNSET,
+    tag_id: UUID | Unset = UNSET,
+    user_id: UUID | Unset = UNSET,
+    visibility: AssetVisibility | Unset = UNSET,
+    with_coordinates: bool | Unset = UNSET,
+    with_partners: bool | Unset = UNSET,
+    with_stacked: bool | Unset = UNSET,
 ) -> dict[str, Any]:
     params: dict[str, Any] = {}
 
-    json_album_id: Union[Unset, str] = UNSET
+    json_album_id: str | Unset = UNSET
     if not isinstance(album_id, Unset):
         json_album_id = str(album_id)
     params["albumId"] = json_album_id
@@ -41,30 +41,30 @@ def _get_kwargs(
 
     params["key"] = key
 
-    json_order: Union[Unset, str] = UNSET
+    json_order: str | Unset = UNSET
     if not isinstance(order, Unset):
         json_order = order.value
 
     params["order"] = json_order
 
-    json_person_id: Union[Unset, str] = UNSET
+    json_person_id: str | Unset = UNSET
     if not isinstance(person_id, Unset):
         json_person_id = str(person_id)
     params["personId"] = json_person_id
 
     params["slug"] = slug
 
-    json_tag_id: Union[Unset, str] = UNSET
+    json_tag_id: str | Unset = UNSET
     if not isinstance(tag_id, Unset):
         json_tag_id = str(tag_id)
     params["tagId"] = json_tag_id
 
-    json_user_id: Union[Unset, str] = UNSET
+    json_user_id: str | Unset = UNSET
     if not isinstance(user_id, Unset):
         json_user_id = str(user_id)
     params["userId"] = json_user_id
 
-    json_visibility: Union[Unset, str] = UNSET
+    json_visibility: str | Unset = UNSET
     if not isinstance(visibility, Unset):
         json_visibility = visibility.value
 
@@ -88,8 +88,8 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[list["TimeBucketsResponseDto"]]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> list[TimeBucketsResponseDto] | None:
     if response.status_code == 200:
         response_200 = []
         _response_200 = response.json()
@@ -107,8 +107,8 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[list["TimeBucketsResponseDto"]]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[list[TimeBucketsResponseDto]]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -120,43 +120,45 @@ def _build_response(
 def sync_detailed(
     *,
     client: AuthenticatedClient,
-    album_id: Union[Unset, UUID] = UNSET,
-    is_favorite: Union[Unset, bool] = UNSET,
-    is_trashed: Union[Unset, bool] = UNSET,
-    key: Union[Unset, str] = UNSET,
-    order: Union[Unset, AssetOrder] = UNSET,
-    person_id: Union[Unset, UUID] = UNSET,
-    slug: Union[Unset, str] = UNSET,
-    tag_id: Union[Unset, UUID] = UNSET,
-    user_id: Union[Unset, UUID] = UNSET,
-    visibility: Union[Unset, AssetVisibility] = UNSET,
-    with_coordinates: Union[Unset, bool] = UNSET,
-    with_partners: Union[Unset, bool] = UNSET,
-    with_stacked: Union[Unset, bool] = UNSET,
-) -> Response[list["TimeBucketsResponseDto"]]:
-    """This endpoint requires the `asset.read` permission.
+    album_id: UUID | Unset = UNSET,
+    is_favorite: bool | Unset = UNSET,
+    is_trashed: bool | Unset = UNSET,
+    key: str | Unset = UNSET,
+    order: AssetOrder | Unset = UNSET,
+    person_id: UUID | Unset = UNSET,
+    slug: str | Unset = UNSET,
+    tag_id: UUID | Unset = UNSET,
+    user_id: UUID | Unset = UNSET,
+    visibility: AssetVisibility | Unset = UNSET,
+    with_coordinates: bool | Unset = UNSET,
+    with_partners: bool | Unset = UNSET,
+    with_stacked: bool | Unset = UNSET,
+) -> Response[list[TimeBucketsResponseDto]]:
+    """Get time buckets
+
+     Retrieve a list of all minimal time buckets.
 
     Args:
-        album_id (Union[Unset, UUID]):
-        is_favorite (Union[Unset, bool]):
-        is_trashed (Union[Unset, bool]):
-        key (Union[Unset, str]):
-        order (Union[Unset, AssetOrder]):
-        person_id (Union[Unset, UUID]):
-        slug (Union[Unset, str]):
-        tag_id (Union[Unset, UUID]):
-        user_id (Union[Unset, UUID]):
-        visibility (Union[Unset, AssetVisibility]):
-        with_coordinates (Union[Unset, bool]):
-        with_partners (Union[Unset, bool]):
-        with_stacked (Union[Unset, bool]):
+        album_id (UUID | Unset):
+        is_favorite (bool | Unset):
+        is_trashed (bool | Unset):
+        key (str | Unset):
+        order (AssetOrder | Unset):
+        person_id (UUID | Unset):
+        slug (str | Unset):
+        tag_id (UUID | Unset):
+        user_id (UUID | Unset):
+        visibility (AssetVisibility | Unset):
+        with_coordinates (bool | Unset):
+        with_partners (bool | Unset):
+        with_stacked (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[list['TimeBucketsResponseDto']]
+        Response[list[TimeBucketsResponseDto]]
     """
 
     kwargs = _get_kwargs(
@@ -185,43 +187,45 @@ def sync_detailed(
 def sync(
     *,
     client: AuthenticatedClient,
-    album_id: Union[Unset, UUID] = UNSET,
-    is_favorite: Union[Unset, bool] = UNSET,
-    is_trashed: Union[Unset, bool] = UNSET,
-    key: Union[Unset, str] = UNSET,
-    order: Union[Unset, AssetOrder] = UNSET,
-    person_id: Union[Unset, UUID] = UNSET,
-    slug: Union[Unset, str] = UNSET,
-    tag_id: Union[Unset, UUID] = UNSET,
-    user_id: Union[Unset, UUID] = UNSET,
-    visibility: Union[Unset, AssetVisibility] = UNSET,
-    with_coordinates: Union[Unset, bool] = UNSET,
-    with_partners: Union[Unset, bool] = UNSET,
-    with_stacked: Union[Unset, bool] = UNSET,
-) -> Optional[list["TimeBucketsResponseDto"]]:
-    """This endpoint requires the `asset.read` permission.
+    album_id: UUID | Unset = UNSET,
+    is_favorite: bool | Unset = UNSET,
+    is_trashed: bool | Unset = UNSET,
+    key: str | Unset = UNSET,
+    order: AssetOrder | Unset = UNSET,
+    person_id: UUID | Unset = UNSET,
+    slug: str | Unset = UNSET,
+    tag_id: UUID | Unset = UNSET,
+    user_id: UUID | Unset = UNSET,
+    visibility: AssetVisibility | Unset = UNSET,
+    with_coordinates: bool | Unset = UNSET,
+    with_partners: bool | Unset = UNSET,
+    with_stacked: bool | Unset = UNSET,
+) -> list[TimeBucketsResponseDto] | None:
+    """Get time buckets
+
+     Retrieve a list of all minimal time buckets.
 
     Args:
-        album_id (Union[Unset, UUID]):
-        is_favorite (Union[Unset, bool]):
-        is_trashed (Union[Unset, bool]):
-        key (Union[Unset, str]):
-        order (Union[Unset, AssetOrder]):
-        person_id (Union[Unset, UUID]):
-        slug (Union[Unset, str]):
-        tag_id (Union[Unset, UUID]):
-        user_id (Union[Unset, UUID]):
-        visibility (Union[Unset, AssetVisibility]):
-        with_coordinates (Union[Unset, bool]):
-        with_partners (Union[Unset, bool]):
-        with_stacked (Union[Unset, bool]):
+        album_id (UUID | Unset):
+        is_favorite (bool | Unset):
+        is_trashed (bool | Unset):
+        key (str | Unset):
+        order (AssetOrder | Unset):
+        person_id (UUID | Unset):
+        slug (str | Unset):
+        tag_id (UUID | Unset):
+        user_id (UUID | Unset):
+        visibility (AssetVisibility | Unset):
+        with_coordinates (bool | Unset):
+        with_partners (bool | Unset):
+        with_stacked (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        list['TimeBucketsResponseDto']
+        list[TimeBucketsResponseDto]
     """
 
     return sync_detailed(
@@ -245,43 +249,45 @@ def sync(
 async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
-    album_id: Union[Unset, UUID] = UNSET,
-    is_favorite: Union[Unset, bool] = UNSET,
-    is_trashed: Union[Unset, bool] = UNSET,
-    key: Union[Unset, str] = UNSET,
-    order: Union[Unset, AssetOrder] = UNSET,
-    person_id: Union[Unset, UUID] = UNSET,
-    slug: Union[Unset, str] = UNSET,
-    tag_id: Union[Unset, UUID] = UNSET,
-    user_id: Union[Unset, UUID] = UNSET,
-    visibility: Union[Unset, AssetVisibility] = UNSET,
-    with_coordinates: Union[Unset, bool] = UNSET,
-    with_partners: Union[Unset, bool] = UNSET,
-    with_stacked: Union[Unset, bool] = UNSET,
-) -> Response[list["TimeBucketsResponseDto"]]:
-    """This endpoint requires the `asset.read` permission.
+    album_id: UUID | Unset = UNSET,
+    is_favorite: bool | Unset = UNSET,
+    is_trashed: bool | Unset = UNSET,
+    key: str | Unset = UNSET,
+    order: AssetOrder | Unset = UNSET,
+    person_id: UUID | Unset = UNSET,
+    slug: str | Unset = UNSET,
+    tag_id: UUID | Unset = UNSET,
+    user_id: UUID | Unset = UNSET,
+    visibility: AssetVisibility | Unset = UNSET,
+    with_coordinates: bool | Unset = UNSET,
+    with_partners: bool | Unset = UNSET,
+    with_stacked: bool | Unset = UNSET,
+) -> Response[list[TimeBucketsResponseDto]]:
+    """Get time buckets
+
+     Retrieve a list of all minimal time buckets.
 
     Args:
-        album_id (Union[Unset, UUID]):
-        is_favorite (Union[Unset, bool]):
-        is_trashed (Union[Unset, bool]):
-        key (Union[Unset, str]):
-        order (Union[Unset, AssetOrder]):
-        person_id (Union[Unset, UUID]):
-        slug (Union[Unset, str]):
-        tag_id (Union[Unset, UUID]):
-        user_id (Union[Unset, UUID]):
-        visibility (Union[Unset, AssetVisibility]):
-        with_coordinates (Union[Unset, bool]):
-        with_partners (Union[Unset, bool]):
-        with_stacked (Union[Unset, bool]):
+        album_id (UUID | Unset):
+        is_favorite (bool | Unset):
+        is_trashed (bool | Unset):
+        key (str | Unset):
+        order (AssetOrder | Unset):
+        person_id (UUID | Unset):
+        slug (str | Unset):
+        tag_id (UUID | Unset):
+        user_id (UUID | Unset):
+        visibility (AssetVisibility | Unset):
+        with_coordinates (bool | Unset):
+        with_partners (bool | Unset):
+        with_stacked (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[list['TimeBucketsResponseDto']]
+        Response[list[TimeBucketsResponseDto]]
     """
 
     kwargs = _get_kwargs(
@@ -308,43 +314,45 @@ async def asyncio_detailed(
 async def asyncio(
     *,
     client: AuthenticatedClient,
-    album_id: Union[Unset, UUID] = UNSET,
-    is_favorite: Union[Unset, bool] = UNSET,
-    is_trashed: Union[Unset, bool] = UNSET,
-    key: Union[Unset, str] = UNSET,
-    order: Union[Unset, AssetOrder] = UNSET,
-    person_id: Union[Unset, UUID] = UNSET,
-    slug: Union[Unset, str] = UNSET,
-    tag_id: Union[Unset, UUID] = UNSET,
-    user_id: Union[Unset, UUID] = UNSET,
-    visibility: Union[Unset, AssetVisibility] = UNSET,
-    with_coordinates: Union[Unset, bool] = UNSET,
-    with_partners: Union[Unset, bool] = UNSET,
-    with_stacked: Union[Unset, bool] = UNSET,
-) -> Optional[list["TimeBucketsResponseDto"]]:
-    """This endpoint requires the `asset.read` permission.
+    album_id: UUID | Unset = UNSET,
+    is_favorite: bool | Unset = UNSET,
+    is_trashed: bool | Unset = UNSET,
+    key: str | Unset = UNSET,
+    order: AssetOrder | Unset = UNSET,
+    person_id: UUID | Unset = UNSET,
+    slug: str | Unset = UNSET,
+    tag_id: UUID | Unset = UNSET,
+    user_id: UUID | Unset = UNSET,
+    visibility: AssetVisibility | Unset = UNSET,
+    with_coordinates: bool | Unset = UNSET,
+    with_partners: bool | Unset = UNSET,
+    with_stacked: bool | Unset = UNSET,
+) -> list[TimeBucketsResponseDto] | None:
+    """Get time buckets
+
+     Retrieve a list of all minimal time buckets.
 
     Args:
-        album_id (Union[Unset, UUID]):
-        is_favorite (Union[Unset, bool]):
-        is_trashed (Union[Unset, bool]):
-        key (Union[Unset, str]):
-        order (Union[Unset, AssetOrder]):
-        person_id (Union[Unset, UUID]):
-        slug (Union[Unset, str]):
-        tag_id (Union[Unset, UUID]):
-        user_id (Union[Unset, UUID]):
-        visibility (Union[Unset, AssetVisibility]):
-        with_coordinates (Union[Unset, bool]):
-        with_partners (Union[Unset, bool]):
-        with_stacked (Union[Unset, bool]):
+        album_id (UUID | Unset):
+        is_favorite (bool | Unset):
+        is_trashed (bool | Unset):
+        key (str | Unset):
+        order (AssetOrder | Unset):
+        person_id (UUID | Unset):
+        slug (str | Unset):
+        tag_id (UUID | Unset):
+        user_id (UUID | Unset):
+        visibility (AssetVisibility | Unset):
+        with_coordinates (bool | Unset):
+        with_partners (bool | Unset):
+        with_stacked (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        list['TimeBucketsResponseDto']
+        list[TimeBucketsResponseDto]
     """
 
     return (

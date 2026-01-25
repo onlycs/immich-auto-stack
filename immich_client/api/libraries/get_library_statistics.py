@@ -1,5 +1,6 @@
 from http import HTTPStatus
-from typing import Any, Optional, Union
+from typing import Any
+from urllib.parse import quote
 from uuid import UUID
 
 import httpx
@@ -15,15 +16,17 @@ def _get_kwargs(
 ) -> dict[str, Any]:
     _kwargs: dict[str, Any] = {
         "method": "get",
-        "url": f"/libraries/{id}/statistics",
+        "url": "/libraries/{id}/statistics".format(
+            id=quote(str(id), safe=""),
+        ),
     }
 
     return _kwargs
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[LibraryStatsResponseDto]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> LibraryStatsResponseDto | None:
     if response.status_code == 200:
         response_200 = LibraryStatsResponseDto.from_dict(response.json())
 
@@ -36,7 +39,7 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx.Response
 ) -> Response[LibraryStatsResponseDto]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -51,7 +54,10 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[LibraryStatsResponseDto]:
-    """This endpoint is an admin-only route, and requires the `library.statistics` permission.
+    """Retrieve library statistics
+
+     Retrieve statistics for a specific external library, including number of videos, images, and storage
+    usage.
 
     Args:
         id (UUID):
@@ -79,8 +85,11 @@ def sync(
     id: UUID,
     *,
     client: AuthenticatedClient,
-) -> Optional[LibraryStatsResponseDto]:
-    """This endpoint is an admin-only route, and requires the `library.statistics` permission.
+) -> LibraryStatsResponseDto | None:
+    """Retrieve library statistics
+
+     Retrieve statistics for a specific external library, including number of videos, images, and storage
+    usage.
 
     Args:
         id (UUID):
@@ -104,7 +113,10 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[LibraryStatsResponseDto]:
-    """This endpoint is an admin-only route, and requires the `library.statistics` permission.
+    """Retrieve library statistics
+
+     Retrieve statistics for a specific external library, including number of videos, images, and storage
+    usage.
 
     Args:
         id (UUID):
@@ -130,8 +142,11 @@ async def asyncio(
     id: UUID,
     *,
     client: AuthenticatedClient,
-) -> Optional[LibraryStatsResponseDto]:
-    """This endpoint is an admin-only route, and requires the `library.statistics` permission.
+) -> LibraryStatsResponseDto | None:
+    """Retrieve library statistics
+
+     Retrieve statistics for a specific external library, including number of videos, images, and storage
+    usage.
 
     Args:
         id (UUID):

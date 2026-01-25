@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -22,7 +24,7 @@ class AssetFaceWithoutPersonResponseDto:
         id (UUID):
         image_height (int):
         image_width (int):
-        source_type (Union[Unset, SourceType]):
+        source_type (SourceType | Unset):
     """
 
     bounding_box_x1: int
@@ -32,7 +34,7 @@ class AssetFaceWithoutPersonResponseDto:
     id: UUID
     image_height: int
     image_width: int
-    source_type: Union[Unset, SourceType] = UNSET
+    source_type: SourceType | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -50,7 +52,7 @@ class AssetFaceWithoutPersonResponseDto:
 
         image_width = self.image_width
 
-        source_type: Union[Unset, str] = UNSET
+        source_type: str | Unset = UNSET
         if not isinstance(self.source_type, Unset):
             source_type = self.source_type.value
 
@@ -90,7 +92,7 @@ class AssetFaceWithoutPersonResponseDto:
         image_width = d.pop("imageWidth")
 
         _source_type = d.pop("sourceType", UNSET)
-        source_type: Union[Unset, SourceType]
+        source_type: SourceType | Unset
         if isinstance(_source_type, Unset):
             source_type = UNSET
         else:

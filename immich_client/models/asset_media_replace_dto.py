@@ -1,7 +1,9 @@
+from __future__ import annotations
+
 import datetime
 from collections.abc import Mapping
 from io import BytesIO
-from typing import Any, TypeVar, Union
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -22,8 +24,8 @@ class AssetMediaReplaceDto:
         device_id (str):
         file_created_at (datetime.datetime):
         file_modified_at (datetime.datetime):
-        duration (Union[Unset, str]):
-        filename (Union[Unset, str]):
+        duration (str | Unset):
+        filename (str | Unset):
     """
 
     asset_data: File
@@ -31,8 +33,8 @@ class AssetMediaReplaceDto:
     device_id: str
     file_created_at: datetime.datetime
     file_modified_at: datetime.datetime
-    duration: Union[Unset, str] = UNSET
-    filename: Union[Unset, str] = UNSET
+    duration: str | Unset = UNSET
+    filename: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:

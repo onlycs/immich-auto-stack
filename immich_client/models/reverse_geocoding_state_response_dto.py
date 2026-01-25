@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -11,19 +13,19 @@ T = TypeVar("T", bound="ReverseGeocodingStateResponseDto")
 class ReverseGeocodingStateResponseDto:
     """
     Attributes:
-        last_import_file_name (Union[None, str]):
-        last_update (Union[None, str]):
+        last_import_file_name (None | str):
+        last_update (None | str):
     """
 
-    last_import_file_name: Union[None, str]
-    last_update: Union[None, str]
+    last_import_file_name: None | str
+    last_update: None | str
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        last_import_file_name: Union[None, str]
+        last_import_file_name: None | str
         last_import_file_name = self.last_import_file_name
 
-        last_update: Union[None, str]
+        last_update: None | str
         last_update = self.last_update
 
         field_dict: dict[str, Any] = {}
@@ -41,17 +43,17 @@ class ReverseGeocodingStateResponseDto:
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
 
-        def _parse_last_import_file_name(data: object) -> Union[None, str]:
+        def _parse_last_import_file_name(data: object) -> None | str:
             if data is None:
                 return data
-            return cast(Union[None, str], data)
+            return cast(None | str, data)
 
         last_import_file_name = _parse_last_import_file_name(d.pop("lastImportFileName"))
 
-        def _parse_last_update(data: object) -> Union[None, str]:
+        def _parse_last_update(data: object) -> None | str:
             if data is None:
                 return data
-            return cast(Union[None, str], data)
+            return cast(None | str, data)
 
         last_update = _parse_last_update(d.pop("lastUpdate"))
 

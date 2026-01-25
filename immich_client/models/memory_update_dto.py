@@ -1,6 +1,8 @@
+from __future__ import annotations
+
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -15,24 +17,24 @@ T = TypeVar("T", bound="MemoryUpdateDto")
 class MemoryUpdateDto:
     """
     Attributes:
-        is_saved (Union[Unset, bool]):
-        memory_at (Union[Unset, datetime.datetime]):
-        seen_at (Union[Unset, datetime.datetime]):
+        is_saved (bool | Unset):
+        memory_at (datetime.datetime | Unset):
+        seen_at (datetime.datetime | Unset):
     """
 
-    is_saved: Union[Unset, bool] = UNSET
-    memory_at: Union[Unset, datetime.datetime] = UNSET
-    seen_at: Union[Unset, datetime.datetime] = UNSET
+    is_saved: bool | Unset = UNSET
+    memory_at: datetime.datetime | Unset = UNSET
+    seen_at: datetime.datetime | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         is_saved = self.is_saved
 
-        memory_at: Union[Unset, str] = UNSET
+        memory_at: str | Unset = UNSET
         if not isinstance(self.memory_at, Unset):
             memory_at = self.memory_at.isoformat()
 
-        seen_at: Union[Unset, str] = UNSET
+        seen_at: str | Unset = UNSET
         if not isinstance(self.seen_at, Unset):
             seen_at = self.seen_at.isoformat()
 
@@ -54,14 +56,14 @@ class MemoryUpdateDto:
         is_saved = d.pop("isSaved", UNSET)
 
         _memory_at = d.pop("memoryAt", UNSET)
-        memory_at: Union[Unset, datetime.datetime]
+        memory_at: datetime.datetime | Unset
         if isinstance(_memory_at, Unset):
             memory_at = UNSET
         else:
             memory_at = isoparse(_memory_at)
 
         _seen_at = d.pop("seenAt", UNSET)
-        seen_at: Union[Unset, datetime.datetime]
+        seen_at: datetime.datetime | Unset
         if isinstance(_seen_at, Unset):
             seen_at = UNSET
         else:

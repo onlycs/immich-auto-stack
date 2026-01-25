@@ -1,5 +1,5 @@
 from http import HTTPStatus
-from typing import Any, Optional, Union
+from typing import Any
 
 import httpx
 
@@ -18,9 +18,7 @@ def _get_kwargs() -> dict[str, Any]:
     return _kwargs
 
 
-def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[AuthStatusResponseDto]:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> AuthStatusResponseDto | None:
     if response.status_code == 200:
         response_200 = AuthStatusResponseDto.from_dict(response.json())
 
@@ -33,7 +31,7 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx.Response
 ) -> Response[AuthStatusResponseDto]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -47,7 +45,11 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[AuthStatusResponseDto]:
-    """
+    """Retrieve auth status
+
+     Get information about the current session, including whether the user has a password, and if the
+    session can access locked assets.
+
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
@@ -68,8 +70,12 @@ def sync_detailed(
 def sync(
     *,
     client: AuthenticatedClient,
-) -> Optional[AuthStatusResponseDto]:
-    """
+) -> AuthStatusResponseDto | None:
+    """Retrieve auth status
+
+     Get information about the current session, including whether the user has a password, and if the
+    session can access locked assets.
+
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
@@ -87,7 +93,11 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[AuthStatusResponseDto]:
-    """
+    """Retrieve auth status
+
+     Get information about the current session, including whether the user has a password, and if the
+    session can access locked assets.
+
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
@@ -106,8 +116,12 @@ async def asyncio_detailed(
 async def asyncio(
     *,
     client: AuthenticatedClient,
-) -> Optional[AuthStatusResponseDto]:
-    """
+) -> AuthStatusResponseDto | None:
+    """Retrieve auth status
+
+     Get information about the current session, including whether the user has a password, and if the
+    session can access locked assets.
+
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.

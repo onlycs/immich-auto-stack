@@ -1,6 +1,8 @@
+from __future__ import annotations
+
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -19,30 +21,30 @@ T = TypeVar("T", bound="PersonWithFacesResponseDto")
 class PersonWithFacesResponseDto:
     """
     Attributes:
-        birth_date (Union[None, datetime.date]):
-        faces (list['AssetFaceWithoutPersonResponseDto']):
+        birth_date (datetime.date | None):
+        faces (list[AssetFaceWithoutPersonResponseDto]):
         id (str):
         is_hidden (bool):
         name (str):
         thumbnail_path (str):
-        color (Union[Unset, str]): This property was added in v1.126.0
-        is_favorite (Union[Unset, bool]): This property was added in v1.126.0
-        updated_at (Union[Unset, datetime.datetime]): This property was added in v1.107.0
+        color (str | Unset):
+        is_favorite (bool | Unset):
+        updated_at (datetime.datetime | Unset):
     """
 
-    birth_date: Union[None, datetime.date]
-    faces: list["AssetFaceWithoutPersonResponseDto"]
+    birth_date: datetime.date | None
+    faces: list[AssetFaceWithoutPersonResponseDto]
     id: str
     is_hidden: bool
     name: str
     thumbnail_path: str
-    color: Union[Unset, str] = UNSET
-    is_favorite: Union[Unset, bool] = UNSET
-    updated_at: Union[Unset, datetime.datetime] = UNSET
+    color: str | Unset = UNSET
+    is_favorite: bool | Unset = UNSET
+    updated_at: datetime.datetime | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        birth_date: Union[None, str]
+        birth_date: None | str
         if isinstance(self.birth_date, datetime.date):
             birth_date = self.birth_date.isoformat()
         else:
@@ -65,7 +67,7 @@ class PersonWithFacesResponseDto:
 
         is_favorite = self.is_favorite
 
-        updated_at: Union[Unset, str] = UNSET
+        updated_at: str | Unset = UNSET
         if not isinstance(self.updated_at, Unset):
             updated_at = self.updated_at.isoformat()
 
@@ -96,7 +98,7 @@ class PersonWithFacesResponseDto:
 
         d = dict(src_dict)
 
-        def _parse_birth_date(data: object) -> Union[None, datetime.date]:
+        def _parse_birth_date(data: object) -> datetime.date | None:
             if data is None:
                 return data
             try:
@@ -105,9 +107,9 @@ class PersonWithFacesResponseDto:
                 birth_date_type_0 = isoparse(data).date()
 
                 return birth_date_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, datetime.date], data)
+            return cast(datetime.date | None, data)
 
         birth_date = _parse_birth_date(d.pop("birthDate"))
 
@@ -131,7 +133,7 @@ class PersonWithFacesResponseDto:
         is_favorite = d.pop("isFavorite", UNSET)
 
         _updated_at = d.pop("updatedAt", UNSET)
-        updated_at: Union[Unset, datetime.datetime]
+        updated_at: datetime.datetime | Unset
         if isinstance(_updated_at, Unset):
             updated_at = UNSET
         else:

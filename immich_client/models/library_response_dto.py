@@ -1,6 +1,8 @@
+from __future__ import annotations
+
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -20,7 +22,7 @@ class LibraryResponseDto:
         import_paths (list[str]):
         name (str):
         owner_id (str):
-        refreshed_at (Union[None, datetime.datetime]):
+        refreshed_at (datetime.datetime | None):
         updated_at (datetime.datetime):
     """
 
@@ -31,7 +33,7 @@ class LibraryResponseDto:
     import_paths: list[str]
     name: str
     owner_id: str
-    refreshed_at: Union[None, datetime.datetime]
+    refreshed_at: datetime.datetime | None
     updated_at: datetime.datetime
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -50,7 +52,7 @@ class LibraryResponseDto:
 
         owner_id = self.owner_id
 
-        refreshed_at: Union[None, str]
+        refreshed_at: None | str
         if isinstance(self.refreshed_at, datetime.datetime):
             refreshed_at = self.refreshed_at.isoformat()
         else:
@@ -93,7 +95,7 @@ class LibraryResponseDto:
 
         owner_id = d.pop("ownerId")
 
-        def _parse_refreshed_at(data: object) -> Union[None, datetime.datetime]:
+        def _parse_refreshed_at(data: object) -> datetime.datetime | None:
             if data is None:
                 return data
             try:
@@ -102,9 +104,9 @@ class LibraryResponseDto:
                 refreshed_at_type_0 = isoparse(data)
 
                 return refreshed_at_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, datetime.datetime], data)
+            return cast(datetime.datetime | None, data)
 
         refreshed_at = _parse_refreshed_at(d.pop("refreshedAt"))
 

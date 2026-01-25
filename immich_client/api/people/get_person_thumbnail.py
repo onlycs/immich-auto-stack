@@ -1,6 +1,7 @@
 from http import HTTPStatus
 from io import BytesIO
-from typing import Any, Optional, Union
+from typing import Any
+from urllib.parse import quote
 from uuid import UUID
 
 import httpx
@@ -15,13 +16,15 @@ def _get_kwargs(
 ) -> dict[str, Any]:
     _kwargs: dict[str, Any] = {
         "method": "get",
-        "url": f"/people/{id}/thumbnail",
+        "url": "/people/{id}/thumbnail".format(
+            id=quote(str(id), safe=""),
+        ),
     }
 
     return _kwargs
 
 
-def _parse_response(*, client: Union[AuthenticatedClient, Client], response: httpx.Response) -> Optional[File]:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> File | None:
     if response.status_code == 200:
         response_200 = File(payload=BytesIO(response.content))
 
@@ -33,7 +36,7 @@ def _parse_response(*, client: Union[AuthenticatedClient, Client], response: htt
         return None
 
 
-def _build_response(*, client: Union[AuthenticatedClient, Client], response: httpx.Response) -> Response[File]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[File]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -47,7 +50,9 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[File]:
-    """This endpoint requires the `person.read` permission.
+    """Get person thumbnail
+
+     Retrieve the thumbnail file for a person.
 
     Args:
         id (UUID):
@@ -75,8 +80,10 @@ def sync(
     id: UUID,
     *,
     client: AuthenticatedClient,
-) -> Optional[File]:
-    """This endpoint requires the `person.read` permission.
+) -> File | None:
+    """Get person thumbnail
+
+     Retrieve the thumbnail file for a person.
 
     Args:
         id (UUID):
@@ -100,7 +107,9 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[File]:
-    """This endpoint requires the `person.read` permission.
+    """Get person thumbnail
+
+     Retrieve the thumbnail file for a person.
 
     Args:
         id (UUID):
@@ -126,8 +135,10 @@ async def asyncio(
     id: UUID,
     *,
     client: AuthenticatedClient,
-) -> Optional[File]:
-    """This endpoint requires the `person.read` permission.
+) -> File | None:
+    """Get person thumbnail
+
+     Retrieve the thumbnail file for a person.
 
     Args:
         id (UUID):

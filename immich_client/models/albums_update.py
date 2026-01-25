@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -14,14 +16,14 @@ T = TypeVar("T", bound="AlbumsUpdate")
 class AlbumsUpdate:
     """
     Attributes:
-        default_asset_order (Union[Unset, AssetOrder]):
+        default_asset_order (AssetOrder | Unset):
     """
 
-    default_asset_order: Union[Unset, AssetOrder] = UNSET
+    default_asset_order: AssetOrder | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        default_asset_order: Union[Unset, str] = UNSET
+        default_asset_order: str | Unset = UNSET
         if not isinstance(self.default_asset_order, Unset):
             default_asset_order = self.default_asset_order.value
 
@@ -37,7 +39,7 @@ class AlbumsUpdate:
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
         _default_asset_order = d.pop("defaultAssetOrder", UNSET)
-        default_asset_order: Union[Unset, AssetOrder]
+        default_asset_order: AssetOrder | Unset
         if isinstance(_default_asset_order, Unset):
             default_asset_order = UNSET
         else:

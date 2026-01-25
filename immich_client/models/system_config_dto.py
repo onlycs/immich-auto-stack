@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
 from typing import TYPE_CHECKING, Any, TypeVar
 
@@ -58,27 +60,27 @@ class SystemConfigDto:
         user (SystemConfigUserDto):
     """
 
-    backup: "SystemConfigBackupsDto"
-    ffmpeg: "SystemConfigFFmpegDto"
-    image: "SystemConfigImageDto"
-    job: "SystemConfigJobDto"
-    library: "SystemConfigLibraryDto"
-    logging: "SystemConfigLoggingDto"
-    machine_learning: "SystemConfigMachineLearningDto"
-    map_: "SystemConfigMapDto"
-    metadata: "SystemConfigMetadataDto"
-    new_version_check: "SystemConfigNewVersionCheckDto"
-    nightly_tasks: "SystemConfigNightlyTasksDto"
-    notifications: "SystemConfigNotificationsDto"
-    oauth: "SystemConfigOAuthDto"
-    password_login: "SystemConfigPasswordLoginDto"
-    reverse_geocoding: "SystemConfigReverseGeocodingDto"
-    server: "SystemConfigServerDto"
-    storage_template: "SystemConfigStorageTemplateDto"
-    templates: "SystemConfigTemplatesDto"
-    theme: "SystemConfigThemeDto"
-    trash: "SystemConfigTrashDto"
-    user: "SystemConfigUserDto"
+    backup: SystemConfigBackupsDto
+    ffmpeg: SystemConfigFFmpegDto
+    image: SystemConfigImageDto
+    job: SystemConfigJobDto
+    library: SystemConfigLibraryDto
+    logging: SystemConfigLoggingDto
+    machine_learning: SystemConfigMachineLearningDto
+    map_: SystemConfigMapDto
+    metadata: SystemConfigMetadataDto
+    new_version_check: SystemConfigNewVersionCheckDto
+    nightly_tasks: SystemConfigNightlyTasksDto
+    notifications: SystemConfigNotificationsDto
+    oauth: SystemConfigOAuthDto
+    password_login: SystemConfigPasswordLoginDto
+    reverse_geocoding: SystemConfigReverseGeocodingDto
+    server: SystemConfigServerDto
+    storage_template: SystemConfigStorageTemplateDto
+    templates: SystemConfigTemplatesDto
+    theme: SystemConfigThemeDto
+    trash: SystemConfigTrashDto
+    user: SystemConfigUserDto
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:

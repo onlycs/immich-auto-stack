@@ -1,5 +1,5 @@
 from http import HTTPStatus
-from typing import Any, Optional, Union
+from typing import Any
 
 import httpx
 
@@ -12,9 +12,9 @@ from ...types import UNSET, Response, Unset
 
 def _get_kwargs(
     *,
-    is_favorite: Union[Unset, bool] = UNSET,
-    is_trashed: Union[Unset, bool] = UNSET,
-    visibility: Union[Unset, AssetVisibility] = UNSET,
+    is_favorite: bool | Unset = UNSET,
+    is_trashed: bool | Unset = UNSET,
+    visibility: AssetVisibility | Unset = UNSET,
 ) -> dict[str, Any]:
     params: dict[str, Any] = {}
 
@@ -22,7 +22,7 @@ def _get_kwargs(
 
     params["isTrashed"] = is_trashed
 
-    json_visibility: Union[Unset, str] = UNSET
+    json_visibility: str | Unset = UNSET
     if not isinstance(visibility, Unset):
         json_visibility = visibility.value
 
@@ -39,9 +39,7 @@ def _get_kwargs(
     return _kwargs
 
 
-def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[AssetStatsResponseDto]:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> AssetStatsResponseDto | None:
     if response.status_code == 200:
         response_200 = AssetStatsResponseDto.from_dict(response.json())
 
@@ -54,7 +52,7 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx.Response
 ) -> Response[AssetStatsResponseDto]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -67,16 +65,18 @@ def _build_response(
 def sync_detailed(
     *,
     client: AuthenticatedClient,
-    is_favorite: Union[Unset, bool] = UNSET,
-    is_trashed: Union[Unset, bool] = UNSET,
-    visibility: Union[Unset, AssetVisibility] = UNSET,
+    is_favorite: bool | Unset = UNSET,
+    is_trashed: bool | Unset = UNSET,
+    visibility: AssetVisibility | Unset = UNSET,
 ) -> Response[AssetStatsResponseDto]:
-    """This endpoint requires the `asset.statistics` permission.
+    """Get asset statistics
+
+     Retrieve various statistics about the assets owned by the authenticated user.
 
     Args:
-        is_favorite (Union[Unset, bool]):
-        is_trashed (Union[Unset, bool]):
-        visibility (Union[Unset, AssetVisibility]):
+        is_favorite (bool | Unset):
+        is_trashed (bool | Unset):
+        visibility (AssetVisibility | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -102,16 +102,18 @@ def sync_detailed(
 def sync(
     *,
     client: AuthenticatedClient,
-    is_favorite: Union[Unset, bool] = UNSET,
-    is_trashed: Union[Unset, bool] = UNSET,
-    visibility: Union[Unset, AssetVisibility] = UNSET,
-) -> Optional[AssetStatsResponseDto]:
-    """This endpoint requires the `asset.statistics` permission.
+    is_favorite: bool | Unset = UNSET,
+    is_trashed: bool | Unset = UNSET,
+    visibility: AssetVisibility | Unset = UNSET,
+) -> AssetStatsResponseDto | None:
+    """Get asset statistics
+
+     Retrieve various statistics about the assets owned by the authenticated user.
 
     Args:
-        is_favorite (Union[Unset, bool]):
-        is_trashed (Union[Unset, bool]):
-        visibility (Union[Unset, AssetVisibility]):
+        is_favorite (bool | Unset):
+        is_trashed (bool | Unset):
+        visibility (AssetVisibility | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -132,16 +134,18 @@ def sync(
 async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
-    is_favorite: Union[Unset, bool] = UNSET,
-    is_trashed: Union[Unset, bool] = UNSET,
-    visibility: Union[Unset, AssetVisibility] = UNSET,
+    is_favorite: bool | Unset = UNSET,
+    is_trashed: bool | Unset = UNSET,
+    visibility: AssetVisibility | Unset = UNSET,
 ) -> Response[AssetStatsResponseDto]:
-    """This endpoint requires the `asset.statistics` permission.
+    """Get asset statistics
+
+     Retrieve various statistics about the assets owned by the authenticated user.
 
     Args:
-        is_favorite (Union[Unset, bool]):
-        is_trashed (Union[Unset, bool]):
-        visibility (Union[Unset, AssetVisibility]):
+        is_favorite (bool | Unset):
+        is_trashed (bool | Unset):
+        visibility (AssetVisibility | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -165,16 +169,18 @@ async def asyncio_detailed(
 async def asyncio(
     *,
     client: AuthenticatedClient,
-    is_favorite: Union[Unset, bool] = UNSET,
-    is_trashed: Union[Unset, bool] = UNSET,
-    visibility: Union[Unset, AssetVisibility] = UNSET,
-) -> Optional[AssetStatsResponseDto]:
-    """This endpoint requires the `asset.statistics` permission.
+    is_favorite: bool | Unset = UNSET,
+    is_trashed: bool | Unset = UNSET,
+    visibility: AssetVisibility | Unset = UNSET,
+) -> AssetStatsResponseDto | None:
+    """Get asset statistics
+
+     Retrieve various statistics about the assets owned by the authenticated user.
 
     Args:
-        is_favorite (Union[Unset, bool]):
-        is_trashed (Union[Unset, bool]):
-        visibility (Union[Unset, AssetVisibility]):
+        is_favorite (bool | Unset):
+        is_trashed (bool | Unset):
+        visibility (AssetVisibility | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

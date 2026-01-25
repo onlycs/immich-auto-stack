@@ -1,5 +1,6 @@
 from http import HTTPStatus
-from typing import Any, Optional, Union
+from typing import Any
+from urllib.parse import quote
 from uuid import UUID
 
 import httpx
@@ -15,8 +16,8 @@ def _get_kwargs(
     id: UUID,
     *,
     body: BulkIdsDto,
-    key: Union[Unset, str] = UNSET,
-    slug: Union[Unset, str] = UNSET,
+    key: str | Unset = UNSET,
+    slug: str | Unset = UNSET,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
 
@@ -30,7 +31,9 @@ def _get_kwargs(
 
     _kwargs: dict[str, Any] = {
         "method": "put",
-        "url": f"/albums/{id}/assets",
+        "url": "/albums/{id}/assets".format(
+            id=quote(str(id), safe=""),
+        ),
         "params": params,
     }
 
@@ -43,8 +46,8 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[list["BulkIdResponseDto"]]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> list[BulkIdResponseDto] | None:
     if response.status_code == 200:
         response_200 = []
         _response_200 = response.json()
@@ -62,8 +65,8 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[list["BulkIdResponseDto"]]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[list[BulkIdResponseDto]]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -77,15 +80,17 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     body: BulkIdsDto,
-    key: Union[Unset, str] = UNSET,
-    slug: Union[Unset, str] = UNSET,
-) -> Response[list["BulkIdResponseDto"]]:
-    """This endpoint requires the `albumAsset.create` permission.
+    key: str | Unset = UNSET,
+    slug: str | Unset = UNSET,
+) -> Response[list[BulkIdResponseDto]]:
+    """Add assets to an album
+
+     Add multiple assets to a specific album by its ID.
 
     Args:
         id (UUID):
-        key (Union[Unset, str]):
-        slug (Union[Unset, str]):
+        key (str | Unset):
+        slug (str | Unset):
         body (BulkIdsDto):
 
     Raises:
@@ -93,7 +98,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[list['BulkIdResponseDto']]
+        Response[list[BulkIdResponseDto]]
     """
 
     kwargs = _get_kwargs(
@@ -115,15 +120,17 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: BulkIdsDto,
-    key: Union[Unset, str] = UNSET,
-    slug: Union[Unset, str] = UNSET,
-) -> Optional[list["BulkIdResponseDto"]]:
-    """This endpoint requires the `albumAsset.create` permission.
+    key: str | Unset = UNSET,
+    slug: str | Unset = UNSET,
+) -> list[BulkIdResponseDto] | None:
+    """Add assets to an album
+
+     Add multiple assets to a specific album by its ID.
 
     Args:
         id (UUID):
-        key (Union[Unset, str]):
-        slug (Union[Unset, str]):
+        key (str | Unset):
+        slug (str | Unset):
         body (BulkIdsDto):
 
     Raises:
@@ -131,7 +138,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        list['BulkIdResponseDto']
+        list[BulkIdResponseDto]
     """
 
     return sync_detailed(
@@ -148,15 +155,17 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     body: BulkIdsDto,
-    key: Union[Unset, str] = UNSET,
-    slug: Union[Unset, str] = UNSET,
-) -> Response[list["BulkIdResponseDto"]]:
-    """This endpoint requires the `albumAsset.create` permission.
+    key: str | Unset = UNSET,
+    slug: str | Unset = UNSET,
+) -> Response[list[BulkIdResponseDto]]:
+    """Add assets to an album
+
+     Add multiple assets to a specific album by its ID.
 
     Args:
         id (UUID):
-        key (Union[Unset, str]):
-        slug (Union[Unset, str]):
+        key (str | Unset):
+        slug (str | Unset):
         body (BulkIdsDto):
 
     Raises:
@@ -164,7 +173,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[list['BulkIdResponseDto']]
+        Response[list[BulkIdResponseDto]]
     """
 
     kwargs = _get_kwargs(
@@ -184,15 +193,17 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: BulkIdsDto,
-    key: Union[Unset, str] = UNSET,
-    slug: Union[Unset, str] = UNSET,
-) -> Optional[list["BulkIdResponseDto"]]:
-    """This endpoint requires the `albumAsset.create` permission.
+    key: str | Unset = UNSET,
+    slug: str | Unset = UNSET,
+) -> list[BulkIdResponseDto] | None:
+    """Add assets to an album
+
+     Add multiple assets to a specific album by its ID.
 
     Args:
         id (UUID):
-        key (Union[Unset, str]):
-        slug (Union[Unset, str]):
+        key (str | Unset):
+        slug (str | Unset):
         body (BulkIdsDto):
 
     Raises:
@@ -200,7 +211,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        list['BulkIdResponseDto']
+        list[BulkIdResponseDto]
     """
 
     return (

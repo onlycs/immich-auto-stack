@@ -1,6 +1,8 @@
+from __future__ import annotations
+
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -24,20 +26,20 @@ class NotificationCreateDto:
     Attributes:
         title (str):
         user_id (UUID):
-        data (Union[Unset, NotificationCreateDtoData]):
-        description (Union[None, Unset, str]):
-        level (Union[Unset, NotificationLevel]):
-        read_at (Union[None, Unset, datetime.datetime]):
-        type_ (Union[Unset, NotificationType]):
+        data (NotificationCreateDtoData | Unset):
+        description (None | str | Unset):
+        level (NotificationLevel | Unset):
+        read_at (datetime.datetime | None | Unset):
+        type_ (NotificationType | Unset):
     """
 
     title: str
     user_id: UUID
-    data: Union[Unset, "NotificationCreateDtoData"] = UNSET
-    description: Union[None, Unset, str] = UNSET
-    level: Union[Unset, NotificationLevel] = UNSET
-    read_at: Union[None, Unset, datetime.datetime] = UNSET
-    type_: Union[Unset, NotificationType] = UNSET
+    data: NotificationCreateDtoData | Unset = UNSET
+    description: None | str | Unset = UNSET
+    level: NotificationLevel | Unset = UNSET
+    read_at: datetime.datetime | None | Unset = UNSET
+    type_: NotificationType | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -45,21 +47,21 @@ class NotificationCreateDto:
 
         user_id = str(self.user_id)
 
-        data: Union[Unset, dict[str, Any]] = UNSET
+        data: dict[str, Any] | Unset = UNSET
         if not isinstance(self.data, Unset):
             data = self.data.to_dict()
 
-        description: Union[None, Unset, str]
+        description: None | str | Unset
         if isinstance(self.description, Unset):
             description = UNSET
         else:
             description = self.description
 
-        level: Union[Unset, str] = UNSET
+        level: str | Unset = UNSET
         if not isinstance(self.level, Unset):
             level = self.level.value
 
-        read_at: Union[None, Unset, str]
+        read_at: None | str | Unset
         if isinstance(self.read_at, Unset):
             read_at = UNSET
         elif isinstance(self.read_at, datetime.datetime):
@@ -67,7 +69,7 @@ class NotificationCreateDto:
         else:
             read_at = self.read_at
 
-        type_: Union[Unset, str] = UNSET
+        type_: str | Unset = UNSET
         if not isinstance(self.type_, Unset):
             type_ = self.type_.value
 
@@ -102,29 +104,29 @@ class NotificationCreateDto:
         user_id = UUID(d.pop("userId"))
 
         _data = d.pop("data", UNSET)
-        data: Union[Unset, NotificationCreateDtoData]
+        data: NotificationCreateDtoData | Unset
         if isinstance(_data, Unset):
             data = UNSET
         else:
             data = NotificationCreateDtoData.from_dict(_data)
 
-        def _parse_description(data: object) -> Union[None, Unset, str]:
+        def _parse_description(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         description = _parse_description(d.pop("description", UNSET))
 
         _level = d.pop("level", UNSET)
-        level: Union[Unset, NotificationLevel]
+        level: NotificationLevel | Unset
         if isinstance(_level, Unset):
             level = UNSET
         else:
             level = NotificationLevel(_level)
 
-        def _parse_read_at(data: object) -> Union[None, Unset, datetime.datetime]:
+        def _parse_read_at(data: object) -> datetime.datetime | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -135,14 +137,14 @@ class NotificationCreateDto:
                 read_at_type_0 = isoparse(data)
 
                 return read_at_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, Unset, datetime.datetime], data)
+            return cast(datetime.datetime | None | Unset, data)
 
         read_at = _parse_read_at(d.pop("readAt", UNSET))
 
         _type_ = d.pop("type", UNSET)
-        type_: Union[Unset, NotificationType]
+        type_: NotificationType | Unset
         if isinstance(_type_, Unset):
             type_ = UNSET
         else:

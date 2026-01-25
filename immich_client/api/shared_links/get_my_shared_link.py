@@ -1,5 +1,5 @@
 from http import HTTPStatus
-from typing import Any, Optional, Union
+from typing import Any
 
 import httpx
 
@@ -11,20 +11,20 @@ from ...types import UNSET, Response, Unset
 
 def _get_kwargs(
     *,
-    password: Union[Unset, str] = UNSET,
-    token: Union[Unset, str] = UNSET,
-    key: Union[Unset, str] = UNSET,
-    slug: Union[Unset, str] = UNSET,
+    key: str | Unset = UNSET,
+    password: str | Unset = UNSET,
+    slug: str | Unset = UNSET,
+    token: str | Unset = UNSET,
 ) -> dict[str, Any]:
     params: dict[str, Any] = {}
 
-    params["password"] = password
-
-    params["token"] = token
-
     params["key"] = key
 
+    params["password"] = password
+
     params["slug"] = slug
+
+    params["token"] = token
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
@@ -37,9 +37,7 @@ def _get_kwargs(
     return _kwargs
 
 
-def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[SharedLinkResponseDto]:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> SharedLinkResponseDto | None:
     if response.status_code == 200:
         response_200 = SharedLinkResponseDto.from_dict(response.json())
 
@@ -52,7 +50,7 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx.Response
 ) -> Response[SharedLinkResponseDto]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -65,17 +63,20 @@ def _build_response(
 def sync_detailed(
     *,
     client: AuthenticatedClient,
-    password: Union[Unset, str] = UNSET,
-    token: Union[Unset, str] = UNSET,
-    key: Union[Unset, str] = UNSET,
-    slug: Union[Unset, str] = UNSET,
+    key: str | Unset = UNSET,
+    password: str | Unset = UNSET,
+    slug: str | Unset = UNSET,
+    token: str | Unset = UNSET,
 ) -> Response[SharedLinkResponseDto]:
-    """
+    """Retrieve current shared link
+
+     Retrieve the current shared link associated with authentication method.
+
     Args:
-        password (Union[Unset, str]):  Example: password.
-        token (Union[Unset, str]):
-        key (Union[Unset, str]):
-        slug (Union[Unset, str]):
+        key (str | Unset):
+        password (str | Unset):  Example: password.
+        slug (str | Unset):
+        token (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -86,10 +87,10 @@ def sync_detailed(
     """
 
     kwargs = _get_kwargs(
-        password=password,
-        token=token,
         key=key,
+        password=password,
         slug=slug,
+        token=token,
     )
 
     response = client.get_httpx_client().request(
@@ -102,17 +103,20 @@ def sync_detailed(
 def sync(
     *,
     client: AuthenticatedClient,
-    password: Union[Unset, str] = UNSET,
-    token: Union[Unset, str] = UNSET,
-    key: Union[Unset, str] = UNSET,
-    slug: Union[Unset, str] = UNSET,
-) -> Optional[SharedLinkResponseDto]:
-    """
+    key: str | Unset = UNSET,
+    password: str | Unset = UNSET,
+    slug: str | Unset = UNSET,
+    token: str | Unset = UNSET,
+) -> SharedLinkResponseDto | None:
+    """Retrieve current shared link
+
+     Retrieve the current shared link associated with authentication method.
+
     Args:
-        password (Union[Unset, str]):  Example: password.
-        token (Union[Unset, str]):
-        key (Union[Unset, str]):
-        slug (Union[Unset, str]):
+        key (str | Unset):
+        password (str | Unset):  Example: password.
+        slug (str | Unset):
+        token (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -124,27 +128,30 @@ def sync(
 
     return sync_detailed(
         client=client,
-        password=password,
-        token=token,
         key=key,
+        password=password,
         slug=slug,
+        token=token,
     ).parsed
 
 
 async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
-    password: Union[Unset, str] = UNSET,
-    token: Union[Unset, str] = UNSET,
-    key: Union[Unset, str] = UNSET,
-    slug: Union[Unset, str] = UNSET,
+    key: str | Unset = UNSET,
+    password: str | Unset = UNSET,
+    slug: str | Unset = UNSET,
+    token: str | Unset = UNSET,
 ) -> Response[SharedLinkResponseDto]:
-    """
+    """Retrieve current shared link
+
+     Retrieve the current shared link associated with authentication method.
+
     Args:
-        password (Union[Unset, str]):  Example: password.
-        token (Union[Unset, str]):
-        key (Union[Unset, str]):
-        slug (Union[Unset, str]):
+        key (str | Unset):
+        password (str | Unset):  Example: password.
+        slug (str | Unset):
+        token (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -155,10 +162,10 @@ async def asyncio_detailed(
     """
 
     kwargs = _get_kwargs(
-        password=password,
-        token=token,
         key=key,
+        password=password,
         slug=slug,
+        token=token,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -169,17 +176,20 @@ async def asyncio_detailed(
 async def asyncio(
     *,
     client: AuthenticatedClient,
-    password: Union[Unset, str] = UNSET,
-    token: Union[Unset, str] = UNSET,
-    key: Union[Unset, str] = UNSET,
-    slug: Union[Unset, str] = UNSET,
-) -> Optional[SharedLinkResponseDto]:
-    """
+    key: str | Unset = UNSET,
+    password: str | Unset = UNSET,
+    slug: str | Unset = UNSET,
+    token: str | Unset = UNSET,
+) -> SharedLinkResponseDto | None:
+    """Retrieve current shared link
+
+     Retrieve the current shared link associated with authentication method.
+
     Args:
-        password (Union[Unset, str]):  Example: password.
-        token (Union[Unset, str]):
-        key (Union[Unset, str]):
-        slug (Union[Unset, str]):
+        key (str | Unset):
+        password (str | Unset):  Example: password.
+        slug (str | Unset):
+        token (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -192,9 +202,9 @@ async def asyncio(
     return (
         await asyncio_detailed(
             client=client,
-            password=password,
-            token=token,
             key=key,
+            password=password,
             slug=slug,
+            token=token,
         )
     ).parsed

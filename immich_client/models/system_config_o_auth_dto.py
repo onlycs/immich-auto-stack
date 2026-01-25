@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -18,7 +20,7 @@ class SystemConfigOAuthDto:
         button_text (str):
         client_id (str):
         client_secret (str):
-        default_storage_quota (Union[None, int]):
+        default_storage_quota (int | None):
         enabled (bool):
         issuer_url (str):
         mobile_override_enabled (bool):
@@ -38,7 +40,7 @@ class SystemConfigOAuthDto:
     button_text: str
     client_id: str
     client_secret: str
-    default_storage_quota: Union[None, int]
+    default_storage_quota: int | None
     enabled: bool
     issuer_url: str
     mobile_override_enabled: bool
@@ -64,7 +66,7 @@ class SystemConfigOAuthDto:
 
         client_secret = self.client_secret
 
-        default_storage_quota: Union[None, int]
+        default_storage_quota: int | None
         default_storage_quota = self.default_storage_quota
 
         enabled = self.enabled
@@ -131,10 +133,10 @@ class SystemConfigOAuthDto:
 
         client_secret = d.pop("clientSecret")
 
-        def _parse_default_storage_quota(data: object) -> Union[None, int]:
+        def _parse_default_storage_quota(data: object) -> int | None:
             if data is None:
                 return data
-            return cast(Union[None, int], data)
+            return cast(int | None, data)
 
         default_storage_quota = _parse_default_storage_quota(d.pop("defaultStorageQuota"))
 

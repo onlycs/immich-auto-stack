@@ -1,5 +1,5 @@
 from http import HTTPStatus
-from typing import Any, Optional, Union
+from typing import Any
 
 import httpx
 
@@ -18,9 +18,7 @@ def _get_kwargs() -> dict[str, Any]:
     return _kwargs
 
 
-def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[list["UserResponseDto"]]:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> list[UserResponseDto] | None:
     if response.status_code == 200:
         response_200 = []
         _response_200 = response.json()
@@ -38,8 +36,8 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[list["UserResponseDto"]]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[list[UserResponseDto]]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -51,15 +49,17 @@ def _build_response(
 def sync_detailed(
     *,
     client: AuthenticatedClient,
-) -> Response[list["UserResponseDto"]]:
-    """This endpoint requires the `user.read` permission.
+) -> Response[list[UserResponseDto]]:
+    """Get all users
+
+     Retrieve a list of all users on the server.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[list['UserResponseDto']]
+        Response[list[UserResponseDto]]
     """
 
     kwargs = _get_kwargs()
@@ -74,15 +74,17 @@ def sync_detailed(
 def sync(
     *,
     client: AuthenticatedClient,
-) -> Optional[list["UserResponseDto"]]:
-    """This endpoint requires the `user.read` permission.
+) -> list[UserResponseDto] | None:
+    """Get all users
+
+     Retrieve a list of all users on the server.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        list['UserResponseDto']
+        list[UserResponseDto]
     """
 
     return sync_detailed(
@@ -93,15 +95,17 @@ def sync(
 async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
-) -> Response[list["UserResponseDto"]]:
-    """This endpoint requires the `user.read` permission.
+) -> Response[list[UserResponseDto]]:
+    """Get all users
+
+     Retrieve a list of all users on the server.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[list['UserResponseDto']]
+        Response[list[UserResponseDto]]
     """
 
     kwargs = _get_kwargs()
@@ -114,15 +118,17 @@ async def asyncio_detailed(
 async def asyncio(
     *,
     client: AuthenticatedClient,
-) -> Optional[list["UserResponseDto"]]:
-    """This endpoint requires the `user.read` permission.
+) -> list[UserResponseDto] | None:
+    """Get all users
+
+     Retrieve a list of all users on the server.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        list['UserResponseDto']
+        list[UserResponseDto]
     """
 
     return (

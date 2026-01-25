@@ -1,6 +1,8 @@
+from __future__ import annotations
+
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -21,28 +23,28 @@ class SyncMemoryV1:
     Attributes:
         created_at (datetime.datetime):
         data (SyncMemoryV1Data):
-        deleted_at (Union[None, datetime.datetime]):
-        hide_at (Union[None, datetime.datetime]):
+        deleted_at (datetime.datetime | None):
+        hide_at (datetime.datetime | None):
         id (str):
         is_saved (bool):
         memory_at (datetime.datetime):
         owner_id (str):
-        seen_at (Union[None, datetime.datetime]):
-        show_at (Union[None, datetime.datetime]):
+        seen_at (datetime.datetime | None):
+        show_at (datetime.datetime | None):
         type_ (MemoryType):
         updated_at (datetime.datetime):
     """
 
     created_at: datetime.datetime
-    data: "SyncMemoryV1Data"
-    deleted_at: Union[None, datetime.datetime]
-    hide_at: Union[None, datetime.datetime]
+    data: SyncMemoryV1Data
+    deleted_at: datetime.datetime | None
+    hide_at: datetime.datetime | None
     id: str
     is_saved: bool
     memory_at: datetime.datetime
     owner_id: str
-    seen_at: Union[None, datetime.datetime]
-    show_at: Union[None, datetime.datetime]
+    seen_at: datetime.datetime | None
+    show_at: datetime.datetime | None
     type_: MemoryType
     updated_at: datetime.datetime
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -52,13 +54,13 @@ class SyncMemoryV1:
 
         data = self.data.to_dict()
 
-        deleted_at: Union[None, str]
+        deleted_at: None | str
         if isinstance(self.deleted_at, datetime.datetime):
             deleted_at = self.deleted_at.isoformat()
         else:
             deleted_at = self.deleted_at
 
-        hide_at: Union[None, str]
+        hide_at: None | str
         if isinstance(self.hide_at, datetime.datetime):
             hide_at = self.hide_at.isoformat()
         else:
@@ -72,13 +74,13 @@ class SyncMemoryV1:
 
         owner_id = self.owner_id
 
-        seen_at: Union[None, str]
+        seen_at: None | str
         if isinstance(self.seen_at, datetime.datetime):
             seen_at = self.seen_at.isoformat()
         else:
             seen_at = self.seen_at
 
-        show_at: Union[None, str]
+        show_at: None | str
         if isinstance(self.show_at, datetime.datetime):
             show_at = self.show_at.isoformat()
         else:
@@ -118,7 +120,7 @@ class SyncMemoryV1:
 
         data = SyncMemoryV1Data.from_dict(d.pop("data"))
 
-        def _parse_deleted_at(data: object) -> Union[None, datetime.datetime]:
+        def _parse_deleted_at(data: object) -> datetime.datetime | None:
             if data is None:
                 return data
             try:
@@ -127,13 +129,13 @@ class SyncMemoryV1:
                 deleted_at_type_0 = isoparse(data)
 
                 return deleted_at_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, datetime.datetime], data)
+            return cast(datetime.datetime | None, data)
 
         deleted_at = _parse_deleted_at(d.pop("deletedAt"))
 
-        def _parse_hide_at(data: object) -> Union[None, datetime.datetime]:
+        def _parse_hide_at(data: object) -> datetime.datetime | None:
             if data is None:
                 return data
             try:
@@ -142,9 +144,9 @@ class SyncMemoryV1:
                 hide_at_type_0 = isoparse(data)
 
                 return hide_at_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, datetime.datetime], data)
+            return cast(datetime.datetime | None, data)
 
         hide_at = _parse_hide_at(d.pop("hideAt"))
 
@@ -156,7 +158,7 @@ class SyncMemoryV1:
 
         owner_id = d.pop("ownerId")
 
-        def _parse_seen_at(data: object) -> Union[None, datetime.datetime]:
+        def _parse_seen_at(data: object) -> datetime.datetime | None:
             if data is None:
                 return data
             try:
@@ -165,13 +167,13 @@ class SyncMemoryV1:
                 seen_at_type_0 = isoparse(data)
 
                 return seen_at_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, datetime.datetime], data)
+            return cast(datetime.datetime | None, data)
 
         seen_at = _parse_seen_at(d.pop("seenAt"))
 
-        def _parse_show_at(data: object) -> Union[None, datetime.datetime]:
+        def _parse_show_at(data: object) -> datetime.datetime | None:
             if data is None:
                 return data
             try:
@@ -180,9 +182,9 @@ class SyncMemoryV1:
                 show_at_type_0 = isoparse(data)
 
                 return show_at_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, datetime.datetime], data)
+            return cast(datetime.datetime | None, data)
 
         show_at = _parse_show_at(d.pop("showAt"))
 

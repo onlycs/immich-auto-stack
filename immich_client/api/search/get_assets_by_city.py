@@ -1,5 +1,5 @@
 from http import HTTPStatus
-from typing import Any, Optional, Union
+from typing import Any
 
 import httpx
 
@@ -18,9 +18,7 @@ def _get_kwargs() -> dict[str, Any]:
     return _kwargs
 
 
-def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[list["AssetResponseDto"]]:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> list[AssetResponseDto] | None:
     if response.status_code == 200:
         response_200 = []
         _response_200 = response.json()
@@ -38,8 +36,8 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[list["AssetResponseDto"]]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[list[AssetResponseDto]]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -51,15 +49,18 @@ def _build_response(
 def sync_detailed(
     *,
     client: AuthenticatedClient,
-) -> Response[list["AssetResponseDto"]]:
-    """This endpoint requires the `asset.read` permission.
+) -> Response[list[AssetResponseDto]]:
+    """Retrieve assets by city
+
+     Retrieve a list of assets with each asset belonging to a different city. This endpoint is used on
+    the places pages to show a single thumbnail for each city the user has assets in.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[list['AssetResponseDto']]
+        Response[list[AssetResponseDto]]
     """
 
     kwargs = _get_kwargs()
@@ -74,15 +75,18 @@ def sync_detailed(
 def sync(
     *,
     client: AuthenticatedClient,
-) -> Optional[list["AssetResponseDto"]]:
-    """This endpoint requires the `asset.read` permission.
+) -> list[AssetResponseDto] | None:
+    """Retrieve assets by city
+
+     Retrieve a list of assets with each asset belonging to a different city. This endpoint is used on
+    the places pages to show a single thumbnail for each city the user has assets in.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        list['AssetResponseDto']
+        list[AssetResponseDto]
     """
 
     return sync_detailed(
@@ -93,15 +97,18 @@ def sync(
 async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
-) -> Response[list["AssetResponseDto"]]:
-    """This endpoint requires the `asset.read` permission.
+) -> Response[list[AssetResponseDto]]:
+    """Retrieve assets by city
+
+     Retrieve a list of assets with each asset belonging to a different city. This endpoint is used on
+    the places pages to show a single thumbnail for each city the user has assets in.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[list['AssetResponseDto']]
+        Response[list[AssetResponseDto]]
     """
 
     kwargs = _get_kwargs()
@@ -114,15 +121,18 @@ async def asyncio_detailed(
 async def asyncio(
     *,
     client: AuthenticatedClient,
-) -> Optional[list["AssetResponseDto"]]:
-    """This endpoint requires the `asset.read` permission.
+) -> list[AssetResponseDto] | None:
+    """Retrieve assets by city
+
+     Retrieve a list of assets with each asset belonging to a different city. This endpoint is used on
+    the places pages to show a single thumbnail for each city the user has assets in.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        list['AssetResponseDto']
+        list[AssetResponseDto]
     """
 
     return (

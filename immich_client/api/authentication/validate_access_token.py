@@ -1,5 +1,5 @@
 from http import HTTPStatus
-from typing import Any, Optional, Union
+from typing import Any
 
 import httpx
 
@@ -19,8 +19,8 @@ def _get_kwargs() -> dict[str, Any]:
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[ValidateAccessTokenResponseDto]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> ValidateAccessTokenResponseDto | None:
     if response.status_code == 200:
         response_200 = ValidateAccessTokenResponseDto.from_dict(response.json())
 
@@ -33,7 +33,7 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx.Response
 ) -> Response[ValidateAccessTokenResponseDto]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -47,7 +47,10 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[ValidateAccessTokenResponseDto]:
-    """
+    """Validate access token
+
+     Validate the current authorization method is still valid.
+
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
@@ -68,8 +71,11 @@ def sync_detailed(
 def sync(
     *,
     client: AuthenticatedClient,
-) -> Optional[ValidateAccessTokenResponseDto]:
-    """
+) -> ValidateAccessTokenResponseDto | None:
+    """Validate access token
+
+     Validate the current authorization method is still valid.
+
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
@@ -87,7 +93,10 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[ValidateAccessTokenResponseDto]:
-    """
+    """Validate access token
+
+     Validate the current authorization method is still valid.
+
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
@@ -106,8 +115,11 @@ async def asyncio_detailed(
 async def asyncio(
     *,
     client: AuthenticatedClient,
-) -> Optional[ValidateAccessTokenResponseDto]:
-    """
+) -> ValidateAccessTokenResponseDto | None:
+    """Validate access token
+
+     Validate the current authorization method is still valid.
+
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.

@@ -1,5 +1,5 @@
 from http import HTTPStatus
-from typing import Any, Optional, Union
+from typing import Any
 from uuid import UUID
 
 import httpx
@@ -12,11 +12,11 @@ from ...types import UNSET, Response, Unset
 
 def _get_kwargs(
     *,
-    primary_asset_id: Union[Unset, UUID] = UNSET,
+    primary_asset_id: UUID | Unset = UNSET,
 ) -> dict[str, Any]:
     params: dict[str, Any] = {}
 
-    json_primary_asset_id: Union[Unset, str] = UNSET
+    json_primary_asset_id: str | Unset = UNSET
     if not isinstance(primary_asset_id, Unset):
         json_primary_asset_id = str(primary_asset_id)
     params["primaryAssetId"] = json_primary_asset_id
@@ -32,9 +32,7 @@ def _get_kwargs(
     return _kwargs
 
 
-def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[list["StackResponseDto"]]:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> list[StackResponseDto] | None:
     if response.status_code == 200:
         response_200 = []
         _response_200 = response.json()
@@ -52,8 +50,8 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[list["StackResponseDto"]]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[list[StackResponseDto]]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -65,19 +63,21 @@ def _build_response(
 def sync_detailed(
     *,
     client: AuthenticatedClient,
-    primary_asset_id: Union[Unset, UUID] = UNSET,
-) -> Response[list["StackResponseDto"]]:
-    """This endpoint requires the `stack.read` permission.
+    primary_asset_id: UUID | Unset = UNSET,
+) -> Response[list[StackResponseDto]]:
+    """Retrieve stacks
+
+     Retrieve a list of stacks.
 
     Args:
-        primary_asset_id (Union[Unset, UUID]):
+        primary_asset_id (UUID | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[list['StackResponseDto']]
+        Response[list[StackResponseDto]]
     """
 
     kwargs = _get_kwargs(
@@ -94,19 +94,21 @@ def sync_detailed(
 def sync(
     *,
     client: AuthenticatedClient,
-    primary_asset_id: Union[Unset, UUID] = UNSET,
-) -> Optional[list["StackResponseDto"]]:
-    """This endpoint requires the `stack.read` permission.
+    primary_asset_id: UUID | Unset = UNSET,
+) -> list[StackResponseDto] | None:
+    """Retrieve stacks
+
+     Retrieve a list of stacks.
 
     Args:
-        primary_asset_id (Union[Unset, UUID]):
+        primary_asset_id (UUID | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        list['StackResponseDto']
+        list[StackResponseDto]
     """
 
     return sync_detailed(
@@ -118,19 +120,21 @@ def sync(
 async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
-    primary_asset_id: Union[Unset, UUID] = UNSET,
-) -> Response[list["StackResponseDto"]]:
-    """This endpoint requires the `stack.read` permission.
+    primary_asset_id: UUID | Unset = UNSET,
+) -> Response[list[StackResponseDto]]:
+    """Retrieve stacks
+
+     Retrieve a list of stacks.
 
     Args:
-        primary_asset_id (Union[Unset, UUID]):
+        primary_asset_id (UUID | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[list['StackResponseDto']]
+        Response[list[StackResponseDto]]
     """
 
     kwargs = _get_kwargs(
@@ -145,19 +149,21 @@ async def asyncio_detailed(
 async def asyncio(
     *,
     client: AuthenticatedClient,
-    primary_asset_id: Union[Unset, UUID] = UNSET,
-) -> Optional[list["StackResponseDto"]]:
-    """This endpoint requires the `stack.read` permission.
+    primary_asset_id: UUID | Unset = UNSET,
+) -> list[StackResponseDto] | None:
+    """Retrieve stacks
+
+     Retrieve a list of stacks.
 
     Args:
-        primary_asset_id (Union[Unset, UUID]):
+        primary_asset_id (UUID | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        list['StackResponseDto']
+        list[StackResponseDto]
     """
 
     return (

@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -13,18 +15,24 @@ T = TypeVar("T", bound="MemoriesUpdate")
 class MemoriesUpdate:
     """
     Attributes:
-        enabled (Union[Unset, bool]):
+        duration (int | Unset):
+        enabled (bool | Unset):
     """
 
-    enabled: Union[Unset, bool] = UNSET
+    duration: int | Unset = UNSET
+    enabled: bool | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        duration = self.duration
+
         enabled = self.enabled
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
+        if duration is not UNSET:
+            field_dict["duration"] = duration
         if enabled is not UNSET:
             field_dict["enabled"] = enabled
 
@@ -33,9 +41,12 @@ class MemoriesUpdate:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
+        duration = d.pop("duration", UNSET)
+
         enabled = d.pop("enabled", UNSET)
 
         memories_update = cls(
+            duration=duration,
             enabled=enabled,
         )
 

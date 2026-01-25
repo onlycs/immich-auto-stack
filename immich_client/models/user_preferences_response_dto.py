@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
 from typing import TYPE_CHECKING, Any, TypeVar
 
@@ -38,17 +40,17 @@ class UserPreferencesResponseDto:
         tags (TagsResponse):
     """
 
-    albums: "AlbumsResponse"
-    cast: "CastResponse"
-    download: "DownloadResponse"
-    email_notifications: "EmailNotificationsResponse"
-    folders: "FoldersResponse"
-    memories: "MemoriesResponse"
-    people: "PeopleResponse"
-    purchase: "PurchaseResponse"
-    ratings: "RatingsResponse"
-    shared_links: "SharedLinksResponse"
-    tags: "TagsResponse"
+    albums: AlbumsResponse
+    cast: CastResponse
+    download: DownloadResponse
+    email_notifications: EmailNotificationsResponse
+    folders: FoldersResponse
+    memories: MemoriesResponse
+    people: PeopleResponse
+    purchase: PurchaseResponse
+    ratings: RatingsResponse
+    shared_links: SharedLinksResponse
+    tags: TagsResponse
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
