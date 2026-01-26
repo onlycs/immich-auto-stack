@@ -43,7 +43,7 @@ def environment(key: str, typ: type[T], default: Optional[T] = None, cast: Optio
 
 class AsyncImmich:
     def __init__(self, url: str, key: str):
-        self.client = AuthenticatedClient(url, key)
+        self.client = AuthenticatedClient(url, key, '', 'x-api-key')
         # Cache for stack lookups to avoid redundant API calls
         self._stack_cache: dict[str, set[str]] = {}
 
