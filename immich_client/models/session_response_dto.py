@@ -15,15 +15,15 @@ T = TypeVar("T", bound="SessionResponseDto")
 class SessionResponseDto:
     """
     Attributes:
-        app_version (None | str):
-        created_at (str):
-        current (bool):
-        device_os (str):
-        device_type (str):
-        id (str):
-        is_pending_sync_reset (bool):
-        updated_at (str):
-        expires_at (str | Unset):
+        app_version (None | str): App version
+        created_at (str): Creation date
+        current (bool): Is current session
+        device_os (str): Device OS
+        device_type (str): Device type
+        id (str): Session ID
+        is_pending_sync_reset (bool): Is pending sync reset
+        updated_at (str): Last update date
+        expires_at (str | Unset): Expiration date
     """
 
     app_version: None | str

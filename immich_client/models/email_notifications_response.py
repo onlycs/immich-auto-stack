@@ -13,9 +13,9 @@ T = TypeVar("T", bound="EmailNotificationsResponse")
 class EmailNotificationsResponse:
     """
     Attributes:
-        album_invite (bool):
-        album_update (bool):
-        enabled (bool):
+        album_invite (bool): Whether to receive email notifications for album invites
+        album_update (bool): Whether to receive email notifications for album updates
+        enabled (bool): Whether email notifications are enabled
     """
 
     album_invite: bool

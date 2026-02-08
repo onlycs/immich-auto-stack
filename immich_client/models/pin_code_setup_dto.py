@@ -13,7 +13,7 @@ T = TypeVar("T", bound="PinCodeSetupDto")
 class PinCodeSetupDto:
     """
     Attributes:
-        pin_code (str):  Example: 123456.
+        pin_code (str): PIN code (4-6 digits) Example: 123456.
     """
 
     pin_code: str

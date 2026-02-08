@@ -13,12 +13,12 @@ T = TypeVar("T", bound="SystemConfigSmtpTransportDto")
 class SystemConfigSmtpTransportDto:
     """
     Attributes:
-        host (str):
-        ignore_cert (bool):
-        password (str):
-        port (float):
-        secure (bool):
-        username (str):
+        host (str): SMTP server hostname
+        ignore_cert (bool): Whether to ignore SSL certificate errors
+        password (str): SMTP password
+        port (float): SMTP server port
+        secure (bool): Whether to use secure connection (TLS/SSL)
+        username (str): SMTP username
     """
 
     host: str

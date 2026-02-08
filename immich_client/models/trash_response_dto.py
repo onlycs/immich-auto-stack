@@ -13,7 +13,7 @@ T = TypeVar("T", bound="TrashResponseDto")
 class TrashResponseDto:
     """
     Attributes:
-        count (int):
+        count (int): Number of items in trash
     """
 
     count: int

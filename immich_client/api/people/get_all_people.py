@@ -18,6 +18,7 @@ def _get_kwargs(
     size: float | Unset = 500.0,
     with_hidden: bool | Unset = UNSET,
 ) -> dict[str, Any]:
+
     params: dict[str, Any] = {}
 
     json_closest_asset_id: str | Unset = UNSET

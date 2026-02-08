@@ -13,16 +13,16 @@ T = TypeVar("T", bound="SyncAssetFaceV1")
 class SyncAssetFaceV1:
     """
     Attributes:
-        asset_id (str):
+        asset_id (str): Asset ID
         bounding_box_x1 (int):
         bounding_box_x2 (int):
         bounding_box_y1 (int):
         bounding_box_y2 (int):
-        id (str):
+        id (str): Asset face ID
         image_height (int):
         image_width (int):
-        person_id (None | str):
-        source_type (str):
+        person_id (None | str): Person ID
+        source_type (str): Source type
     """
 
     asset_id: str

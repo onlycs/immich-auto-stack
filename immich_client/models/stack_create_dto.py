@@ -14,7 +14,7 @@ T = TypeVar("T", bound="StackCreateDto")
 class StackCreateDto:
     """
     Attributes:
-        asset_ids (list[UUID]): first asset becomes the primary
+        asset_ids (list[UUID]): Asset IDs (first becomes primary, min 2)
     """
 
     asset_ids: list[UUID]

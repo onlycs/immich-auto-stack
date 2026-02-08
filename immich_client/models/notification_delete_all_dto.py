@@ -14,7 +14,7 @@ T = TypeVar("T", bound="NotificationDeleteAllDto")
 class NotificationDeleteAllDto:
     """
     Attributes:
-        ids (list[UUID]):
+        ids (list[UUID]): Notification IDs to delete
     """
 
     ids: list[UUID]

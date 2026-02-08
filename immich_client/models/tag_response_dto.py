@@ -17,13 +17,13 @@ T = TypeVar("T", bound="TagResponseDto")
 class TagResponseDto:
     """
     Attributes:
-        created_at (datetime.datetime):
-        id (str):
-        name (str):
-        updated_at (datetime.datetime):
-        value (str):
-        color (str | Unset):
-        parent_id (str | Unset):
+        created_at (datetime.datetime): Creation date
+        id (str): Tag ID
+        name (str): Tag name
+        updated_at (datetime.datetime): Last update date
+        value (str): Tag value (full path)
+        color (str | Unset): Tag color (hex)
+        parent_id (str | Unset): Parent tag ID
     """
 
     created_at: datetime.datetime

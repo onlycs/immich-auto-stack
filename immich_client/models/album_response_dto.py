@@ -25,25 +25,25 @@ T = TypeVar("T", bound="AlbumResponseDto")
 class AlbumResponseDto:
     """
     Attributes:
-        album_name (str):
-        album_thumbnail_asset_id (None | str):
+        album_name (str): Album name
+        album_thumbnail_asset_id (None | str): Thumbnail asset ID
         album_users (list[AlbumUserResponseDto]):
-        asset_count (int):
+        asset_count (int): Number of assets
         assets (list[AssetResponseDto]):
-        created_at (datetime.datetime):
-        description (str):
-        has_shared_link (bool):
-        id (str):
-        is_activity_enabled (bool):
+        created_at (datetime.datetime): Creation date
+        description (str): Album description
+        has_shared_link (bool): Has shared link
+        id (str): Album ID
+        is_activity_enabled (bool): Activity feed enabled
         owner (UserResponseDto):
-        owner_id (str):
-        shared (bool):
-        updated_at (datetime.datetime):
+        owner_id (str): Owner user ID
+        shared (bool): Is shared album
+        updated_at (datetime.datetime): Last update date
         contributor_counts (list[ContributorCountResponseDto] | Unset):
-        end_date (datetime.datetime | Unset):
-        last_modified_asset_timestamp (datetime.datetime | Unset):
-        order (AssetOrder | Unset):
-        start_date (datetime.datetime | Unset):
+        end_date (datetime.datetime | Unset): End date (latest asset)
+        last_modified_asset_timestamp (datetime.datetime | Unset): Last modified asset timestamp
+        order (AssetOrder | Unset): Asset sort order
+        start_date (datetime.datetime | Unset): Start date (earliest asset)
     """
 
     album_name: str

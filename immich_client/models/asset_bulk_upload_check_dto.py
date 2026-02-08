@@ -17,7 +17,7 @@ T = TypeVar("T", bound="AssetBulkUploadCheckDto")
 class AssetBulkUploadCheckDto:
     """
     Attributes:
-        assets (list[AssetBulkUploadCheckItem]):
+        assets (list[AssetBulkUploadCheckItem]): Assets to check
     """
 
     assets: list[AssetBulkUploadCheckItem]

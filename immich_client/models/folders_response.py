@@ -13,8 +13,8 @@ T = TypeVar("T", bound="FoldersResponse")
 class FoldersResponse:
     """
     Attributes:
-        enabled (bool):  Default: False.
-        sidebar_web (bool):  Default: False.
+        enabled (bool): Whether folders are enabled Default: False.
+        sidebar_web (bool): Whether folders appear in web sidebar Default: False.
     """
 
     enabled: bool = False

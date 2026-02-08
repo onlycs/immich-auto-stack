@@ -17,8 +17,8 @@ T = TypeVar("T", bound="SearchFacetResponseDto")
 class SearchFacetResponseDto:
     """
     Attributes:
-        counts (list[SearchFacetCountResponseDto]):
-        field_name (str):
+        counts (list[SearchFacetCountResponseDto]): Facet counts
+        field_name (str): Facet field name
     """
 
     counts: list[SearchFacetCountResponseDto]

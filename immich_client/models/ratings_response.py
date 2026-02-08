@@ -13,7 +13,7 @@ T = TypeVar("T", bound="RatingsResponse")
 class RatingsResponse:
     """
     Attributes:
-        enabled (bool):  Default: False.
+        enabled (bool): Whether ratings are enabled Default: False.
     """
 
     enabled: bool = False

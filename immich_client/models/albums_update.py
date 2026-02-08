@@ -14,9 +14,10 @@ T = TypeVar("T", bound="AlbumsUpdate")
 
 @_attrs_define
 class AlbumsUpdate:
-    """
+    """Album preferences
+
     Attributes:
-        default_asset_order (AssetOrder | Unset):
+        default_asset_order (AssetOrder | Unset): Asset sort order
     """
 
     default_asset_order: AssetOrder | Unset = UNSET

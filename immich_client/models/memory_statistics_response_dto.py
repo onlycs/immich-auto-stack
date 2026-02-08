@@ -13,7 +13,7 @@ T = TypeVar("T", bound="MemoryStatisticsResponseDto")
 class MemoryStatisticsResponseDto:
     """
     Attributes:
-        total (int):
+        total (int): Total number of memories
     """
 
     total: int

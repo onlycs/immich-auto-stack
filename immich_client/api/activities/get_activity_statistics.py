@@ -15,6 +15,7 @@ def _get_kwargs(
     album_id: UUID,
     asset_id: UUID | Unset = UNSET,
 ) -> dict[str, Any]:
+
     params: dict[str, Any] = {}
 
     json_album_id = str(album_id)

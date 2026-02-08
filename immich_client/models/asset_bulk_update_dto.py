@@ -17,17 +17,17 @@ T = TypeVar("T", bound="AssetBulkUpdateDto")
 class AssetBulkUpdateDto:
     """
     Attributes:
-        ids (list[UUID]):
-        date_time_original (str | Unset):
-        date_time_relative (float | Unset):
-        description (str | Unset):
-        duplicate_id (None | str | Unset):
-        is_favorite (bool | Unset):
-        latitude (float | Unset):
-        longitude (float | Unset):
-        rating (float | Unset):
-        time_zone (str | Unset):
-        visibility (AssetVisibility | Unset):
+        ids (list[UUID]): Asset IDs to update
+        date_time_original (str | Unset): Original date and time
+        date_time_relative (float | Unset): Relative time offset in seconds
+        description (str | Unset): Asset description
+        duplicate_id (None | str | Unset): Duplicate ID
+        is_favorite (bool | Unset): Mark as favorite
+        latitude (float | Unset): Latitude coordinate
+        longitude (float | Unset): Longitude coordinate
+        rating (float | Unset): Rating
+        time_zone (str | Unset): Time zone (IANA timezone)
+        visibility (AssetVisibility | Unset): Asset visibility
     """
 
     ids: list[UUID]

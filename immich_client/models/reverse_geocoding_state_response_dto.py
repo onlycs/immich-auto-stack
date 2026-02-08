@@ -13,8 +13,8 @@ T = TypeVar("T", bound="ReverseGeocodingStateResponseDto")
 class ReverseGeocodingStateResponseDto:
     """
     Attributes:
-        last_import_file_name (None | str):
-        last_update (None | str):
+        last_import_file_name (None | str): Last import file name
+        last_update (None | str): Last update timestamp
     """
 
     last_import_file_name: None | str

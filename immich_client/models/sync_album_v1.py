@@ -17,15 +17,15 @@ T = TypeVar("T", bound="SyncAlbumV1")
 class SyncAlbumV1:
     """
     Attributes:
-        created_at (datetime.datetime):
-        description (str):
-        id (str):
-        is_activity_enabled (bool):
-        name (str):
-        order (AssetOrder):
-        owner_id (str):
-        thumbnail_asset_id (None | str):
-        updated_at (datetime.datetime):
+        created_at (datetime.datetime): Created at
+        description (str): Album description
+        id (str): Album ID
+        is_activity_enabled (bool): Is activity enabled
+        name (str): Album name
+        order (AssetOrder): Asset sort order
+        owner_id (str): Owner ID
+        thumbnail_asset_id (None | str): Thumbnail asset ID
+        updated_at (datetime.datetime): Updated at
     """
 
     created_at: datetime.datetime

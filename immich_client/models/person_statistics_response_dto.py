@@ -13,7 +13,7 @@ T = TypeVar("T", bound="PersonStatisticsResponseDto")
 class PersonStatisticsResponseDto:
     """
     Attributes:
-        assets (int):
+        assets (int): Number of assets
     """
 
     assets: int

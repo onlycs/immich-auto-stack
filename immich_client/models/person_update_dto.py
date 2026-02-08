@@ -18,13 +18,12 @@ T = TypeVar("T", bound="PersonUpdateDto")
 class PersonUpdateDto:
     """
     Attributes:
-        birth_date (datetime.date | None | Unset): Person date of birth.
-            Note: the mobile app cannot currently set the birth date to null.
-        color (None | str | Unset):
-        feature_face_asset_id (UUID | Unset): Asset is used to get the feature face thumbnail.
-        is_favorite (bool | Unset):
-        is_hidden (bool | Unset): Person visibility
-        name (str | Unset): Person name.
+        birth_date (datetime.date | None | Unset): Person date of birth
+        color (None | str | Unset): Person color (hex)
+        feature_face_asset_id (UUID | Unset): Asset ID used for feature face thumbnail
+        is_favorite (bool | Unset): Mark as favorite
+        is_hidden (bool | Unset): Person visibility (hidden)
+        name (str | Unset): Person name
     """
 
     birth_date: datetime.date | None | Unset = UNSET

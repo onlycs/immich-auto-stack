@@ -13,7 +13,7 @@ T = TypeVar("T", bound="OAuthAuthorizeResponseDto")
 class OAuthAuthorizeResponseDto:
     """
     Attributes:
-        url (str):
+        url (str): OAuth authorization URL
     """
 
     url: str

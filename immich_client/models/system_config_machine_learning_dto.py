@@ -24,7 +24,7 @@ class SystemConfigMachineLearningDto:
         availability_checks (MachineLearningAvailabilityChecksDto):
         clip (CLIPConfig):
         duplicate_detection (DuplicateDetectionConfig):
-        enabled (bool):
+        enabled (bool): Enabled
         facial_recognition (FacialRecognitionConfig):
         ocr (OcrConfig):
         urls (list[str]):

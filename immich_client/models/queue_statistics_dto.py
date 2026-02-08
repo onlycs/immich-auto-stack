@@ -13,12 +13,12 @@ T = TypeVar("T", bound="QueueStatisticsDto")
 class QueueStatisticsDto:
     """
     Attributes:
-        active (int):
-        completed (int):
-        delayed (int):
-        failed (int):
-        paused (int):
-        waiting (int):
+        active (int): Number of active jobs
+        completed (int): Number of completed jobs
+        delayed (int): Number of delayed jobs
+        failed (int): Number of failed jobs
+        paused (int): Number of paused jobs
+        waiting (int): Number of waiting jobs
     """
 
     active: int

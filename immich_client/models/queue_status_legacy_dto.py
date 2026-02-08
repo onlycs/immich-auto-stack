@@ -13,8 +13,8 @@ T = TypeVar("T", bound="QueueStatusLegacyDto")
 class QueueStatusLegacyDto:
     """
     Attributes:
-        is_active (bool):
-        is_paused (bool):
+        is_active (bool): Whether the queue is currently active (has running jobs)
+        is_paused (bool): Whether the queue is paused
     """
 
     is_active: bool

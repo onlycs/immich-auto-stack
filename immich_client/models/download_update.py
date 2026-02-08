@@ -15,8 +15,8 @@ T = TypeVar("T", bound="DownloadUpdate")
 class DownloadUpdate:
     """
     Attributes:
-        archive_size (int | Unset):
-        include_embedded_videos (bool | Unset):
+        archive_size (int | Unset): Maximum archive size in bytes
+        include_embedded_videos (bool | Unset): Whether to include embedded videos in downloads
     """
 
     archive_size: int | Unset = UNSET

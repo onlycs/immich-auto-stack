@@ -13,10 +13,10 @@ T = TypeVar("T", bound="LibraryStatsResponseDto")
 class LibraryStatsResponseDto:
     """
     Attributes:
-        photos (int):  Default: 0.
-        total (int):  Default: 0.
-        usage (int):  Default: 0.
-        videos (int):  Default: 0.
+        photos (int): Number of photos Default: 0.
+        total (int): Total number of assets Default: 0.
+        usage (int): Storage usage in bytes Default: 0.
+        videos (int): Number of videos Default: 0.
     """
 
     photos: int = 0

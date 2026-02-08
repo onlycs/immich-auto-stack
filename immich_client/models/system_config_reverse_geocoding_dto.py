@@ -13,7 +13,7 @@ T = TypeVar("T", bound="SystemConfigReverseGeocodingDto")
 class SystemConfigReverseGeocodingDto:
     """
     Attributes:
-        enabled (bool):
+        enabled (bool): Enabled
     """
 
     enabled: bool

@@ -21,27 +21,27 @@ T = TypeVar("T", bound="SystemConfigFFmpegDto")
 class SystemConfigFFmpegDto:
     """
     Attributes:
-        accel (TranscodeHWAccel):
-        accel_decode (bool):
-        accepted_audio_codecs (list[AudioCodec]):
-        accepted_containers (list[VideoContainer]):
-        accepted_video_codecs (list[VideoCodec]):
-        bframes (int):
-        cq_mode (CQMode):
-        crf (int):
-        gop_size (int):
-        max_bitrate (str):
-        preferred_hw_device (str):
-        preset (str):
-        refs (int):
-        target_audio_codec (AudioCodec):
-        target_resolution (str):
-        target_video_codec (VideoCodec):
-        temporal_aq (bool):
-        threads (int):
-        tonemap (ToneMapping):
-        transcode (TranscodePolicy):
-        two_pass (bool):
+        accel (TranscodeHWAccel): Transcode hardware acceleration
+        accel_decode (bool): Accelerated decode
+        accepted_audio_codecs (list[AudioCodec]): Accepted audio codecs
+        accepted_containers (list[VideoContainer]): Accepted containers
+        accepted_video_codecs (list[VideoCodec]): Accepted video codecs
+        bframes (int): B-frames
+        cq_mode (CQMode): CQ mode
+        crf (int): CRF
+        gop_size (int): GOP size
+        max_bitrate (str): Max bitrate
+        preferred_hw_device (str): Preferred hardware device
+        preset (str): Preset
+        refs (int): References
+        target_audio_codec (AudioCodec): Target audio codec
+        target_resolution (str): Target resolution
+        target_video_codec (VideoCodec): Target video codec
+        temporal_aq (bool): Temporal AQ
+        threads (int): Threads
+        tonemap (ToneMapping): Tone mapping
+        transcode (TranscodePolicy): Transcode policy
+        two_pass (bool): Two pass
     """
 
     accel: TranscodeHWAccel

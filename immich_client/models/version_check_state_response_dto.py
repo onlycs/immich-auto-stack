@@ -13,8 +13,8 @@ T = TypeVar("T", bound="VersionCheckStateResponseDto")
 class VersionCheckStateResponseDto:
     """
     Attributes:
-        checked_at (None | str):
-        release_version (None | str):
+        checked_at (None | str): Last check timestamp
+        release_version (None | str): Release version
     """
 
     checked_at: None | str

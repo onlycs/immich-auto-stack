@@ -17,8 +17,8 @@ T = TypeVar("T", bound="DownloadResponseDto")
 class DownloadResponseDto:
     """
     Attributes:
-        archives (list[DownloadArchiveInfo]):
-        total_size (int):
+        archives (list[DownloadArchiveInfo]): Archive information
+        total_size (int): Total size in bytes
     """
 
     archives: list[DownloadArchiveInfo]

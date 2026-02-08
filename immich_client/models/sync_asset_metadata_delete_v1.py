@@ -6,8 +6,6 @@ from typing import Any, TypeVar
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.asset_metadata_key import AssetMetadataKey
-
 T = TypeVar("T", bound="SyncAssetMetadataDeleteV1")
 
 
@@ -15,18 +13,18 @@ T = TypeVar("T", bound="SyncAssetMetadataDeleteV1")
 class SyncAssetMetadataDeleteV1:
     """
     Attributes:
-        asset_id (str):
-        key (AssetMetadataKey):
+        asset_id (str): Asset ID
+        key (str): Key
     """
 
     asset_id: str
-    key: AssetMetadataKey
+    key: str
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         asset_id = self.asset_id
 
-        key = self.key.value
+        key = self.key
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -44,7 +42,7 @@ class SyncAssetMetadataDeleteV1:
         d = dict(src_dict)
         asset_id = d.pop("assetId")
 
-        key = AssetMetadataKey(d.pop("key"))
+        key = d.pop("key")
 
         sync_asset_metadata_delete_v1 = cls(
             asset_id=asset_id,

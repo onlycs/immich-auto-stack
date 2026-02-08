@@ -48,6 +48,7 @@ def _get_kwargs(
     with_deleted: bool | Unset = UNSET,
     with_exif: bool | Unset = UNSET,
 ) -> dict[str, Any]:
+
     params: dict[str, Any] = {}
 
     json_album_ids: list[str] | Unset = UNSET
@@ -309,10 +310,10 @@ def sync_detailed(
         taken_before (datetime.datetime | Unset):
         trashed_after (datetime.datetime | Unset):
         trashed_before (datetime.datetime | Unset):
-        type_ (AssetTypeEnum | Unset):
+        type_ (AssetTypeEnum | Unset): Asset type
         updated_after (datetime.datetime | Unset):
         updated_before (datetime.datetime | Unset):
-        visibility (AssetVisibility | Unset):
+        visibility (AssetVisibility | Unset): Asset visibility
         with_deleted (bool | Unset):
         with_exif (bool | Unset):
 
@@ -433,10 +434,10 @@ def sync(
         taken_before (datetime.datetime | Unset):
         trashed_after (datetime.datetime | Unset):
         trashed_before (datetime.datetime | Unset):
-        type_ (AssetTypeEnum | Unset):
+        type_ (AssetTypeEnum | Unset): Asset type
         updated_after (datetime.datetime | Unset):
         updated_before (datetime.datetime | Unset):
-        visibility (AssetVisibility | Unset):
+        visibility (AssetVisibility | Unset): Asset visibility
         with_deleted (bool | Unset):
         with_exif (bool | Unset):
 
@@ -552,10 +553,10 @@ async def asyncio_detailed(
         taken_before (datetime.datetime | Unset):
         trashed_after (datetime.datetime | Unset):
         trashed_before (datetime.datetime | Unset):
-        type_ (AssetTypeEnum | Unset):
+        type_ (AssetTypeEnum | Unset): Asset type
         updated_after (datetime.datetime | Unset):
         updated_before (datetime.datetime | Unset):
-        visibility (AssetVisibility | Unset):
+        visibility (AssetVisibility | Unset): Asset visibility
         with_deleted (bool | Unset):
         with_exif (bool | Unset):
 
@@ -674,10 +675,10 @@ async def asyncio(
         taken_before (datetime.datetime | Unset):
         trashed_after (datetime.datetime | Unset):
         trashed_before (datetime.datetime | Unset):
-        type_ (AssetTypeEnum | Unset):
+        type_ (AssetTypeEnum | Unset): Asset type
         updated_after (datetime.datetime | Unset):
         updated_before (datetime.datetime | Unset):
-        visibility (AssetVisibility | Unset):
+        visibility (AssetVisibility | Unset): Asset visibility
         with_deleted (bool | Unset):
         with_exif (bool | Unset):
 

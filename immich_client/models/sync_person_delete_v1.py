@@ -13,7 +13,7 @@ T = TypeVar("T", bound="SyncPersonDeleteV1")
 class SyncPersonDeleteV1:
     """
     Attributes:
-        person_id (str):
+        person_id (str): Person ID
     """
 
     person_id: str

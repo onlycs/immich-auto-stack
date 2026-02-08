@@ -13,8 +13,8 @@ T = TypeVar("T", bound="SyncAlbumUserDeleteV1")
 class SyncAlbumUserDeleteV1:
     """
     Attributes:
-        album_id (str):
-        user_id (str):
+        album_id (str): Album ID
+        user_id (str): User ID
     """
 
     album_id: str

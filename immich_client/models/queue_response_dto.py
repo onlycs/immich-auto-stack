@@ -19,7 +19,7 @@ T = TypeVar("T", bound="QueueResponseDto")
 class QueueResponseDto:
     """
     Attributes:
-        is_paused (bool):
+        is_paused (bool): Whether the queue is paused
         name (QueueName):
         statistics (QueueStatisticsDto):
     """

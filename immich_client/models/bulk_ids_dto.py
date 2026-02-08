@@ -14,7 +14,7 @@ T = TypeVar("T", bound="BulkIdsDto")
 class BulkIdsDto:
     """
     Attributes:
-        ids (list[UUID]):
+        ids (list[UUID]): IDs to process
     """
 
     ids: list[UUID]

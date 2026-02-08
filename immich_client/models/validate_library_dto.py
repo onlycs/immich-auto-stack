@@ -15,8 +15,8 @@ T = TypeVar("T", bound="ValidateLibraryDto")
 class ValidateLibraryDto:
     """
     Attributes:
-        exclusion_patterns (list[str] | Unset):
-        import_paths (list[str] | Unset):
+        exclusion_patterns (list[str] | Unset): Exclusion patterns (max 128)
+        import_paths (list[str] | Unset): Import paths to validate (max 128)
     """
 
     exclusion_patterns: list[str] | Unset = UNSET

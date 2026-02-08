@@ -15,8 +15,8 @@ T = TypeVar("T", bound="PurchaseUpdate")
 class PurchaseUpdate:
     """
     Attributes:
-        hide_buy_button_until (str | Unset):
-        show_support_badge (bool | Unset):
+        hide_buy_button_until (str | Unset): Date until which to hide buy button
+        show_support_badge (bool | Unset): Whether to show support badge
     """
 
     hide_buy_button_until: str | Unset = UNSET

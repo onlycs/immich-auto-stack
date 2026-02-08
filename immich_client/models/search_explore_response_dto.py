@@ -17,7 +17,7 @@ T = TypeVar("T", bound="SearchExploreResponseDto")
 class SearchExploreResponseDto:
     """
     Attributes:
-        field_name (str):
+        field_name (str): Explore field name
         items (list[SearchExploreItem]):
     """
 

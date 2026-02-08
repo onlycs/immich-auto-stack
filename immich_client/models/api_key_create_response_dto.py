@@ -18,7 +18,7 @@ class APIKeyCreateResponseDto:
     """
     Attributes:
         api_key (APIKeyResponseDto):
-        secret (str):
+        secret (str): API key secret (only shown once)
     """
 
     api_key: APIKeyResponseDto

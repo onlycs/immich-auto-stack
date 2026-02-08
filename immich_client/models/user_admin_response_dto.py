@@ -22,23 +22,23 @@ T = TypeVar("T", bound="UserAdminResponseDto")
 class UserAdminResponseDto:
     """
     Attributes:
-        avatar_color (UserAvatarColor):
-        created_at (datetime.datetime):
-        deleted_at (datetime.datetime | None):
-        email (str):
-        id (str):
-        is_admin (bool):
-        license_ (None | UserLicense):
-        name (str):
-        oauth_id (str):
-        profile_changed_at (datetime.datetime):
-        profile_image_path (str):
-        quota_size_in_bytes (int | None):
-        quota_usage_in_bytes (int | None):
-        should_change_password (bool):
-        status (UserStatus):
-        storage_label (None | str):
-        updated_at (datetime.datetime):
+        avatar_color (UserAvatarColor): Avatar color
+        created_at (datetime.datetime): Creation date
+        deleted_at (datetime.datetime | None): Deletion date
+        email (str): User email
+        id (str): User ID
+        is_admin (bool): Is admin user
+        license_ (None | UserLicense): User license
+        name (str): User name
+        oauth_id (str): OAuth ID
+        profile_changed_at (datetime.datetime): Profile change date
+        profile_image_path (str): Profile image path
+        quota_size_in_bytes (int | None): Storage quota in bytes
+        quota_usage_in_bytes (int | None): Storage usage in bytes
+        should_change_password (bool): Require password change on next login
+        status (UserStatus): User status
+        storage_label (None | str): Storage label
+        updated_at (datetime.datetime): Last update date
     """
 
     avatar_color: UserAvatarColor

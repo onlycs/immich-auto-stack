@@ -13,7 +13,7 @@ T = TypeVar("T", bound="SystemConfigPasswordLoginDto")
 class SystemConfigPasswordLoginDto:
     """
     Attributes:
-        enabled (bool):
+        enabled (bool): Enabled
     """
 
     enabled: bool

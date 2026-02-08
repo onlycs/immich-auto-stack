@@ -6,8 +6,6 @@ from typing import TYPE_CHECKING, Any, TypeVar
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.asset_metadata_key import AssetMetadataKey
-
 if TYPE_CHECKING:
     from ..models.asset_metadata_upsert_item_dto_value import AssetMetadataUpsertItemDtoValue
 
@@ -19,16 +17,16 @@ T = TypeVar("T", bound="AssetMetadataUpsertItemDto")
 class AssetMetadataUpsertItemDto:
     """
     Attributes:
-        key (AssetMetadataKey):
-        value (AssetMetadataUpsertItemDtoValue):
+        key (str): Metadata key
+        value (AssetMetadataUpsertItemDtoValue): Metadata value (object)
     """
 
-    key: AssetMetadataKey
+    key: str
     value: AssetMetadataUpsertItemDtoValue
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        key = self.key.value
+        key = self.key
 
         value = self.value.to_dict()
 
@@ -48,7 +46,7 @@ class AssetMetadataUpsertItemDto:
         from ..models.asset_metadata_upsert_item_dto_value import AssetMetadataUpsertItemDtoValue
 
         d = dict(src_dict)
-        key = AssetMetadataKey(d.pop("key"))
+        key = d.pop("key")
 
         value = AssetMetadataUpsertItemDtoValue.from_dict(d.pop("value"))
 

@@ -14,7 +14,7 @@ class SystemConfigLibraryScanDto:
     """
     Attributes:
         cron_expression (str):
-        enabled (bool):
+        enabled (bool): Enabled
     """
 
     cron_expression: str

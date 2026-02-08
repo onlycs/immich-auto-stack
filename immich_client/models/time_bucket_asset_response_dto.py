@@ -19,7 +19,7 @@ class TimeBucketAssetResponseDto:
         city (list[None | str]): Array of city names extracted from EXIF GPS data
         country (list[None | str]): Array of country names extracted from EXIF GPS data
         duration (list[None | str]): Array of video durations in HH:MM:SS format (null for images)
-        file_created_at (list[str]): Array of file creation timestamps in UTC (ISO 8601 format, without timezone)
+        file_created_at (list[str]): Array of file creation timestamps in UTC
         id (list[str]): Array of asset IDs in the time bucket
         is_favorite (list[bool]): Array indicating whether each asset is favorited
         is_image (list[bool]): Array indicating whether each asset is an image (false for videos)

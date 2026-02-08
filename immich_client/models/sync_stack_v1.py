@@ -15,11 +15,11 @@ T = TypeVar("T", bound="SyncStackV1")
 class SyncStackV1:
     """
     Attributes:
-        created_at (datetime.datetime):
-        id (str):
-        owner_id (str):
-        primary_asset_id (str):
-        updated_at (datetime.datetime):
+        created_at (datetime.datetime): Created at
+        id (str): Stack ID
+        owner_id (str): Owner ID
+        primary_asset_id (str): Primary asset ID
+        updated_at (datetime.datetime): Updated at
     """
 
     created_at: datetime.datetime

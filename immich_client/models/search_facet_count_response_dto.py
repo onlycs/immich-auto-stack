@@ -13,8 +13,8 @@ T = TypeVar("T", bound="SearchFacetCountResponseDto")
 class SearchFacetCountResponseDto:
     """
     Attributes:
-        count (int):
-        value (str):
+        count (int): Number of assets with this facet value
+        value (str): Facet value
     """
 
     count: int

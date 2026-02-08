@@ -18,10 +18,10 @@ T = TypeVar("T", bound="AssetFullSyncDto")
 class AssetFullSyncDto:
     """
     Attributes:
-        limit (int):
-        updated_until (datetime.datetime):
-        last_id (UUID | Unset):
-        user_id (UUID | Unset):
+        limit (int): Maximum number of assets to return
+        updated_until (datetime.datetime): Sync assets updated until this date
+        last_id (UUID | Unset): Last asset ID (pagination)
+        user_id (UUID | Unset): Filter by user ID
     """
 
     limit: int

@@ -16,15 +16,16 @@ T = TypeVar("T", bound="UserAdminCreateDto")
 class UserAdminCreateDto:
     """
     Attributes:
-        email (str):
-        name (str):
-        password (str):
-        avatar_color (None | Unset | UserAvatarColor):
-        is_admin (bool | Unset):
-        notify (bool | Unset):
-        quota_size_in_bytes (int | None | Unset):
-        should_change_password (bool | Unset):
-        storage_label (None | str | Unset):
+        email (str): User email
+        name (str): User name
+        password (str): User password
+        avatar_color (None | Unset | UserAvatarColor): Avatar color
+        is_admin (bool | Unset): Grant admin privileges
+        notify (bool | Unset): Send notification email
+        pin_code (None | str | Unset): PIN code Example: 123456.
+        quota_size_in_bytes (int | None | Unset): Storage quota in bytes
+        should_change_password (bool | Unset): Require password change on next login
+        storage_label (None | str | Unset): Storage label
     """
 
     email: str
@@ -33,6 +34,7 @@ class UserAdminCreateDto:
     avatar_color: None | Unset | UserAvatarColor = UNSET
     is_admin: bool | Unset = UNSET
     notify: bool | Unset = UNSET
+    pin_code: None | str | Unset = UNSET
     quota_size_in_bytes: int | None | Unset = UNSET
     should_change_password: bool | Unset = UNSET
     storage_label: None | str | Unset = UNSET
@@ -56,6 +58,12 @@ class UserAdminCreateDto:
         is_admin = self.is_admin
 
         notify = self.notify
+
+        pin_code: None | str | Unset
+        if isinstance(self.pin_code, Unset):
+            pin_code = UNSET
+        else:
+            pin_code = self.pin_code
 
         quota_size_in_bytes: int | None | Unset
         if isinstance(self.quota_size_in_bytes, Unset):
@@ -86,6 +94,8 @@ class UserAdminCreateDto:
             field_dict["isAdmin"] = is_admin
         if notify is not UNSET:
             field_dict["notify"] = notify
+        if pin_code is not UNSET:
+            field_dict["pinCode"] = pin_code
         if quota_size_in_bytes is not UNSET:
             field_dict["quotaSizeInBytes"] = quota_size_in_bytes
         if should_change_password is not UNSET:
@@ -125,6 +135,15 @@ class UserAdminCreateDto:
 
         notify = d.pop("notify", UNSET)
 
+        def _parse_pin_code(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        pin_code = _parse_pin_code(d.pop("pinCode", UNSET))
+
         def _parse_quota_size_in_bytes(data: object) -> int | None | Unset:
             if data is None:
                 return data
@@ -152,6 +171,7 @@ class UserAdminCreateDto:
             avatar_color=avatar_color,
             is_admin=is_admin,
             notify=notify,
+            pin_code=pin_code,
             quota_size_in_bytes=quota_size_in_bytes,
             should_change_password=should_change_password,
             storage_label=storage_label,

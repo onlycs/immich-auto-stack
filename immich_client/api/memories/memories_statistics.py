@@ -21,6 +21,7 @@ def _get_kwargs(
     size: int | Unset = UNSET,
     type_: MemoryType | Unset = UNSET,
 ) -> dict[str, Any]:
+
     params: dict[str, Any] = {}
 
     json_for_: str | Unset = UNSET

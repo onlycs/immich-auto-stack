@@ -13,7 +13,7 @@ T = TypeVar("T", bound="SystemConfigFacesDto")
 class SystemConfigFacesDto:
     """
     Attributes:
-        import_ (bool):
+        import_ (bool): Import
     """
 
     import_: bool

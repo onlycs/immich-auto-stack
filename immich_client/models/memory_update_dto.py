@@ -17,9 +17,9 @@ T = TypeVar("T", bound="MemoryUpdateDto")
 class MemoryUpdateDto:
     """
     Attributes:
-        is_saved (bool | Unset):
-        memory_at (datetime.datetime | Unset):
-        seen_at (datetime.datetime | Unset):
+        is_saved (bool | Unset): Is memory saved
+        memory_at (datetime.datetime | Unset): Memory date
+        seen_at (datetime.datetime | Unset): Date when memory was seen
     """
 
     is_saved: bool | Unset = UNSET

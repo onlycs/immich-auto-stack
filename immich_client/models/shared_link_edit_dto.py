@@ -17,16 +17,16 @@ T = TypeVar("T", bound="SharedLinkEditDto")
 class SharedLinkEditDto:
     """
     Attributes:
-        allow_download (bool | Unset):
-        allow_upload (bool | Unset):
-        change_expiry_time (bool | Unset): Few clients cannot send null to set the expiryTime to never.
-            Setting this flag and not sending expiryAt is considered as null instead.
-            Clients that can send null values can ignore this.
-        description (None | str | Unset):
-        expires_at (datetime.datetime | None | Unset):
-        password (None | str | Unset):
-        show_metadata (bool | Unset):
-        slug (None | str | Unset):
+        allow_download (bool | Unset): Allow downloads
+        allow_upload (bool | Unset): Allow uploads
+        change_expiry_time (bool | Unset): Whether to change the expiry time. Few clients cannot send null to set the
+            expiryTime to never. Setting this flag and not sending expiryAt is considered as null instead. Clients that can
+            send null values can ignore this.
+        description (None | str | Unset): Link description
+        expires_at (datetime.datetime | None | Unset): Expiration date
+        password (None | str | Unset): Link password
+        show_metadata (bool | Unset): Show metadata
+        slug (None | str | Unset): Custom URL slug
     """
 
     allow_download: bool | Unset = UNSET

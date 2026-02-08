@@ -18,8 +18,8 @@ T = TypeVar("T", bound="NotificationUpdateAllDto")
 class NotificationUpdateAllDto:
     """
     Attributes:
-        ids (list[UUID]):
-        read_at (datetime.datetime | None | Unset):
+        ids (list[UUID]): Notification IDs to update
+        read_at (datetime.datetime | None | Unset): Date when notifications were read
     """
 
     ids: list[UUID]

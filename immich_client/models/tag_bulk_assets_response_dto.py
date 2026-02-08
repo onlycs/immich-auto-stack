@@ -13,7 +13,7 @@ T = TypeVar("T", bound="TagBulkAssetsResponseDto")
 class TagBulkAssetsResponseDto:
     """
     Attributes:
-        count (int):
+        count (int): Number of assets tagged
     """
 
     count: int

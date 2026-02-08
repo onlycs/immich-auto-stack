@@ -13,12 +13,12 @@ T = TypeVar("T", bound="SystemConfigNightlyTasksDto")
 class SystemConfigNightlyTasksDto:
     """
     Attributes:
-        cluster_new_faces (bool):
-        database_cleanup (bool):
-        generate_memories (bool):
-        missing_thumbnails (bool):
+        cluster_new_faces (bool): Cluster new faces
+        database_cleanup (bool): Database cleanup
+        generate_memories (bool): Generate memories
+        missing_thumbnails (bool): Missing thumbnails
         start_time (str):
-        sync_quota_usage (bool):
+        sync_quota_usage (bool): Sync quota usage
     """
 
     cluster_new_faces: bool

@@ -13,7 +13,7 @@ T = TypeVar("T", bound="JobSettingsDto")
 class JobSettingsDto:
     """
     Attributes:
-        concurrency (int):
+        concurrency (int): Concurrency
     """
 
     concurrency: int

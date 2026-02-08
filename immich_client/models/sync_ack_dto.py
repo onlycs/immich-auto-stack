@@ -15,8 +15,8 @@ T = TypeVar("T", bound="SyncAckDto")
 class SyncAckDto:
     """
     Attributes:
-        ack (str):
-        type_ (SyncEntityType):
+        ack (str): Acknowledgment ID
+        type_ (SyncEntityType): Sync entity type
     """
 
     ack: str

@@ -13,7 +13,7 @@ T = TypeVar("T", bound="SystemConfigLibraryWatchDto")
 class SystemConfigLibraryWatchDto:
     """
     Attributes:
-        enabled (bool):
+        enabled (bool): Enabled
     """
 
     enabled: bool

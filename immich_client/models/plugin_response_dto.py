@@ -18,16 +18,16 @@ T = TypeVar("T", bound="PluginResponseDto")
 class PluginResponseDto:
     """
     Attributes:
-        actions (list[PluginActionResponseDto]):
-        author (str):
-        created_at (str):
-        description (str):
-        filters (list[PluginFilterResponseDto]):
-        id (str):
-        name (str):
-        title (str):
-        updated_at (str):
-        version (str):
+        actions (list[PluginActionResponseDto]): Plugin actions
+        author (str): Plugin author
+        created_at (str): Creation date
+        description (str): Plugin description
+        filters (list[PluginFilterResponseDto]): Plugin filters
+        id (str): Plugin ID
+        name (str): Plugin name
+        title (str): Plugin title
+        updated_at (str): Last update date
+        version (str): Plugin version
     """
 
     actions: list[PluginActionResponseDto]

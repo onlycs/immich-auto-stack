@@ -15,7 +15,7 @@ T = TypeVar("T", bound="CastUpdate")
 class CastUpdate:
     """
     Attributes:
-        g_cast_enabled (bool | Unset):
+        g_cast_enabled (bool | Unset): Whether Google Cast is enabled
     """
 
     g_cast_enabled: bool | Unset = UNSET

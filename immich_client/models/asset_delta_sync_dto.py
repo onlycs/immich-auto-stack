@@ -16,8 +16,8 @@ T = TypeVar("T", bound="AssetDeltaSyncDto")
 class AssetDeltaSyncDto:
     """
     Attributes:
-        updated_after (datetime.datetime):
-        user_ids (list[UUID]):
+        updated_after (datetime.datetime): Sync assets updated after this date
+        user_ids (list[UUID]): User IDs to sync
     """
 
     updated_after: datetime.datetime

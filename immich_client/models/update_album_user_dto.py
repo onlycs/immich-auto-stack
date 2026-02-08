@@ -15,7 +15,7 @@ T = TypeVar("T", bound="UpdateAlbumUserDto")
 class UpdateAlbumUserDto:
     """
     Attributes:
-        role (AlbumUserRole):
+        role (AlbumUserRole): Album user role
     """
 
     role: AlbumUserRole

@@ -13,9 +13,9 @@ T = TypeVar("T", bound="DatabaseBackupConfig")
 class DatabaseBackupConfig:
     """
     Attributes:
-        cron_expression (str):
-        enabled (bool):
-        keep_last_amount (float):
+        cron_expression (str): Cron expression
+        enabled (bool): Enabled
+        keep_last_amount (float): Keep last amount
     """
 
     cron_expression: str

@@ -13,7 +13,7 @@ T = TypeVar("T", bound="CastResponse")
 class CastResponse:
     """
     Attributes:
-        g_cast_enabled (bool):  Default: False.
+        g_cast_enabled (bool): Whether Google Cast is enabled Default: False.
     """
 
     g_cast_enabled: bool = False

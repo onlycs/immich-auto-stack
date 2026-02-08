@@ -16,8 +16,8 @@ T = TypeVar("T", bound="AssetBulkDeleteDto")
 class AssetBulkDeleteDto:
     """
     Attributes:
-        ids (list[UUID]):
-        force (bool | Unset):
+        ids (list[UUID]): IDs to process
+        force (bool | Unset): Force delete even if in use
     """
 
     ids: list[UUID]

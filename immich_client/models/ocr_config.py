@@ -13,11 +13,11 @@ T = TypeVar("T", bound="OcrConfig")
 class OcrConfig:
     """
     Attributes:
-        enabled (bool):
-        max_resolution (int):
-        min_detection_score (float):
-        min_recognition_score (float):
-        model_name (str):
+        enabled (bool): Whether the task is enabled
+        max_resolution (int): Maximum resolution for OCR processing
+        min_detection_score (float): Minimum confidence score for text detection
+        min_recognition_score (float): Minimum confidence score for text recognition
+        model_name (str): Name of the model to use
     """
 
     enabled: bool

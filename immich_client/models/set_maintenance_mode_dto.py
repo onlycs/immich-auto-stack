@@ -7,6 +7,7 @@ from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..models.maintenance_action import MaintenanceAction
+from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="SetMaintenanceModeDto")
 
@@ -15,14 +16,18 @@ T = TypeVar("T", bound="SetMaintenanceModeDto")
 class SetMaintenanceModeDto:
     """
     Attributes:
-        action (MaintenanceAction):
+        action (MaintenanceAction): Maintenance action
+        restore_backup_filename (str | Unset): Restore backup filename
     """
 
     action: MaintenanceAction
+    restore_backup_filename: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         action = self.action.value
+
+        restore_backup_filename = self.restore_backup_filename
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -31,6 +36,8 @@ class SetMaintenanceModeDto:
                 "action": action,
             }
         )
+        if restore_backup_filename is not UNSET:
+            field_dict["restoreBackupFilename"] = restore_backup_filename
 
         return field_dict
 
@@ -39,8 +46,11 @@ class SetMaintenanceModeDto:
         d = dict(src_dict)
         action = MaintenanceAction(d.pop("action"))
 
+        restore_backup_filename = d.pop("restoreBackupFilename", UNSET)
+
         set_maintenance_mode_dto = cls(
             action=action,
+            restore_backup_filename=restore_backup_filename,
         )
 
         set_maintenance_mode_dto.additional_properties = d

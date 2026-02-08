@@ -13,7 +13,7 @@ T = TypeVar("T", bound="SystemConfigUserDto")
 class SystemConfigUserDto:
     """
     Attributes:
-        delete_delay (int):
+        delete_delay (int): Delete delay
     """
 
     delete_delay: int

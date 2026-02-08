@@ -15,9 +15,9 @@ T = TypeVar("T", bound="EmailNotificationsUpdate")
 class EmailNotificationsUpdate:
     """
     Attributes:
-        album_invite (bool | Unset):
-        album_update (bool | Unset):
-        enabled (bool | Unset):
+        album_invite (bool | Unset): Whether to receive email notifications for album invites
+        album_update (bool | Unset): Whether to receive email notifications for album updates
+        enabled (bool | Unset): Whether email notifications are enabled
     """
 
     album_invite: bool | Unset = UNSET

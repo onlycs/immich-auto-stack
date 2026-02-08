@@ -17,28 +17,28 @@ T = TypeVar("T", bound="ExifResponseDto")
 class ExifResponseDto:
     """
     Attributes:
-        city (None | str | Unset):
-        country (None | str | Unset):
-        date_time_original (datetime.datetime | None | Unset):
-        description (None | str | Unset):
-        exif_image_height (float | None | Unset):
-        exif_image_width (float | None | Unset):
-        exposure_time (None | str | Unset):
-        f_number (float | None | Unset):
-        file_size_in_byte (int | None | Unset):
-        focal_length (float | None | Unset):
-        iso (float | None | Unset):
-        latitude (float | None | Unset):
-        lens_model (None | str | Unset):
-        longitude (float | None | Unset):
-        make (None | str | Unset):
-        model (None | str | Unset):
-        modify_date (datetime.datetime | None | Unset):
-        orientation (None | str | Unset):
-        projection_type (None | str | Unset):
-        rating (float | None | Unset):
-        state (None | str | Unset):
-        time_zone (None | str | Unset):
+        city (None | str | Unset): City name
+        country (None | str | Unset): Country name
+        date_time_original (datetime.datetime | None | Unset): Original date/time
+        description (None | str | Unset): Image description
+        exif_image_height (float | None | Unset): Image height in pixels
+        exif_image_width (float | None | Unset): Image width in pixels
+        exposure_time (None | str | Unset): Exposure time
+        f_number (float | None | Unset): F-number (aperture)
+        file_size_in_byte (int | None | Unset): File size in bytes
+        focal_length (float | None | Unset): Focal length in mm
+        iso (float | None | Unset): ISO sensitivity
+        latitude (float | None | Unset): GPS latitude
+        lens_model (None | str | Unset): Lens model
+        longitude (float | None | Unset): GPS longitude
+        make (None | str | Unset): Camera make
+        model (None | str | Unset): Camera model
+        modify_date (datetime.datetime | None | Unset): Modification date/time
+        orientation (None | str | Unset): Image orientation
+        projection_type (None | str | Unset): Projection type
+        rating (float | None | Unset): Rating
+        state (None | str | Unset): State/province name
+        time_zone (None | str | Unset): Time zone
     """
 
     city: None | str | Unset = UNSET

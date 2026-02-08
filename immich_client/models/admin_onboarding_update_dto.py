@@ -13,7 +13,7 @@ T = TypeVar("T", bound="AdminOnboardingUpdateDto")
 class AdminOnboardingUpdateDto:
     """
     Attributes:
-        is_onboarded (bool):
+        is_onboarded (bool): Is admin onboarded
     """
 
     is_onboarded: bool

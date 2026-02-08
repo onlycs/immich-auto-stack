@@ -15,31 +15,31 @@ T = TypeVar("T", bound="SyncAssetExifV1")
 class SyncAssetExifV1:
     """
     Attributes:
-        asset_id (str):
-        city (None | str):
-        country (None | str):
-        date_time_original (datetime.datetime | None):
-        description (None | str):
-        exif_image_height (int | None):
-        exif_image_width (int | None):
-        exposure_time (None | str):
-        f_number (float | None):
-        file_size_in_byte (int | None):
-        focal_length (float | None):
-        fps (float | None):
-        iso (int | None):
-        latitude (float | None):
-        lens_model (None | str):
-        longitude (float | None):
-        make (None | str):
-        model (None | str):
-        modify_date (datetime.datetime | None):
-        orientation (None | str):
-        profile_description (None | str):
-        projection_type (None | str):
-        rating (int | None):
-        state (None | str):
-        time_zone (None | str):
+        asset_id (str): Asset ID
+        city (None | str): City
+        country (None | str): Country
+        date_time_original (datetime.datetime | None): Date time original
+        description (None | str): Description
+        exif_image_height (int | None): Exif image height
+        exif_image_width (int | None): Exif image width
+        exposure_time (None | str): Exposure time
+        f_number (float | None): F number
+        file_size_in_byte (int | None): File size in byte
+        focal_length (float | None): Focal length
+        fps (float | None): FPS
+        iso (int | None): ISO
+        latitude (float | None): Latitude
+        lens_model (None | str): Lens model
+        longitude (float | None): Longitude
+        make (None | str): Make
+        model (None | str): Model
+        modify_date (datetime.datetime | None): Modify date
+        orientation (None | str): Orientation
+        profile_description (None | str): Profile description
+        projection_type (None | str): Projection type
+        rating (int | None): Rating
+        state (None | str): State
+        time_zone (None | str): Time zone
     """
 
     asset_id: str

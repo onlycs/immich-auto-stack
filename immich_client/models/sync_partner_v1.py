@@ -13,9 +13,9 @@ T = TypeVar("T", bound="SyncPartnerV1")
 class SyncPartnerV1:
     """
     Attributes:
-        in_timeline (bool):
-        shared_by_id (str):
-        shared_with_id (str):
+        in_timeline (bool): In timeline
+        shared_by_id (str): Shared by ID
+        shared_with_id (str): Shared with ID
     """
 
     in_timeline: bool

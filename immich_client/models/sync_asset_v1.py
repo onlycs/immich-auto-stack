@@ -18,22 +18,25 @@ T = TypeVar("T", bound="SyncAssetV1")
 class SyncAssetV1:
     """
     Attributes:
-        checksum (str):
-        deleted_at (datetime.datetime | None):
-        duration (None | str):
-        file_created_at (datetime.datetime | None):
-        file_modified_at (datetime.datetime | None):
-        id (str):
-        is_favorite (bool):
-        library_id (None | str):
-        live_photo_video_id (None | str):
-        local_date_time (datetime.datetime | None):
-        original_file_name (str):
-        owner_id (str):
-        stack_id (None | str):
-        thumbhash (None | str):
-        type_ (AssetTypeEnum):
-        visibility (AssetVisibility):
+        checksum (str): Checksum
+        deleted_at (datetime.datetime | None): Deleted at
+        duration (None | str): Duration
+        file_created_at (datetime.datetime | None): File created at
+        file_modified_at (datetime.datetime | None): File modified at
+        height (int | None): Asset height
+        id (str): Asset ID
+        is_edited (bool): Is edited
+        is_favorite (bool): Is favorite
+        library_id (None | str): Library ID
+        live_photo_video_id (None | str): Live photo video ID
+        local_date_time (datetime.datetime | None): Local date time
+        original_file_name (str): Original file name
+        owner_id (str): Owner ID
+        stack_id (None | str): Stack ID
+        thumbhash (None | str): Thumbhash
+        type_ (AssetTypeEnum): Asset type
+        visibility (AssetVisibility): Asset visibility
+        width (int | None): Asset width
     """
 
     checksum: str
@@ -41,7 +44,9 @@ class SyncAssetV1:
     duration: None | str
     file_created_at: datetime.datetime | None
     file_modified_at: datetime.datetime | None
+    height: int | None
     id: str
+    is_edited: bool
     is_favorite: bool
     library_id: None | str
     live_photo_video_id: None | str
@@ -52,6 +57,7 @@ class SyncAssetV1:
     thumbhash: None | str
     type_: AssetTypeEnum
     visibility: AssetVisibility
+    width: int | None
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -78,7 +84,12 @@ class SyncAssetV1:
         else:
             file_modified_at = self.file_modified_at
 
+        height: int | None
+        height = self.height
+
         id = self.id
+
+        is_edited = self.is_edited
 
         is_favorite = self.is_favorite
 
@@ -108,6 +119,9 @@ class SyncAssetV1:
 
         visibility = self.visibility.value
 
+        width: int | None
+        width = self.width
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -117,7 +131,9 @@ class SyncAssetV1:
                 "duration": duration,
                 "fileCreatedAt": file_created_at,
                 "fileModifiedAt": file_modified_at,
+                "height": height,
                 "id": id,
+                "isEdited": is_edited,
                 "isFavorite": is_favorite,
                 "libraryId": library_id,
                 "livePhotoVideoId": live_photo_video_id,
@@ -128,6 +144,7 @@ class SyncAssetV1:
                 "thumbhash": thumbhash,
                 "type": type_,
                 "visibility": visibility,
+                "width": width,
             }
         )
 
@@ -190,7 +207,16 @@ class SyncAssetV1:
 
         file_modified_at = _parse_file_modified_at(d.pop("fileModifiedAt"))
 
+        def _parse_height(data: object) -> int | None:
+            if data is None:
+                return data
+            return cast(int | None, data)
+
+        height = _parse_height(d.pop("height"))
+
         id = d.pop("id")
+
+        is_edited = d.pop("isEdited")
 
         is_favorite = d.pop("isFavorite")
 
@@ -245,13 +271,22 @@ class SyncAssetV1:
 
         visibility = AssetVisibility(d.pop("visibility"))
 
+        def _parse_width(data: object) -> int | None:
+            if data is None:
+                return data
+            return cast(int | None, data)
+
+        width = _parse_width(d.pop("width"))
+
         sync_asset_v1 = cls(
             checksum=checksum,
             deleted_at=deleted_at,
             duration=duration,
             file_created_at=file_created_at,
             file_modified_at=file_modified_at,
+            height=height,
             id=id,
+            is_edited=is_edited,
             is_favorite=is_favorite,
             library_id=library_id,
             live_photo_video_id=live_photo_video_id,
@@ -262,6 +297,7 @@ class SyncAssetV1:
             thumbhash=thumbhash,
             type_=type_,
             visibility=visibility,
+            width=width,
         )
 
         sync_asset_v1.additional_properties = d

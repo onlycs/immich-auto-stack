@@ -13,8 +13,8 @@ T = TypeVar("T", bound="AssetBulkUploadCheckItem")
 class AssetBulkUploadCheckItem:
     """
     Attributes:
-        checksum (str): base64 or hex encoded sha1 hash
-        id (str):
+        checksum (str): Base64 or hex encoded SHA1 hash
+        id (str): Asset ID
     """
 
     checksum: str

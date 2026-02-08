@@ -15,15 +15,15 @@ T = TypeVar("T", bound="LibraryResponseDto")
 class LibraryResponseDto:
     """
     Attributes:
-        asset_count (int):
-        created_at (datetime.datetime):
-        exclusion_patterns (list[str]):
-        id (str):
-        import_paths (list[str]):
-        name (str):
-        owner_id (str):
-        refreshed_at (datetime.datetime | None):
-        updated_at (datetime.datetime):
+        asset_count (int): Number of assets
+        created_at (datetime.datetime): Creation date
+        exclusion_patterns (list[str]): Exclusion patterns
+        id (str): Library ID
+        import_paths (list[str]): Import paths
+        name (str): Library name
+        owner_id (str): Owner user ID
+        refreshed_at (datetime.datetime | None): Last refresh date
+        updated_at (datetime.datetime): Last update date
     """
 
     asset_count: int

@@ -18,6 +18,7 @@ def _get_kwargs(
     slug: str | Unset = UNSET,
     without_assets: bool | Unset = UNSET,
 ) -> dict[str, Any]:
+
     params: dict[str, Any] = {}
 
     params["key"] = key

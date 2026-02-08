@@ -13,7 +13,7 @@ T = TypeVar("T", bound="SyncAssetFaceDeleteV1")
 class SyncAssetFaceDeleteV1:
     """
     Attributes:
-        asset_face_id (str):
+        asset_face_id (str): Asset face ID
     """
 
     asset_face_id: str

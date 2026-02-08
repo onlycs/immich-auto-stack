@@ -14,6 +14,7 @@ def _get_kwargs(
     *,
     primary_asset_id: UUID | Unset = UNSET,
 ) -> dict[str, Any]:
+
     params: dict[str, Any] = {}
 
     json_primary_asset_id: str | Unset = UNSET

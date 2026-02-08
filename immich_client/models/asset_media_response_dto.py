@@ -15,8 +15,8 @@ T = TypeVar("T", bound="AssetMediaResponseDto")
 class AssetMediaResponseDto:
     """
     Attributes:
-        id (str):
-        status (AssetMediaStatus):
+        id (str): Asset media ID
+        status (AssetMediaStatus): Upload status
     """
 
     id: str

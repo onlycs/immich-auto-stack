@@ -13,8 +13,8 @@ T = TypeVar("T", bound="SyncMemoryAssetV1")
 class SyncMemoryAssetV1:
     """
     Attributes:
-        asset_id (str):
-        memory_id (str):
+        asset_id (str): Asset ID
+        memory_id (str): Memory ID
     """
 
     asset_id: str

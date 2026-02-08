@@ -17,9 +17,9 @@ T = TypeVar("T", bound="SystemConfigSmtpDto")
 class SystemConfigSmtpDto:
     """
     Attributes:
-        enabled (bool):
-        from_ (str):
-        reply_to (str):
+        enabled (bool): Whether SMTP email notifications are enabled
+        from_ (str): Email address to send from
+        reply_to (str): Email address for replies
         transport (SystemConfigSmtpTransportDto):
     """
 

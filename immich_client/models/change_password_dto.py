@@ -15,9 +15,9 @@ T = TypeVar("T", bound="ChangePasswordDto")
 class ChangePasswordDto:
     """
     Attributes:
-        new_password (str):  Example: password.
-        password (str):  Example: password.
-        invalidate_sessions (bool | Unset):  Default: False.
+        new_password (str): New password (min 8 characters) Example: password.
+        password (str): Current password Example: password.
+        invalidate_sessions (bool | Unset): Invalidate all other sessions Default: False.
     """
 
     new_password: str

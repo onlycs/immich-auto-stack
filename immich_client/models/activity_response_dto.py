@@ -22,12 +22,12 @@ T = TypeVar("T", bound="ActivityResponseDto")
 class ActivityResponseDto:
     """
     Attributes:
-        asset_id (None | str):
-        created_at (datetime.datetime):
-        id (str):
+        asset_id (None | str): Asset ID (if activity is for an asset)
+        created_at (datetime.datetime): Creation date
+        id (str): Activity ID
         type_ (ReactionType):
         user (UserResponseDto):
-        comment (None | str | Unset):
+        comment (None | str | Unset): Comment text (for comment activities)
     """
 
     asset_id: None | str

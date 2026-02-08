@@ -13,7 +13,7 @@ T = TypeVar("T", bound="OnThisDayDto")
 class OnThisDayDto:
     """
     Attributes:
-        year (float):
+        year (float): Year for on this day memory
     """
 
     year: float

@@ -13,7 +13,7 @@ T = TypeVar("T", bound="TestEmailResponseDto")
 class TestEmailResponseDto:
     """
     Attributes:
-        message_id (str):
+        message_id (str): Email message ID
     """
 
     message_id: str

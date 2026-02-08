@@ -15,8 +15,8 @@ T = TypeVar("T", bound="SharedLinksUpdate")
 class SharedLinksUpdate:
     """
     Attributes:
-        enabled (bool | Unset):
-        sidebar_web (bool | Unset):
+        enabled (bool | Unset): Whether shared links are enabled
+        sidebar_web (bool | Unset): Whether shared links appear in web sidebar
     """
 
     enabled: bool | Unset = UNSET

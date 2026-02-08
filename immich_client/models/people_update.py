@@ -15,8 +15,8 @@ T = TypeVar("T", bound="PeopleUpdate")
 class PeopleUpdate:
     """
     Attributes:
-        enabled (bool | Unset):
-        sidebar_web (bool | Unset):
+        enabled (bool | Unset): Whether people are enabled
+        sidebar_web (bool | Unset): Whether people appear in web sidebar
     """
 
     enabled: bool | Unset = UNSET

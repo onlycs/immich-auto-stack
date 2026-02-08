@@ -18,7 +18,7 @@ class SearchExploreItem:
     """
     Attributes:
         data (AssetResponseDto):
-        value (str):
+        value (str): Explore value
     """
 
     data: AssetResponseDto

@@ -13,7 +13,7 @@ T = TypeVar("T", bound="SystemConfigNewVersionCheckDto")
 class SystemConfigNewVersionCheckDto:
     """
     Attributes:
-        enabled (bool):
+        enabled (bool): Enabled
     """
 
     enabled: bool

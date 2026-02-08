@@ -17,8 +17,8 @@ T = TypeVar("T", bound="AlbumUserAddDto")
 class AlbumUserAddDto:
     """
     Attributes:
-        user_id (UUID):
-        role (AlbumUserRole | Unset):  Default: AlbumUserRole.EDITOR.
+        user_id (UUID): User ID
+        role (AlbumUserRole | Unset): Album user role Default: AlbumUserRole.EDITOR.
     """
 
     user_id: UUID

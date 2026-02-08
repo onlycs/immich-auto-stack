@@ -14,6 +14,7 @@ def _get_kwargs(
     lat: float,
     lon: float,
 ) -> dict[str, Any]:
+
     params: dict[str, Any] = {}
 
     params["lat"] = lat

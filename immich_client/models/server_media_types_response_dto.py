@@ -13,9 +13,9 @@ T = TypeVar("T", bound="ServerMediaTypesResponseDto")
 class ServerMediaTypesResponseDto:
     """
     Attributes:
-        image (list[str]):
-        sidecar (list[str]):
-        video (list[str]):
+        image (list[str]): Supported image MIME types
+        sidecar (list[str]): Supported sidecar MIME types
+        video (list[str]): Supported video MIME types
     """
 
     image: list[str]

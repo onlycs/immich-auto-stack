@@ -13,7 +13,7 @@ T = TypeVar("T", bound="TemplateDto")
 class TemplateDto:
     """
     Attributes:
-        template (str):
+        template (str): Template name
     """
 
     template: str

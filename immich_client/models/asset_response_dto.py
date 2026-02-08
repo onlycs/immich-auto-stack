@@ -3,6 +3,7 @@ from __future__ import annotations
 import datetime
 from collections.abc import Mapping
 from typing import TYPE_CHECKING, Any, TypeVar, cast
+from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -28,12 +29,12 @@ T = TypeVar("T", bound="AssetResponseDto")
 class AssetResponseDto:
     """
     Attributes:
-        checksum (str): base64 encoded sha1 hash
+        checksum (str): Base64 encoded SHA1 hash
         created_at (datetime.datetime): The UTC timestamp when the asset was originally uploaded to Immich. Example:
             2024-01-15T20:30:00.000Z.
-        device_asset_id (str):
-        device_id (str):
-        duration (str):
+        device_asset_id (str): Device asset ID
+        device_id (str): Device ID
+        duration (str): Video duration (for videos)
         file_created_at (datetime.datetime): The actual UTC timestamp when the file was created/captured, preserving
             timezone information. This is the authoritative timestamp for chronological sorting within timeline groups.
             Combined with timezone data, this can be used to determine the exact moment the photo was taken. Example:
@@ -41,32 +42,35 @@ class AssetResponseDto:
         file_modified_at (datetime.datetime): The UTC timestamp when the file was last modified on the filesystem. This
             reflects the last time the physical file was changed, which may be different from when the photo was originally
             taken. Example: 2024-01-16T10:15:00.000Z.
-        has_metadata (bool):
-        id (str):
-        is_archived (bool):
-        is_favorite (bool):
-        is_offline (bool):
-        is_trashed (bool):
+        has_metadata (bool): Whether asset has metadata
+        height (float | None): Asset height
+        id (str): Asset ID
+        is_archived (bool): Is archived
+        is_edited (bool): Is edited
+        is_favorite (bool): Is favorite
+        is_offline (bool): Is offline
+        is_trashed (bool): Is trashed
         local_date_time (datetime.datetime): The local date and time when the photo/video was taken, derived from EXIF
             metadata. This represents the photographer's local time regardless of timezone, stored as a timezone-agnostic
             timestamp. Used for timeline grouping by "local" days and months. Example: 2024-01-15T14:30:00.000Z.
-        original_file_name (str):
-        original_path (str):
-        owner_id (str):
-        thumbhash (None | str):
-        type_ (AssetTypeEnum):
+        original_file_name (str): Original file name
+        original_path (str): Original file path
+        owner_id (str): Owner user ID
+        thumbhash (None | str): Thumbhash for thumbnail generation
+        type_ (AssetTypeEnum): Asset type
         updated_at (datetime.datetime): The UTC timestamp when the asset record was last updated in the database. This
             is automatically maintained by the database and reflects when any field in the asset was last modified. Example:
             2024-01-16T12:45:30.000Z.
-        visibility (AssetVisibility):
-        duplicate_id (None | str | Unset):
+        visibility (AssetVisibility): Asset visibility
+        width (float | None): Asset width
+        duplicate_id (None | str | Unset): Duplicate group ID
         exif_info (ExifResponseDto | Unset):
-        library_id (None | str | Unset):
-        live_photo_video_id (None | str | Unset):
-        original_mime_type (str | Unset):
+        library_id (None | Unset | UUID): Library ID
+        live_photo_video_id (None | str | Unset): Live photo video ID
+        original_mime_type (str | Unset): Original MIME type
         owner (UserResponseDto | Unset):
         people (list[PersonWithFacesResponseDto] | Unset):
-        resized (bool | Unset):
+        resized (bool | Unset): Is resized
         stack (AssetStackResponseDto | None | Unset):
         tags (list[TagResponseDto] | Unset):
         unassigned_faces (list[AssetFaceWithoutPersonResponseDto] | Unset):
@@ -80,8 +84,10 @@ class AssetResponseDto:
     file_created_at: datetime.datetime
     file_modified_at: datetime.datetime
     has_metadata: bool
+    height: float | None
     id: str
     is_archived: bool
+    is_edited: bool
     is_favorite: bool
     is_offline: bool
     is_trashed: bool
@@ -93,9 +99,10 @@ class AssetResponseDto:
     type_: AssetTypeEnum
     updated_at: datetime.datetime
     visibility: AssetVisibility
+    width: float | None
     duplicate_id: None | str | Unset = UNSET
     exif_info: ExifResponseDto | Unset = UNSET
-    library_id: None | str | Unset = UNSET
+    library_id: None | Unset | UUID = UNSET
     live_photo_video_id: None | str | Unset = UNSET
     original_mime_type: str | Unset = UNSET
     owner: UserResponseDto | Unset = UNSET
@@ -125,9 +132,14 @@ class AssetResponseDto:
 
         has_metadata = self.has_metadata
 
+        height: float | None
+        height = self.height
+
         id = self.id
 
         is_archived = self.is_archived
+
+        is_edited = self.is_edited
 
         is_favorite = self.is_favorite
 
@@ -152,6 +164,9 @@ class AssetResponseDto:
 
         visibility = self.visibility.value
 
+        width: float | None
+        width = self.width
+
         duplicate_id: None | str | Unset
         if isinstance(self.duplicate_id, Unset):
             duplicate_id = UNSET
@@ -165,6 +180,8 @@ class AssetResponseDto:
         library_id: None | str | Unset
         if isinstance(self.library_id, Unset):
             library_id = UNSET
+        elif isinstance(self.library_id, UUID):
+            library_id = str(self.library_id)
         else:
             library_id = self.library_id
 
@@ -223,8 +240,10 @@ class AssetResponseDto:
                 "fileCreatedAt": file_created_at,
                 "fileModifiedAt": file_modified_at,
                 "hasMetadata": has_metadata,
+                "height": height,
                 "id": id,
                 "isArchived": is_archived,
+                "isEdited": is_edited,
                 "isFavorite": is_favorite,
                 "isOffline": is_offline,
                 "isTrashed": is_trashed,
@@ -236,6 +255,7 @@ class AssetResponseDto:
                 "type": type_,
                 "updatedAt": updated_at,
                 "visibility": visibility,
+                "width": width,
             }
         )
         if duplicate_id is not UNSET:
@@ -289,9 +309,18 @@ class AssetResponseDto:
 
         has_metadata = d.pop("hasMetadata")
 
+        def _parse_height(data: object) -> float | None:
+            if data is None:
+                return data
+            return cast(float | None, data)
+
+        height = _parse_height(d.pop("height"))
+
         id = d.pop("id")
 
         is_archived = d.pop("isArchived")
+
+        is_edited = d.pop("isEdited")
 
         is_favorite = d.pop("isFavorite")
 
@@ -320,6 +349,13 @@ class AssetResponseDto:
 
         visibility = AssetVisibility(d.pop("visibility"))
 
+        def _parse_width(data: object) -> float | None:
+            if data is None:
+                return data
+            return cast(float | None, data)
+
+        width = _parse_width(d.pop("width"))
+
         def _parse_duplicate_id(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -336,12 +372,20 @@ class AssetResponseDto:
         else:
             exif_info = ExifResponseDto.from_dict(_exif_info)
 
-        def _parse_library_id(data: object) -> None | str | Unset:
+        def _parse_library_id(data: object) -> None | Unset | UUID:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(None | str | Unset, data)
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                library_id_type_0 = UUID(data)
+
+                return library_id_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | UUID, data)
 
         library_id = _parse_library_id(d.pop("libraryId", UNSET))
 
@@ -418,8 +462,10 @@ class AssetResponseDto:
             file_created_at=file_created_at,
             file_modified_at=file_modified_at,
             has_metadata=has_metadata,
+            height=height,
             id=id,
             is_archived=is_archived,
+            is_edited=is_edited,
             is_favorite=is_favorite,
             is_offline=is_offline,
             is_trashed=is_trashed,
@@ -431,6 +477,7 @@ class AssetResponseDto:
             type_=type_,
             updated_at=updated_at,
             visibility=visibility,
+            width=width,
             duplicate_id=duplicate_id,
             exif_info=exif_info,
             library_id=library_id,

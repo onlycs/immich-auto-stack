@@ -23,21 +23,21 @@ T = TypeVar("T", bound="SharedLinkResponseDto")
 class SharedLinkResponseDto:
     """
     Attributes:
-        allow_download (bool):
-        allow_upload (bool):
+        allow_download (bool): Allow downloads
+        allow_upload (bool): Allow uploads
         assets (list[AssetResponseDto]):
-        created_at (datetime.datetime):
-        description (None | str):
-        expires_at (datetime.datetime | None):
-        id (str):
-        key (str):
-        password (None | str):
-        show_metadata (bool):
-        slug (None | str):
-        type_ (SharedLinkType):
-        user_id (str):
+        created_at (datetime.datetime): Creation date
+        description (None | str): Link description
+        expires_at (datetime.datetime | None): Expiration date
+        id (str): Shared link ID
+        key (str): Encryption key (base64url)
+        password (None | str): Has password
+        show_metadata (bool): Show metadata
+        slug (None | str): Custom URL slug
+        type_ (SharedLinkType): Shared link type
+        user_id (str): Owner user ID
         album (AlbumResponseDto | Unset):
-        token (None | str | Unset):
+        token (None | str | Unset): Access token
     """
 
     allow_download: bool

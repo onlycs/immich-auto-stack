@@ -15,8 +15,8 @@ T = TypeVar("T", bound="MemoriesUpdate")
 class MemoriesUpdate:
     """
     Attributes:
-        duration (int | Unset):
-        enabled (bool | Unset):
+        duration (int | Unset): Memory duration in seconds
+        enabled (bool | Unset): Whether memories are enabled
     """
 
     duration: int | Unset = UNSET

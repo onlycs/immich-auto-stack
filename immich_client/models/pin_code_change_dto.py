@@ -15,9 +15,9 @@ T = TypeVar("T", bound="PinCodeChangeDto")
 class PinCodeChangeDto:
     """
     Attributes:
-        new_pin_code (str):  Example: 123456.
-        password (str | Unset):
-        pin_code (str | Unset):  Example: 123456.
+        new_pin_code (str): New PIN code (4-6 digits) Example: 123456.
+        password (str | Unset): User password (required if PIN code is not provided)
+        pin_code (str | Unset): New PIN code (4-6 digits) Example: 123456.
     """
 
     new_pin_code: str

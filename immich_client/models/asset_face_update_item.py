@@ -14,8 +14,8 @@ T = TypeVar("T", bound="AssetFaceUpdateItem")
 class AssetFaceUpdateItem:
     """
     Attributes:
-        asset_id (UUID):
-        person_id (UUID):
+        asset_id (UUID): Asset ID
+        person_id (UUID): Person ID
     """
 
     asset_id: UUID

@@ -17,7 +17,7 @@ T = TypeVar("T", bound="CreateProfileImageDto")
 class CreateProfileImageDto:
     """
     Attributes:
-        file (File):
+        file (File): Profile image file
     """
 
     file: File

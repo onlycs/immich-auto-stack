@@ -15,7 +15,7 @@ T = TypeVar("T", bound="JobCreateDto")
 class JobCreateDto:
     """
     Attributes:
-        name (ManualJobName):
+        name (ManualJobName): Job name
     """
 
     name: ManualJobName

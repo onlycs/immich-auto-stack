@@ -16,8 +16,8 @@ T = TypeVar("T", bound="QueueCommandDto")
 class QueueCommandDto:
     """
     Attributes:
-        command (QueueCommand):
-        force (bool | Unset):
+        command (QueueCommand): Queue command to execute
+        force (bool | Unset): Force the command execution (if applicable)
     """
 
     command: QueueCommand

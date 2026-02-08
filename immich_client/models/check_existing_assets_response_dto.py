@@ -13,7 +13,7 @@ T = TypeVar("T", bound="CheckExistingAssetsResponseDto")
 class CheckExistingAssetsResponseDto:
     """
     Attributes:
-        existing_ids (list[str]):
+        existing_ids (list[str]): Existing asset IDs
     """
 
     existing_ids: list[str]

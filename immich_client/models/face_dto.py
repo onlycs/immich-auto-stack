@@ -14,7 +14,7 @@ T = TypeVar("T", bound="FaceDto")
 class FaceDto:
     """
     Attributes:
-        id (UUID):
+        id (UUID): Face ID
     """
 
     id: UUID

@@ -14,7 +14,7 @@ T = TypeVar("T", bound="MergePersonDto")
 class MergePersonDto:
     """
     Attributes:
-        ids (list[UUID]):
+        ids (list[UUID]): Person IDs to merge
     """
 
     ids: list[UUID]

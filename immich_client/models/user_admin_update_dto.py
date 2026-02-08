@@ -16,15 +16,15 @@ T = TypeVar("T", bound="UserAdminUpdateDto")
 class UserAdminUpdateDto:
     """
     Attributes:
-        avatar_color (None | Unset | UserAvatarColor):
-        email (str | Unset):
-        is_admin (bool | Unset):
-        name (str | Unset):
-        password (str | Unset):
-        pin_code (None | str | Unset):  Example: 123456.
-        quota_size_in_bytes (int | None | Unset):
-        should_change_password (bool | Unset):
-        storage_label (None | str | Unset):
+        avatar_color (None | Unset | UserAvatarColor): Avatar color
+        email (str | Unset): User email
+        is_admin (bool | Unset): Grant admin privileges
+        name (str | Unset): User name
+        password (str | Unset): User password
+        pin_code (None | str | Unset): PIN code Example: 123456.
+        quota_size_in_bytes (int | None | Unset): Storage quota in bytes
+        should_change_password (bool | Unset): Require password change on next login
+        storage_label (None | str | Unset): Storage label
     """
 
     avatar_color: None | Unset | UserAvatarColor = UNSET

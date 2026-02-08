@@ -17,7 +17,7 @@ T = TypeVar("T", bound="AssetMetadataUpsertDto")
 class AssetMetadataUpsertDto:
     """
     Attributes:
-        items (list[AssetMetadataUpsertItemDto]):
+        items (list[AssetMetadataUpsertItemDto]): Metadata items to upsert
     """
 
     items: list[AssetMetadataUpsertItemDto]

@@ -15,6 +15,7 @@ def _get_kwargs(
     id: UUID | Unset = UNSET,
     with_deleted: bool | Unset = UNSET,
 ) -> dict[str, Any]:
+
     params: dict[str, Any] = {}
 
     json_id: str | Unset = UNSET

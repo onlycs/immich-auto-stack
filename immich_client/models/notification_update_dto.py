@@ -17,7 +17,7 @@ T = TypeVar("T", bound="NotificationUpdateDto")
 class NotificationUpdateDto:
     """
     Attributes:
-        read_at (datetime.datetime | None | Unset):
+        read_at (datetime.datetime | None | Unset): Date when notification was read
     """
 
     read_at: datetime.datetime | None | Unset = UNSET

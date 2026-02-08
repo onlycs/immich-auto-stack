@@ -15,7 +15,7 @@ T = TypeVar("T", bound="SystemConfigLoggingDto")
 class SystemConfigLoggingDto:
     """
     Attributes:
-        enabled (bool):
+        enabled (bool): Enabled
         level (LogLevel):
     """
 

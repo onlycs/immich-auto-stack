@@ -19,7 +19,7 @@ T = TypeVar("T", bound="ValidateLibraryResponseDto")
 class ValidateLibraryResponseDto:
     """
     Attributes:
-        import_paths (list[ValidateLibraryImportPathResponseDto] | Unset):
+        import_paths (list[ValidateLibraryImportPathResponseDto] | Unset): Validation results for import paths
     """
 
     import_paths: list[ValidateLibraryImportPathResponseDto] | Unset = UNSET

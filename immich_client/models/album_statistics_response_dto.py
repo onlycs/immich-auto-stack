@@ -13,9 +13,9 @@ T = TypeVar("T", bound="AlbumStatisticsResponseDto")
 class AlbumStatisticsResponseDto:
     """
     Attributes:
-        not_shared (int):
-        owned (int):
-        shared (int):
+        not_shared (int): Number of non-shared albums
+        owned (int): Number of owned albums
+        shared (int): Number of shared albums
     """
 
     not_shared: int

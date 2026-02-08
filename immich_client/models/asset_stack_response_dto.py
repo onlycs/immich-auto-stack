@@ -13,9 +13,9 @@ T = TypeVar("T", bound="AssetStackResponseDto")
 class AssetStackResponseDto:
     """
     Attributes:
-        asset_count (int):
-        id (str):
-        primary_asset_id (str):
+        asset_count (int): Number of assets in stack
+        id (str): Stack ID
+        primary_asset_id (str): Primary asset ID
     """
 
     asset_count: int

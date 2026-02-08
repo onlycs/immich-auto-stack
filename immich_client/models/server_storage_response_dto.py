@@ -13,13 +13,13 @@ T = TypeVar("T", bound="ServerStorageResponseDto")
 class ServerStorageResponseDto:
     """
     Attributes:
-        disk_available (str):
-        disk_available_raw (int):
-        disk_size (str):
-        disk_size_raw (int):
-        disk_usage_percentage (float):
-        disk_use (str):
-        disk_use_raw (int):
+        disk_available (str): Available disk space (human-readable format)
+        disk_available_raw (int): Available disk space in bytes
+        disk_size (str): Total disk size (human-readable format)
+        disk_size_raw (int): Total disk size in bytes
+        disk_usage_percentage (float): Disk usage percentage (0-100)
+        disk_use (str): Used disk space (human-readable format)
+        disk_use_raw (int): Used disk space in bytes
     """
 
     disk_available: str

@@ -13,9 +13,9 @@ T = TypeVar("T", bound="AssetStatsResponseDto")
 class AssetStatsResponseDto:
     """
     Attributes:
-        images (int):
-        total (int):
-        videos (int):
+        images (int): Number of images
+        total (int): Total number of assets
+        videos (int): Number of videos
     """
 
     images: int

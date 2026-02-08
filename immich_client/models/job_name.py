@@ -8,6 +8,7 @@ class JobName(str, Enum):
     ASSETDETECTDUPLICATESQUEUEALL = "AssetDetectDuplicatesQueueAll"
     ASSETDETECTFACES = "AssetDetectFaces"
     ASSETDETECTFACESQUEUEALL = "AssetDetectFacesQueueAll"
+    ASSETEDITTHUMBNAILGENERATION = "AssetEditThumbnailGeneration"
     ASSETEMPTYTRASH = "AssetEmptyTrash"
     ASSETENCODEVIDEO = "AssetEncodeVideo"
     ASSETENCODEVIDEOQUEUEALL = "AssetEncodeVideoQueueAll"

@@ -13,12 +13,12 @@ T = TypeVar("T", bound="MapMarkerResponseDto")
 class MapMarkerResponseDto:
     """
     Attributes:
-        city (None | str):
-        country (None | str):
-        id (str):
-        lat (float):
-        lon (float):
-        state (None | str):
+        city (None | str): City name
+        country (None | str): Country name
+        id (str): Asset ID
+        lat (float): Latitude
+        lon (float): Longitude
+        state (None | str): State/Province name
     """
 
     city: None | str

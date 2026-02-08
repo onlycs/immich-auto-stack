@@ -13,13 +13,20 @@ from ...types import UNSET, Response, Unset
 def _get_kwargs(
     *,
     album_id: UUID | Unset = UNSET,
+    id: UUID | Unset = UNSET,
 ) -> dict[str, Any]:
+
     params: dict[str, Any] = {}
 
     json_album_id: str | Unset = UNSET
     if not isinstance(album_id, Unset):
         json_album_id = str(album_id)
     params["albumId"] = json_album_id
+
+    json_id: str | Unset = UNSET
+    if not isinstance(id, Unset):
+        json_id = str(id)
+    params["id"] = json_id
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
@@ -66,6 +73,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     album_id: UUID | Unset = UNSET,
+    id: UUID | Unset = UNSET,
 ) -> Response[list[SharedLinkResponseDto]]:
     """Retrieve all shared links
 
@@ -73,6 +81,7 @@ def sync_detailed(
 
     Args:
         album_id (UUID | Unset):
+        id (UUID | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -84,6 +93,7 @@ def sync_detailed(
 
     kwargs = _get_kwargs(
         album_id=album_id,
+        id=id,
     )
 
     response = client.get_httpx_client().request(
@@ -97,6 +107,7 @@ def sync(
     *,
     client: AuthenticatedClient,
     album_id: UUID | Unset = UNSET,
+    id: UUID | Unset = UNSET,
 ) -> list[SharedLinkResponseDto] | None:
     """Retrieve all shared links
 
@@ -104,6 +115,7 @@ def sync(
 
     Args:
         album_id (UUID | Unset):
+        id (UUID | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -116,6 +128,7 @@ def sync(
     return sync_detailed(
         client=client,
         album_id=album_id,
+        id=id,
     ).parsed
 
 
@@ -123,6 +136,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     album_id: UUID | Unset = UNSET,
+    id: UUID | Unset = UNSET,
 ) -> Response[list[SharedLinkResponseDto]]:
     """Retrieve all shared links
 
@@ -130,6 +144,7 @@ async def asyncio_detailed(
 
     Args:
         album_id (UUID | Unset):
+        id (UUID | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -141,6 +156,7 @@ async def asyncio_detailed(
 
     kwargs = _get_kwargs(
         album_id=album_id,
+        id=id,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -152,6 +168,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     album_id: UUID | Unset = UNSET,
+    id: UUID | Unset = UNSET,
 ) -> list[SharedLinkResponseDto] | None:
     """Retrieve all shared links
 
@@ -159,6 +176,7 @@ async def asyncio(
 
     Args:
         album_id (UUID | Unset):
+        id (UUID | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -172,5 +190,6 @@ async def asyncio(
         await asyncio_detailed(
             client=client,
             album_id=album_id,
+            id=id,
         )
     ).parsed

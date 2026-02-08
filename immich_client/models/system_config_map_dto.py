@@ -14,7 +14,7 @@ class SystemConfigMapDto:
     """
     Attributes:
         dark_style (str):
-        enabled (bool):
+        enabled (bool): Enabled
         light_style (str):
     """
 

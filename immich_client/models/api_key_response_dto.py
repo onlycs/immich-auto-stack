@@ -17,11 +17,11 @@ T = TypeVar("T", bound="APIKeyResponseDto")
 class APIKeyResponseDto:
     """
     Attributes:
-        created_at (datetime.datetime):
-        id (str):
-        name (str):
-        permissions (list[Permission]):
-        updated_at (datetime.datetime):
+        created_at (datetime.datetime): Creation date
+        id (str): API key ID
+        name (str): API key name
+        permissions (list[Permission]): List of permissions
+        updated_at (datetime.datetime): Last update date
     """
 
     created_at: datetime.datetime

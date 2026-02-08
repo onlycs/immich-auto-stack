@@ -13,8 +13,8 @@ T = TypeVar("T", bound="MemoriesResponse")
 class MemoriesResponse:
     """
     Attributes:
-        duration (int):  Default: 5.
-        enabled (bool):  Default: True.
+        duration (int): Memory duration in seconds Default: 5.
+        enabled (bool): Whether memories are enabled Default: True.
     """
 
     duration: int = 5

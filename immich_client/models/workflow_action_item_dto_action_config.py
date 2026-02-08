@@ -11,11 +11,12 @@ T = TypeVar("T", bound="WorkflowActionItemDtoActionConfig")
 
 @_attrs_define
 class WorkflowActionItemDtoActionConfig:
-    """ """
+    """Action configuration"""
 
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
 

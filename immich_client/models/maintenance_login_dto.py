@@ -15,7 +15,7 @@ T = TypeVar("T", bound="MaintenanceLoginDto")
 class MaintenanceLoginDto:
     """
     Attributes:
-        token (str | Unset):
+        token (str | Unset): Maintenance token
     """
 
     token: str | Unset = UNSET

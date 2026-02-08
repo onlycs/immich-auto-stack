@@ -17,11 +17,11 @@ T = TypeVar("T", bound="WorkflowFilterResponseDto")
 class WorkflowFilterResponseDto:
     """
     Attributes:
-        filter_config (None | WorkflowFilterResponseDtoFilterConfigType0):
-        id (str):
-        order (float):
-        plugin_filter_id (str):
-        workflow_id (str):
+        filter_config (None | WorkflowFilterResponseDtoFilterConfigType0): Filter configuration
+        id (str): Filter ID
+        order (float): Filter order
+        plugin_filter_id (str): Plugin filter ID
+        workflow_id (str): Workflow ID
     """
 
     filter_config: None | WorkflowFilterResponseDtoFilterConfigType0

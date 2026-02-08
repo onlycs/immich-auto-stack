@@ -17,14 +17,14 @@ T = TypeVar("T", bound="PersonResponseDto")
 class PersonResponseDto:
     """
     Attributes:
-        birth_date (datetime.date | None):
-        id (str):
-        is_hidden (bool):
-        name (str):
-        thumbnail_path (str):
-        color (str | Unset):
-        is_favorite (bool | Unset):
-        updated_at (datetime.datetime | Unset):
+        birth_date (datetime.date | None): Person date of birth
+        id (str): Person ID
+        is_hidden (bool): Is hidden
+        name (str): Person name
+        thumbnail_path (str): Thumbnail path
+        color (str | Unset): Person color (hex)
+        is_favorite (bool | Unset): Is favorite
+        updated_at (datetime.datetime | Unset): Last update date
     """
 
     birth_date: datetime.date | None

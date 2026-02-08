@@ -14,8 +14,8 @@ T = TypeVar("T", bound="TagBulkAssetsDto")
 class TagBulkAssetsDto:
     """
     Attributes:
-        asset_ids (list[UUID]):
-        tag_ids (list[UUID]):
+        asset_ids (list[UUID]): Asset IDs
+        tag_ids (list[UUID]): Tag IDs
     """
 
     asset_ids: list[UUID]

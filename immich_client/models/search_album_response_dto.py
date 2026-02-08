@@ -18,10 +18,10 @@ T = TypeVar("T", bound="SearchAlbumResponseDto")
 class SearchAlbumResponseDto:
     """
     Attributes:
-        count (int):
+        count (int): Number of albums in this page
         facets (list[SearchFacetResponseDto]):
         items (list[AlbumResponseDto]):
-        total (int):
+        total (int): Total number of matching albums
     """
 
     count: int

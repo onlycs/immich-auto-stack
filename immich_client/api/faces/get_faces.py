@@ -14,6 +14,7 @@ def _get_kwargs(
     *,
     id: UUID,
 ) -> dict[str, Any]:
+
     params: dict[str, Any] = {}
 
     json_id = str(id)

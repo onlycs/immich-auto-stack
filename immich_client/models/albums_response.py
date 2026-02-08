@@ -15,7 +15,7 @@ T = TypeVar("T", bound="AlbumsResponse")
 class AlbumsResponse:
     """
     Attributes:
-        default_asset_order (AssetOrder):  Default: AssetOrder.DESC.
+        default_asset_order (AssetOrder): Asset sort order Default: AssetOrder.DESC.
     """
 
     default_asset_order: AssetOrder = AssetOrder.DESC

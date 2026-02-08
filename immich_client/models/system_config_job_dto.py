@@ -18,6 +18,7 @@ class SystemConfigJobDto:
     """
     Attributes:
         background_task (JobSettingsDto):
+        editor (JobSettingsDto):
         face_detection (JobSettingsDto):
         library (JobSettingsDto):
         metadata_extraction (JobSettingsDto):
@@ -33,6 +34,7 @@ class SystemConfigJobDto:
     """
 
     background_task: JobSettingsDto
+    editor: JobSettingsDto
     face_detection: JobSettingsDto
     library: JobSettingsDto
     metadata_extraction: JobSettingsDto
@@ -49,6 +51,8 @@ class SystemConfigJobDto:
 
     def to_dict(self) -> dict[str, Any]:
         background_task = self.background_task.to_dict()
+
+        editor = self.editor.to_dict()
 
         face_detection = self.face_detection.to_dict()
 
@@ -79,6 +83,7 @@ class SystemConfigJobDto:
         field_dict.update(
             {
                 "backgroundTask": background_task,
+                "editor": editor,
                 "faceDetection": face_detection,
                 "library": library,
                 "metadataExtraction": metadata_extraction,
@@ -102,6 +107,8 @@ class SystemConfigJobDto:
 
         d = dict(src_dict)
         background_task = JobSettingsDto.from_dict(d.pop("backgroundTask"))
+
+        editor = JobSettingsDto.from_dict(d.pop("editor"))
 
         face_detection = JobSettingsDto.from_dict(d.pop("faceDetection"))
 
@@ -129,6 +136,7 @@ class SystemConfigJobDto:
 
         system_config_job_dto = cls(
             background_task=background_task,
+            editor=editor,
             face_detection=face_detection,
             library=library,
             metadata_extraction=metadata_extraction,

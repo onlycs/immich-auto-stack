@@ -30,6 +30,12 @@ from .asset_bulk_upload_check_result_reason import AssetBulkUploadCheckResultRea
 from .asset_copy_dto import AssetCopyDto
 from .asset_delta_sync_dto import AssetDeltaSyncDto
 from .asset_delta_sync_response_dto import AssetDeltaSyncResponseDto
+from .asset_edit_action import AssetEditAction
+from .asset_edit_action_crop import AssetEditActionCrop
+from .asset_edit_action_list_dto import AssetEditActionListDto
+from .asset_edit_action_mirror import AssetEditActionMirror
+from .asset_edit_action_rotate import AssetEditActionRotate
+from .asset_edits_dto import AssetEditsDto
 from .asset_face_create_dto import AssetFaceCreateDto
 from .asset_face_delete_dto import AssetFaceDeleteDto
 from .asset_face_response_dto import AssetFaceResponseDto
@@ -47,7 +53,13 @@ from .asset_media_replace_dto import AssetMediaReplaceDto
 from .asset_media_response_dto import AssetMediaResponseDto
 from .asset_media_size import AssetMediaSize
 from .asset_media_status import AssetMediaStatus
-from .asset_metadata_key import AssetMetadataKey
+from .asset_metadata_bulk_delete_dto import AssetMetadataBulkDeleteDto
+from .asset_metadata_bulk_delete_item_dto import AssetMetadataBulkDeleteItemDto
+from .asset_metadata_bulk_response_dto import AssetMetadataBulkResponseDto
+from .asset_metadata_bulk_response_dto_value import AssetMetadataBulkResponseDtoValue
+from .asset_metadata_bulk_upsert_dto import AssetMetadataBulkUpsertDto
+from .asset_metadata_bulk_upsert_item_dto import AssetMetadataBulkUpsertItemDto
+from .asset_metadata_bulk_upsert_item_dto_value import AssetMetadataBulkUpsertItemDtoValue
 from .asset_metadata_response_dto import AssetMetadataResponseDto
 from .asset_metadata_response_dto_value import AssetMetadataResponseDtoValue
 from .asset_metadata_upsert_dto import AssetMetadataUpsertDto
@@ -80,7 +92,12 @@ from .create_album_dto import CreateAlbumDto
 from .create_library_dto import CreateLibraryDto
 from .create_profile_image_dto import CreateProfileImageDto
 from .create_profile_image_response_dto import CreateProfileImageResponseDto
+from .crop_parameters import CropParameters
 from .database_backup_config import DatabaseBackupConfig
+from .database_backup_delete_dto import DatabaseBackupDeleteDto
+from .database_backup_dto import DatabaseBackupDto
+from .database_backup_list_response_dto import DatabaseBackupListResponseDto
+from .database_backup_upload_dto import DatabaseBackupUploadDto
 from .download_archive_info import DownloadArchiveInfo
 from .download_info_dto import DownloadInfoDto
 from .download_response import DownloadResponse
@@ -110,7 +127,10 @@ from .logout_response_dto import LogoutResponseDto
 from .machine_learning_availability_checks_dto import MachineLearningAvailabilityChecksDto
 from .maintenance_action import MaintenanceAction
 from .maintenance_auth_dto import MaintenanceAuthDto
+from .maintenance_detect_install_response_dto import MaintenanceDetectInstallResponseDto
+from .maintenance_detect_install_storage_folder_dto import MaintenanceDetectInstallStorageFolderDto
 from .maintenance_login_dto import MaintenanceLoginDto
+from .maintenance_status_response_dto import MaintenanceStatusResponseDto
 from .manual_job_name import ManualJobName
 from .map_marker_response_dto import MapMarkerResponseDto
 from .map_reverse_geocode_response_dto import MapReverseGeocodeResponseDto
@@ -124,6 +144,8 @@ from .memory_type import MemoryType
 from .memory_update_dto import MemoryUpdateDto
 from .merge_person_dto import MergePersonDto
 from .metadata_search_dto import MetadataSearchDto
+from .mirror_axis import MirrorAxis
+from .mirror_parameters import MirrorParameters
 from .notification_create_dto import NotificationCreateDto
 from .notification_create_dto_data import NotificationCreateDtoData
 from .notification_delete_all_dto import NotificationDeleteAllDto
@@ -162,10 +184,11 @@ from .pin_code_setup_dto import PinCodeSetupDto
 from .places_response_dto import PlacesResponseDto
 from .plugin_action_response_dto import PluginActionResponseDto
 from .plugin_action_response_dto_schema_type_0 import PluginActionResponseDtoSchemaType0
-from .plugin_context import PluginContext
+from .plugin_context_type import PluginContextType
 from .plugin_filter_response_dto import PluginFilterResponseDto
 from .plugin_filter_response_dto_schema_type_0 import PluginFilterResponseDtoSchemaType0
 from .plugin_response_dto import PluginResponseDto
+from .plugin_trigger_response_dto import PluginTriggerResponseDto
 from .plugin_trigger_type import PluginTriggerType
 from .purchase_response import PurchaseResponse
 from .purchase_update import PurchaseUpdate
@@ -188,6 +211,7 @@ from .ratings_update import RatingsUpdate
 from .reaction_level import ReactionLevel
 from .reaction_type import ReactionType
 from .reverse_geocoding_state_response_dto import ReverseGeocodingStateResponseDto
+from .rotate_parameters import RotateParameters
 from .search_album_response_dto import SearchAlbumResponseDto
 from .search_asset_response_dto import SearchAssetResponseDto
 from .search_explore_item import SearchExploreItem
@@ -227,6 +251,7 @@ from .stack_create_dto import StackCreateDto
 from .stack_response_dto import StackResponseDto
 from .stack_update_dto import StackUpdateDto
 from .statistics_search_dto import StatisticsSearchDto
+from .storage_folder import StorageFolder
 from .sync_ack_delete_dto import SyncAckDeleteDto
 from .sync_ack_dto import SyncAckDto
 from .sync_ack_set_dto import SyncAckSetDto
@@ -349,7 +374,6 @@ from .workflow_filter_item_dto_filter_config import WorkflowFilterItemDtoFilterC
 from .workflow_filter_response_dto import WorkflowFilterResponseDto
 from .workflow_filter_response_dto_filter_config_type_0 import WorkflowFilterResponseDtoFilterConfigType0
 from .workflow_response_dto import WorkflowResponseDto
-from .workflow_response_dto_trigger_type import WorkflowResponseDtoTriggerType
 from .workflow_update_dto import WorkflowUpdateDto
 
 __all__ = (
@@ -383,6 +407,12 @@ __all__ = (
     "AssetCopyDto",
     "AssetDeltaSyncDto",
     "AssetDeltaSyncResponseDto",
+    "AssetEditAction",
+    "AssetEditActionCrop",
+    "AssetEditActionListDto",
+    "AssetEditActionMirror",
+    "AssetEditActionRotate",
+    "AssetEditsDto",
     "AssetFaceCreateDto",
     "AssetFaceDeleteDto",
     "AssetFaceResponseDto",
@@ -400,7 +430,13 @@ __all__ = (
     "AssetMediaResponseDto",
     "AssetMediaSize",
     "AssetMediaStatus",
-    "AssetMetadataKey",
+    "AssetMetadataBulkDeleteDto",
+    "AssetMetadataBulkDeleteItemDto",
+    "AssetMetadataBulkResponseDto",
+    "AssetMetadataBulkResponseDtoValue",
+    "AssetMetadataBulkUpsertDto",
+    "AssetMetadataBulkUpsertItemDto",
+    "AssetMetadataBulkUpsertItemDtoValue",
     "AssetMetadataResponseDto",
     "AssetMetadataResponseDtoValue",
     "AssetMetadataUpsertDto",
@@ -433,7 +469,12 @@ __all__ = (
     "CreateLibraryDto",
     "CreateProfileImageDto",
     "CreateProfileImageResponseDto",
+    "CropParameters",
     "DatabaseBackupConfig",
+    "DatabaseBackupDeleteDto",
+    "DatabaseBackupDto",
+    "DatabaseBackupListResponseDto",
+    "DatabaseBackupUploadDto",
     "DownloadArchiveInfo",
     "DownloadInfoDto",
     "DownloadResponse",
@@ -463,7 +504,10 @@ __all__ = (
     "MachineLearningAvailabilityChecksDto",
     "MaintenanceAction",
     "MaintenanceAuthDto",
+    "MaintenanceDetectInstallResponseDto",
+    "MaintenanceDetectInstallStorageFolderDto",
     "MaintenanceLoginDto",
+    "MaintenanceStatusResponseDto",
     "ManualJobName",
     "MapMarkerResponseDto",
     "MapReverseGeocodeResponseDto",
@@ -477,6 +521,8 @@ __all__ = (
     "MemoryUpdateDto",
     "MergePersonDto",
     "MetadataSearchDto",
+    "MirrorAxis",
+    "MirrorParameters",
     "NotificationCreateDto",
     "NotificationCreateDtoData",
     "NotificationDeleteAllDto",
@@ -515,10 +561,11 @@ __all__ = (
     "PlacesResponseDto",
     "PluginActionResponseDto",
     "PluginActionResponseDtoSchemaType0",
-    "PluginContext",
+    "PluginContextType",
     "PluginFilterResponseDto",
     "PluginFilterResponseDtoSchemaType0",
     "PluginResponseDto",
+    "PluginTriggerResponseDto",
     "PluginTriggerType",
     "PurchaseResponse",
     "PurchaseUpdate",
@@ -541,6 +588,7 @@ __all__ = (
     "ReactionLevel",
     "ReactionType",
     "ReverseGeocodingStateResponseDto",
+    "RotateParameters",
     "SearchAlbumResponseDto",
     "SearchAssetResponseDto",
     "SearchExploreItem",
@@ -580,6 +628,7 @@ __all__ = (
     "StackResponseDto",
     "StackUpdateDto",
     "StatisticsSearchDto",
+    "StorageFolder",
     "SyncAckDeleteDto",
     "SyncAckDto",
     "SyncAckSetDto",
@@ -702,6 +751,5 @@ __all__ = (
     "WorkflowFilterResponseDto",
     "WorkflowFilterResponseDtoFilterConfigType0",
     "WorkflowResponseDto",
-    "WorkflowResponseDtoTriggerType",
     "WorkflowUpdateDto",
 )

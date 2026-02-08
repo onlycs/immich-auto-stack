@@ -17,7 +17,7 @@ T = TypeVar("T", bound="AssetBulkUploadCheckResponseDto")
 class AssetBulkUploadCheckResponseDto:
     """
     Attributes:
-        results (list[AssetBulkUploadCheckResult]):
+        results (list[AssetBulkUploadCheckResult]): Upload check results
     """
 
     results: list[AssetBulkUploadCheckResult]

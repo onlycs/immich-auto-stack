@@ -13,17 +13,17 @@ T = TypeVar("T", bound="ServerConfigDto")
 class ServerConfigDto:
     """
     Attributes:
-        external_domain (str):
-        is_initialized (bool):
-        is_onboarded (bool):
-        login_page_message (str):
-        maintenance_mode (bool):
-        map_dark_style_url (str):
-        map_light_style_url (str):
-        oauth_button_text (str):
-        public_users (bool):
-        trash_days (int):
-        user_delete_delay (int):
+        external_domain (str): External domain URL
+        is_initialized (bool): Whether the server has been initialized
+        is_onboarded (bool): Whether the admin has completed onboarding
+        login_page_message (str): Login page message
+        maintenance_mode (bool): Whether maintenance mode is active
+        map_dark_style_url (str): Map dark style URL
+        map_light_style_url (str): Map light style URL
+        oauth_button_text (str): OAuth button text
+        public_users (bool): Whether public user registration is enabled
+        trash_days (int): Number of days before trashed assets are permanently deleted
+        user_delete_delay (int): Delay in days before deleted users are permanently removed
     """
 
     external_domain: str

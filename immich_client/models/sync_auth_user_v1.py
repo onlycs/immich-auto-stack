@@ -17,19 +17,19 @@ T = TypeVar("T", bound="SyncAuthUserV1")
 class SyncAuthUserV1:
     """
     Attributes:
-        avatar_color (None | UserAvatarColor):
-        deleted_at (datetime.datetime | None):
-        email (str):
-        has_profile_image (bool):
-        id (str):
-        is_admin (bool):
-        name (str):
-        oauth_id (str):
-        pin_code (None | str):
-        profile_changed_at (datetime.datetime):
+        avatar_color (None | UserAvatarColor): User avatar color
+        deleted_at (datetime.datetime | None): User deleted at
+        email (str): User email
+        has_profile_image (bool): User has profile image
+        id (str): User ID
+        is_admin (bool): User is admin
+        name (str): User name
+        oauth_id (str): User OAuth ID
+        pin_code (None | str): User pin code
+        profile_changed_at (datetime.datetime): User profile changed at
         quota_size_in_bytes (int | None):
         quota_usage_in_bytes (int):
-        storage_label (None | str):
+        storage_label (None | str): User storage label
     """
 
     avatar_color: None | UserAvatarColor

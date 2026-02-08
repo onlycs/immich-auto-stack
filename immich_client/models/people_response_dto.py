@@ -19,10 +19,10 @@ T = TypeVar("T", bound="PeopleResponseDto")
 class PeopleResponseDto:
     """
     Attributes:
-        hidden (int):
-        people (list[PersonResponseDto]):
-        total (int):
-        has_next_page (bool | Unset):
+        hidden (int): Number of hidden people
+        people (list[PersonResponseDto]): List of people
+        total (int): Total number of people
+        has_next_page (bool | Unset): Whether there are more pages
     """
 
     hidden: int

@@ -28,6 +28,7 @@ def _get_kwargs(
     with_partners: bool | Unset = UNSET,
     with_stacked: bool | Unset = UNSET,
 ) -> dict[str, Any]:
+
     params: dict[str, Any] = {}
 
     json_album_id: str | Unset = UNSET
@@ -143,12 +144,12 @@ def sync_detailed(
         is_favorite (bool | Unset):
         is_trashed (bool | Unset):
         key (str | Unset):
-        order (AssetOrder | Unset):
+        order (AssetOrder | Unset): Asset sort order
         person_id (UUID | Unset):
         slug (str | Unset):
         tag_id (UUID | Unset):
         user_id (UUID | Unset):
-        visibility (AssetVisibility | Unset):
+        visibility (AssetVisibility | Unset): Asset visibility
         with_coordinates (bool | Unset):
         with_partners (bool | Unset):
         with_stacked (bool | Unset):
@@ -210,12 +211,12 @@ def sync(
         is_favorite (bool | Unset):
         is_trashed (bool | Unset):
         key (str | Unset):
-        order (AssetOrder | Unset):
+        order (AssetOrder | Unset): Asset sort order
         person_id (UUID | Unset):
         slug (str | Unset):
         tag_id (UUID | Unset):
         user_id (UUID | Unset):
-        visibility (AssetVisibility | Unset):
+        visibility (AssetVisibility | Unset): Asset visibility
         with_coordinates (bool | Unset):
         with_partners (bool | Unset):
         with_stacked (bool | Unset):
@@ -272,12 +273,12 @@ async def asyncio_detailed(
         is_favorite (bool | Unset):
         is_trashed (bool | Unset):
         key (str | Unset):
-        order (AssetOrder | Unset):
+        order (AssetOrder | Unset): Asset sort order
         person_id (UUID | Unset):
         slug (str | Unset):
         tag_id (UUID | Unset):
         user_id (UUID | Unset):
-        visibility (AssetVisibility | Unset):
+        visibility (AssetVisibility | Unset): Asset visibility
         with_coordinates (bool | Unset):
         with_partners (bool | Unset):
         with_stacked (bool | Unset):
@@ -337,12 +338,12 @@ async def asyncio(
         is_favorite (bool | Unset):
         is_trashed (bool | Unset):
         key (str | Unset):
-        order (AssetOrder | Unset):
+        order (AssetOrder | Unset): Asset sort order
         person_id (UUID | Unset):
         slug (str | Unset):
         tag_id (UUID | Unset):
         user_id (UUID | Unset):
-        visibility (AssetVisibility | Unset):
+        visibility (AssetVisibility | Unset): Asset visibility
         with_coordinates (bool | Unset):
         with_partners (bool | Unset):
         with_stacked (bool | Unset):

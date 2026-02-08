@@ -14,10 +14,14 @@ from ...types import UNSET, File, Response, Unset
 def _get_kwargs(
     id: UUID,
     *,
+    edited: bool | Unset = False,
     key: str | Unset = UNSET,
     slug: str | Unset = UNSET,
 ) -> dict[str, Any]:
+
     params: dict[str, Any] = {}
+
+    params["edited"] = edited
 
     params["key"] = key
 
@@ -61,6 +65,7 @@ def sync_detailed(
     id: UUID,
     *,
     client: AuthenticatedClient,
+    edited: bool | Unset = False,
     key: str | Unset = UNSET,
     slug: str | Unset = UNSET,
 ) -> Response[File]:
@@ -70,6 +75,7 @@ def sync_detailed(
 
     Args:
         id (UUID):
+        edited (bool | Unset):  Default: False.
         key (str | Unset):
         slug (str | Unset):
 
@@ -83,6 +89,7 @@ def sync_detailed(
 
     kwargs = _get_kwargs(
         id=id,
+        edited=edited,
         key=key,
         slug=slug,
     )
@@ -98,6 +105,7 @@ def sync(
     id: UUID,
     *,
     client: AuthenticatedClient,
+    edited: bool | Unset = False,
     key: str | Unset = UNSET,
     slug: str | Unset = UNSET,
 ) -> File | None:
@@ -107,6 +115,7 @@ def sync(
 
     Args:
         id (UUID):
+        edited (bool | Unset):  Default: False.
         key (str | Unset):
         slug (str | Unset):
 
@@ -121,6 +130,7 @@ def sync(
     return sync_detailed(
         id=id,
         client=client,
+        edited=edited,
         key=key,
         slug=slug,
     ).parsed
@@ -130,6 +140,7 @@ async def asyncio_detailed(
     id: UUID,
     *,
     client: AuthenticatedClient,
+    edited: bool | Unset = False,
     key: str | Unset = UNSET,
     slug: str | Unset = UNSET,
 ) -> Response[File]:
@@ -139,6 +150,7 @@ async def asyncio_detailed(
 
     Args:
         id (UUID):
+        edited (bool | Unset):  Default: False.
         key (str | Unset):
         slug (str | Unset):
 
@@ -152,6 +164,7 @@ async def asyncio_detailed(
 
     kwargs = _get_kwargs(
         id=id,
+        edited=edited,
         key=key,
         slug=slug,
     )
@@ -165,6 +178,7 @@ async def asyncio(
     id: UUID,
     *,
     client: AuthenticatedClient,
+    edited: bool | Unset = False,
     key: str | Unset = UNSET,
     slug: str | Unset = UNSET,
 ) -> File | None:
@@ -174,6 +188,7 @@ async def asyncio(
 
     Args:
         id (UUID):
+        edited (bool | Unset):  Default: False.
         key (str | Unset):
         slug (str | Unset):
 
@@ -189,6 +204,7 @@ async def asyncio(
         await asyncio_detailed(
             id=id,
             client=client,
+            edited=edited,
             key=key,
             slug=slug,
         )

@@ -17,13 +17,13 @@ T = TypeVar("T", bound="ServerStatsResponseDto")
 class ServerStatsResponseDto:
     """
     Attributes:
-        photos (int):  Default: 0.
-        usage (int):  Default: 0.
+        photos (int): Total number of photos Default: 0.
+        usage (int): Total storage usage in bytes Default: 0.
         usage_by_user (list[UsageByUserDto]):  Example: [{'photos': 1, 'videos': 1, 'diskUsageRaw': 2, 'usagePhotos': 1,
             'usageVideos': 1}].
-        usage_photos (int):  Default: 0.
-        usage_videos (int):  Default: 0.
-        videos (int):  Default: 0.
+        usage_photos (int): Storage usage for photos in bytes Default: 0.
+        usage_videos (int): Storage usage for videos in bytes Default: 0.
+        videos (int): Total number of videos Default: 0.
     """
 
     usage_by_user: list[UsageByUserDto]

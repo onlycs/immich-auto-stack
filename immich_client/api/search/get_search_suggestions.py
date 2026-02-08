@@ -19,6 +19,7 @@ def _get_kwargs(
     state: str | Unset = UNSET,
     type_: SearchSuggestionType,
 ) -> dict[str, Any]:
+
     params: dict[str, Any] = {}
 
     params["country"] = country

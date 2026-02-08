@@ -16,9 +16,9 @@ T = TypeVar("T", bound="TagCreateDto")
 class TagCreateDto:
     """
     Attributes:
-        name (str):
-        color (str | Unset):
-        parent_id (None | Unset | UUID):
+        name (str): Tag name
+        color (str | Unset): Tag color (hex)
+        parent_id (None | Unset | UUID): Parent tag ID
     """
 
     name: str

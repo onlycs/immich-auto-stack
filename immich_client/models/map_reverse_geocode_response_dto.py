@@ -13,9 +13,9 @@ T = TypeVar("T", bound="MapReverseGeocodeResponseDto")
 class MapReverseGeocodeResponseDto:
     """
     Attributes:
-        city (None | str):
-        country (None | str):
-        state (None | str):
+        city (None | str): City name
+        country (None | str): Country name
+        state (None | str): State/Province name
     """
 
     city: None | str

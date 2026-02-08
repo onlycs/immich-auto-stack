@@ -17,12 +17,11 @@ T = TypeVar("T", bound="PersonCreateDto")
 class PersonCreateDto:
     """
     Attributes:
-        birth_date (datetime.date | None | Unset): Person date of birth.
-            Note: the mobile app cannot currently set the birth date to null.
-        color (None | str | Unset):
-        is_favorite (bool | Unset):
-        is_hidden (bool | Unset): Person visibility
-        name (str | Unset): Person name.
+        birth_date (datetime.date | None | Unset): Person date of birth
+        color (None | str | Unset): Person color (hex)
+        is_favorite (bool | Unset): Mark as favorite
+        is_hidden (bool | Unset): Person visibility (hidden)
+        name (str | Unset): Person name
     """
 
     birth_date: datetime.date | None | Unset = UNSET

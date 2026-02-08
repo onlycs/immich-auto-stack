@@ -15,9 +15,9 @@ T = TypeVar("T", bound="LicenseResponseDto")
 class LicenseResponseDto:
     """
     Attributes:
-        activated_at (datetime.datetime):
-        activation_key (str):
-        license_key (str):
+        activated_at (datetime.datetime): Activation date
+        activation_key (str): Activation key
+        license_key (str): License key (format: IM(SV|CL)(-XXXX){8})
     """
 
     activated_at: datetime.datetime

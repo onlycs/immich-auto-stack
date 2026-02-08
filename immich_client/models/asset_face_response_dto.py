@@ -21,15 +21,15 @@ T = TypeVar("T", bound="AssetFaceResponseDto")
 class AssetFaceResponseDto:
     """
     Attributes:
-        bounding_box_x1 (int):
-        bounding_box_x2 (int):
-        bounding_box_y1 (int):
-        bounding_box_y2 (int):
-        id (UUID):
-        image_height (int):
-        image_width (int):
-        person (None | PersonResponseDto):
-        source_type (SourceType | Unset):
+        bounding_box_x1 (int): Bounding box X1 coordinate
+        bounding_box_x2 (int): Bounding box X2 coordinate
+        bounding_box_y1 (int): Bounding box Y1 coordinate
+        bounding_box_y2 (int): Bounding box Y2 coordinate
+        id (UUID): Face ID
+        image_height (int): Image height in pixels
+        image_width (int): Image width in pixels
+        person (None | PersonResponseDto): Person associated with face
+        source_type (SourceType | Unset): Face detection source type
     """
 
     bounding_box_x1: int

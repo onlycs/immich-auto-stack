@@ -13,10 +13,10 @@ T = TypeVar("T", bound="ServerApkLinksDto")
 class ServerApkLinksDto:
     """
     Attributes:
-        arm64v8a (str):
-        armeabiv7a (str):
-        universal (str):
-        x86_64 (str):
+        arm64v8a (str): APK download link for ARM64 v8a architecture
+        armeabiv7a (str): APK download link for ARM EABI v7a architecture
+        universal (str): APK download link for universal architecture
+        x86_64 (str): APK download link for x86_64 architecture
     """
 
     arm64v8a: str

@@ -13,7 +13,7 @@ T = TypeVar("T", bound="AssetFaceDeleteDto")
 class AssetFaceDeleteDto:
     """
     Attributes:
-        force (bool):
+        force (bool): Force delete even if person has other faces
     """
 
     force: bool

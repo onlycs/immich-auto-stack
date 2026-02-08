@@ -16,13 +16,13 @@ T = TypeVar("T", bound="AssetCopyDto")
 class AssetCopyDto:
     """
     Attributes:
-        source_id (UUID):
-        target_id (UUID):
-        albums (bool | Unset):  Default: True.
-        favorite (bool | Unset):  Default: True.
-        shared_links (bool | Unset):  Default: True.
-        sidecar (bool | Unset):  Default: True.
-        stack (bool | Unset):  Default: True.
+        source_id (UUID): Source asset ID
+        target_id (UUID): Target asset ID
+        albums (bool | Unset): Copy album associations Default: True.
+        favorite (bool | Unset): Copy favorite status Default: True.
+        shared_links (bool | Unset): Copy shared links Default: True.
+        sidecar (bool | Unset): Copy sidecar file Default: True.
+        stack (bool | Unset): Copy stack association Default: True.
     """
 
     source_id: UUID

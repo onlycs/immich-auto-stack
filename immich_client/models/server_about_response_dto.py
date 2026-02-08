@@ -15,27 +15,27 @@ T = TypeVar("T", bound="ServerAboutResponseDto")
 class ServerAboutResponseDto:
     """
     Attributes:
-        licensed (bool):
-        version (str):
-        version_url (str):
-        build (str | Unset):
-        build_image (str | Unset):
-        build_image_url (str | Unset):
-        build_url (str | Unset):
-        exiftool (str | Unset):
-        ffmpeg (str | Unset):
-        imagemagick (str | Unset):
-        libvips (str | Unset):
-        nodejs (str | Unset):
-        repository (str | Unset):
-        repository_url (str | Unset):
-        source_commit (str | Unset):
-        source_ref (str | Unset):
-        source_url (str | Unset):
-        third_party_bug_feature_url (str | Unset):
-        third_party_documentation_url (str | Unset):
-        third_party_source_url (str | Unset):
-        third_party_support_url (str | Unset):
+        licensed (bool): Whether the server is licensed
+        version (str): Server version
+        version_url (str): URL to version information
+        build (str | Unset): Build identifier
+        build_image (str | Unset): Build image name
+        build_image_url (str | Unset): Build image URL
+        build_url (str | Unset): Build URL
+        exiftool (str | Unset): ExifTool version
+        ffmpeg (str | Unset): FFmpeg version
+        imagemagick (str | Unset): ImageMagick version
+        libvips (str | Unset): libvips version
+        nodejs (str | Unset): Node.js version
+        repository (str | Unset): Repository name
+        repository_url (str | Unset): Repository URL
+        source_commit (str | Unset): Source commit hash
+        source_ref (str | Unset): Source reference (branch/tag)
+        source_url (str | Unset): Source URL
+        third_party_bug_feature_url (str | Unset): Third-party bug/feature URL
+        third_party_documentation_url (str | Unset): Third-party documentation URL
+        third_party_source_url (str | Unset): Third-party source URL
+        third_party_support_url (str | Unset): Third-party support URL
     """
 
     licensed: bool

@@ -15,9 +15,9 @@ T = TypeVar("T", bound="ValidateLibraryImportPathResponseDto")
 class ValidateLibraryImportPathResponseDto:
     """
     Attributes:
-        import_path (str):
-        is_valid (bool):  Default: False.
-        message (str | Unset):
+        import_path (str): Import path
+        is_valid (bool): Is valid Default: False.
+        message (str | Unset): Validation message
     """
 
     import_path: str

@@ -15,8 +15,8 @@ T = TypeVar("T", bound="SyncUserMetadataDeleteV1")
 class SyncUserMetadataDeleteV1:
     """
     Attributes:
-        key (UserMetadataKey):
-        user_id (str):
+        key (UserMetadataKey): User metadata key
+        user_id (str): User ID
     """
 
     key: UserMetadataKey

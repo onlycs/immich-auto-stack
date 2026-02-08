@@ -15,24 +15,24 @@ T = TypeVar("T", bound="SystemConfigOAuthDto")
 class SystemConfigOAuthDto:
     """
     Attributes:
-        auto_launch (bool):
-        auto_register (bool):
-        button_text (str):
-        client_id (str):
-        client_secret (str):
-        default_storage_quota (int | None):
-        enabled (bool):
-        issuer_url (str):
-        mobile_override_enabled (bool):
-        mobile_redirect_uri (str):
-        profile_signing_algorithm (str):
-        role_claim (str):
-        scope (str):
+        auto_launch (bool): Auto launch
+        auto_register (bool): Auto register
+        button_text (str): Button text
+        client_id (str): Client ID
+        client_secret (str): Client secret
+        default_storage_quota (int | None): Default storage quota
+        enabled (bool): Enabled
+        issuer_url (str): Issuer URL
+        mobile_override_enabled (bool): Mobile override enabled
+        mobile_redirect_uri (str): Mobile redirect URI
+        profile_signing_algorithm (str): Profile signing algorithm
+        role_claim (str): Role claim
+        scope (str): Scope
         signing_algorithm (str):
-        storage_label_claim (str):
-        storage_quota_claim (str):
-        timeout (int):
-        token_endpoint_auth_method (OAuthTokenEndpointAuthMethod):
+        storage_label_claim (str): Storage label claim
+        storage_quota_claim (str): Storage quota claim
+        timeout (int): Timeout
+        token_endpoint_auth_method (OAuthTokenEndpointAuthMethod): Token endpoint auth method
     """
 
     auto_launch: bool

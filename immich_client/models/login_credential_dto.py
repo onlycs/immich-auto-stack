@@ -13,8 +13,8 @@ T = TypeVar("T", bound="LoginCredentialDto")
 class LoginCredentialDto:
     """
     Attributes:
-        email (str):  Example: testuser@email.com.
-        password (str):  Example: password.
+        email (str): User email Example: testuser@email.com.
+        password (str): User password Example: password.
     """
 
     email: str

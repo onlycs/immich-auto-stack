@@ -14,6 +14,7 @@ def _get_kwargs(
     id: UUID,
     asset_id: UUID,
 ) -> dict[str, Any]:
+
     _kwargs: dict[str, Any] = {
         "method": "delete",
         "url": "/stacks/{id}/assets/{asset_id}".format(

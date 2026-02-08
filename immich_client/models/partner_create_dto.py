@@ -14,7 +14,7 @@ T = TypeVar("T", bound="PartnerCreateDto")
 class PartnerCreateDto:
     """
     Attributes:
-        shared_with_id (UUID):
+        shared_with_id (UUID): User ID to share with
     """
 
     shared_with_id: UUID

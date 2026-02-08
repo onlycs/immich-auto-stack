@@ -13,7 +13,7 @@ T = TypeVar("T", bound="PartnerUpdateDto")
 class PartnerUpdateDto:
     """
     Attributes:
-        in_timeline (bool):
+        in_timeline (bool): Show partner assets in timeline
     """
 
     in_timeline: bool

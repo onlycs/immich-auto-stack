@@ -6,7 +6,7 @@ from typing import TYPE_CHECKING, Any, TypeVar, cast
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.plugin_context import PluginContext
+from ..models.plugin_context_type import PluginContextType
 
 if TYPE_CHECKING:
     from ..models.plugin_action_response_dto_schema_type_0 import PluginActionResponseDtoSchemaType0
@@ -19,13 +19,13 @@ T = TypeVar("T", bound="PluginActionResponseDto")
 class PluginActionResponseDto:
     """
     Attributes:
-        description (str):
-        id (str):
-        method_name (str):
-        plugin_id (str):
-        schema (None | PluginActionResponseDtoSchemaType0):
-        supported_contexts (list[PluginContext]):
-        title (str):
+        description (str): Action description
+        id (str): Action ID
+        method_name (str): Method name
+        plugin_id (str): Plugin ID
+        schema (None | PluginActionResponseDtoSchemaType0): Action schema
+        supported_contexts (list[PluginContextType]): Supported contexts
+        title (str): Action title
     """
 
     description: str
@@ -33,7 +33,7 @@ class PluginActionResponseDto:
     method_name: str
     plugin_id: str
     schema: None | PluginActionResponseDtoSchemaType0
-    supported_contexts: list[PluginContext]
+    supported_contexts: list[PluginContextType]
     title: str
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -108,7 +108,7 @@ class PluginActionResponseDto:
         supported_contexts = []
         _supported_contexts = d.pop("supportedContexts")
         for supported_contexts_item_data in _supported_contexts:
-            supported_contexts_item = PluginContext(supported_contexts_item_data)
+            supported_contexts_item = PluginContextType(supported_contexts_item_data)
 
             supported_contexts.append(supported_contexts_item)
 

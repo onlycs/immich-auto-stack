@@ -13,8 +13,8 @@ T = TypeVar("T", bound="PeopleResponse")
 class PeopleResponse:
     """
     Attributes:
-        enabled (bool):  Default: True.
-        sidebar_web (bool):  Default: False.
+        enabled (bool): Whether people are enabled Default: True.
+        sidebar_web (bool): Whether people appear in web sidebar Default: False.
     """
 
     enabled: bool = True

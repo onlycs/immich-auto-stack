@@ -15,8 +15,8 @@ T = TypeVar("T", bound="TagsUpdate")
 class TagsUpdate:
     """
     Attributes:
-        enabled (bool | Unset):
-        sidebar_web (bool | Unset):
+        enabled (bool | Unset): Whether tags are enabled
+        sidebar_web (bool | Unset): Whether tags appear in web sidebar
     """
 
     enabled: bool | Unset = UNSET

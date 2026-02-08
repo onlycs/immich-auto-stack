@@ -19,16 +19,16 @@ T = TypeVar("T", bound="SharedLinkCreateDto")
 class SharedLinkCreateDto:
     """
     Attributes:
-        type_ (SharedLinkType):
-        album_id (UUID | Unset):
-        allow_download (bool | Unset):  Default: True.
-        allow_upload (bool | Unset):
-        asset_ids (list[UUID] | Unset):
-        description (None | str | Unset):
-        expires_at (datetime.datetime | None | Unset):
-        password (None | str | Unset):
-        show_metadata (bool | Unset):  Default: True.
-        slug (None | str | Unset):
+        type_ (SharedLinkType): Shared link type
+        album_id (UUID | Unset): Album ID (for album sharing)
+        allow_download (bool | Unset): Allow downloads Default: True.
+        allow_upload (bool | Unset): Allow uploads
+        asset_ids (list[UUID] | Unset): Asset IDs (for individual assets)
+        description (None | str | Unset): Link description
+        expires_at (datetime.datetime | None | Unset): Expiration date
+        password (None | str | Unset): Link password
+        show_metadata (bool | Unset): Show metadata Default: True.
+        slug (None | str | Unset): Custom URL slug
     """
 
     type_: SharedLinkType

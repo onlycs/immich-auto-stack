@@ -13,8 +13,8 @@ T = TypeVar("T", bound="TemplateResponseDto")
 class TemplateResponseDto:
     """
     Attributes:
-        html (str):
-        name (str):
+        html (str): Template HTML content
+        name (str): Template name
     """
 
     html: str

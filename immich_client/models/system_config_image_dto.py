@@ -20,8 +20,8 @@ T = TypeVar("T", bound="SystemConfigImageDto")
 class SystemConfigImageDto:
     """
     Attributes:
-        colorspace (Colorspace):
-        extract_embedded (bool):
+        colorspace (Colorspace): Colorspace
+        extract_embedded (bool): Extract embedded
         fullsize (SystemConfigGeneratedFullsizeImageDto):
         preview (SystemConfigGeneratedImageDto):
         thumbnail (SystemConfigGeneratedImageDto):

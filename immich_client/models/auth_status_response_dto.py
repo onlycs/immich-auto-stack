@@ -15,11 +15,11 @@ T = TypeVar("T", bound="AuthStatusResponseDto")
 class AuthStatusResponseDto:
     """
     Attributes:
-        is_elevated (bool):
-        password (bool):
-        pin_code (bool):
-        expires_at (str | Unset):
-        pin_expires_at (str | Unset):
+        is_elevated (bool): Is elevated session
+        password (bool): Has password set
+        pin_code (bool): Has PIN code set
+        expires_at (str | Unset): Session expiration date
+        pin_expires_at (str | Unset): PIN expiration date
     """
 
     is_elevated: bool

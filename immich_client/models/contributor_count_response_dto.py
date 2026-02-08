@@ -13,8 +13,8 @@ T = TypeVar("T", bound="ContributorCountResponseDto")
 class ContributorCountResponseDto:
     """
     Attributes:
-        asset_count (int):
-        user_id (str):
+        asset_count (int): Number of assets contributed
+        user_id (str): User ID
     """
 
     asset_count: int

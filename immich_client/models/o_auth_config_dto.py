@@ -15,9 +15,9 @@ T = TypeVar("T", bound="OAuthConfigDto")
 class OAuthConfigDto:
     """
     Attributes:
-        redirect_uri (str):
-        code_challenge (str | Unset):
-        state (str | Unset):
+        redirect_uri (str): OAuth redirect URI
+        code_challenge (str | Unset): OAuth code challenge (PKCE)
+        state (str | Unset): OAuth state parameter
     """
 
     redirect_uri: str

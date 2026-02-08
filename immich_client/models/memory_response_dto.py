@@ -24,18 +24,18 @@ class MemoryResponseDto:
     """
     Attributes:
         assets (list[AssetResponseDto]):
-        created_at (datetime.datetime):
+        created_at (datetime.datetime): Creation date
         data (OnThisDayDto):
-        id (str):
-        is_saved (bool):
-        memory_at (datetime.datetime):
-        owner_id (str):
+        id (str): Memory ID
+        is_saved (bool): Is memory saved
+        memory_at (datetime.datetime): Memory date
+        owner_id (str): Owner user ID
         type_ (MemoryType):
-        updated_at (datetime.datetime):
-        deleted_at (datetime.datetime | Unset):
-        hide_at (datetime.datetime | Unset):
-        seen_at (datetime.datetime | Unset):
-        show_at (datetime.datetime | Unset):
+        updated_at (datetime.datetime): Last update date
+        deleted_at (datetime.datetime | Unset): Deletion date
+        hide_at (datetime.datetime | Unset): Date when memory should be hidden
+        seen_at (datetime.datetime | Unset): Date when memory was seen
+        show_at (datetime.datetime | Unset): Date when memory should be shown
     """
 
     assets: list[AssetResponseDto]

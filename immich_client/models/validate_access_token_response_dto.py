@@ -13,7 +13,7 @@ T = TypeVar("T", bound="ValidateAccessTokenResponseDto")
 class ValidateAccessTokenResponseDto:
     """
     Attributes:
-        auth_status (bool):
+        auth_status (bool): Authentication status
     """
 
     auth_status: bool

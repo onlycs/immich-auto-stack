@@ -19,13 +19,13 @@ T = TypeVar("T", bound="AssetMediaReplaceDto")
 class AssetMediaReplaceDto:
     """
     Attributes:
-        asset_data (File):
-        device_asset_id (str):
-        device_id (str):
-        file_created_at (datetime.datetime):
-        file_modified_at (datetime.datetime):
-        duration (str | Unset):
-        filename (str | Unset):
+        asset_data (File): Asset file data
+        device_asset_id (str): Device asset ID
+        device_id (str): Device ID
+        file_created_at (datetime.datetime): File creation date
+        file_modified_at (datetime.datetime): File modification date
+        duration (str | Unset): Duration (for videos)
+        filename (str | Unset): Filename
     """
 
     asset_data: File

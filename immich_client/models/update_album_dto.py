@@ -17,11 +17,11 @@ T = TypeVar("T", bound="UpdateAlbumDto")
 class UpdateAlbumDto:
     """
     Attributes:
-        album_name (str | Unset):
-        album_thumbnail_asset_id (UUID | Unset):
-        description (str | Unset):
-        is_activity_enabled (bool | Unset):
-        order (AssetOrder | Unset):
+        album_name (str | Unset): Album name
+        album_thumbnail_asset_id (UUID | Unset): Album thumbnail asset ID
+        description (str | Unset): Album description
+        is_activity_enabled (bool | Unset): Enable activity feed
+        order (AssetOrder | Unset): Asset sort order
     """
 
     album_name: str | Unset = UNSET

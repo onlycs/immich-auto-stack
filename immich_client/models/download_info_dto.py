@@ -16,10 +16,10 @@ T = TypeVar("T", bound="DownloadInfoDto")
 class DownloadInfoDto:
     """
     Attributes:
-        album_id (UUID | Unset):
-        archive_size (int | Unset):
-        asset_ids (list[UUID] | Unset):
-        user_id (UUID | Unset):
+        album_id (UUID | Unset): Album ID to download
+        archive_size (int | Unset): Archive size limit in bytes
+        asset_ids (list[UUID] | Unset): Asset IDs to download
+        user_id (UUID | Unset): User ID to download assets from
     """
 
     album_id: UUID | Unset = UNSET

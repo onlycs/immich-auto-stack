@@ -13,8 +13,8 @@ T = TypeVar("T", bound="LicenseKeyDto")
 class LicenseKeyDto:
     """
     Attributes:
-        activation_key (str):
-        license_key (str):
+        activation_key (str): Activation key
+        license_key (str): License key (format: IM(SV|CL)(-XXXX){8})
     """
 
     activation_key: str

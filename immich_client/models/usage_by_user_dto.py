@@ -13,14 +13,14 @@ T = TypeVar("T", bound="UsageByUserDto")
 class UsageByUserDto:
     """
     Attributes:
-        photos (int):
-        quota_size_in_bytes (int | None):
-        usage (int):
-        usage_photos (int):
-        usage_videos (int):
-        user_id (str):
-        user_name (str):
-        videos (int):
+        photos (int): Number of photos
+        quota_size_in_bytes (int | None): User quota size in bytes (null if unlimited)
+        usage (int): Total storage usage in bytes
+        usage_photos (int): Storage usage for photos in bytes
+        usage_videos (int): Storage usage for videos in bytes
+        user_id (str): User ID
+        user_name (str): User name
+        videos (int): Number of videos
     """
 
     photos: int

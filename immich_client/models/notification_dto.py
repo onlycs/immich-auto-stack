@@ -23,14 +23,14 @@ T = TypeVar("T", bound="NotificationDto")
 class NotificationDto:
     """
     Attributes:
-        created_at (datetime.datetime):
-        id (str):
+        created_at (datetime.datetime): Creation date
+        id (str): Notification ID
         level (NotificationLevel):
-        title (str):
+        title (str): Notification title
         type_ (NotificationType):
-        data (NotificationDtoData | Unset):
-        description (str | Unset):
-        read_at (datetime.datetime | Unset):
+        data (NotificationDtoData | Unset): Additional notification data
+        description (str | Unset): Notification description
+        read_at (datetime.datetime | Unset): Date when notification was read
     """
 
     created_at: datetime.datetime

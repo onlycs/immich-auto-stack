@@ -17,11 +17,11 @@ T = TypeVar("T", bound="AssetBulkUploadCheckResult")
 class AssetBulkUploadCheckResult:
     """
     Attributes:
-        action (AssetBulkUploadCheckResultAction):
-        id (str):
-        asset_id (str | Unset):
-        is_trashed (bool | Unset):
-        reason (AssetBulkUploadCheckResultReason | Unset):
+        action (AssetBulkUploadCheckResultAction): Upload action
+        id (str): Asset ID
+        asset_id (str | Unset): Existing asset ID if duplicate
+        is_trashed (bool | Unset): Whether existing asset is trashed
+        reason (AssetBulkUploadCheckResultReason | Unset): Rejection reason if rejected
     """
 
     action: AssetBulkUploadCheckResultAction

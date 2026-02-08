@@ -20,8 +20,8 @@ T = TypeVar("T", bound="WorkflowFilterItemDto")
 class WorkflowFilterItemDto:
     """
     Attributes:
-        plugin_filter_id (UUID):
-        filter_config (WorkflowFilterItemDtoFilterConfig | Unset):
+        plugin_filter_id (UUID): Plugin filter ID
+        filter_config (WorkflowFilterItemDtoFilterConfig | Unset): Filter configuration
     """
 
     plugin_filter_id: UUID

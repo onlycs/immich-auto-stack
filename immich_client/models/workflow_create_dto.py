@@ -21,12 +21,12 @@ T = TypeVar("T", bound="WorkflowCreateDto")
 class WorkflowCreateDto:
     """
     Attributes:
-        actions (list[WorkflowActionItemDto]):
-        filters (list[WorkflowFilterItemDto]):
-        name (str):
-        trigger_type (PluginTriggerType):
-        description (str | Unset):
-        enabled (bool | Unset):
+        actions (list[WorkflowActionItemDto]): Workflow actions
+        filters (list[WorkflowFilterItemDto]): Workflow filters
+        name (str): Workflow name
+        trigger_type (PluginTriggerType): Trigger type
+        description (str | Unset): Workflow description
+        enabled (bool | Unset): Workflow enabled
     """
 
     actions: list[WorkflowActionItemDto]

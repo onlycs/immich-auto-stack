@@ -13,8 +13,8 @@ T = TypeVar("T", bound="SystemConfigTrashDto")
 class SystemConfigTrashDto:
     """
     Attributes:
-        days (int):
-        enabled (bool):
+        days (int): Days
+        enabled (bool): Enabled
     """
 
     days: int

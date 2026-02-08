@@ -13,9 +13,9 @@ T = TypeVar("T", bound="SystemConfigStorageTemplateDto")
 class SystemConfigStorageTemplateDto:
     """
     Attributes:
-        enabled (bool):
-        hash_verification_enabled (bool):
-        template (str):
+        enabled (bool): Enabled
+        hash_verification_enabled (bool): Hash verification enabled
+        template (str): Template
     """
 
     enabled: bool

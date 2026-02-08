@@ -16,8 +16,8 @@ T = TypeVar("T", bound="APIKeyUpdateDto")
 class APIKeyUpdateDto:
     """
     Attributes:
-        name (str | Unset):
-        permissions (list[Permission] | Unset):
+        name (str | Unset): API key name
+        permissions (list[Permission] | Unset): List of permissions
     """
 
     name: str | Unset = UNSET

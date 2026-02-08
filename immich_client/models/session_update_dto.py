@@ -15,7 +15,7 @@ T = TypeVar("T", bound="SessionUpdateDto")
 class SessionUpdateDto:
     """
     Attributes:
-        is_pending_sync_reset (bool | Unset):
+        is_pending_sync_reset (bool | Unset): Reset pending sync state
     """
 
     is_pending_sync_reset: bool | Unset = UNSET

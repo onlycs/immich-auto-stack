@@ -15,7 +15,7 @@ T = TypeVar("T", bound="QueueUpdateDto")
 class QueueUpdateDto:
     """
     Attributes:
-        is_paused (bool | Unset):
+        is_paused (bool | Unset): Whether to pause the queue
     """
 
     is_paused: bool | Unset = UNSET

@@ -6,8 +6,6 @@ from typing import TYPE_CHECKING, Any, TypeVar
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.asset_metadata_key import AssetMetadataKey
-
 if TYPE_CHECKING:
     from ..models.sync_asset_metadata_v1_value import SyncAssetMetadataV1Value
 
@@ -19,20 +17,20 @@ T = TypeVar("T", bound="SyncAssetMetadataV1")
 class SyncAssetMetadataV1:
     """
     Attributes:
-        asset_id (str):
-        key (AssetMetadataKey):
-        value (SyncAssetMetadataV1Value):
+        asset_id (str): Asset ID
+        key (str): Key
+        value (SyncAssetMetadataV1Value): Value
     """
 
     asset_id: str
-    key: AssetMetadataKey
+    key: str
     value: SyncAssetMetadataV1Value
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         asset_id = self.asset_id
 
-        key = self.key.value
+        key = self.key
 
         value = self.value.to_dict()
 
@@ -55,7 +53,7 @@ class SyncAssetMetadataV1:
         d = dict(src_dict)
         asset_id = d.pop("assetId")
 
-        key = AssetMetadataKey(d.pop("key"))
+        key = d.pop("key")
 
         value = SyncAssetMetadataV1Value.from_dict(d.pop("value"))
 

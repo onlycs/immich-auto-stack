@@ -13,14 +13,14 @@ T = TypeVar("T", bound="SystemConfigTemplateStorageOptionDto")
 class SystemConfigTemplateStorageOptionDto:
     """
     Attributes:
-        day_options (list[str]):
-        hour_options (list[str]):
-        minute_options (list[str]):
-        month_options (list[str]):
-        preset_options (list[str]):
-        second_options (list[str]):
-        week_options (list[str]):
-        year_options (list[str]):
+        day_options (list[str]): Available day format options for storage template
+        hour_options (list[str]): Available hour format options for storage template
+        minute_options (list[str]): Available minute format options for storage template
+        month_options (list[str]): Available month format options for storage template
+        preset_options (list[str]): Available preset template options
+        second_options (list[str]): Available second format options for storage template
+        week_options (list[str]): Available week format options for storage template
+        year_options (list[str]): Available year format options for storage template
     """
 
     day_options: list[str]

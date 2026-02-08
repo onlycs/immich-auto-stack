@@ -20,8 +20,8 @@ T = TypeVar("T", bound="WorkflowActionItemDto")
 class WorkflowActionItemDto:
     """
     Attributes:
-        plugin_action_id (UUID):
-        action_config (WorkflowActionItemDtoActionConfig | Unset):
+        plugin_action_id (UUID): Plugin action ID
+        action_config (WorkflowActionItemDtoActionConfig | Unset): Action configuration
     """
 
     plugin_action_id: UUID

@@ -17,13 +17,13 @@ T = TypeVar("T", bound="SyncUserV1")
 class SyncUserV1:
     """
     Attributes:
-        avatar_color (None | UserAvatarColor):
-        deleted_at (datetime.datetime | None):
-        email (str):
-        has_profile_image (bool):
-        id (str):
-        name (str):
-        profile_changed_at (datetime.datetime):
+        avatar_color (None | UserAvatarColor): User avatar color
+        deleted_at (datetime.datetime | None): User deleted at
+        email (str): User email
+        has_profile_image (bool): User has profile image
+        id (str): User ID
+        name (str): User name
+        profile_changed_at (datetime.datetime): User profile changed at
     """
 
     avatar_color: None | UserAvatarColor

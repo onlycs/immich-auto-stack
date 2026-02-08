@@ -5,6 +5,7 @@ class QueueName(str, Enum):
     BACKGROUNDTASK = "backgroundTask"
     BACKUPDATABASE = "backupDatabase"
     DUPLICATEDETECTION = "duplicateDetection"
+    EDITOR = "editor"
     FACEDETECTION = "faceDetection"
     FACIALRECOGNITION = "facialRecognition"
     LIBRARY = "library"

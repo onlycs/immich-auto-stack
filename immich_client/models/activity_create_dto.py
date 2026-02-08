@@ -17,10 +17,10 @@ T = TypeVar("T", bound="ActivityCreateDto")
 class ActivityCreateDto:
     """
     Attributes:
-        album_id (UUID):
+        album_id (UUID): Album ID
         type_ (ReactionType):
-        asset_id (UUID | Unset):
-        comment (str | Unset):
+        asset_id (UUID | Unset): Asset ID (if activity is for an asset)
+        comment (str | Unset): Comment text (required if type is comment)
     """
 
     album_id: UUID

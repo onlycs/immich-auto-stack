@@ -16,8 +16,8 @@ T = TypeVar("T", bound="AlbumUserCreateDto")
 class AlbumUserCreateDto:
     """
     Attributes:
-        role (AlbumUserRole):
-        user_id (UUID):
+        role (AlbumUserRole): Album user role
+        user_id (UUID): User ID
     """
 
     role: AlbumUserRole

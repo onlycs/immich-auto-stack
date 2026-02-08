@@ -15,9 +15,9 @@ T = TypeVar("T", bound="CreateProfileImageResponseDto")
 class CreateProfileImageResponseDto:
     """
     Attributes:
-        profile_changed_at (datetime.datetime):
-        profile_image_path (str):
-        user_id (str):
+        profile_changed_at (datetime.datetime): Profile image change date
+        profile_image_path (str): Profile image file path
+        user_id (str): User ID
     """
 
     profile_changed_at: datetime.datetime

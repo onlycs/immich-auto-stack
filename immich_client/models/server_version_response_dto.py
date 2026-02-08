@@ -13,9 +13,9 @@ T = TypeVar("T", bound="ServerVersionResponseDto")
 class ServerVersionResponseDto:
     """
     Attributes:
-        major (int):
-        minor (int):
-        patch (int):
+        major (int): Major version number
+        minor (int): Minor version number
+        patch (int): Patch version number
     """
 
     major: int

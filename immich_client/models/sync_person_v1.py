@@ -15,16 +15,16 @@ T = TypeVar("T", bound="SyncPersonV1")
 class SyncPersonV1:
     """
     Attributes:
-        birth_date (datetime.datetime | None):
-        color (None | str):
-        created_at (datetime.datetime):
-        face_asset_id (None | str):
-        id (str):
-        is_favorite (bool):
-        is_hidden (bool):
-        name (str):
-        owner_id (str):
-        updated_at (datetime.datetime):
+        birth_date (datetime.datetime | None): Birth date
+        color (None | str): Color
+        created_at (datetime.datetime): Created at
+        face_asset_id (None | str): Face asset ID
+        id (str): Person ID
+        is_favorite (bool): Is favorite
+        is_hidden (bool): Is hidden
+        name (str): Person name
+        owner_id (str): Owner ID
+        updated_at (datetime.datetime): Updated at
     """
 
     birth_date: datetime.datetime | None

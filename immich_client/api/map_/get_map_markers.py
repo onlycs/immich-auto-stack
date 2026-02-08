@@ -19,6 +19,7 @@ def _get_kwargs(
     with_partners: bool | Unset = UNSET,
     with_shared_albums: bool | Unset = UNSET,
 ) -> dict[str, Any]:
+
     params: dict[str, Any] = {}
 
     json_file_created_after: str | Unset = UNSET

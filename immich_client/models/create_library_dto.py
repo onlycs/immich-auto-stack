@@ -16,10 +16,10 @@ T = TypeVar("T", bound="CreateLibraryDto")
 class CreateLibraryDto:
     """
     Attributes:
-        owner_id (UUID):
-        exclusion_patterns (list[str] | Unset):
-        import_paths (list[str] | Unset):
-        name (str | Unset):
+        owner_id (UUID): Owner user ID
+        exclusion_patterns (list[str] | Unset): Exclusion patterns (max 128)
+        import_paths (list[str] | Unset): Import paths (max 128)
+        name (str | Unset): Library name
     """
 
     owner_id: UUID

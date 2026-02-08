@@ -15,9 +15,9 @@ T = TypeVar("T", bound="SessionCreateDto")
 class SessionCreateDto:
     """
     Attributes:
-        device_os (str | Unset):
-        device_type (str | Unset):
-        duration (float | Unset): session duration, in seconds
+        device_os (str | Unset): Device OS
+        device_type (str | Unset): Device type
+        duration (float | Unset): Session duration in seconds
     """
 
     device_os: str | Unset = UNSET

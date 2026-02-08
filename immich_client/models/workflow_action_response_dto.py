@@ -17,11 +17,11 @@ T = TypeVar("T", bound="WorkflowActionResponseDto")
 class WorkflowActionResponseDto:
     """
     Attributes:
-        action_config (None | WorkflowActionResponseDtoActionConfigType0):
-        id (str):
-        order (float):
-        plugin_action_id (str):
-        workflow_id (str):
+        action_config (None | WorkflowActionResponseDtoActionConfigType0): Action configuration
+        id (str): Action ID
+        order (float): Action order
+        plugin_action_id (str): Plugin action ID
+        workflow_id (str): Workflow ID
     """
 
     action_config: None | WorkflowActionResponseDtoActionConfigType0

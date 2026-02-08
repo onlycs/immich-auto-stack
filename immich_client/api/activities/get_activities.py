@@ -20,6 +20,7 @@ def _get_kwargs(
     type_: ReactionType | Unset = UNSET,
     user_id: UUID | Unset = UNSET,
 ) -> dict[str, Any]:
+
     params: dict[str, Any] = {}
 
     json_album_id = str(album_id)

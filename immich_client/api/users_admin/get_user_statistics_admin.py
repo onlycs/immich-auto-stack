@@ -19,6 +19,7 @@ def _get_kwargs(
     is_trashed: bool | Unset = UNSET,
     visibility: AssetVisibility | Unset = UNSET,
 ) -> dict[str, Any]:
+
     params: dict[str, Any] = {}
 
     params["isFavorite"] = is_favorite
@@ -83,7 +84,7 @@ def sync_detailed(
         id (UUID):
         is_favorite (bool | Unset):
         is_trashed (bool | Unset):
-        visibility (AssetVisibility | Unset):
+        visibility (AssetVisibility | Unset): Asset visibility
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -123,7 +124,7 @@ def sync(
         id (UUID):
         is_favorite (bool | Unset):
         is_trashed (bool | Unset):
-        visibility (AssetVisibility | Unset):
+        visibility (AssetVisibility | Unset): Asset visibility
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -158,7 +159,7 @@ async def asyncio_detailed(
         id (UUID):
         is_favorite (bool | Unset):
         is_trashed (bool | Unset):
-        visibility (AssetVisibility | Unset):
+        visibility (AssetVisibility | Unset): Asset visibility
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -196,7 +197,7 @@ async def asyncio(
         id (UUID):
         is_favorite (bool | Unset):
         is_trashed (bool | Unset):
-        visibility (AssetVisibility | Unset):
+        visibility (AssetVisibility | Unset): Asset visibility
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

@@ -13,7 +13,7 @@ T = TypeVar("T", bound="SyncMemoryDeleteV1")
 class SyncMemoryDeleteV1:
     """
     Attributes:
-        memory_id (str):
+        memory_id (str): Memory ID
     """
 
     memory_id: str

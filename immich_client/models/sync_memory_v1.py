@@ -21,18 +21,18 @@ T = TypeVar("T", bound="SyncMemoryV1")
 class SyncMemoryV1:
     """
     Attributes:
-        created_at (datetime.datetime):
-        data (SyncMemoryV1Data):
-        deleted_at (datetime.datetime | None):
-        hide_at (datetime.datetime | None):
-        id (str):
-        is_saved (bool):
-        memory_at (datetime.datetime):
-        owner_id (str):
-        seen_at (datetime.datetime | None):
-        show_at (datetime.datetime | None):
+        created_at (datetime.datetime): Created at
+        data (SyncMemoryV1Data): Data
+        deleted_at (datetime.datetime | None): Deleted at
+        hide_at (datetime.datetime | None): Hide at
+        id (str): Memory ID
+        is_saved (bool): Is saved
+        memory_at (datetime.datetime): Memory at
+        owner_id (str): Owner ID
+        seen_at (datetime.datetime | None): Seen at
+        show_at (datetime.datetime | None): Show at
         type_ (MemoryType):
-        updated_at (datetime.datetime):
+        updated_at (datetime.datetime): Updated at
     """
 
     created_at: datetime.datetime

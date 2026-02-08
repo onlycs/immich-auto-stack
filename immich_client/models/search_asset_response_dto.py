@@ -18,11 +18,11 @@ T = TypeVar("T", bound="SearchAssetResponseDto")
 class SearchAssetResponseDto:
     """
     Attributes:
-        count (int):
+        count (int): Number of assets in this page
         facets (list[SearchFacetResponseDto]):
         items (list[AssetResponseDto]):
-        next_page (None | str):
-        total (int):
+        next_page (None | str): Next page token
+        total (int): Total number of matching assets
     """
 
     count: int

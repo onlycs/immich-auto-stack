@@ -14,8 +14,8 @@ T = TypeVar("T", bound="AlbumsAddAssetsDto")
 class AlbumsAddAssetsDto:
     """
     Attributes:
-        album_ids (list[UUID]):
-        asset_ids (list[UUID]):
+        album_ids (list[UUID]): Album IDs
+        asset_ids (list[UUID]): Asset IDs
     """
 
     album_ids: list[UUID]

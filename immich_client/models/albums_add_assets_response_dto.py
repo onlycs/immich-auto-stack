@@ -16,8 +16,8 @@ T = TypeVar("T", bound="AlbumsAddAssetsResponseDto")
 class AlbumsAddAssetsResponseDto:
     """
     Attributes:
-        success (bool):
-        error (BulkIdErrorReason | Unset):
+        success (bool): Operation success
+        error (BulkIdErrorReason | Unset): Error reason
     """
 
     success: bool

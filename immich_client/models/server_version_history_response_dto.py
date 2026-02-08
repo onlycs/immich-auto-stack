@@ -15,9 +15,9 @@ T = TypeVar("T", bound="ServerVersionHistoryResponseDto")
 class ServerVersionHistoryResponseDto:
     """
     Attributes:
-        created_at (datetime.datetime):
-        id (str):
-        version (str):
+        created_at (datetime.datetime): When this version was first seen
+        id (str): Version history entry ID
+        version (str): Version string
     """
 
     created_at: datetime.datetime

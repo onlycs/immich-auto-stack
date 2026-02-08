@@ -17,14 +17,14 @@ T = TypeVar("T", bound="UpdateAssetDto")
 class UpdateAssetDto:
     """
     Attributes:
-        date_time_original (str | Unset):
-        description (str | Unset):
-        is_favorite (bool | Unset):
-        latitude (float | Unset):
-        live_photo_video_id (None | Unset | UUID):
-        longitude (float | Unset):
-        rating (float | Unset):
-        visibility (AssetVisibility | Unset):
+        date_time_original (str | Unset): Original date and time
+        description (str | Unset): Asset description
+        is_favorite (bool | Unset): Mark as favorite
+        latitude (float | Unset): Latitude coordinate
+        live_photo_video_id (None | Unset | UUID): Live photo video ID
+        longitude (float | Unset): Longitude coordinate
+        rating (float | Unset): Rating
+        visibility (AssetVisibility | Unset): Asset visibility
     """
 
     date_time_original: str | Unset = UNSET

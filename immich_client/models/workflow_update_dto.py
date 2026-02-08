@@ -6,6 +6,7 @@ from typing import TYPE_CHECKING, Any, TypeVar
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
+from ..models.plugin_trigger_type import PluginTriggerType
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
@@ -20,11 +21,12 @@ T = TypeVar("T", bound="WorkflowUpdateDto")
 class WorkflowUpdateDto:
     """
     Attributes:
-        actions (list[WorkflowActionItemDto] | Unset):
-        description (str | Unset):
-        enabled (bool | Unset):
-        filters (list[WorkflowFilterItemDto] | Unset):
-        name (str | Unset):
+        actions (list[WorkflowActionItemDto] | Unset): Workflow actions
+        description (str | Unset): Workflow description
+        enabled (bool | Unset): Workflow enabled
+        filters (list[WorkflowFilterItemDto] | Unset): Workflow filters
+        name (str | Unset): Workflow name
+        trigger_type (PluginTriggerType | Unset): Trigger type
     """
 
     actions: list[WorkflowActionItemDto] | Unset = UNSET
@@ -32,6 +34,7 @@ class WorkflowUpdateDto:
     enabled: bool | Unset = UNSET
     filters: list[WorkflowFilterItemDto] | Unset = UNSET
     name: str | Unset = UNSET
+    trigger_type: PluginTriggerType | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -55,6 +58,10 @@ class WorkflowUpdateDto:
 
         name = self.name
 
+        trigger_type: str | Unset = UNSET
+        if not isinstance(self.trigger_type, Unset):
+            trigger_type = self.trigger_type.value
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
@@ -68,6 +75,8 @@ class WorkflowUpdateDto:
             field_dict["filters"] = filters
         if name is not UNSET:
             field_dict["name"] = name
+        if trigger_type is not UNSET:
+            field_dict["triggerType"] = trigger_type
 
         return field_dict
 
@@ -101,12 +110,20 @@ class WorkflowUpdateDto:
 
         name = d.pop("name", UNSET)
 
+        _trigger_type = d.pop("triggerType", UNSET)
+        trigger_type: PluginTriggerType | Unset
+        if isinstance(_trigger_type, Unset):
+            trigger_type = UNSET
+        else:
+            trigger_type = PluginTriggerType(_trigger_type)
+
         workflow_update_dto = cls(
             actions=actions,
             description=description,
             enabled=enabled,
             filters=filters,
             name=name,
+            trigger_type=trigger_type,
         )
 
         workflow_update_dto.additional_properties = d

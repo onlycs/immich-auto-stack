@@ -17,12 +17,12 @@ T = TypeVar("T", bound="UserResponseDto")
 class UserResponseDto:
     """
     Attributes:
-        avatar_color (UserAvatarColor):
-        email (str):
-        id (str):
-        name (str):
-        profile_changed_at (datetime.datetime):
-        profile_image_path (str):
+        avatar_color (UserAvatarColor): Avatar color
+        email (str): User email
+        id (str): User ID
+        name (str): User name
+        profile_changed_at (datetime.datetime): Profile change date
+        profile_image_path (str): Profile image path
     """
 
     avatar_color: UserAvatarColor

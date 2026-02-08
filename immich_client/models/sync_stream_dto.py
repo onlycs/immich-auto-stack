@@ -16,8 +16,8 @@ T = TypeVar("T", bound="SyncStreamDto")
 class SyncStreamDto:
     """
     Attributes:
-        types (list[SyncRequestType]):
-        reset (bool | Unset):
+        types (list[SyncRequestType]): Sync request types
+        reset (bool | Unset): Reset sync state
     """
 
     types: list[SyncRequestType]

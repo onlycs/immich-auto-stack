@@ -20,10 +20,10 @@ T = TypeVar("T", bound="CreateAlbumDto")
 class CreateAlbumDto:
     """
     Attributes:
-        album_name (str):
-        album_users (list[AlbumUserCreateDto] | Unset):
-        asset_ids (list[UUID] | Unset):
-        description (str | Unset):
+        album_name (str): Album name
+        album_users (list[AlbumUserCreateDto] | Unset): Album users
+        asset_ids (list[UUID] | Unset): Initial asset IDs
+        description (str | Unset): Album description
     """
 
     album_name: str

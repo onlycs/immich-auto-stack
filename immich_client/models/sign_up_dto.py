@@ -13,9 +13,9 @@ T = TypeVar("T", bound="SignUpDto")
 class SignUpDto:
     """
     Attributes:
-        email (str):  Example: testuser@email.com.
-        name (str):  Example: Admin.
-        password (str):  Example: password.
+        email (str): User email Example: testuser@email.com.
+        name (str): User name Example: Admin.
+        password (str): User password Example: password.
     """
 
     email: str

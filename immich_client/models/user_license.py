@@ -15,9 +15,9 @@ T = TypeVar("T", bound="UserLicense")
 class UserLicense:
     """
     Attributes:
-        activated_at (datetime.datetime):
-        activation_key (str):
-        license_key (str):
+        activated_at (datetime.datetime): Activation date
+        activation_key (str): Activation key
+        license_key (str): License key
     """
 
     activated_at: datetime.datetime

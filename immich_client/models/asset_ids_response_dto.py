@@ -16,9 +16,9 @@ T = TypeVar("T", bound="AssetIdsResponseDto")
 class AssetIdsResponseDto:
     """
     Attributes:
-        asset_id (str):
-        success (bool):
-        error (AssetIdsResponseDtoError | Unset):
+        asset_id (str): Asset ID
+        success (bool): Whether operation succeeded
+        error (AssetIdsResponseDtoError | Unset): Error reason if failed
     """
 
     asset_id: str

@@ -17,7 +17,7 @@ T = TypeVar("T", bound="AddUsersDto")
 class AddUsersDto:
     """
     Attributes:
-        album_users (list[AlbumUserAddDto]):
+        album_users (list[AlbumUserAddDto]): Album users to add
     """
 
     album_users: list[AlbumUserAddDto]

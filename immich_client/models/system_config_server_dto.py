@@ -13,9 +13,9 @@ T = TypeVar("T", bound="SystemConfigServerDto")
 class SystemConfigServerDto:
     """
     Attributes:
-        external_domain (str):
-        login_page_message (str):
-        public_users (bool):
+        external_domain (str): External domain
+        login_page_message (str): Login page message
+        public_users (bool): Public users
     """
 
     external_domain: str

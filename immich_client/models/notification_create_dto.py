@@ -24,12 +24,12 @@ T = TypeVar("T", bound="NotificationCreateDto")
 class NotificationCreateDto:
     """
     Attributes:
-        title (str):
-        user_id (UUID):
-        data (NotificationCreateDtoData | Unset):
-        description (None | str | Unset):
+        title (str): Notification title
+        user_id (UUID): User ID to send notification to
+        data (NotificationCreateDtoData | Unset): Additional notification data
+        description (None | str | Unset): Notification description
         level (NotificationLevel | Unset):
-        read_at (datetime.datetime | None | Unset):
+        read_at (datetime.datetime | None | Unset): Date when notification was read
         type_ (NotificationType | Unset):
     """
 

@@ -20,41 +20,41 @@ T = TypeVar("T", bound="SmartSearchDto")
 class SmartSearchDto:
     """
     Attributes:
-        album_ids (list[UUID] | Unset):
-        city (None | str | Unset):
-        country (None | str | Unset):
-        created_after (datetime.datetime | Unset):
-        created_before (datetime.datetime | Unset):
-        device_id (str | Unset):
-        is_encoded (bool | Unset):
-        is_favorite (bool | Unset):
-        is_motion (bool | Unset):
-        is_not_in_album (bool | Unset):
-        is_offline (bool | Unset):
-        language (str | Unset):
-        lens_model (None | str | Unset):
-        library_id (None | Unset | UUID):
-        make (str | Unset):
-        model (None | str | Unset):
-        ocr (str | Unset):
-        page (float | Unset):
-        person_ids (list[UUID] | Unset):
-        query (str | Unset):
-        query_asset_id (UUID | Unset):
-        rating (float | Unset):
-        size (float | Unset):
-        state (None | str | Unset):
-        tag_ids (list[UUID] | None | Unset):
-        taken_after (datetime.datetime | Unset):
-        taken_before (datetime.datetime | Unset):
-        trashed_after (datetime.datetime | Unset):
-        trashed_before (datetime.datetime | Unset):
-        type_ (AssetTypeEnum | Unset):
-        updated_after (datetime.datetime | Unset):
-        updated_before (datetime.datetime | Unset):
-        visibility (AssetVisibility | Unset):
-        with_deleted (bool | Unset):
-        with_exif (bool | Unset):
+        album_ids (list[UUID] | Unset): Filter by album IDs
+        city (None | str | Unset): Filter by city name
+        country (None | str | Unset): Filter by country name
+        created_after (datetime.datetime | Unset): Filter by creation date (after)
+        created_before (datetime.datetime | Unset): Filter by creation date (before)
+        device_id (str | Unset): Device ID to filter by
+        is_encoded (bool | Unset): Filter by encoded status
+        is_favorite (bool | Unset): Filter by favorite status
+        is_motion (bool | Unset): Filter by motion photo status
+        is_not_in_album (bool | Unset): Filter assets not in any album
+        is_offline (bool | Unset): Filter by offline status
+        language (str | Unset): Search language code
+        lens_model (None | str | Unset): Filter by lens model
+        library_id (None | Unset | UUID): Library ID to filter by
+        make (str | Unset): Filter by camera make
+        model (None | str | Unset): Filter by camera model
+        ocr (str | Unset): Filter by OCR text content
+        page (float | Unset): Page number
+        person_ids (list[UUID] | Unset): Filter by person IDs
+        query (str | Unset): Natural language search query
+        query_asset_id (UUID | Unset): Asset ID to use as search reference
+        rating (float | Unset): Filter by rating
+        size (float | Unset): Number of results to return
+        state (None | str | Unset): Filter by state/province name
+        tag_ids (list[UUID] | None | Unset): Filter by tag IDs
+        taken_after (datetime.datetime | Unset): Filter by taken date (after)
+        taken_before (datetime.datetime | Unset): Filter by taken date (before)
+        trashed_after (datetime.datetime | Unset): Filter by trash date (after)
+        trashed_before (datetime.datetime | Unset): Filter by trash date (before)
+        type_ (AssetTypeEnum | Unset): Asset type
+        updated_after (datetime.datetime | Unset): Filter by update date (after)
+        updated_before (datetime.datetime | Unset): Filter by update date (before)
+        visibility (AssetVisibility | Unset): Asset visibility
+        with_deleted (bool | Unset): Include deleted assets
+        with_exif (bool | Unset): Include EXIF data in response
     """
 
     album_ids: list[UUID] | Unset = UNSET

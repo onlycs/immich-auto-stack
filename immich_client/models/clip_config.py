@@ -13,8 +13,8 @@ T = TypeVar("T", bound="CLIPConfig")
 class CLIPConfig:
     """
     Attributes:
-        enabled (bool):
-        model_name (str):
+        enabled (bool): Whether the task is enabled
+        model_name (str): Name of the model to use
     """
 
     enabled: bool

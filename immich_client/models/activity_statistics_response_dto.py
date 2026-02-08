@@ -13,8 +13,8 @@ T = TypeVar("T", bound="ActivityStatisticsResponseDto")
 class ActivityStatisticsResponseDto:
     """
     Attributes:
-        comments (int):
-        likes (int):
+        comments (int): Number of comments
+        likes (int): Number of likes
     """
 
     comments: int

@@ -6,7 +6,7 @@ from typing import TYPE_CHECKING, Any, TypeVar, cast
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.workflow_response_dto_trigger_type import WorkflowResponseDtoTriggerType
+from ..models.plugin_trigger_type import PluginTriggerType
 
 if TYPE_CHECKING:
     from ..models.workflow_action_response_dto import WorkflowActionResponseDto
@@ -20,15 +20,15 @@ T = TypeVar("T", bound="WorkflowResponseDto")
 class WorkflowResponseDto:
     """
     Attributes:
-        actions (list[WorkflowActionResponseDto]):
-        created_at (str):
-        description (str):
-        enabled (bool):
-        filters (list[WorkflowFilterResponseDto]):
-        id (str):
-        name (None | str):
-        owner_id (str):
-        trigger_type (WorkflowResponseDtoTriggerType):
+        actions (list[WorkflowActionResponseDto]): Workflow actions
+        created_at (str): Creation date
+        description (str): Workflow description
+        enabled (bool): Workflow enabled
+        filters (list[WorkflowFilterResponseDto]): Workflow filters
+        id (str): Workflow ID
+        name (None | str): Workflow name
+        owner_id (str): Owner user ID
+        trigger_type (PluginTriggerType): Trigger type
     """
 
     actions: list[WorkflowActionResponseDto]
@@ -39,7 +39,7 @@ class WorkflowResponseDto:
     id: str
     name: None | str
     owner_id: str
-    trigger_type: WorkflowResponseDtoTriggerType
+    trigger_type: PluginTriggerType
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -123,7 +123,7 @@ class WorkflowResponseDto:
 
         owner_id = d.pop("ownerId")
 
-        trigger_type = WorkflowResponseDtoTriggerType(d.pop("triggerType"))
+        trigger_type = PluginTriggerType(d.pop("triggerType"))
 
         workflow_response_dto = cls(
             actions=actions,

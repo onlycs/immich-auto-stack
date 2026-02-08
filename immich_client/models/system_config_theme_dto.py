@@ -13,7 +13,7 @@ T = TypeVar("T", bound="SystemConfigThemeDto")
 class SystemConfigThemeDto:
     """
     Attributes:
-        custom_css (str):
+        custom_css (str): Custom CSS for theming
     """
 
     custom_css: str

@@ -16,8 +16,8 @@ T = TypeVar("T", bound="APIKeyCreateDto")
 class APIKeyCreateDto:
     """
     Attributes:
-        permissions (list[Permission]):
-        name (str | Unset):
+        permissions (list[Permission]): List of permissions
+        name (str | Unset): API key name
     """
 
     permissions: list[Permission]

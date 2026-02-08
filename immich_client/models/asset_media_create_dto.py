@@ -26,18 +26,18 @@ T = TypeVar("T", bound="AssetMediaCreateDto")
 class AssetMediaCreateDto:
     """
     Attributes:
-        asset_data (File):
-        device_asset_id (str):
-        device_id (str):
-        file_created_at (datetime.datetime):
-        file_modified_at (datetime.datetime):
-        metadata (list[AssetMetadataUpsertItemDto]):
-        duration (str | Unset):
-        filename (str | Unset):
-        is_favorite (bool | Unset):
-        live_photo_video_id (UUID | Unset):
-        sidecar_data (File | Unset):
-        visibility (AssetVisibility | Unset):
+        asset_data (File): Asset file data
+        device_asset_id (str): Device asset ID
+        device_id (str): Device ID
+        file_created_at (datetime.datetime): File creation date
+        file_modified_at (datetime.datetime): File modification date
+        duration (str | Unset): Duration (for videos)
+        filename (str | Unset): Filename
+        is_favorite (bool | Unset): Mark as favorite
+        live_photo_video_id (UUID | Unset): Live photo video ID
+        metadata (list[AssetMetadataUpsertItemDto] | Unset): Asset metadata items
+        sidecar_data (File | Unset): Sidecar file data
+        visibility (AssetVisibility | Unset): Asset visibility
     """
 
     asset_data: File
@@ -45,11 +45,11 @@ class AssetMediaCreateDto:
     device_id: str
     file_created_at: datetime.datetime
     file_modified_at: datetime.datetime
-    metadata: list[AssetMetadataUpsertItemDto]
     duration: str | Unset = UNSET
     filename: str | Unset = UNSET
     is_favorite: bool | Unset = UNSET
     live_photo_video_id: UUID | Unset = UNSET
+    metadata: list[AssetMetadataUpsertItemDto] | Unset = UNSET
     sidecar_data: File | Unset = UNSET
     visibility: AssetVisibility | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -65,11 +65,6 @@ class AssetMediaCreateDto:
 
         file_modified_at = self.file_modified_at.isoformat()
 
-        metadata = []
-        for metadata_item_data in self.metadata:
-            metadata_item = metadata_item_data.to_dict()
-            metadata.append(metadata_item)
-
         duration = self.duration
 
         filename = self.filename
@@ -79,6 +74,13 @@ class AssetMediaCreateDto:
         live_photo_video_id: str | Unset = UNSET
         if not isinstance(self.live_photo_video_id, Unset):
             live_photo_video_id = str(self.live_photo_video_id)
+
+        metadata: list[dict[str, Any]] | Unset = UNSET
+        if not isinstance(self.metadata, Unset):
+            metadata = []
+            for metadata_item_data in self.metadata:
+                metadata_item = metadata_item_data.to_dict()
+                metadata.append(metadata_item)
 
         sidecar_data: FileTypes | Unset = UNSET
         if not isinstance(self.sidecar_data, Unset):
@@ -97,7 +99,6 @@ class AssetMediaCreateDto:
                 "deviceId": device_id,
                 "fileCreatedAt": file_created_at,
                 "fileModifiedAt": file_modified_at,
-                "metadata": metadata,
             }
         )
         if duration is not UNSET:
@@ -108,6 +109,8 @@ class AssetMediaCreateDto:
             field_dict["isFavorite"] = is_favorite
         if live_photo_video_id is not UNSET:
             field_dict["livePhotoVideoId"] = live_photo_video_id
+        if metadata is not UNSET:
+            field_dict["metadata"] = metadata
         if sidecar_data is not UNSET:
             field_dict["sidecarData"] = sidecar_data
         if visibility is not UNSET:
@@ -128,9 +131,6 @@ class AssetMediaCreateDto:
 
         files.append(("fileModifiedAt", (None, self.file_modified_at.isoformat().encode(), "text/plain")))
 
-        for metadata_item_element in self.metadata:
-            files.append(("metadata", (None, json.dumps(metadata_item_element.to_dict()).encode(), "application/json")))
-
         if not isinstance(self.duration, Unset):
             files.append(("duration", (None, str(self.duration).encode(), "text/plain")))
 
@@ -142,6 +142,12 @@ class AssetMediaCreateDto:
 
         if not isinstance(self.live_photo_video_id, Unset):
             files.append(("livePhotoVideoId", (None, str(self.live_photo_video_id), "text/plain")))
+
+        if not isinstance(self.metadata, Unset):
+            for metadata_item_element in self.metadata:
+                files.append(
+                    ("metadata", (None, json.dumps(metadata_item_element.to_dict()).encode(), "application/json"))
+                )
 
         if not isinstance(self.sidecar_data, Unset):
             files.append(("sidecarData", self.sidecar_data.to_tuple()))
@@ -169,13 +175,6 @@ class AssetMediaCreateDto:
 
         file_modified_at = isoparse(d.pop("fileModifiedAt"))
 
-        metadata = []
-        _metadata = d.pop("metadata")
-        for metadata_item_data in _metadata:
-            metadata_item = AssetMetadataUpsertItemDto.from_dict(metadata_item_data)
-
-            metadata.append(metadata_item)
-
         duration = d.pop("duration", UNSET)
 
         filename = d.pop("filename", UNSET)
@@ -188,6 +187,15 @@ class AssetMediaCreateDto:
             live_photo_video_id = UNSET
         else:
             live_photo_video_id = UUID(_live_photo_video_id)
+
+        _metadata = d.pop("metadata", UNSET)
+        metadata: list[AssetMetadataUpsertItemDto] | Unset = UNSET
+        if _metadata is not UNSET:
+            metadata = []
+            for metadata_item_data in _metadata:
+                metadata_item = AssetMetadataUpsertItemDto.from_dict(metadata_item_data)
+
+                metadata.append(metadata_item)
 
         _sidecar_data = d.pop("sidecarData", UNSET)
         sidecar_data: File | Unset
@@ -209,11 +217,11 @@ class AssetMediaCreateDto:
             device_id=device_id,
             file_created_at=file_created_at,
             file_modified_at=file_modified_at,
-            metadata=metadata,
             duration=duration,
             filename=filename,
             is_favorite=is_favorite,
             live_photo_video_id=live_photo_video_id,
+            metadata=metadata,
             sidecar_data=sidecar_data,
             visibility=visibility,
         )

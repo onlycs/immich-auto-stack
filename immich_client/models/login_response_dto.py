@@ -13,14 +13,14 @@ T = TypeVar("T", bound="LoginResponseDto")
 class LoginResponseDto:
     """
     Attributes:
-        access_token (str):
-        is_admin (bool):
-        is_onboarded (bool):
-        name (str):
-        profile_image_path (str):
-        should_change_password (bool):
-        user_email (str):
-        user_id (str):
+        access_token (str): Access token
+        is_admin (bool): Is admin user
+        is_onboarded (bool): Is onboarded
+        name (str): User name
+        profile_image_path (str): Profile image path
+        should_change_password (bool): Should change password
+        user_email (str): User email
+        user_id (str): User ID
     """
 
     access_token: str

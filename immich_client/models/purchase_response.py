@@ -13,8 +13,8 @@ T = TypeVar("T", bound="PurchaseResponse")
 class PurchaseResponse:
     """
     Attributes:
-        hide_buy_button_until (str):
-        show_support_badge (bool):
+        hide_buy_button_until (str): Date until which to hide buy button
+        show_support_badge (bool): Whether to show support badge
     """
 
     hide_buy_button_until: str

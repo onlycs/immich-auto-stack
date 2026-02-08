@@ -15,8 +15,8 @@ T = TypeVar("T", bound="FoldersUpdate")
 class FoldersUpdate:
     """
     Attributes:
-        enabled (bool | Unset):
-        sidebar_web (bool | Unset):
+        enabled (bool | Unset): Whether folders are enabled
+        sidebar_web (bool | Unset): Whether folders appear in web sidebar
     """
 
     enabled: bool | Unset = UNSET

@@ -19,7 +19,7 @@ T = TypeVar("T", bound="AlbumUserResponseDto")
 class AlbumUserResponseDto:
     """
     Attributes:
-        role (AlbumUserRole):
+        role (AlbumUserRole): Album user role
         user (UserResponseDto):
     """
 

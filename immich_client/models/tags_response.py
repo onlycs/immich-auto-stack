@@ -13,8 +13,8 @@ T = TypeVar("T", bound="TagsResponse")
 class TagsResponse:
     """
     Attributes:
-        enabled (bool):  Default: True.
-        sidebar_web (bool):  Default: True.
+        enabled (bool): Whether tags are enabled Default: True.
+        sidebar_web (bool): Whether tags appear in web sidebar Default: True.
     """
 
     enabled: bool = True

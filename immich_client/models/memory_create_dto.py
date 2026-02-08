@@ -24,11 +24,11 @@ class MemoryCreateDto:
     """
     Attributes:
         data (OnThisDayDto):
-        memory_at (datetime.datetime):
+        memory_at (datetime.datetime): Memory date
         type_ (MemoryType):
-        asset_ids (list[UUID] | Unset):
-        is_saved (bool | Unset):
-        seen_at (datetime.datetime | Unset):
+        asset_ids (list[UUID] | Unset): Asset IDs to associate with memory
+        is_saved (bool | Unset): Is memory saved
+        seen_at (datetime.datetime | Unset): Date when memory was seen
     """
 
     data: OnThisDayDto

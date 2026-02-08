@@ -17,7 +17,7 @@ T = TypeVar("T", bound="PeopleUpdateDto")
 class PeopleUpdateDto:
     """
     Attributes:
-        people (list[PeopleUpdateItem]):
+        people (list[PeopleUpdateItem]): People to update
     """
 
     people: list[PeopleUpdateItem]

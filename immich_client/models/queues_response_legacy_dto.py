@@ -20,6 +20,7 @@ class QueuesResponseLegacyDto:
         background_task (QueueResponseLegacyDto):
         backup_database (QueueResponseLegacyDto):
         duplicate_detection (QueueResponseLegacyDto):
+        editor (QueueResponseLegacyDto):
         face_detection (QueueResponseLegacyDto):
         facial_recognition (QueueResponseLegacyDto):
         library (QueueResponseLegacyDto):
@@ -39,6 +40,7 @@ class QueuesResponseLegacyDto:
     background_task: QueueResponseLegacyDto
     backup_database: QueueResponseLegacyDto
     duplicate_detection: QueueResponseLegacyDto
+    editor: QueueResponseLegacyDto
     face_detection: QueueResponseLegacyDto
     facial_recognition: QueueResponseLegacyDto
     library: QueueResponseLegacyDto
@@ -61,6 +63,8 @@ class QueuesResponseLegacyDto:
         backup_database = self.backup_database.to_dict()
 
         duplicate_detection = self.duplicate_detection.to_dict()
+
+        editor = self.editor.to_dict()
 
         face_detection = self.face_detection.to_dict()
 
@@ -97,6 +101,7 @@ class QueuesResponseLegacyDto:
                 "backgroundTask": background_task,
                 "backupDatabase": backup_database,
                 "duplicateDetection": duplicate_detection,
+                "editor": editor,
                 "faceDetection": face_detection,
                 "facialRecognition": facial_recognition,
                 "library": library,
@@ -126,6 +131,8 @@ class QueuesResponseLegacyDto:
         backup_database = QueueResponseLegacyDto.from_dict(d.pop("backupDatabase"))
 
         duplicate_detection = QueueResponseLegacyDto.from_dict(d.pop("duplicateDetection"))
+
+        editor = QueueResponseLegacyDto.from_dict(d.pop("editor"))
 
         face_detection = QueueResponseLegacyDto.from_dict(d.pop("faceDetection"))
 
@@ -159,6 +166,7 @@ class QueuesResponseLegacyDto:
             background_task=background_task,
             backup_database=backup_database,
             duplicate_detection=duplicate_detection,
+            editor=editor,
             face_detection=face_detection,
             facial_recognition=facial_recognition,
             library=library,

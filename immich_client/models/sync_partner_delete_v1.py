@@ -13,8 +13,8 @@ T = TypeVar("T", bound="SyncPartnerDeleteV1")
 class SyncPartnerDeleteV1:
     """
     Attributes:
-        shared_by_id (str):
-        shared_with_id (str):
+        shared_by_id (str): Shared by ID
+        shared_with_id (str): Shared with ID
     """
 
     shared_by_id: str

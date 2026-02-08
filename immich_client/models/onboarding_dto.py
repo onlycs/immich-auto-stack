@@ -13,7 +13,7 @@ T = TypeVar("T", bound="OnboardingDto")
 class OnboardingDto:
     """
     Attributes:
-        is_onboarded (bool):
+        is_onboarded (bool): Is user onboarded
     """
 
     is_onboarded: bool

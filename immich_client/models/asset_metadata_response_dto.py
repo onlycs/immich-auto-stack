@@ -8,8 +8,6 @@ from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 from dateutil.parser import isoparse
 
-from ..models.asset_metadata_key import AssetMetadataKey
-
 if TYPE_CHECKING:
     from ..models.asset_metadata_response_dto_value import AssetMetadataResponseDtoValue
 
@@ -21,18 +19,18 @@ T = TypeVar("T", bound="AssetMetadataResponseDto")
 class AssetMetadataResponseDto:
     """
     Attributes:
-        key (AssetMetadataKey):
-        updated_at (datetime.datetime):
-        value (AssetMetadataResponseDtoValue):
+        key (str): Metadata key
+        updated_at (datetime.datetime): Last update date
+        value (AssetMetadataResponseDtoValue): Metadata value (object)
     """
 
-    key: AssetMetadataKey
+    key: str
     updated_at: datetime.datetime
     value: AssetMetadataResponseDtoValue
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        key = self.key.value
+        key = self.key
 
         updated_at = self.updated_at.isoformat()
 
@@ -55,7 +53,7 @@ class AssetMetadataResponseDto:
         from ..models.asset_metadata_response_dto_value import AssetMetadataResponseDtoValue
 
         d = dict(src_dict)
-        key = AssetMetadataKey(d.pop("key"))
+        key = d.pop("key")
 
         updated_at = isoparse(d.pop("updatedAt"))
 

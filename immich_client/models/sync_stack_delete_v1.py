@@ -13,7 +13,7 @@ T = TypeVar("T", bound="SyncStackDeleteV1")
 class SyncStackDeleteV1:
     """
     Attributes:
-        stack_id (str):
+        stack_id (str): Stack ID
     """
 
     stack_id: str

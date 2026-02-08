@@ -17,9 +17,9 @@ T = TypeVar("T", bound="AssetDeltaSyncResponseDto")
 class AssetDeltaSyncResponseDto:
     """
     Attributes:
-        deleted (list[str]):
-        needs_full_sync (bool):
-        upserted (list[AssetResponseDto]):
+        deleted (list[str]): Deleted asset IDs
+        needs_full_sync (bool): Whether full sync is needed
+        upserted (list[AssetResponseDto]): Upserted assets
     """
 
     deleted: list[str]

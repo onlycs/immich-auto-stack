@@ -16,7 +16,7 @@ T = TypeVar("T", bound="SyncAckDeleteDto")
 class SyncAckDeleteDto:
     """
     Attributes:
-        types (list[SyncEntityType] | Unset):
+        types (list[SyncEntityType] | Unset): Sync entity types to delete acks for
     """
 
     types: list[SyncEntityType] | Unset = UNSET

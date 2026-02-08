@@ -15,9 +15,9 @@ T = TypeVar("T", bound="SyncAlbumUserV1")
 class SyncAlbumUserV1:
     """
     Attributes:
-        album_id (str):
-        role (AlbumUserRole):
-        user_id (str):
+        album_id (str): Album ID
+        role (AlbumUserRole): Album user role
+        user_id (str): User ID
     """
 
     album_id: str

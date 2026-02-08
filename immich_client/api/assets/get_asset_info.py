@@ -17,6 +17,7 @@ def _get_kwargs(
     key: str | Unset = UNSET,
     slug: str | Unset = UNSET,
 ) -> dict[str, Any]:
+
     params: dict[str, Any] = {}
 
     params["key"] = key

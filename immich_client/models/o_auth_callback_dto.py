@@ -15,9 +15,9 @@ T = TypeVar("T", bound="OAuthCallbackDto")
 class OAuthCallbackDto:
     """
     Attributes:
-        url (str):
-        code_verifier (str | Unset):
-        state (str | Unset):
+        url (str): OAuth callback URL
+        code_verifier (str | Unset): OAuth code verifier (PKCE)
+        state (str | Unset): OAuth state parameter
     """
 
     url: str

@@ -15,7 +15,7 @@ T = TypeVar("T", bound="RatingsUpdate")
 class RatingsUpdate:
     """
     Attributes:
-        enabled (bool | Unset):
+        enabled (bool | Unset): Whether ratings are enabled
     """
 
     enabled: bool | Unset = UNSET

@@ -17,8 +17,8 @@ T = TypeVar("T", bound="DuplicateResponseDto")
 class DuplicateResponseDto:
     """
     Attributes:
-        assets (list[AssetResponseDto]):
-        duplicate_id (str):
+        assets (list[AssetResponseDto]): Duplicate assets
+        duplicate_id (str): Duplicate group ID
     """
 
     assets: list[AssetResponseDto]

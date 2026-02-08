@@ -13,8 +13,8 @@ T = TypeVar("T", bound="SyncAlbumToAssetV1")
 class SyncAlbumToAssetV1:
     """
     Attributes:
-        album_id (str):
-        asset_id (str):
+        album_id (str): Album ID
+        asset_id (str): Asset ID
     """
 
     album_id: str

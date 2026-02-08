@@ -13,7 +13,7 @@ T = TypeVar("T", bound="SearchStatisticsResponseDto")
 class SearchStatisticsResponseDto:
     """
     Attributes:
-        total (int):
+        total (int): Total number of matching assets
     """
 
     total: int

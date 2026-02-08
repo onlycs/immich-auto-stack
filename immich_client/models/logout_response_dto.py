@@ -13,8 +13,8 @@ T = TypeVar("T", bound="LogoutResponseDto")
 class LogoutResponseDto:
     """
     Attributes:
-        redirect_uri (str):
-        successful (bool):
+        redirect_uri (str): Redirect URI
+        successful (bool): Logout successful
     """
 
     redirect_uri: str

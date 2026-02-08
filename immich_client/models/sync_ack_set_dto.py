@@ -13,7 +13,7 @@ T = TypeVar("T", bound="SyncAckSetDto")
 class SyncAckSetDto:
     """
     Attributes:
-        acks (list[str]):
+        acks (list[str]): Acknowledgment IDs (max 1000)
     """
 
     acks: list[str]

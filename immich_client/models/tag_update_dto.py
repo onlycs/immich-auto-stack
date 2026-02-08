@@ -15,7 +15,7 @@ T = TypeVar("T", bound="TagUpdateDto")
 class TagUpdateDto:
     """
     Attributes:
-        color (None | str | Unset):
+        color (None | str | Unset): Tag color (hex)
     """
 
     color: None | str | Unset = UNSET

@@ -13,8 +13,8 @@ T = TypeVar("T", bound="DuplicateDetectionConfig")
 class DuplicateDetectionConfig:
     """
     Attributes:
-        enabled (bool):
-        max_distance (float):
+        enabled (bool): Whether the task is enabled
+        max_distance (float): Maximum distance threshold for duplicate detection
     """
 
     enabled: bool

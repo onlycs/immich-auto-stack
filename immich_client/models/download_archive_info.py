@@ -13,8 +13,8 @@ T = TypeVar("T", bound="DownloadArchiveInfo")
 class DownloadArchiveInfo:
     """
     Attributes:
-        asset_ids (list[str]):
-        size (int):
+        asset_ids (list[str]): Asset IDs in this archive
+        size (int): Archive size in bytes
     """
 
     asset_ids: list[str]

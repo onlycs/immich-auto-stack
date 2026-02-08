@@ -16,7 +16,7 @@ T = TypeVar("T", bound="StackUpdateDto")
 class StackUpdateDto:
     """
     Attributes:
-        primary_asset_id (UUID | Unset):
+        primary_asset_id (UUID | Unset): Primary asset ID
     """
 
     primary_asset_id: UUID | Unset = UNSET

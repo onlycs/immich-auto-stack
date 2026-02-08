@@ -7,6 +7,7 @@ from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..models.image_format import ImageFormat
+from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="SystemConfigGeneratedFullsizeImageDto")
 
@@ -15,14 +16,16 @@ T = TypeVar("T", bound="SystemConfigGeneratedFullsizeImageDto")
 class SystemConfigGeneratedFullsizeImageDto:
     """
     Attributes:
-        enabled (bool):
-        format_ (ImageFormat):
-        quality (int):
+        enabled (bool): Enabled
+        format_ (ImageFormat): Image format
+        quality (int): Quality
+        progressive (bool | Unset): Progressive Default: False.
     """
 
     enabled: bool
     format_: ImageFormat
     quality: int
+    progressive: bool | Unset = False
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -31,6 +34,8 @@ class SystemConfigGeneratedFullsizeImageDto:
         format_ = self.format_.value
 
         quality = self.quality
+
+        progressive = self.progressive
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -41,6 +46,8 @@ class SystemConfigGeneratedFullsizeImageDto:
                 "quality": quality,
             }
         )
+        if progressive is not UNSET:
+            field_dict["progressive"] = progressive
 
         return field_dict
 
@@ -53,10 +60,13 @@ class SystemConfigGeneratedFullsizeImageDto:
 
         quality = d.pop("quality")
 
+        progressive = d.pop("progressive", UNSET)
+
         system_config_generated_fullsize_image_dto = cls(
             enabled=enabled,
             format_=format_,
             quality=quality,
+            progressive=progressive,
         )
 
         system_config_generated_fullsize_image_dto.additional_properties = d

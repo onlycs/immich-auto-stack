@@ -16,9 +16,9 @@ T = TypeVar("T", bound="BulkIdResponseDto")
 class BulkIdResponseDto:
     """
     Attributes:
-        id (str):
-        success (bool):
-        error (BulkIdResponseDtoError | Unset):
+        id (str): ID
+        success (bool): Whether operation succeeded
+        error (BulkIdResponseDtoError | Unset): Error reason if failed
     """
 
     id: str

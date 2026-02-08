@@ -14,14 +14,14 @@ T = TypeVar("T", bound="AssetFaceCreateDto")
 class AssetFaceCreateDto:
     """
     Attributes:
-        asset_id (UUID):
-        height (int):
-        image_height (int):
-        image_width (int):
-        person_id (UUID):
-        width (int):
-        x (int):
-        y (int):
+        asset_id (UUID): Asset ID
+        height (int): Face bounding box height
+        image_height (int): Image height in pixels
+        image_width (int): Image width in pixels
+        person_id (UUID): Person ID
+        width (int): Face bounding box width
+        x (int): Face bounding box X coordinate
+        y (int): Face bounding box Y coordinate
     """
 
     asset_id: UUID

@@ -7,15 +7,15 @@ import httpx
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
-from ...models.asset_metadata_key import AssetMetadataKey
 from ...models.asset_metadata_response_dto import AssetMetadataResponseDto
 from ...types import Response
 
 
 def _get_kwargs(
     id: UUID,
-    key: AssetMetadataKey,
+    key: str,
 ) -> dict[str, Any]:
+
     _kwargs: dict[str, Any] = {
         "method": "get",
         "url": "/assets/{id}/metadata/{key}".format(
@@ -54,7 +54,7 @@ def _build_response(
 
 def sync_detailed(
     id: UUID,
-    key: AssetMetadataKey,
+    key: str,
     *,
     client: AuthenticatedClient,
 ) -> Response[AssetMetadataResponseDto]:
@@ -64,7 +64,7 @@ def sync_detailed(
 
     Args:
         id (UUID):
-        key (AssetMetadataKey):
+        key (str):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -88,7 +88,7 @@ def sync_detailed(
 
 def sync(
     id: UUID,
-    key: AssetMetadataKey,
+    key: str,
     *,
     client: AuthenticatedClient,
 ) -> AssetMetadataResponseDto | None:
@@ -98,7 +98,7 @@ def sync(
 
     Args:
         id (UUID):
-        key (AssetMetadataKey):
+        key (str):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -117,7 +117,7 @@ def sync(
 
 async def asyncio_detailed(
     id: UUID,
-    key: AssetMetadataKey,
+    key: str,
     *,
     client: AuthenticatedClient,
 ) -> Response[AssetMetadataResponseDto]:
@@ -127,7 +127,7 @@ async def asyncio_detailed(
 
     Args:
         id (UUID):
-        key (AssetMetadataKey):
+        key (str):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -149,7 +149,7 @@ async def asyncio_detailed(
 
 async def asyncio(
     id: UUID,
-    key: AssetMetadataKey,
+    key: str,
     *,
     client: AuthenticatedClient,
 ) -> AssetMetadataResponseDto | None:
@@ -159,7 +159,7 @@ async def asyncio(
 
     Args:
         id (UUID):
-        key (AssetMetadataKey):
+        key (str):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

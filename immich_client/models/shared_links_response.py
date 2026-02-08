@@ -13,8 +13,8 @@ T = TypeVar("T", bound="SharedLinksResponse")
 class SharedLinksResponse:
     """
     Attributes:
-        enabled (bool):  Default: True.
-        sidebar_web (bool):  Default: False.
+        enabled (bool): Whether shared links are enabled Default: True.
+        sidebar_web (bool): Whether shared links appear in web sidebar Default: False.
     """
 
     enabled: bool = True

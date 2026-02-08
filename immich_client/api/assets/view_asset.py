@@ -15,11 +15,15 @@ from ...types import UNSET, File, Response, Unset
 def _get_kwargs(
     id: UUID,
     *,
+    edited: bool | Unset = False,
     key: str | Unset = UNSET,
     size: AssetMediaSize | Unset = UNSET,
     slug: str | Unset = UNSET,
 ) -> dict[str, Any]:
+
     params: dict[str, Any] = {}
+
+    params["edited"] = edited
 
     params["key"] = key
 
@@ -69,16 +73,19 @@ def sync_detailed(
     id: UUID,
     *,
     client: AuthenticatedClient,
+    edited: bool | Unset = False,
     key: str | Unset = UNSET,
     size: AssetMediaSize | Unset = UNSET,
     slug: str | Unset = UNSET,
 ) -> Response[File]:
     """View asset thumbnail
 
-     Retrieve the thumbnail image for the specified asset.
+     Retrieve the thumbnail image for the specified asset. Viewing the fullsize thumbnail might redirect
+    to downloadAsset, which requires a different permission.
 
     Args:
         id (UUID):
+        edited (bool | Unset):  Default: False.
         key (str | Unset):
         size (AssetMediaSize | Unset):
         slug (str | Unset):
@@ -93,6 +100,7 @@ def sync_detailed(
 
     kwargs = _get_kwargs(
         id=id,
+        edited=edited,
         key=key,
         size=size,
         slug=slug,
@@ -109,16 +117,19 @@ def sync(
     id: UUID,
     *,
     client: AuthenticatedClient,
+    edited: bool | Unset = False,
     key: str | Unset = UNSET,
     size: AssetMediaSize | Unset = UNSET,
     slug: str | Unset = UNSET,
 ) -> File | None:
     """View asset thumbnail
 
-     Retrieve the thumbnail image for the specified asset.
+     Retrieve the thumbnail image for the specified asset. Viewing the fullsize thumbnail might redirect
+    to downloadAsset, which requires a different permission.
 
     Args:
         id (UUID):
+        edited (bool | Unset):  Default: False.
         key (str | Unset):
         size (AssetMediaSize | Unset):
         slug (str | Unset):
@@ -134,6 +145,7 @@ def sync(
     return sync_detailed(
         id=id,
         client=client,
+        edited=edited,
         key=key,
         size=size,
         slug=slug,
@@ -144,16 +156,19 @@ async def asyncio_detailed(
     id: UUID,
     *,
     client: AuthenticatedClient,
+    edited: bool | Unset = False,
     key: str | Unset = UNSET,
     size: AssetMediaSize | Unset = UNSET,
     slug: str | Unset = UNSET,
 ) -> Response[File]:
     """View asset thumbnail
 
-     Retrieve the thumbnail image for the specified asset.
+     Retrieve the thumbnail image for the specified asset. Viewing the fullsize thumbnail might redirect
+    to downloadAsset, which requires a different permission.
 
     Args:
         id (UUID):
+        edited (bool | Unset):  Default: False.
         key (str | Unset):
         size (AssetMediaSize | Unset):
         slug (str | Unset):
@@ -168,6 +183,7 @@ async def asyncio_detailed(
 
     kwargs = _get_kwargs(
         id=id,
+        edited=edited,
         key=key,
         size=size,
         slug=slug,
@@ -182,16 +198,19 @@ async def asyncio(
     id: UUID,
     *,
     client: AuthenticatedClient,
+    edited: bool | Unset = False,
     key: str | Unset = UNSET,
     size: AssetMediaSize | Unset = UNSET,
     slug: str | Unset = UNSET,
 ) -> File | None:
     """View asset thumbnail
 
-     Retrieve the thumbnail image for the specified asset.
+     Retrieve the thumbnail image for the specified asset. Viewing the fullsize thumbnail might redirect
+    to downloadAsset, which requires a different permission.
 
     Args:
         id (UUID):
+        edited (bool | Unset):  Default: False.
         key (str | Unset):
         size (AssetMediaSize | Unset):
         slug (str | Unset):
@@ -208,6 +227,7 @@ async def asyncio(
         await asyncio_detailed(
             id=id,
             client=client,
+            edited=edited,
             key=key,
             size=size,
             slug=slug,

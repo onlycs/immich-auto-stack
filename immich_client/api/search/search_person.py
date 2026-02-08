@@ -14,6 +14,7 @@ def _get_kwargs(
     name: str,
     with_hidden: bool | Unset = UNSET,
 ) -> dict[str, Any]:
+
     params: dict[str, Any] = {}
 
     params["name"] = name

@@ -17,7 +17,7 @@ T = TypeVar("T", bound="AssetFaceUpdateDto")
 class AssetFaceUpdateDto:
     """
     Attributes:
-        data (list[AssetFaceUpdateItem]):
+        data (list[AssetFaceUpdateItem]): Face update items
     """
 
     data: list[AssetFaceUpdateItem]

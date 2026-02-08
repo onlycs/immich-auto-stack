@@ -16,8 +16,8 @@ T = TypeVar("T", bound="AssetJobsDto")
 class AssetJobsDto:
     """
     Attributes:
-        asset_ids (list[UUID]):
-        name (AssetJobName):
+        asset_ids (list[UUID]): Asset IDs
+        name (AssetJobName): Job name
     """
 
     asset_ids: list[UUID]

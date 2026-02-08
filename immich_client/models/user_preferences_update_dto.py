@@ -30,7 +30,7 @@ T = TypeVar("T", bound="UserPreferencesUpdateDto")
 class UserPreferencesUpdateDto:
     """
     Attributes:
-        albums (AlbumsUpdate | Unset):
+        albums (AlbumsUpdate | Unset): Album preferences
         avatar (AvatarUpdate | Unset):
         cast (CastUpdate | Unset):
         download (DownloadUpdate | Unset):

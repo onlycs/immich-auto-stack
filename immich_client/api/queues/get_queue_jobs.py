@@ -17,6 +17,7 @@ def _get_kwargs(
     *,
     status: list[QueueJobStatus] | Unset = UNSET,
 ) -> dict[str, Any]:
+
     params: dict[str, Any] = {}
 
     json_status: list[str] | Unset = UNSET

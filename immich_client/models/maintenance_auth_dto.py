@@ -13,7 +13,7 @@ T = TypeVar("T", bound="MaintenanceAuthDto")
 class MaintenanceAuthDto:
     """
     Attributes:
-        username (str):
+        username (str): Maintenance username
     """
 
     username: str

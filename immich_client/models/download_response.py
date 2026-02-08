@@ -13,8 +13,8 @@ T = TypeVar("T", bound="DownloadResponse")
 class DownloadResponse:
     """
     Attributes:
-        archive_size (int):
-        include_embedded_videos (bool):  Default: False.
+        archive_size (int): Maximum archive size in bytes
+        include_embedded_videos (bool): Whether to include embedded videos in downloads Default: False.
     """
 
     archive_size: int

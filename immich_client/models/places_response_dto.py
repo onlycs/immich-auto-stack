@@ -15,11 +15,11 @@ T = TypeVar("T", bound="PlacesResponseDto")
 class PlacesResponseDto:
     """
     Attributes:
-        latitude (float):
-        longitude (float):
-        name (str):
-        admin1name (str | Unset):
-        admin2name (str | Unset):
+        latitude (float): Latitude coordinate
+        longitude (float): Longitude coordinate
+        name (str): Place name
+        admin1name (str | Unset): Administrative level 1 name (state/province)
+        admin2name (str | Unset): Administrative level 2 name (county/district)
     """
 
     latitude: float

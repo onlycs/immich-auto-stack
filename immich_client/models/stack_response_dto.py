@@ -17,9 +17,9 @@ T = TypeVar("T", bound="StackResponseDto")
 class StackResponseDto:
     """
     Attributes:
-        assets (list[AssetResponseDto]):
-        id (str):
-        primary_asset_id (str):
+        assets (list[AssetResponseDto]): Stack assets
+        id (str): Stack ID
+        primary_asset_id (str): Primary asset ID
     """
 
     assets: list[AssetResponseDto]

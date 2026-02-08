@@ -13,8 +13,8 @@ T = TypeVar("T", bound="CheckExistingAssetsDto")
 class CheckExistingAssetsDto:
     """
     Attributes:
-        device_asset_ids (list[str]):
-        device_id (str):
+        device_asset_ids (list[str]): Device asset IDs to check
+        device_id (str): Device ID
     """
 
     device_asset_ids: list[str]

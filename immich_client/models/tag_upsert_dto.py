@@ -13,7 +13,7 @@ T = TypeVar("T", bound="TagUpsertDto")
 class TagUpsertDto:
     """
     Attributes:
-        tags (list[str]):
+        tags (list[str]): Tag names to upsert
     """
 
     tags: list[str]

@@ -14,6 +14,7 @@ def _get_kwargs(
     id: UUID,
     user_id: str,
 ) -> dict[str, Any]:
+
     _kwargs: dict[str, Any] = {
         "method": "delete",
         "url": "/albums/{id}/user/{user_id}".format(

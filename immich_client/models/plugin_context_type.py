@@ -1,7 +1,7 @@
 from enum import Enum
 
 
-class PluginContext(str, Enum):
+class PluginContextType(str, Enum):
     ALBUM = "album"
     ASSET = "asset"
     PERSON = "person"

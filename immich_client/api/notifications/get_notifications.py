@@ -19,6 +19,7 @@ def _get_kwargs(
     type_: NotificationType | Unset = UNSET,
     unread: bool | Unset = UNSET,
 ) -> dict[str, Any]:
+
     params: dict[str, Any] = {}
 
     json_id: str | Unset = UNSET

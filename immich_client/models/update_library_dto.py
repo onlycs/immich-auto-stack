@@ -15,9 +15,9 @@ T = TypeVar("T", bound="UpdateLibraryDto")
 class UpdateLibraryDto:
     """
     Attributes:
-        exclusion_patterns (list[str] | Unset):
-        import_paths (list[str] | Unset):
-        name (str | Unset):
+        exclusion_patterns (list[str] | Unset): Exclusion patterns (max 128)
+        import_paths (list[str] | Unset): Import paths (max 128)
+        name (str | Unset): Library name
     """
 
     exclusion_patterns: list[str] | Unset = UNSET

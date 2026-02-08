@@ -15,7 +15,7 @@ T = TypeVar("T", bound="UserAdminDeleteDto")
 class UserAdminDeleteDto:
     """
     Attributes:
-        force (bool | Unset):
+        force (bool | Unset): Force delete even if user has assets
     """
 
     force: bool | Unset = UNSET

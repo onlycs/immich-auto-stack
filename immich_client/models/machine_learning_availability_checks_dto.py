@@ -13,7 +13,7 @@ T = TypeVar("T", bound="MachineLearningAvailabilityChecksDto")
 class MachineLearningAvailabilityChecksDto:
     """
     Attributes:
-        enabled (bool):
+        enabled (bool): Enabled
         interval (float):
         timeout (float):
     """

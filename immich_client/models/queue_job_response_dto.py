@@ -20,10 +20,10 @@ T = TypeVar("T", bound="QueueJobResponseDto")
 class QueueJobResponseDto:
     """
     Attributes:
-        data (QueueJobResponseDtoData):
-        name (JobName):
-        timestamp (int):
-        id (str | Unset):
+        data (QueueJobResponseDtoData): Job data payload
+        name (JobName): Job name
+        timestamp (int): Job creation timestamp
+        id (str | Unset): Job ID
     """
 
     data: QueueJobResponseDtoData
