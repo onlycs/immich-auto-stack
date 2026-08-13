@@ -1,14 +1,11 @@
 name: update
 
 on:
-  # manual trigger
   workflow_dispatch:
-  # every 14 days should be enough
   schedule:
     - cron: "0 0 */14 * *"
 
 permissions:
-  # push to repository to update files
   contents: write
 
 jobs:
