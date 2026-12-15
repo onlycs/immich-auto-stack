@@ -2,12 +2,13 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 from typing import Any, TypeVar
+from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.asset_bulk_upload_check_result_action import AssetBulkUploadCheckResultAction
-from ..models.asset_bulk_upload_check_result_reason import AssetBulkUploadCheckResultReason
+from ..models.asset_reject_reason import AssetRejectReason
+from ..models.asset_upload_action import AssetUploadAction
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="AssetBulkUploadCheckResult")
@@ -17,18 +18,18 @@ T = TypeVar("T", bound="AssetBulkUploadCheckResult")
 class AssetBulkUploadCheckResult:
     """
     Attributes:
-        action (AssetBulkUploadCheckResultAction): Upload action
-        id (str): Asset ID
-        asset_id (str | Unset): Existing asset ID if duplicate
+        action (AssetUploadAction): Upload action
+        id (str): Client-side identifier echoed from the request to match results to inputs
+        asset_id (UUID | Unset): Existing asset ID if duplicate
         is_trashed (bool | Unset): Whether existing asset is trashed
-        reason (AssetBulkUploadCheckResultReason | Unset): Rejection reason if rejected
+        reason (AssetRejectReason | Unset): Rejection reason if rejected
     """
 
-    action: AssetBulkUploadCheckResultAction
+    action: AssetUploadAction
     id: str
-    asset_id: str | Unset = UNSET
+    asset_id: UUID | Unset = UNSET
     is_trashed: bool | Unset = UNSET
-    reason: AssetBulkUploadCheckResultReason | Unset = UNSET
+    reason: AssetRejectReason | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -36,7 +37,9 @@ class AssetBulkUploadCheckResult:
 
         id = self.id
 
-        asset_id = self.asset_id
+        asset_id: str | Unset = UNSET
+        if not isinstance(self.asset_id, Unset):
+            asset_id = str(self.asset_id)
 
         is_trashed = self.is_trashed
 
@@ -64,20 +67,25 @@ class AssetBulkUploadCheckResult:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        action = AssetBulkUploadCheckResultAction(d.pop("action"))
+        action = AssetUploadAction(d.pop("action"))
 
         id = d.pop("id")
 
-        asset_id = d.pop("assetId", UNSET)
+        _asset_id = d.pop("assetId", UNSET)
+        asset_id: UUID | Unset
+        if isinstance(_asset_id, Unset):
+            asset_id = UNSET
+        else:
+            asset_id = UUID(_asset_id)
 
         is_trashed = d.pop("isTrashed", UNSET)
 
         _reason = d.pop("reason", UNSET)
-        reason: AssetBulkUploadCheckResultReason | Unset
+        reason: AssetRejectReason | Unset
         if isinstance(_reason, Unset):
             reason = UNSET
         else:
-            reason = AssetBulkUploadCheckResultReason(_reason)
+            reason = AssetRejectReason(_reason)
 
         asset_bulk_upload_check_result = cls(
             action=action,

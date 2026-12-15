@@ -17,7 +17,7 @@ T = TypeVar("T", bound="DatabaseBackupUploadDto")
 class DatabaseBackupUploadDto:
     """
     Attributes:
-        file (File | Unset):
+        file (File | Unset): Database backup file
     """
 
     file: File | Unset = UNSET

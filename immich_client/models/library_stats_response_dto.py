@@ -13,16 +13,16 @@ T = TypeVar("T", bound="LibraryStatsResponseDto")
 class LibraryStatsResponseDto:
     """
     Attributes:
-        photos (int): Number of photos Default: 0.
-        total (int): Total number of assets Default: 0.
-        usage (int): Storage usage in bytes Default: 0.
-        videos (int): Number of videos Default: 0.
+        photos (int): Number of photos
+        total (int): Total number of assets
+        usage (int): Storage usage in bytes
+        videos (int): Number of videos
     """
 
-    photos: int = 0
-    total: int = 0
-    usage: int = 0
-    videos: int = 0
+    photos: int
+    total: int
+    usage: int
+    videos: int
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:

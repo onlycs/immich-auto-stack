@@ -20,7 +20,7 @@ class QueueResponseDto:
     """
     Attributes:
         is_paused (bool): Whether the queue is paused
-        name (QueueName):
+        name (QueueName): Queue name
         statistics (QueueStatisticsDto):
     """
 
@@ -50,7 +50,7 @@ class QueueResponseDto:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.queue_statistics_dto import QueueStatisticsDto
+        from ..models.queue_statistics_dto import QueueStatisticsDto  # noqa: PLC0415
 
         d = dict(src_dict)
         is_paused = d.pop("isPaused")

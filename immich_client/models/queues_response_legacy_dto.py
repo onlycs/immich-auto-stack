@@ -23,6 +23,7 @@ class QueuesResponseLegacyDto:
         editor (QueueResponseLegacyDto):
         face_detection (QueueResponseLegacyDto):
         facial_recognition (QueueResponseLegacyDto):
+        integrity_check (QueueResponseLegacyDto):
         library (QueueResponseLegacyDto):
         metadata_extraction (QueueResponseLegacyDto):
         migration (QueueResponseLegacyDto):
@@ -43,6 +44,7 @@ class QueuesResponseLegacyDto:
     editor: QueueResponseLegacyDto
     face_detection: QueueResponseLegacyDto
     facial_recognition: QueueResponseLegacyDto
+    integrity_check: QueueResponseLegacyDto
     library: QueueResponseLegacyDto
     metadata_extraction: QueueResponseLegacyDto
     migration: QueueResponseLegacyDto
@@ -69,6 +71,8 @@ class QueuesResponseLegacyDto:
         face_detection = self.face_detection.to_dict()
 
         facial_recognition = self.facial_recognition.to_dict()
+
+        integrity_check = self.integrity_check.to_dict()
 
         library = self.library.to_dict()
 
@@ -104,6 +108,7 @@ class QueuesResponseLegacyDto:
                 "editor": editor,
                 "faceDetection": face_detection,
                 "facialRecognition": facial_recognition,
+                "integrityCheck": integrity_check,
                 "library": library,
                 "metadataExtraction": metadata_extraction,
                 "migration": migration,
@@ -123,7 +128,7 @@ class QueuesResponseLegacyDto:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.queue_response_legacy_dto import QueueResponseLegacyDto
+        from ..models.queue_response_legacy_dto import QueueResponseLegacyDto  # noqa: PLC0415
 
         d = dict(src_dict)
         background_task = QueueResponseLegacyDto.from_dict(d.pop("backgroundTask"))
@@ -137,6 +142,8 @@ class QueuesResponseLegacyDto:
         face_detection = QueueResponseLegacyDto.from_dict(d.pop("faceDetection"))
 
         facial_recognition = QueueResponseLegacyDto.from_dict(d.pop("facialRecognition"))
+
+        integrity_check = QueueResponseLegacyDto.from_dict(d.pop("integrityCheck"))
 
         library = QueueResponseLegacyDto.from_dict(d.pop("library"))
 
@@ -169,6 +176,7 @@ class QueuesResponseLegacyDto:
             editor=editor,
             face_detection=face_detection,
             facial_recognition=facial_recognition,
+            integrity_check=integrity_check,
             library=library,
             metadata_extraction=metadata_extraction,
             migration=migration,

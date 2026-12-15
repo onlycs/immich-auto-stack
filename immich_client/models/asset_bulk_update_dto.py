@@ -19,26 +19,26 @@ class AssetBulkUpdateDto:
     Attributes:
         ids (list[UUID]): Asset IDs to update
         date_time_original (str | Unset): Original date and time
-        date_time_relative (float | Unset): Relative time offset in seconds
+        date_time_relative (int | Unset): Relative time offset in minutes
         description (str | Unset): Asset description
         duplicate_id (None | str | Unset): Duplicate ID
         is_favorite (bool | Unset): Mark as favorite
         latitude (float | Unset): Latitude coordinate
         longitude (float | Unset): Longitude coordinate
-        rating (float | Unset): Rating
+        rating (int | None | Unset): Rating in range [1-5] (starred), -1 (rejected), or null (unrated)
         time_zone (str | Unset): Time zone (IANA timezone)
         visibility (AssetVisibility | Unset): Asset visibility
     """
 
     ids: list[UUID]
     date_time_original: str | Unset = UNSET
-    date_time_relative: float | Unset = UNSET
+    date_time_relative: int | Unset = UNSET
     description: str | Unset = UNSET
     duplicate_id: None | str | Unset = UNSET
     is_favorite: bool | Unset = UNSET
     latitude: float | Unset = UNSET
     longitude: float | Unset = UNSET
-    rating: float | Unset = UNSET
+    rating: int | None | Unset = UNSET
     time_zone: str | Unset = UNSET
     visibility: AssetVisibility | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -67,7 +67,11 @@ class AssetBulkUpdateDto:
 
         longitude = self.longitude
 
-        rating = self.rating
+        rating: int | None | Unset
+        if isinstance(self.rating, Unset):
+            rating = UNSET
+        else:
+            rating = self.rating
 
         time_zone = self.time_zone
 
@@ -136,7 +140,14 @@ class AssetBulkUpdateDto:
 
         longitude = d.pop("longitude", UNSET)
 
-        rating = d.pop("rating", UNSET)
+        def _parse_rating(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        rating = _parse_rating(d.pop("rating", UNSET))
 
         time_zone = d.pop("timeZone", UNSET)
 

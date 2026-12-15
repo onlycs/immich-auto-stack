@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class AssetMediaSize(str, Enum):
+class AssetMediaSize(StrEnum):
     FULLSIZE = "fullsize"
     ORIGINAL = "original"
     PREVIEW = "preview"

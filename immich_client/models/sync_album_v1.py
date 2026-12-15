@@ -3,10 +3,10 @@ from __future__ import annotations
 import datetime
 from collections.abc import Mapping
 from typing import Any, TypeVar, cast
+from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.asset_order import AssetOrder
 
@@ -17,24 +17,24 @@ T = TypeVar("T", bound="SyncAlbumV1")
 class SyncAlbumV1:
     """
     Attributes:
-        created_at (datetime.datetime): Created at
+        created_at (datetime.datetime): Created at Example: 2024-01-01T00:00:00.000Z.
         description (str): Album description
-        id (str): Album ID
+        id (UUID): Album ID
         is_activity_enabled (bool): Is activity enabled
         name (str): Album name
         order (AssetOrder): Asset sort order
-        owner_id (str): Owner ID
+        owner_id (UUID): Owner ID
         thumbnail_asset_id (None | str): Thumbnail asset ID
-        updated_at (datetime.datetime): Updated at
+        updated_at (datetime.datetime): Updated at Example: 2024-01-01T00:00:00.000Z.
     """
 
     created_at: datetime.datetime
     description: str
-    id: str
+    id: UUID
     is_activity_enabled: bool
     name: str
     order: AssetOrder
-    owner_id: str
+    owner_id: UUID
     thumbnail_asset_id: None | str
     updated_at: datetime.datetime
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -44,7 +44,7 @@ class SyncAlbumV1:
 
         description = self.description
 
-        id = self.id
+        id = str(self.id)
 
         is_activity_enabled = self.is_activity_enabled
 
@@ -52,7 +52,7 @@ class SyncAlbumV1:
 
         order = self.order.value
 
-        owner_id = self.owner_id
+        owner_id = str(self.owner_id)
 
         thumbnail_asset_id: None | str
         thumbnail_asset_id = self.thumbnail_asset_id
@@ -80,11 +80,11 @@ class SyncAlbumV1:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        created_at = isoparse(d.pop("createdAt"))
+        created_at = datetime.datetime.fromisoformat(d.pop("createdAt"))
 
         description = d.pop("description")
 
-        id = d.pop("id")
+        id = UUID(d.pop("id"))
 
         is_activity_enabled = d.pop("isActivityEnabled")
 
@@ -92,7 +92,7 @@ class SyncAlbumV1:
 
         order = AssetOrder(d.pop("order"))
 
-        owner_id = d.pop("ownerId")
+        owner_id = UUID(d.pop("ownerId"))
 
         def _parse_thumbnail_asset_id(data: object) -> None | str:
             if data is None:
@@ -101,7 +101,7 @@ class SyncAlbumV1:
 
         thumbnail_asset_id = _parse_thumbnail_asset_id(d.pop("thumbnailAssetId"))
 
-        updated_at = isoparse(d.pop("updatedAt"))
+        updated_at = datetime.datetime.fromisoformat(d.pop("updatedAt"))
 
         sync_album_v1 = cls(
             created_at=created_at,

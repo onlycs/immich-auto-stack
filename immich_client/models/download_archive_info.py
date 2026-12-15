@@ -1,7 +1,8 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, TypeVar
+from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -13,16 +14,19 @@ T = TypeVar("T", bound="DownloadArchiveInfo")
 class DownloadArchiveInfo:
     """
     Attributes:
-        asset_ids (list[str]): Asset IDs in this archive
+        asset_ids (list[UUID]): Asset IDs in this archive
         size (int): Archive size in bytes
     """
 
-    asset_ids: list[str]
+    asset_ids: list[UUID]
     size: int
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        asset_ids = self.asset_ids
+        asset_ids = []
+        for asset_ids_item_data in self.asset_ids:
+            asset_ids_item = str(asset_ids_item_data)
+            asset_ids.append(asset_ids_item)
 
         size = self.size
 
@@ -40,7 +44,12 @@ class DownloadArchiveInfo:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        asset_ids = cast(list[str], d.pop("assetIds"))
+        asset_ids = []
+        _asset_ids = d.pop("assetIds")
+        for asset_ids_item_data in _asset_ids:
+            asset_ids_item = UUID(asset_ids_item_data)
+
+            asset_ids.append(asset_ids_item)
 
         size = d.pop("size")
 

@@ -14,7 +14,7 @@ class AssetBulkUploadCheckItem:
     """
     Attributes:
         checksum (str): Base64 or hex encoded SHA1 hash
-        id (str): Asset ID
+        id (str): Client-side identifier echoed in the response to match results to inputs (e.g. filename)
     """
 
     checksum: str

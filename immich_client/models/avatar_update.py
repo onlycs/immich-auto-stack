@@ -16,7 +16,7 @@ T = TypeVar("T", bound="AvatarUpdate")
 class AvatarUpdate:
     """
     Attributes:
-        color (UserAvatarColor | Unset): Avatar color
+        color (UserAvatarColor | Unset): User avatar color
     """
 
     color: UserAvatarColor | Unset = UNSET

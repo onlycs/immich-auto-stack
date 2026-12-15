@@ -41,7 +41,7 @@ class MaintenanceDetectInstallResponseDto:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.maintenance_detect_install_storage_folder_dto import MaintenanceDetectInstallStorageFolderDto
+        from ..models.maintenance_detect_install_storage_folder_dto import MaintenanceDetectInstallStorageFolderDto  # noqa: PLC0415
 
         d = dict(src_dict)
         storage = []

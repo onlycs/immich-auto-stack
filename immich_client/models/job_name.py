@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class JobName(str, Enum):
+class JobName(StrEnum):
     ASSETDELETE = "AssetDelete"
     ASSETDELETECHECK = "AssetDeleteCheck"
     ASSETDETECTDUPLICATES = "AssetDetectDuplicates"
@@ -17,13 +17,24 @@ class JobName(str, Enum):
     ASSETFILEMIGRATION = "AssetFileMigration"
     ASSETGENERATETHUMBNAILS = "AssetGenerateThumbnails"
     ASSETGENERATETHUMBNAILSQUEUEALL = "AssetGenerateThumbnailsQueueAll"
-    AUDITLOGCLEANUP = "AuditLogCleanup"
     AUDITTABLECLEANUP = "AuditTableCleanup"
+    AUTHCHALLENGECLEANUP = "AuthChallengeCleanup"
     DATABASEBACKUP = "DatabaseBackup"
     FACIALRECOGNITION = "FacialRecognition"
     FACIALRECOGNITIONQUEUEALL = "FacialRecognitionQueueAll"
     FILEDELETE = "FileDelete"
     FILEMIGRATIONQUEUEALL = "FileMigrationQueueAll"
+    HLSSESSIONCLEANUP = "HlsSessionCleanup"
+    INTEGRITYCHECKSUMFILES = "IntegrityChecksumFiles"
+    INTEGRITYCHECKSUMFILESREFRESH = "IntegrityChecksumFilesRefresh"
+    INTEGRITYDELETEREPORTS = "IntegrityDeleteReports"
+    INTEGRITYDELETEREPORTTYPE = "IntegrityDeleteReportType"
+    INTEGRITYMISSINGFILES = "IntegrityMissingFiles"
+    INTEGRITYMISSINGFILESQUEUEALL = "IntegrityMissingFilesQueueAll"
+    INTEGRITYMISSINGFILESREFRESH = "IntegrityMissingFilesRefresh"
+    INTEGRITYUNTRACKEDFILES = "IntegrityUntrackedFiles"
+    INTEGRITYUNTRACKEDFILESQUEUEALL = "IntegrityUntrackedFilesQueueAll"
+    INTEGRITYUNTRACKEDREFRESH = "IntegrityUntrackedRefresh"
     LIBRARYDELETE = "LibraryDelete"
     LIBRARYDELETECHECK = "LibraryDeleteCheck"
     LIBRARYREMOVEASSET = "LibraryRemoveAsset"
@@ -57,7 +68,7 @@ class JobName(str, Enum):
     USERDELETECHECK = "UserDeleteCheck"
     USERSYNCUSAGE = "UserSyncUsage"
     VERSIONCHECK = "VersionCheck"
-    WORKFLOWRUN = "WorkflowRun"
+    WORKFLOWASSETTRIGGER = "WorkflowAssetTrigger"
 
     def __str__(self) -> str:
         return str(self.value)

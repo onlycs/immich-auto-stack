@@ -2,11 +2,12 @@ from http import HTTPStatus
 from typing import Any
 from uuid import UUID
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
 from ...models.asset_order import AssetOrder
+from ...models.asset_order_by import AssetOrderBy
 from ...models.asset_visibility import AssetVisibility
 from ...models.time_bucket_asset_response_dto import TimeBucketAssetResponseDto
 from ...types import UNSET, Response, Unset
@@ -15,10 +16,12 @@ from ...types import UNSET, Response, Unset
 def _get_kwargs(
     *,
     album_id: UUID | Unset = UNSET,
+    bbox: str | Unset = UNSET,
     is_favorite: bool | Unset = UNSET,
     is_trashed: bool | Unset = UNSET,
     key: str | Unset = UNSET,
     order: AssetOrder | Unset = UNSET,
+    order_by: AssetOrderBy | Unset = UNSET,
     person_id: UUID | Unset = UNSET,
     slug: str | Unset = UNSET,
     tag_id: UUID | Unset = UNSET,
@@ -37,6 +40,8 @@ def _get_kwargs(
         json_album_id = str(album_id)
     params["albumId"] = json_album_id
 
+    params["bbox"] = bbox
+
     params["isFavorite"] = is_favorite
 
     params["isTrashed"] = is_trashed
@@ -48,6 +53,12 @@ def _get_kwargs(
         json_order = order.value
 
     params["order"] = json_order
+
+    json_order_by: str | Unset = UNSET
+    if not isinstance(order_by, Unset):
+        json_order_by = order_by.value
+
+    params["orderBy"] = json_order_by
 
     json_person_id: str | Unset = UNSET
     if not isinstance(person_id, Unset):
@@ -92,7 +103,7 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> TimeBucketAssetResponseDto | None:
     if response.status_code == 200:
         response_200 = TimeBucketAssetResponseDto.from_dict(response.json())
@@ -106,7 +117,7 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Response[TimeBucketAssetResponseDto]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -120,10 +131,12 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     album_id: UUID | Unset = UNSET,
+    bbox: str | Unset = UNSET,
     is_favorite: bool | Unset = UNSET,
     is_trashed: bool | Unset = UNSET,
     key: str | Unset = UNSET,
     order: AssetOrder | Unset = UNSET,
+    order_by: AssetOrderBy | Unset = UNSET,
     person_id: UUID | Unset = UNSET,
     slug: str | Unset = UNSET,
     tag_id: UUID | Unset = UNSET,
@@ -140,14 +153,16 @@ def sync_detailed(
 
     Args:
         album_id (UUID | Unset):
+        bbox (str | Unset):  Example: 11.075683,49.416711,11.117589,49.454875.
         is_favorite (bool | Unset):
         is_trashed (bool | Unset):
         key (str | Unset):
         order (AssetOrder | Unset): Asset sort order
+        order_by (AssetOrderBy | Unset): Asset sorting property
         person_id (UUID | Unset):
         slug (str | Unset):
         tag_id (UUID | Unset):
-        time_bucket (str):  Example: 2024-01-01.
+        time_bucket (str):  Example: 2024-01-01T00:00:00.000Z.
         user_id (UUID | Unset):
         visibility (AssetVisibility | Unset): Asset visibility
         with_coordinates (bool | Unset):
@@ -156,7 +171,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[TimeBucketAssetResponseDto]
@@ -164,10 +179,12 @@ def sync_detailed(
 
     kwargs = _get_kwargs(
         album_id=album_id,
+        bbox=bbox,
         is_favorite=is_favorite,
         is_trashed=is_trashed,
         key=key,
         order=order,
+        order_by=order_by,
         person_id=person_id,
         slug=slug,
         tag_id=tag_id,
@@ -190,10 +207,12 @@ def sync(
     *,
     client: AuthenticatedClient,
     album_id: UUID | Unset = UNSET,
+    bbox: str | Unset = UNSET,
     is_favorite: bool | Unset = UNSET,
     is_trashed: bool | Unset = UNSET,
     key: str | Unset = UNSET,
     order: AssetOrder | Unset = UNSET,
+    order_by: AssetOrderBy | Unset = UNSET,
     person_id: UUID | Unset = UNSET,
     slug: str | Unset = UNSET,
     tag_id: UUID | Unset = UNSET,
@@ -210,14 +229,16 @@ def sync(
 
     Args:
         album_id (UUID | Unset):
+        bbox (str | Unset):  Example: 11.075683,49.416711,11.117589,49.454875.
         is_favorite (bool | Unset):
         is_trashed (bool | Unset):
         key (str | Unset):
         order (AssetOrder | Unset): Asset sort order
+        order_by (AssetOrderBy | Unset): Asset sorting property
         person_id (UUID | Unset):
         slug (str | Unset):
         tag_id (UUID | Unset):
-        time_bucket (str):  Example: 2024-01-01.
+        time_bucket (str):  Example: 2024-01-01T00:00:00.000Z.
         user_id (UUID | Unset):
         visibility (AssetVisibility | Unset): Asset visibility
         with_coordinates (bool | Unset):
@@ -226,7 +247,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         TimeBucketAssetResponseDto
@@ -235,10 +256,12 @@ def sync(
     return sync_detailed(
         client=client,
         album_id=album_id,
+        bbox=bbox,
         is_favorite=is_favorite,
         is_trashed=is_trashed,
         key=key,
         order=order,
+        order_by=order_by,
         person_id=person_id,
         slug=slug,
         tag_id=tag_id,
@@ -255,10 +278,12 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     album_id: UUID | Unset = UNSET,
+    bbox: str | Unset = UNSET,
     is_favorite: bool | Unset = UNSET,
     is_trashed: bool | Unset = UNSET,
     key: str | Unset = UNSET,
     order: AssetOrder | Unset = UNSET,
+    order_by: AssetOrderBy | Unset = UNSET,
     person_id: UUID | Unset = UNSET,
     slug: str | Unset = UNSET,
     tag_id: UUID | Unset = UNSET,
@@ -275,14 +300,16 @@ async def asyncio_detailed(
 
     Args:
         album_id (UUID | Unset):
+        bbox (str | Unset):  Example: 11.075683,49.416711,11.117589,49.454875.
         is_favorite (bool | Unset):
         is_trashed (bool | Unset):
         key (str | Unset):
         order (AssetOrder | Unset): Asset sort order
+        order_by (AssetOrderBy | Unset): Asset sorting property
         person_id (UUID | Unset):
         slug (str | Unset):
         tag_id (UUID | Unset):
-        time_bucket (str):  Example: 2024-01-01.
+        time_bucket (str):  Example: 2024-01-01T00:00:00.000Z.
         user_id (UUID | Unset):
         visibility (AssetVisibility | Unset): Asset visibility
         with_coordinates (bool | Unset):
@@ -291,7 +318,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[TimeBucketAssetResponseDto]
@@ -299,10 +326,12 @@ async def asyncio_detailed(
 
     kwargs = _get_kwargs(
         album_id=album_id,
+        bbox=bbox,
         is_favorite=is_favorite,
         is_trashed=is_trashed,
         key=key,
         order=order,
+        order_by=order_by,
         person_id=person_id,
         slug=slug,
         tag_id=tag_id,
@@ -323,10 +352,12 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     album_id: UUID | Unset = UNSET,
+    bbox: str | Unset = UNSET,
     is_favorite: bool | Unset = UNSET,
     is_trashed: bool | Unset = UNSET,
     key: str | Unset = UNSET,
     order: AssetOrder | Unset = UNSET,
+    order_by: AssetOrderBy | Unset = UNSET,
     person_id: UUID | Unset = UNSET,
     slug: str | Unset = UNSET,
     tag_id: UUID | Unset = UNSET,
@@ -343,14 +374,16 @@ async def asyncio(
 
     Args:
         album_id (UUID | Unset):
+        bbox (str | Unset):  Example: 11.075683,49.416711,11.117589,49.454875.
         is_favorite (bool | Unset):
         is_trashed (bool | Unset):
         key (str | Unset):
         order (AssetOrder | Unset): Asset sort order
+        order_by (AssetOrderBy | Unset): Asset sorting property
         person_id (UUID | Unset):
         slug (str | Unset):
         tag_id (UUID | Unset):
-        time_bucket (str):  Example: 2024-01-01.
+        time_bucket (str):  Example: 2024-01-01T00:00:00.000Z.
         user_id (UUID | Unset):
         visibility (AssetVisibility | Unset): Asset visibility
         with_coordinates (bool | Unset):
@@ -359,7 +392,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         TimeBucketAssetResponseDto
@@ -369,10 +402,12 @@ async def asyncio(
         await asyncio_detailed(
             client=client,
             album_id=album_id,
+            bbox=bbox,
             is_favorite=is_favorite,
             is_trashed=is_trashed,
             key=key,
             order=order,
+            order_by=order_by,
             person_id=person_id,
             slug=slug,
             tag_id=tag_id,

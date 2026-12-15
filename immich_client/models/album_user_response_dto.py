@@ -45,7 +45,7 @@ class AlbumUserResponseDto:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.user_response_dto import UserResponseDto
+        from ..models.user_response_dto import UserResponseDto  # noqa: PLC0415
 
         d = dict(src_dict)
         role = AlbumUserRole(d.pop("role"))

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ToneMapping(str, Enum):
+class ToneMapping(StrEnum):
     DISABLED = "disabled"
     HABLE = "hable"
     MOBIUS = "mobius"

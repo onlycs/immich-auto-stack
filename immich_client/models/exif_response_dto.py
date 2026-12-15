@@ -6,7 +6,6 @@ from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..types import UNSET, Unset
 
@@ -15,19 +14,20 @@ T = TypeVar("T", bound="ExifResponseDto")
 
 @_attrs_define
 class ExifResponseDto:
-    """
+    """EXIF response
+
     Attributes:
         city (None | str | Unset): City name
         country (None | str | Unset): Country name
         date_time_original (datetime.datetime | None | Unset): Original date/time
         description (None | str | Unset): Image description
-        exif_image_height (float | None | Unset): Image height in pixels
-        exif_image_width (float | None | Unset): Image width in pixels
+        exif_image_height (int | None | Unset): Image height in pixels
+        exif_image_width (int | None | Unset): Image width in pixels
         exposure_time (None | str | Unset): Exposure time
         f_number (float | None | Unset): F-number (aperture)
         file_size_in_byte (int | None | Unset): File size in bytes
         focal_length (float | None | Unset): Focal length in mm
-        iso (float | None | Unset): ISO sensitivity
+        iso (int | None | Unset): ISO sensitivity
         latitude (float | None | Unset): GPS latitude
         lens_model (None | str | Unset): Lens model
         longitude (float | None | Unset): GPS longitude
@@ -36,7 +36,7 @@ class ExifResponseDto:
         modify_date (datetime.datetime | None | Unset): Modification date/time
         orientation (None | str | Unset): Image orientation
         projection_type (None | str | Unset): Projection type
-        rating (float | None | Unset): Rating
+        rating (int | None | Unset): Rating
         state (None | str | Unset): State/province name
         time_zone (None | str | Unset): Time zone
     """
@@ -45,13 +45,13 @@ class ExifResponseDto:
     country: None | str | Unset = UNSET
     date_time_original: datetime.datetime | None | Unset = UNSET
     description: None | str | Unset = UNSET
-    exif_image_height: float | None | Unset = UNSET
-    exif_image_width: float | None | Unset = UNSET
+    exif_image_height: int | None | Unset = UNSET
+    exif_image_width: int | None | Unset = UNSET
     exposure_time: None | str | Unset = UNSET
     f_number: float | None | Unset = UNSET
     file_size_in_byte: int | None | Unset = UNSET
     focal_length: float | None | Unset = UNSET
-    iso: float | None | Unset = UNSET
+    iso: int | None | Unset = UNSET
     latitude: float | None | Unset = UNSET
     lens_model: None | str | Unset = UNSET
     longitude: float | None | Unset = UNSET
@@ -60,7 +60,7 @@ class ExifResponseDto:
     modify_date: datetime.datetime | None | Unset = UNSET
     orientation: None | str | Unset = UNSET
     projection_type: None | str | Unset = UNSET
-    rating: float | None | Unset = UNSET
+    rating: int | None | Unset = UNSET
     state: None | str | Unset = UNSET
     time_zone: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -92,13 +92,13 @@ class ExifResponseDto:
         else:
             description = self.description
 
-        exif_image_height: float | None | Unset
+        exif_image_height: int | None | Unset
         if isinstance(self.exif_image_height, Unset):
             exif_image_height = UNSET
         else:
             exif_image_height = self.exif_image_height
 
-        exif_image_width: float | None | Unset
+        exif_image_width: int | None | Unset
         if isinstance(self.exif_image_width, Unset):
             exif_image_width = UNSET
         else:
@@ -128,7 +128,7 @@ class ExifResponseDto:
         else:
             focal_length = self.focal_length
 
-        iso: float | None | Unset
+        iso: int | None | Unset
         if isinstance(self.iso, Unset):
             iso = UNSET
         else:
@@ -184,7 +184,7 @@ class ExifResponseDto:
         else:
             projection_type = self.projection_type
 
-        rating: float | None | Unset
+        rating: int | None | Unset
         if isinstance(self.rating, Unset):
             rating = UNSET
         else:
@@ -282,7 +282,7 @@ class ExifResponseDto:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                date_time_original_type_0 = isoparse(data)
+                date_time_original_type_0 = datetime.datetime.fromisoformat(data)
 
                 return date_time_original_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -300,21 +300,21 @@ class ExifResponseDto:
 
         description = _parse_description(d.pop("description", UNSET))
 
-        def _parse_exif_image_height(data: object) -> float | None | Unset:
+        def _parse_exif_image_height(data: object) -> int | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | Unset, data)
+            return cast(int | None | Unset, data)
 
         exif_image_height = _parse_exif_image_height(d.pop("exifImageHeight", UNSET))
 
-        def _parse_exif_image_width(data: object) -> float | None | Unset:
+        def _parse_exif_image_width(data: object) -> int | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | Unset, data)
+            return cast(int | None | Unset, data)
 
         exif_image_width = _parse_exif_image_width(d.pop("exifImageWidth", UNSET))
 
@@ -354,12 +354,12 @@ class ExifResponseDto:
 
         focal_length = _parse_focal_length(d.pop("focalLength", UNSET))
 
-        def _parse_iso(data: object) -> float | None | Unset:
+        def _parse_iso(data: object) -> int | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | Unset, data)
+            return cast(int | None | Unset, data)
 
         iso = _parse_iso(d.pop("iso", UNSET))
 
@@ -416,7 +416,7 @@ class ExifResponseDto:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                modify_date_type_0 = isoparse(data)
+                modify_date_type_0 = datetime.datetime.fromisoformat(data)
 
                 return modify_date_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -443,12 +443,12 @@ class ExifResponseDto:
 
         projection_type = _parse_projection_type(d.pop("projectionType", UNSET))
 
-        def _parse_rating(data: object) -> float | None | Unset:
+        def _parse_rating(data: object) -> int | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(float | None | Unset, data)
+            return cast(int | None | Unset, data)
 
         rating = _parse_rating(d.pop("rating", UNSET))
 

@@ -17,10 +17,11 @@ T = TypeVar("T", bound="PeopleResponseDto")
 
 @_attrs_define
 class PeopleResponseDto:
-    """
+    """People response
+
     Attributes:
         hidden (int): Number of hidden people
-        people (list[PersonResponseDto]): List of people
+        people (list[PersonResponseDto]):
         total (int): Total number of people
         has_next_page (bool | Unset): Whether there are more pages
     """
@@ -59,7 +60,7 @@ class PeopleResponseDto:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.person_response_dto import PersonResponseDto
+        from ..models.person_response_dto import PersonResponseDto  # noqa: PLC0415
 
         d = dict(src_dict)
         hidden = d.pop("hidden")

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class AssetEditAction(str, Enum):
+class AssetEditAction(StrEnum):
     CROP = "crop"
     MIRROR = "mirror"
     ROTATE = "rotate"

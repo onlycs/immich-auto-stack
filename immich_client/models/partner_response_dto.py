@@ -3,10 +3,10 @@ from __future__ import annotations
 import datetime
 from collections.abc import Mapping
 from typing import Any, TypeVar
+from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.user_avatar_color import UserAvatarColor
 from ..types import UNSET, Unset
@@ -16,11 +16,12 @@ T = TypeVar("T", bound="PartnerResponseDto")
 
 @_attrs_define
 class PartnerResponseDto:
-    """
+    """Partner response
+
     Attributes:
-        avatar_color (UserAvatarColor): Avatar color
+        avatar_color (UserAvatarColor): User avatar color
         email (str): User email
-        id (str): User ID
+        id (UUID): User ID
         name (str): User name
         profile_changed_at (datetime.datetime): Profile change date
         profile_image_path (str): Profile image path
@@ -29,7 +30,7 @@ class PartnerResponseDto:
 
     avatar_color: UserAvatarColor
     email: str
-    id: str
+    id: UUID
     name: str
     profile_changed_at: datetime.datetime
     profile_image_path: str
@@ -41,7 +42,7 @@ class PartnerResponseDto:
 
         email = self.email
 
-        id = self.id
+        id = str(self.id)
 
         name = self.name
 
@@ -75,11 +76,11 @@ class PartnerResponseDto:
 
         email = d.pop("email")
 
-        id = d.pop("id")
+        id = UUID(d.pop("id"))
 
         name = d.pop("name")
 
-        profile_changed_at = isoparse(d.pop("profileChangedAt"))
+        profile_changed_at = datetime.datetime.fromisoformat(d.pop("profileChangedAt"))
 
         profile_image_path = d.pop("profileImagePath")
 

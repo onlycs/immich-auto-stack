@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class UserMetadataKey(str, Enum):
+class UserMetadataKey(StrEnum):
     LICENSE = "license"
     ONBOARDING = "onboarding"
     PREFERENCES = "preferences"

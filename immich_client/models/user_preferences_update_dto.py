@@ -19,6 +19,7 @@ if TYPE_CHECKING:
     from ..models.people_update import PeopleUpdate
     from ..models.purchase_update import PurchaseUpdate
     from ..models.ratings_update import RatingsUpdate
+    from ..models.recently_added_update import RecentlyAddedUpdate
     from ..models.shared_links_update import SharedLinksUpdate
     from ..models.tags_update import TagsUpdate
 
@@ -40,6 +41,7 @@ class UserPreferencesUpdateDto:
         people (PeopleUpdate | Unset):
         purchase (PurchaseUpdate | Unset):
         ratings (RatingsUpdate | Unset):
+        recently_added (RecentlyAddedUpdate | Unset):
         shared_links (SharedLinksUpdate | Unset):
         tags (TagsUpdate | Unset):
     """
@@ -54,6 +56,7 @@ class UserPreferencesUpdateDto:
     people: PeopleUpdate | Unset = UNSET
     purchase: PurchaseUpdate | Unset = UNSET
     ratings: RatingsUpdate | Unset = UNSET
+    recently_added: RecentlyAddedUpdate | Unset = UNSET
     shared_links: SharedLinksUpdate | Unset = UNSET
     tags: TagsUpdate | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -99,6 +102,10 @@ class UserPreferencesUpdateDto:
         if not isinstance(self.ratings, Unset):
             ratings = self.ratings.to_dict()
 
+        recently_added: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.recently_added, Unset):
+            recently_added = self.recently_added.to_dict()
+
         shared_links: dict[str, Any] | Unset = UNSET
         if not isinstance(self.shared_links, Unset):
             shared_links = self.shared_links.to_dict()
@@ -130,6 +137,8 @@ class UserPreferencesUpdateDto:
             field_dict["purchase"] = purchase
         if ratings is not UNSET:
             field_dict["ratings"] = ratings
+        if recently_added is not UNSET:
+            field_dict["recentlyAdded"] = recently_added
         if shared_links is not UNSET:
             field_dict["sharedLinks"] = shared_links
         if tags is not UNSET:
@@ -139,18 +148,19 @@ class UserPreferencesUpdateDto:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.albums_update import AlbumsUpdate
-        from ..models.avatar_update import AvatarUpdate
-        from ..models.cast_update import CastUpdate
-        from ..models.download_update import DownloadUpdate
-        from ..models.email_notifications_update import EmailNotificationsUpdate
-        from ..models.folders_update import FoldersUpdate
-        from ..models.memories_update import MemoriesUpdate
-        from ..models.people_update import PeopleUpdate
-        from ..models.purchase_update import PurchaseUpdate
-        from ..models.ratings_update import RatingsUpdate
-        from ..models.shared_links_update import SharedLinksUpdate
-        from ..models.tags_update import TagsUpdate
+        from ..models.albums_update import AlbumsUpdate  # noqa: PLC0415
+        from ..models.avatar_update import AvatarUpdate  # noqa: PLC0415
+        from ..models.cast_update import CastUpdate  # noqa: PLC0415
+        from ..models.download_update import DownloadUpdate  # noqa: PLC0415
+        from ..models.email_notifications_update import EmailNotificationsUpdate  # noqa: PLC0415
+        from ..models.folders_update import FoldersUpdate  # noqa: PLC0415
+        from ..models.memories_update import MemoriesUpdate  # noqa: PLC0415
+        from ..models.people_update import PeopleUpdate  # noqa: PLC0415
+        from ..models.purchase_update import PurchaseUpdate  # noqa: PLC0415
+        from ..models.ratings_update import RatingsUpdate  # noqa: PLC0415
+        from ..models.recently_added_update import RecentlyAddedUpdate  # noqa: PLC0415
+        from ..models.shared_links_update import SharedLinksUpdate  # noqa: PLC0415
+        from ..models.tags_update import TagsUpdate  # noqa: PLC0415
 
         d = dict(src_dict)
         _albums = d.pop("albums", UNSET)
@@ -223,6 +233,13 @@ class UserPreferencesUpdateDto:
         else:
             ratings = RatingsUpdate.from_dict(_ratings)
 
+        _recently_added = d.pop("recentlyAdded", UNSET)
+        recently_added: RecentlyAddedUpdate | Unset
+        if isinstance(_recently_added, Unset):
+            recently_added = UNSET
+        else:
+            recently_added = RecentlyAddedUpdate.from_dict(_recently_added)
+
         _shared_links = d.pop("sharedLinks", UNSET)
         shared_links: SharedLinksUpdate | Unset
         if isinstance(_shared_links, Unset):
@@ -248,6 +265,7 @@ class UserPreferencesUpdateDto:
             people=people,
             purchase=purchase,
             ratings=ratings,
+            recently_added=recently_added,
             shared_links=shared_links,
             tags=tags,
         )

@@ -2,13 +2,13 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 from typing import TYPE_CHECKING, Any, TypeVar
+from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 if TYPE_CHECKING:
-    from ..models.plugin_action_response_dto import PluginActionResponseDto
-    from ..models.plugin_filter_response_dto import PluginFilterResponseDto
+    from ..models.plugin_method_response_dto import PluginMethodResponseDto
 
 
 T = TypeVar("T", bound="PluginResponseDto")
@@ -18,24 +18,22 @@ T = TypeVar("T", bound="PluginResponseDto")
 class PluginResponseDto:
     """
     Attributes:
-        actions (list[PluginActionResponseDto]): Plugin actions
         author (str): Plugin author
         created_at (str): Creation date
         description (str): Plugin description
-        filters (list[PluginFilterResponseDto]): Plugin filters
-        id (str): Plugin ID
+        id (UUID): Plugin ID
+        methods (list[PluginMethodResponseDto]): Plugin methods
         name (str): Plugin name
         title (str): Plugin title
         updated_at (str): Last update date
         version (str): Plugin version
     """
 
-    actions: list[PluginActionResponseDto]
     author: str
     created_at: str
     description: str
-    filters: list[PluginFilterResponseDto]
-    id: str
+    id: UUID
+    methods: list[PluginMethodResponseDto]
     name: str
     title: str
     updated_at: str
@@ -43,23 +41,18 @@ class PluginResponseDto:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        actions = []
-        for actions_item_data in self.actions:
-            actions_item = actions_item_data.to_dict()
-            actions.append(actions_item)
-
         author = self.author
 
         created_at = self.created_at
 
         description = self.description
 
-        filters = []
-        for filters_item_data in self.filters:
-            filters_item = filters_item_data.to_dict()
-            filters.append(filters_item)
+        id = str(self.id)
 
-        id = self.id
+        methods = []
+        for methods_item_data in self.methods:
+            methods_item = methods_item_data.to_dict()
+            methods.append(methods_item)
 
         name = self.name
 
@@ -73,12 +66,11 @@ class PluginResponseDto:
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
-                "actions": actions,
                 "author": author,
                 "createdAt": created_at,
                 "description": description,
-                "filters": filters,
                 "id": id,
+                "methods": methods,
                 "name": name,
                 "title": title,
                 "updatedAt": updated_at,
@@ -90,31 +82,23 @@ class PluginResponseDto:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.plugin_action_response_dto import PluginActionResponseDto
-        from ..models.plugin_filter_response_dto import PluginFilterResponseDto
+        from ..models.plugin_method_response_dto import PluginMethodResponseDto  # noqa: PLC0415
 
         d = dict(src_dict)
-        actions = []
-        _actions = d.pop("actions")
-        for actions_item_data in _actions:
-            actions_item = PluginActionResponseDto.from_dict(actions_item_data)
-
-            actions.append(actions_item)
-
         author = d.pop("author")
 
         created_at = d.pop("createdAt")
 
         description = d.pop("description")
 
-        filters = []
-        _filters = d.pop("filters")
-        for filters_item_data in _filters:
-            filters_item = PluginFilterResponseDto.from_dict(filters_item_data)
+        id = UUID(d.pop("id"))
 
-            filters.append(filters_item)
+        methods = []
+        _methods = d.pop("methods")
+        for methods_item_data in _methods:
+            methods_item = PluginMethodResponseDto.from_dict(methods_item_data)
 
-        id = d.pop("id")
+            methods.append(methods_item)
 
         name = d.pop("name")
 
@@ -125,12 +109,11 @@ class PluginResponseDto:
         version = d.pop("version")
 
         plugin_response_dto = cls(
-            actions=actions,
             author=author,
             created_at=created_at,
             description=description,
-            filters=filters,
             id=id,
+            methods=methods,
             name=name,
             title=title,
             updated_at=updated_at,

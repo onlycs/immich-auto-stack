@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 from typing import Any, TypeVar, cast
+from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -13,24 +14,24 @@ T = TypeVar("T", bound="SyncAssetFaceV1")
 class SyncAssetFaceV1:
     """
     Attributes:
-        asset_id (str): Asset ID
-        bounding_box_x1 (int):
-        bounding_box_x2 (int):
-        bounding_box_y1 (int):
-        bounding_box_y2 (int):
-        id (str): Asset face ID
-        image_height (int):
-        image_width (int):
+        asset_id (UUID): Asset ID
+        bounding_box_x1 (int): Bounding box X1
+        bounding_box_x2 (int): Bounding box X2
+        bounding_box_y1 (int): Bounding box Y1
+        bounding_box_y2 (int): Bounding box Y2
+        id (UUID): Asset face ID
+        image_height (int): Image height
+        image_width (int): Image width
         person_id (None | str): Person ID
         source_type (str): Source type
     """
 
-    asset_id: str
+    asset_id: UUID
     bounding_box_x1: int
     bounding_box_x2: int
     bounding_box_y1: int
     bounding_box_y2: int
-    id: str
+    id: UUID
     image_height: int
     image_width: int
     person_id: None | str
@@ -38,7 +39,7 @@ class SyncAssetFaceV1:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        asset_id = self.asset_id
+        asset_id = str(self.asset_id)
 
         bounding_box_x1 = self.bounding_box_x1
 
@@ -48,7 +49,7 @@ class SyncAssetFaceV1:
 
         bounding_box_y2 = self.bounding_box_y2
 
-        id = self.id
+        id = str(self.id)
 
         image_height = self.image_height
 
@@ -81,7 +82,7 @@ class SyncAssetFaceV1:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        asset_id = d.pop("assetId")
+        asset_id = UUID(d.pop("assetId"))
 
         bounding_box_x1 = d.pop("boundingBoxX1")
 
@@ -91,7 +92,7 @@ class SyncAssetFaceV1:
 
         bounding_box_y2 = d.pop("boundingBoxY2")
 
-        id = d.pop("id")
+        id = UUID(d.pop("id"))
 
         image_height = d.pop("imageHeight")
 

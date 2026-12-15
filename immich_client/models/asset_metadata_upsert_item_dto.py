@@ -43,7 +43,7 @@ class AssetMetadataUpsertItemDto:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.asset_metadata_upsert_item_dto_value import AssetMetadataUpsertItemDtoValue
+        from ..models.asset_metadata_upsert_item_dto_value import AssetMetadataUpsertItemDtoValue  # noqa: PLC0415
 
         d = dict(src_dict)
         key = d.pop("key")

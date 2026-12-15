@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class PartnerDirection(str, Enum):
+class PartnerDirection(StrEnum):
     SHARED_BY = "shared-by"
     SHARED_WITH = "shared-with"
 

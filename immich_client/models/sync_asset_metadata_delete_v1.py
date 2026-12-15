@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 from typing import Any, TypeVar
+from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -13,16 +14,16 @@ T = TypeVar("T", bound="SyncAssetMetadataDeleteV1")
 class SyncAssetMetadataDeleteV1:
     """
     Attributes:
-        asset_id (str): Asset ID
+        asset_id (UUID): Asset ID
         key (str): Key
     """
 
-    asset_id: str
+    asset_id: UUID
     key: str
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        asset_id = self.asset_id
+        asset_id = str(self.asset_id)
 
         key = self.key
 
@@ -40,7 +41,7 @@ class SyncAssetMetadataDeleteV1:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        asset_id = d.pop("assetId")
+        asset_id = UUID(d.pop("assetId"))
 
         key = d.pop("key")
 

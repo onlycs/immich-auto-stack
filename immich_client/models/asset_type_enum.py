@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class AssetTypeEnum(str, Enum):
+class AssetTypeEnum(StrEnum):
     AUDIO = "AUDIO"
     IMAGE = "IMAGE"
     OTHER = "OTHER"

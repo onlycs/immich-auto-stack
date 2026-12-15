@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 from typing import Any, TypeVar, cast
+from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -15,7 +16,7 @@ class MapMarkerResponseDto:
     Attributes:
         city (None | str): City name
         country (None | str): Country name
-        id (str): Asset ID
+        id (UUID): Asset ID
         lat (float): Latitude
         lon (float): Longitude
         state (None | str): State/Province name
@@ -23,7 +24,7 @@ class MapMarkerResponseDto:
 
     city: None | str
     country: None | str
-    id: str
+    id: UUID
     lat: float
     lon: float
     state: None | str
@@ -36,7 +37,7 @@ class MapMarkerResponseDto:
         country: None | str
         country = self.country
 
-        id = self.id
+        id = str(self.id)
 
         lat = self.lat
 
@@ -78,7 +79,7 @@ class MapMarkerResponseDto:
 
         country = _parse_country(d.pop("country"))
 
-        id = d.pop("id")
+        id = UUID(d.pop("id"))
 
         lat = d.pop("lat")
 

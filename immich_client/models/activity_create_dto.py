@@ -15,10 +15,11 @@ T = TypeVar("T", bound="ActivityCreateDto")
 
 @_attrs_define
 class ActivityCreateDto:
-    """
+    """Activity create
+
     Attributes:
         album_id (UUID): Album ID
-        type_ (ReactionType):
+        type_ (ReactionType): Reaction type
         asset_id (UUID | Unset): Asset ID (if activity is for an asset)
         comment (str | Unset): Comment text (required if type is comment)
     """

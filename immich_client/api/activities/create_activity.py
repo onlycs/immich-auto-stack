@@ -1,7 +1,7 @@
 from http import HTTPStatus
 from typing import Any
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
@@ -29,7 +29,7 @@ def _get_kwargs(
     return _kwargs
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> ActivityResponseDto | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> ActivityResponseDto | None:
     if response.status_code == 201:
         response_201 = ActivityResponseDto.from_dict(response.json())
 
@@ -41,7 +41,9 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[ActivityResponseDto]:
+def _build_response(
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Response[ActivityResponseDto]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -60,11 +62,11 @@ def sync_detailed(
      Create a like or a comment for an album, or an asset in an album.
 
     Args:
-        body (ActivityCreateDto):
+        body (ActivityCreateDto): Activity create
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[ActivityResponseDto]
@@ -91,11 +93,11 @@ def sync(
      Create a like or a comment for an album, or an asset in an album.
 
     Args:
-        body (ActivityCreateDto):
+        body (ActivityCreateDto): Activity create
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         ActivityResponseDto
@@ -117,11 +119,11 @@ async def asyncio_detailed(
      Create a like or a comment for an album, or an asset in an album.
 
     Args:
-        body (ActivityCreateDto):
+        body (ActivityCreateDto): Activity create
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[ActivityResponseDto]
@@ -146,11 +148,11 @@ async def asyncio(
      Create a like or a comment for an album, or an asset in an album.
 
     Args:
-        body (ActivityCreateDto):
+        body (ActivityCreateDto): Activity create
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         ActivityResponseDto

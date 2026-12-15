@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class CQMode(str, Enum):
+class CQMode(StrEnum):
     AUTO = "auto"
     CQP = "cqp"
     ICQ = "icq"

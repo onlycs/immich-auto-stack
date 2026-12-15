@@ -1,11 +1,11 @@
 from http import HTTPStatus
 from typing import Any
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
-from ...models.system_config_dto import SystemConfigDto
+from ...models.admin_config_dto import AdminConfigDto
 from ...types import Response
 
 
@@ -19,9 +19,9 @@ def _get_kwargs() -> dict[str, Any]:
     return _kwargs
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> SystemConfigDto | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> AdminConfigDto | None:
     if response.status_code == 200:
-        response_200 = SystemConfigDto.from_dict(response.json())
+        response_200 = AdminConfigDto.from_dict(response.json())
 
         return response_200
 
@@ -31,7 +31,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[SystemConfigDto]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[AdminConfigDto]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -43,17 +43,17 @@ def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Res
 def sync_detailed(
     *,
     client: AuthenticatedClient,
-) -> Response[SystemConfigDto]:
+) -> Response[AdminConfigDto]:
     """Get system configuration defaults
 
      Retrieve the default values for the system configuration.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[SystemConfigDto]
+        Response[AdminConfigDto]
     """
 
     kwargs = _get_kwargs()
@@ -68,17 +68,17 @@ def sync_detailed(
 def sync(
     *,
     client: AuthenticatedClient,
-) -> SystemConfigDto | None:
+) -> AdminConfigDto | None:
     """Get system configuration defaults
 
      Retrieve the default values for the system configuration.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        SystemConfigDto
+        AdminConfigDto
     """
 
     return sync_detailed(
@@ -89,17 +89,17 @@ def sync(
 async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
-) -> Response[SystemConfigDto]:
+) -> Response[AdminConfigDto]:
     """Get system configuration defaults
 
      Retrieve the default values for the system configuration.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[SystemConfigDto]
+        Response[AdminConfigDto]
     """
 
     kwargs = _get_kwargs()
@@ -112,17 +112,17 @@ async def asyncio_detailed(
 async def asyncio(
     *,
     client: AuthenticatedClient,
-) -> SystemConfigDto | None:
+) -> AdminConfigDto | None:
     """Get system configuration defaults
 
      Retrieve the default values for the system configuration.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        SystemConfigDto
+        AdminConfigDto
     """
 
     return (

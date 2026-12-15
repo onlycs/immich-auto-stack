@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class TranscodePolicy(str, Enum):
+class TranscodePolicy(StrEnum):
     ALL = "all"
     BITRATE = "bitrate"
     DISABLED = "disabled"

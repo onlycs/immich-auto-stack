@@ -17,7 +17,7 @@ T = TypeVar("T", bound="SearchFacetResponseDto")
 class SearchFacetResponseDto:
     """
     Attributes:
-        counts (list[SearchFacetCountResponseDto]): Facet counts
+        counts (list[SearchFacetCountResponseDto]):
         field_name (str): Facet field name
     """
 
@@ -46,7 +46,7 @@ class SearchFacetResponseDto:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.search_facet_count_response_dto import SearchFacetCountResponseDto
+        from ..models.search_facet_count_response_dto import SearchFacetCountResponseDto  # noqa: PLC0415
 
         d = dict(src_dict)
         counts = []

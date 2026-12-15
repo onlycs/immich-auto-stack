@@ -18,11 +18,11 @@ class AlbumUserAddDto:
     """
     Attributes:
         user_id (UUID): User ID
-        role (AlbumUserRole | Unset): Album user role Default: AlbumUserRole.EDITOR.
+        role (AlbumUserRole | Unset): Album user role
     """
 
     user_id: UUID
-    role: AlbumUserRole | Unset = AlbumUserRole.EDITOR
+    role: AlbumUserRole | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:

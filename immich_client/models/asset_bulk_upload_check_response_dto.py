@@ -41,7 +41,7 @@ class AssetBulkUploadCheckResponseDto:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.asset_bulk_upload_check_result import AssetBulkUploadCheckResult
+        from ..models.asset_bulk_upload_check_result import AssetBulkUploadCheckResult  # noqa: PLC0415
 
         d = dict(src_dict)
         results = []

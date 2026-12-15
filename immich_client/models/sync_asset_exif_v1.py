@@ -3,10 +3,10 @@ from __future__ import annotations
 import datetime
 from collections.abc import Mapping
 from typing import Any, TypeVar, cast
+from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 T = TypeVar("T", bound="SyncAssetExifV1")
 
@@ -15,10 +15,10 @@ T = TypeVar("T", bound="SyncAssetExifV1")
 class SyncAssetExifV1:
     """
     Attributes:
-        asset_id (str): Asset ID
+        asset_id (UUID): Asset ID
         city (None | str): City
         country (None | str): Country
-        date_time_original (datetime.datetime | None): Date time original
+        date_time_original (datetime.datetime | None): Date time original Example: 2024-01-01T00:00:00.000Z.
         description (None | str): Description
         exif_image_height (int | None): Exif image height
         exif_image_width (int | None): Exif image width
@@ -33,7 +33,7 @@ class SyncAssetExifV1:
         longitude (float | None): Longitude
         make (None | str): Make
         model (None | str): Model
-        modify_date (datetime.datetime | None): Modify date
+        modify_date (datetime.datetime | None): Modify date Example: 2024-01-01T00:00:00.000Z.
         orientation (None | str): Orientation
         profile_description (None | str): Profile description
         projection_type (None | str): Projection type
@@ -42,7 +42,7 @@ class SyncAssetExifV1:
         time_zone (None | str): Time zone
     """
 
-    asset_id: str
+    asset_id: UUID
     city: None | str
     country: None | str
     date_time_original: datetime.datetime | None
@@ -70,7 +70,7 @@ class SyncAssetExifV1:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        asset_id = self.asset_id
+        asset_id = str(self.asset_id)
 
         city: None | str
         city = self.city
@@ -187,7 +187,7 @@ class SyncAssetExifV1:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        asset_id = d.pop("assetId")
+        asset_id = UUID(d.pop("assetId"))
 
         def _parse_city(data: object) -> None | str:
             if data is None:
@@ -209,7 +209,7 @@ class SyncAssetExifV1:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                date_time_original_type_0 = isoparse(data)
+                date_time_original_type_0 = datetime.datetime.fromisoformat(data)
 
                 return date_time_original_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -322,7 +322,7 @@ class SyncAssetExifV1:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                modify_date_type_0 = isoparse(data)
+                modify_date_type_0 = datetime.datetime.fromisoformat(data)
 
                 return modify_date_type_0
             except (TypeError, ValueError, AttributeError, KeyError):

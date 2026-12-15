@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 from typing import Any, TypeVar
+from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -13,18 +14,18 @@ T = TypeVar("T", bound="SyncAlbumToAssetDeleteV1")
 class SyncAlbumToAssetDeleteV1:
     """
     Attributes:
-        album_id (str): Album ID
-        asset_id (str): Asset ID
+        album_id (UUID): Album ID
+        asset_id (UUID): Asset ID
     """
 
-    album_id: str
-    asset_id: str
+    album_id: UUID
+    asset_id: UUID
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        album_id = self.album_id
+        album_id = str(self.album_id)
 
-        asset_id = self.asset_id
+        asset_id = str(self.asset_id)
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -40,9 +41,9 @@ class SyncAlbumToAssetDeleteV1:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        album_id = d.pop("albumId")
+        album_id = UUID(d.pop("albumId"))
 
-        asset_id = d.pop("assetId")
+        asset_id = UUID(d.pop("assetId"))
 
         sync_album_to_asset_delete_v1 = cls(
             album_id=album_id,

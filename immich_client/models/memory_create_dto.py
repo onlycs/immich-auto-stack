@@ -7,13 +7,12 @@ from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.memory_type import MemoryType
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.on_this_day_dto import OnThisDayDto
+    from ..models.memory_data_dto import MemoryDataDto
 
 
 T = TypeVar("T", bound="MemoryCreateDto")
@@ -23,20 +22,24 @@ T = TypeVar("T", bound="MemoryCreateDto")
 class MemoryCreateDto:
     """
     Attributes:
-        data (OnThisDayDto):
-        memory_at (datetime.datetime): Memory date
-        type_ (MemoryType):
+        data (MemoryDataDto):
+        memory_at (datetime.datetime): Memory date Example: 2024-01-01T00:00:00.000Z.
+        type_ (MemoryType): Memory type
         asset_ids (list[UUID] | Unset): Asset IDs to associate with memory
+        hide_at (datetime.datetime | Unset): Date when memory should be hidden Example: 2024-01-01T00:00:00.000Z.
         is_saved (bool | Unset): Is memory saved
-        seen_at (datetime.datetime | Unset): Date when memory was seen
+        seen_at (datetime.datetime | Unset): Date when memory was seen Example: 2024-01-01T00:00:00.000Z.
+        show_at (datetime.datetime | Unset): Date when memory should be shown Example: 2024-01-01T00:00:00.000Z.
     """
 
-    data: OnThisDayDto
+    data: MemoryDataDto
     memory_at: datetime.datetime
     type_: MemoryType
     asset_ids: list[UUID] | Unset = UNSET
+    hide_at: datetime.datetime | Unset = UNSET
     is_saved: bool | Unset = UNSET
     seen_at: datetime.datetime | Unset = UNSET
+    show_at: datetime.datetime | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -53,11 +56,19 @@ class MemoryCreateDto:
                 asset_ids_item = str(asset_ids_item_data)
                 asset_ids.append(asset_ids_item)
 
+        hide_at: str | Unset = UNSET
+        if not isinstance(self.hide_at, Unset):
+            hide_at = self.hide_at.isoformat()
+
         is_saved = self.is_saved
 
         seen_at: str | Unset = UNSET
         if not isinstance(self.seen_at, Unset):
             seen_at = self.seen_at.isoformat()
+
+        show_at: str | Unset = UNSET
+        if not isinstance(self.show_at, Unset):
+            show_at = self.show_at.isoformat()
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -70,21 +81,25 @@ class MemoryCreateDto:
         )
         if asset_ids is not UNSET:
             field_dict["assetIds"] = asset_ids
+        if hide_at is not UNSET:
+            field_dict["hideAt"] = hide_at
         if is_saved is not UNSET:
             field_dict["isSaved"] = is_saved
         if seen_at is not UNSET:
             field_dict["seenAt"] = seen_at
+        if show_at is not UNSET:
+            field_dict["showAt"] = show_at
 
         return field_dict
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.on_this_day_dto import OnThisDayDto
+        from ..models.memory_data_dto import MemoryDataDto  # noqa: PLC0415
 
         d = dict(src_dict)
-        data = OnThisDayDto.from_dict(d.pop("data"))
+        data = MemoryDataDto.from_dict(d.pop("data"))
 
-        memory_at = isoparse(d.pop("memoryAt"))
+        memory_at = datetime.datetime.fromisoformat(d.pop("memoryAt"))
 
         type_ = MemoryType(d.pop("type"))
 
@@ -97,6 +112,13 @@ class MemoryCreateDto:
 
                 asset_ids.append(asset_ids_item)
 
+        _hide_at = d.pop("hideAt", UNSET)
+        hide_at: datetime.datetime | Unset
+        if isinstance(_hide_at, Unset):
+            hide_at = UNSET
+        else:
+            hide_at = datetime.datetime.fromisoformat(_hide_at)
+
         is_saved = d.pop("isSaved", UNSET)
 
         _seen_at = d.pop("seenAt", UNSET)
@@ -104,15 +126,24 @@ class MemoryCreateDto:
         if isinstance(_seen_at, Unset):
             seen_at = UNSET
         else:
-            seen_at = isoparse(_seen_at)
+            seen_at = datetime.datetime.fromisoformat(_seen_at)
+
+        _show_at = d.pop("showAt", UNSET)
+        show_at: datetime.datetime | Unset
+        if isinstance(_show_at, Unset):
+            show_at = UNSET
+        else:
+            show_at = datetime.datetime.fromisoformat(_show_at)
 
         memory_create_dto = cls(
             data=data,
             memory_at=memory_at,
             type_=type_,
             asset_ids=asset_ids,
+            hide_at=hide_at,
             is_saved=is_saved,
             seen_at=seen_at,
+            show_at=show_at,
         )
 
         memory_create_dto.additional_properties = d

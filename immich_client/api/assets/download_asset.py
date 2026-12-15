@@ -4,7 +4,7 @@ from typing import Any
 from urllib.parse import quote
 from uuid import UUID
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
@@ -14,7 +14,7 @@ from ...types import UNSET, File, Response, Unset
 def _get_kwargs(
     id: UUID,
     *,
-    edited: bool | Unset = False,
+    edited: bool | Unset = UNSET,
     key: str | Unset = UNSET,
     slug: str | Unset = UNSET,
 ) -> dict[str, Any]:
@@ -40,7 +40,7 @@ def _get_kwargs(
     return _kwargs
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> File | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> File | None:
     if response.status_code == 200:
         response_200 = File(payload=BytesIO(response.content))
 
@@ -52,7 +52,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[File]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[File]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -65,7 +65,7 @@ def sync_detailed(
     id: UUID,
     *,
     client: AuthenticatedClient,
-    edited: bool | Unset = False,
+    edited: bool | Unset = UNSET,
     key: str | Unset = UNSET,
     slug: str | Unset = UNSET,
 ) -> Response[File]:
@@ -75,13 +75,13 @@ def sync_detailed(
 
     Args:
         id (UUID):
-        edited (bool | Unset):  Default: False.
+        edited (bool | Unset):
         key (str | Unset):
         slug (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[File]
@@ -105,7 +105,7 @@ def sync(
     id: UUID,
     *,
     client: AuthenticatedClient,
-    edited: bool | Unset = False,
+    edited: bool | Unset = UNSET,
     key: str | Unset = UNSET,
     slug: str | Unset = UNSET,
 ) -> File | None:
@@ -115,13 +115,13 @@ def sync(
 
     Args:
         id (UUID):
-        edited (bool | Unset):  Default: False.
+        edited (bool | Unset):
         key (str | Unset):
         slug (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         File
@@ -140,7 +140,7 @@ async def asyncio_detailed(
     id: UUID,
     *,
     client: AuthenticatedClient,
-    edited: bool | Unset = False,
+    edited: bool | Unset = UNSET,
     key: str | Unset = UNSET,
     slug: str | Unset = UNSET,
 ) -> Response[File]:
@@ -150,13 +150,13 @@ async def asyncio_detailed(
 
     Args:
         id (UUID):
-        edited (bool | Unset):  Default: False.
+        edited (bool | Unset):
         key (str | Unset):
         slug (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[File]
@@ -178,7 +178,7 @@ async def asyncio(
     id: UUID,
     *,
     client: AuthenticatedClient,
-    edited: bool | Unset = False,
+    edited: bool | Unset = UNSET,
     key: str | Unset = UNSET,
     slug: str | Unset = UNSET,
 ) -> File | None:
@@ -188,13 +188,13 @@ async def asyncio(
 
     Args:
         id (UUID):
-        edited (bool | Unset):  Default: False.
+        edited (bool | Unset):
         key (str | Unset):
         slug (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         File

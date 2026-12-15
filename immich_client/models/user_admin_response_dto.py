@@ -3,10 +3,10 @@ from __future__ import annotations
 import datetime
 from collections.abc import Mapping
 from typing import TYPE_CHECKING, Any, TypeVar, cast
+from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.user_avatar_color import UserAvatarColor
 from ..models.user_status import UserStatus
@@ -22,13 +22,14 @@ T = TypeVar("T", bound="UserAdminResponseDto")
 class UserAdminResponseDto:
     """
     Attributes:
-        avatar_color (UserAvatarColor): Avatar color
-        created_at (datetime.datetime): Creation date
-        deleted_at (datetime.datetime | None): Deletion date
+        avatar_color (UserAvatarColor): User avatar color
+        cluster_group_id (UUID): Cluster group the user is a member of
+        created_at (datetime.datetime): Creation date Example: 2024-01-01T00:00:00.000Z.
+        deleted_at (datetime.datetime | None): Deletion date Example: 2024-01-01T00:00:00.000Z.
         email (str): User email
-        id (str): User ID
+        id (UUID): User ID
         is_admin (bool): Is admin user
-        license_ (None | UserLicense): User license
+        license_ (None | UserLicense):
         name (str): User name
         oauth_id (str): OAuth ID
         profile_changed_at (datetime.datetime): Profile change date
@@ -38,14 +39,15 @@ class UserAdminResponseDto:
         should_change_password (bool): Require password change on next login
         status (UserStatus): User status
         storage_label (None | str): Storage label
-        updated_at (datetime.datetime): Last update date
+        updated_at (datetime.datetime): Last update date Example: 2024-01-01T00:00:00.000Z.
     """
 
     avatar_color: UserAvatarColor
+    cluster_group_id: UUID
     created_at: datetime.datetime
     deleted_at: datetime.datetime | None
     email: str
-    id: str
+    id: UUID
     is_admin: bool
     license_: None | UserLicense
     name: str
@@ -61,9 +63,11 @@ class UserAdminResponseDto:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.user_license import UserLicense
+        from ..models.user_license import UserLicense  # noqa: PLC0415
 
         avatar_color = self.avatar_color.value
+
+        cluster_group_id = str(self.cluster_group_id)
 
         created_at = self.created_at.isoformat()
 
@@ -75,7 +79,7 @@ class UserAdminResponseDto:
 
         email = self.email
 
-        id = self.id
+        id = str(self.id)
 
         is_admin = self.is_admin
 
@@ -113,6 +117,7 @@ class UserAdminResponseDto:
         field_dict.update(
             {
                 "avatarColor": avatar_color,
+                "clusterGroupId": cluster_group_id,
                 "createdAt": created_at,
                 "deletedAt": deleted_at,
                 "email": email,
@@ -136,12 +141,14 @@ class UserAdminResponseDto:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.user_license import UserLicense
+        from ..models.user_license import UserLicense  # noqa: PLC0415
 
         d = dict(src_dict)
         avatar_color = UserAvatarColor(d.pop("avatarColor"))
 
-        created_at = isoparse(d.pop("createdAt"))
+        cluster_group_id = UUID(d.pop("clusterGroupId"))
+
+        created_at = datetime.datetime.fromisoformat(d.pop("createdAt"))
 
         def _parse_deleted_at(data: object) -> datetime.datetime | None:
             if data is None:
@@ -149,7 +156,7 @@ class UserAdminResponseDto:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                deleted_at_type_0 = isoparse(data)
+                deleted_at_type_0 = datetime.datetime.fromisoformat(data)
 
                 return deleted_at_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -160,7 +167,7 @@ class UserAdminResponseDto:
 
         email = d.pop("email")
 
-        id = d.pop("id")
+        id = UUID(d.pop("id"))
 
         is_admin = d.pop("isAdmin")
 
@@ -183,7 +190,7 @@ class UserAdminResponseDto:
 
         oauth_id = d.pop("oauthId")
 
-        profile_changed_at = isoparse(d.pop("profileChangedAt"))
+        profile_changed_at = datetime.datetime.fromisoformat(d.pop("profileChangedAt"))
 
         profile_image_path = d.pop("profileImagePath")
 
@@ -212,10 +219,11 @@ class UserAdminResponseDto:
 
         storage_label = _parse_storage_label(d.pop("storageLabel"))
 
-        updated_at = isoparse(d.pop("updatedAt"))
+        updated_at = datetime.datetime.fromisoformat(d.pop("updatedAt"))
 
         user_admin_response_dto = cls(
             avatar_color=avatar_color,
+            cluster_group_id=cluster_group_id,
             created_at=created_at,
             deleted_at=deleted_at,
             email=email,

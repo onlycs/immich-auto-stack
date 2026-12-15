@@ -7,7 +7,6 @@ from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..types import UNSET, Unset
 
@@ -24,6 +23,7 @@ class PersonUpdateDto:
         is_favorite (bool | Unset): Mark as favorite
         is_hidden (bool | Unset): Person visibility (hidden)
         name (str | Unset): Person name
+        user_id (UUID | Unset): Restrict the update to the person record of this User ID
     """
 
     birth_date: datetime.date | None | Unset = UNSET
@@ -32,6 +32,7 @@ class PersonUpdateDto:
     is_favorite: bool | Unset = UNSET
     is_hidden: bool | Unset = UNSET
     name: str | Unset = UNSET
+    user_id: UUID | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -59,6 +60,10 @@ class PersonUpdateDto:
 
         name = self.name
 
+        user_id: str | Unset = UNSET
+        if not isinstance(self.user_id, Unset):
+            user_id = str(self.user_id)
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
@@ -74,6 +79,8 @@ class PersonUpdateDto:
             field_dict["isHidden"] = is_hidden
         if name is not UNSET:
             field_dict["name"] = name
+        if user_id is not UNSET:
+            field_dict["userId"] = user_id
 
         return field_dict
 
@@ -89,7 +96,7 @@ class PersonUpdateDto:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                birth_date_type_0 = isoparse(data).date()
+                birth_date_type_0 = datetime.date.fromisoformat(data)
 
                 return birth_date_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -120,6 +127,13 @@ class PersonUpdateDto:
 
         name = d.pop("name", UNSET)
 
+        _user_id = d.pop("userId", UNSET)
+        user_id: UUID | Unset
+        if isinstance(_user_id, Unset):
+            user_id = UNSET
+        else:
+            user_id = UUID(_user_id)
+
         person_update_dto = cls(
             birth_date=birth_date,
             color=color,
@@ -127,6 +141,7 @@ class PersonUpdateDto:
             is_favorite=is_favorite,
             is_hidden=is_hidden,
             name=name,
+            user_id=user_id,
         )
 
         person_update_dto.additional_properties = d

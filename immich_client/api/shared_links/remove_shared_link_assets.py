@@ -3,38 +3,27 @@ from typing import Any
 from urllib.parse import quote
 from uuid import UUID
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
 from ...models.asset_ids_dto import AssetIdsDto
 from ...models.asset_ids_response_dto import AssetIdsResponseDto
-from ...types import UNSET, Response, Unset
+from ...types import Response
 
 
 def _get_kwargs(
     id: UUID,
     *,
     body: AssetIdsDto,
-    key: str | Unset = UNSET,
-    slug: str | Unset = UNSET,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
-
-    params: dict[str, Any] = {}
-
-    params["key"] = key
-
-    params["slug"] = slug
-
-    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
     _kwargs: dict[str, Any] = {
         "method": "delete",
         "url": "/shared-links/{id}/assets".format(
             id=quote(str(id), safe=""),
         ),
-        "params": params,
     }
 
     _kwargs["json"] = body.to_dict()
@@ -46,7 +35,7 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> list[AssetIdsResponseDto] | None:
     if response.status_code == 200:
         response_200 = []
@@ -65,7 +54,7 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Response[list[AssetIdsResponseDto]]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -80,8 +69,6 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     body: AssetIdsDto,
-    key: str | Unset = UNSET,
-    slug: str | Unset = UNSET,
 ) -> Response[list[AssetIdsResponseDto]]:
     """Remove assets from a shared link
 
@@ -90,13 +77,11 @@ def sync_detailed(
 
     Args:
         id (UUID):
-        key (str | Unset):
-        slug (str | Unset):
         body (AssetIdsDto):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[list[AssetIdsResponseDto]]
@@ -105,8 +90,6 @@ def sync_detailed(
     kwargs = _get_kwargs(
         id=id,
         body=body,
-        key=key,
-        slug=slug,
     )
 
     response = client.get_httpx_client().request(
@@ -121,8 +104,6 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: AssetIdsDto,
-    key: str | Unset = UNSET,
-    slug: str | Unset = UNSET,
 ) -> list[AssetIdsResponseDto] | None:
     """Remove assets from a shared link
 
@@ -131,13 +112,11 @@ def sync(
 
     Args:
         id (UUID):
-        key (str | Unset):
-        slug (str | Unset):
         body (AssetIdsDto):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         list[AssetIdsResponseDto]
@@ -147,8 +126,6 @@ def sync(
         id=id,
         client=client,
         body=body,
-        key=key,
-        slug=slug,
     ).parsed
 
 
@@ -157,8 +134,6 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     body: AssetIdsDto,
-    key: str | Unset = UNSET,
-    slug: str | Unset = UNSET,
 ) -> Response[list[AssetIdsResponseDto]]:
     """Remove assets from a shared link
 
@@ -167,13 +142,11 @@ async def asyncio_detailed(
 
     Args:
         id (UUID):
-        key (str | Unset):
-        slug (str | Unset):
         body (AssetIdsDto):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[list[AssetIdsResponseDto]]
@@ -182,8 +155,6 @@ async def asyncio_detailed(
     kwargs = _get_kwargs(
         id=id,
         body=body,
-        key=key,
-        slug=slug,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -196,8 +167,6 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: AssetIdsDto,
-    key: str | Unset = UNSET,
-    slug: str | Unset = UNSET,
 ) -> list[AssetIdsResponseDto] | None:
     """Remove assets from a shared link
 
@@ -206,13 +175,11 @@ async def asyncio(
 
     Args:
         id (UUID):
-        key (str | Unset):
-        slug (str | Unset):
         body (AssetIdsDto):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         list[AssetIdsResponseDto]
@@ -223,7 +190,5 @@ async def asyncio(
             id=id,
             client=client,
             body=body,
-            key=key,
-            slug=slug,
         )
     ).parsed

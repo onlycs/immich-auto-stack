@@ -13,10 +13,10 @@ T = TypeVar("T", bound="CastResponse")
 class CastResponse:
     """
     Attributes:
-        g_cast_enabled (bool): Whether Google Cast is enabled Default: False.
+        g_cast_enabled (bool): Whether Google Cast is enabled
     """
 
-    g_cast_enabled: bool = False
+    g_cast_enabled: bool
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:

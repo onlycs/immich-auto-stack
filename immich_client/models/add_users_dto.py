@@ -41,7 +41,7 @@ class AddUsersDto:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.album_user_add_dto import AlbumUserAddDto
+        from ..models.album_user_add_dto import AlbumUserAddDto  # noqa: PLC0415
 
         d = dict(src_dict)
         album_users = []

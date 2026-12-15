@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class AssetOrder(str, Enum):
+class AssetOrder(StrEnum):
     ASC = "asc"
     DESC = "desc"
 

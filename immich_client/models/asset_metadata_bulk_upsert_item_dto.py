@@ -49,7 +49,7 @@ class AssetMetadataBulkUpsertItemDto:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.asset_metadata_bulk_upsert_item_dto_value import AssetMetadataBulkUpsertItemDtoValue
+        from ..models.asset_metadata_bulk_upsert_item_dto_value import AssetMetadataBulkUpsertItemDtoValue  # noqa: PLC0415
 
         d = dict(src_dict)
         asset_id = UUID(d.pop("assetId"))

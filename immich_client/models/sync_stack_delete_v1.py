@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 from typing import Any, TypeVar
+from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -13,14 +14,14 @@ T = TypeVar("T", bound="SyncStackDeleteV1")
 class SyncStackDeleteV1:
     """
     Attributes:
-        stack_id (str): Stack ID
+        stack_id (UUID): Stack ID
     """
 
-    stack_id: str
+    stack_id: UUID
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        stack_id = self.stack_id
+        stack_id = str(self.stack_id)
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -35,7 +36,7 @@ class SyncStackDeleteV1:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        stack_id = d.pop("stackId")
+        stack_id = UUID(d.pop("stackId"))
 
         sync_stack_delete_v1 = cls(
             stack_id=stack_id,

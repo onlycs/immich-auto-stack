@@ -1,10 +1,11 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class NotificationType(str, Enum):
+class NotificationType(StrEnum):
     ALBUMINVITE = "AlbumInvite"
     ALBUMUPDATE = "AlbumUpdate"
     BACKUPFAILED = "BackupFailed"
+    CLUSTERGROUPREQUEST = "ClusterGroupRequest"
     CUSTOM = "Custom"
     JOBFAILED = "JobFailed"
     SYSTEMMESSAGE = "SystemMessage"

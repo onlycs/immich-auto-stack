@@ -2,7 +2,7 @@ from http import HTTPStatus
 from typing import Any
 from uuid import UUID
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
@@ -14,8 +14,13 @@ def _get_kwargs(
     *,
     closest_asset_id: UUID | Unset = UNSET,
     closest_person_id: UUID | Unset = UNSET,
-    page: float | Unset = 1.0,
-    size: float | Unset = 500.0,
+    is_favorite: bool | Unset = UNSET,
+    is_hidden: bool | Unset = UNSET,
+    name: str | Unset = UNSET,
+    page: int | Unset = 1,
+    shared_by_id: UUID | Unset = UNSET,
+    shared_with_id: UUID | Unset = UNSET,
+    size: int | Unset = 500,
     with_hidden: bool | Unset = UNSET,
 ) -> dict[str, Any]:
 
@@ -31,7 +36,23 @@ def _get_kwargs(
         json_closest_person_id = str(closest_person_id)
     params["closestPersonId"] = json_closest_person_id
 
+    params["isFavorite"] = is_favorite
+
+    params["isHidden"] = is_hidden
+
+    params["name"] = name
+
     params["page"] = page
+
+    json_shared_by_id: str | Unset = UNSET
+    if not isinstance(shared_by_id, Unset):
+        json_shared_by_id = str(shared_by_id)
+    params["sharedById"] = json_shared_by_id
+
+    json_shared_with_id: str | Unset = UNSET
+    if not isinstance(shared_with_id, Unset):
+        json_shared_with_id = str(shared_with_id)
+    params["sharedWithId"] = json_shared_with_id
 
     params["size"] = size
 
@@ -48,7 +69,7 @@ def _get_kwargs(
     return _kwargs
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> PeopleResponseDto | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> PeopleResponseDto | None:
     if response.status_code == 200:
         response_200 = PeopleResponseDto.from_dict(response.json())
 
@@ -60,7 +81,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[PeopleResponseDto]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[PeopleResponseDto]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -74,8 +95,13 @@ def sync_detailed(
     client: AuthenticatedClient,
     closest_asset_id: UUID | Unset = UNSET,
     closest_person_id: UUID | Unset = UNSET,
-    page: float | Unset = 1.0,
-    size: float | Unset = 500.0,
+    is_favorite: bool | Unset = UNSET,
+    is_hidden: bool | Unset = UNSET,
+    name: str | Unset = UNSET,
+    page: int | Unset = 1,
+    shared_by_id: UUID | Unset = UNSET,
+    shared_with_id: UUID | Unset = UNSET,
+    size: int | Unset = 500,
     with_hidden: bool | Unset = UNSET,
 ) -> Response[PeopleResponseDto]:
     """Get all people
@@ -85,13 +111,18 @@ def sync_detailed(
     Args:
         closest_asset_id (UUID | Unset):
         closest_person_id (UUID | Unset):
-        page (float | Unset):  Default: 1.0.
-        size (float | Unset):  Default: 500.0.
+        is_favorite (bool | Unset):
+        is_hidden (bool | Unset):
+        name (str | Unset):
+        page (int | Unset):  Default: 1.
+        shared_by_id (UUID | Unset):
+        shared_with_id (UUID | Unset):
+        size (int | Unset):  Default: 500.
         with_hidden (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[PeopleResponseDto]
@@ -100,7 +131,12 @@ def sync_detailed(
     kwargs = _get_kwargs(
         closest_asset_id=closest_asset_id,
         closest_person_id=closest_person_id,
+        is_favorite=is_favorite,
+        is_hidden=is_hidden,
+        name=name,
         page=page,
+        shared_by_id=shared_by_id,
+        shared_with_id=shared_with_id,
         size=size,
         with_hidden=with_hidden,
     )
@@ -117,8 +153,13 @@ def sync(
     client: AuthenticatedClient,
     closest_asset_id: UUID | Unset = UNSET,
     closest_person_id: UUID | Unset = UNSET,
-    page: float | Unset = 1.0,
-    size: float | Unset = 500.0,
+    is_favorite: bool | Unset = UNSET,
+    is_hidden: bool | Unset = UNSET,
+    name: str | Unset = UNSET,
+    page: int | Unset = 1,
+    shared_by_id: UUID | Unset = UNSET,
+    shared_with_id: UUID | Unset = UNSET,
+    size: int | Unset = 500,
     with_hidden: bool | Unset = UNSET,
 ) -> PeopleResponseDto | None:
     """Get all people
@@ -128,13 +169,18 @@ def sync(
     Args:
         closest_asset_id (UUID | Unset):
         closest_person_id (UUID | Unset):
-        page (float | Unset):  Default: 1.0.
-        size (float | Unset):  Default: 500.0.
+        is_favorite (bool | Unset):
+        is_hidden (bool | Unset):
+        name (str | Unset):
+        page (int | Unset):  Default: 1.
+        shared_by_id (UUID | Unset):
+        shared_with_id (UUID | Unset):
+        size (int | Unset):  Default: 500.
         with_hidden (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         PeopleResponseDto
@@ -144,7 +190,12 @@ def sync(
         client=client,
         closest_asset_id=closest_asset_id,
         closest_person_id=closest_person_id,
+        is_favorite=is_favorite,
+        is_hidden=is_hidden,
+        name=name,
         page=page,
+        shared_by_id=shared_by_id,
+        shared_with_id=shared_with_id,
         size=size,
         with_hidden=with_hidden,
     ).parsed
@@ -155,8 +206,13 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     closest_asset_id: UUID | Unset = UNSET,
     closest_person_id: UUID | Unset = UNSET,
-    page: float | Unset = 1.0,
-    size: float | Unset = 500.0,
+    is_favorite: bool | Unset = UNSET,
+    is_hidden: bool | Unset = UNSET,
+    name: str | Unset = UNSET,
+    page: int | Unset = 1,
+    shared_by_id: UUID | Unset = UNSET,
+    shared_with_id: UUID | Unset = UNSET,
+    size: int | Unset = 500,
     with_hidden: bool | Unset = UNSET,
 ) -> Response[PeopleResponseDto]:
     """Get all people
@@ -166,13 +222,18 @@ async def asyncio_detailed(
     Args:
         closest_asset_id (UUID | Unset):
         closest_person_id (UUID | Unset):
-        page (float | Unset):  Default: 1.0.
-        size (float | Unset):  Default: 500.0.
+        is_favorite (bool | Unset):
+        is_hidden (bool | Unset):
+        name (str | Unset):
+        page (int | Unset):  Default: 1.
+        shared_by_id (UUID | Unset):
+        shared_with_id (UUID | Unset):
+        size (int | Unset):  Default: 500.
         with_hidden (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[PeopleResponseDto]
@@ -181,7 +242,12 @@ async def asyncio_detailed(
     kwargs = _get_kwargs(
         closest_asset_id=closest_asset_id,
         closest_person_id=closest_person_id,
+        is_favorite=is_favorite,
+        is_hidden=is_hidden,
+        name=name,
         page=page,
+        shared_by_id=shared_by_id,
+        shared_with_id=shared_with_id,
         size=size,
         with_hidden=with_hidden,
     )
@@ -196,8 +262,13 @@ async def asyncio(
     client: AuthenticatedClient,
     closest_asset_id: UUID | Unset = UNSET,
     closest_person_id: UUID | Unset = UNSET,
-    page: float | Unset = 1.0,
-    size: float | Unset = 500.0,
+    is_favorite: bool | Unset = UNSET,
+    is_hidden: bool | Unset = UNSET,
+    name: str | Unset = UNSET,
+    page: int | Unset = 1,
+    shared_by_id: UUID | Unset = UNSET,
+    shared_with_id: UUID | Unset = UNSET,
+    size: int | Unset = 500,
     with_hidden: bool | Unset = UNSET,
 ) -> PeopleResponseDto | None:
     """Get all people
@@ -207,13 +278,18 @@ async def asyncio(
     Args:
         closest_asset_id (UUID | Unset):
         closest_person_id (UUID | Unset):
-        page (float | Unset):  Default: 1.0.
-        size (float | Unset):  Default: 500.0.
+        is_favorite (bool | Unset):
+        is_hidden (bool | Unset):
+        name (str | Unset):
+        page (int | Unset):  Default: 1.
+        shared_by_id (UUID | Unset):
+        shared_with_id (UUID | Unset):
+        size (int | Unset):  Default: 500.
         with_hidden (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         PeopleResponseDto
@@ -224,7 +300,12 @@ async def asyncio(
             client=client,
             closest_asset_id=closest_asset_id,
             closest_person_id=closest_person_id,
+            is_favorite=is_favorite,
+            is_hidden=is_hidden,
+            name=name,
             page=page,
+            shared_by_id=shared_by_id,
+            shared_with_id=shared_with_id,
             size=size,
             with_hidden=with_hidden,
         )

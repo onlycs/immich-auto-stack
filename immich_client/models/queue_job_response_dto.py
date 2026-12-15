@@ -57,7 +57,7 @@ class QueueJobResponseDto:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.queue_job_response_dto_data import QueueJobResponseDtoData
+        from ..models.queue_job_response_dto_data import QueueJobResponseDtoData  # noqa: PLC0415
 
         d = dict(src_dict)
         data = QueueJobResponseDtoData.from_dict(d.pop("data"))

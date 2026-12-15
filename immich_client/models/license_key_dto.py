@@ -14,7 +14,7 @@ class LicenseKeyDto:
     """
     Attributes:
         activation_key (str): Activation key
-        license_key (str): License key (format: IM(SV|CL)(-XXXX){8})
+        license_key (str): License key (format: /^IM(SV|CL)(-[\\dA-Za-z]{4}){8}$/)
     """
 
     activation_key: str

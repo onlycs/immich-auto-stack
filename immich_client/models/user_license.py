@@ -6,7 +6,6 @@ from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 T = TypeVar("T", bound="UserLicense")
 
@@ -15,9 +14,9 @@ T = TypeVar("T", bound="UserLicense")
 class UserLicense:
     """
     Attributes:
-        activated_at (datetime.datetime): Activation date
+        activated_at (datetime.datetime): Activation date Example: 2024-01-01T00:00:00.000Z.
         activation_key (str): Activation key
-        license_key (str): License key
+        license_key (str): License key (format: /^IM(SV|CL)(-[\\dA-Za-z]{4}){8}$/)
     """
 
     activated_at: datetime.datetime
@@ -47,7 +46,7 @@ class UserLicense:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        activated_at = isoparse(d.pop("activatedAt"))
+        activated_at = datetime.datetime.fromisoformat(d.pop("activatedAt"))
 
         activation_key = d.pop("activationKey")
 

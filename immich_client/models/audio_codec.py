@@ -1,10 +1,10 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class AudioCodec(str, Enum):
+class AudioCodec(StrEnum):
     AAC = "aac"
-    LIBOPUS = "libopus"
     MP3 = "mp3"
+    OPUS = "opus"
     PCM_S16LE = "pcm_s16le"
 
     def __str__(self) -> str:

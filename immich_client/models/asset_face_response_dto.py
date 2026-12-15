@@ -19,7 +19,8 @@ T = TypeVar("T", bound="AssetFaceResponseDto")
 
 @_attrs_define
 class AssetFaceResponseDto:
-    """
+    """Asset face with person
+
     Attributes:
         bounding_box_x1 (int): Bounding box X1 coordinate
         bounding_box_x2 (int): Bounding box X2 coordinate
@@ -28,7 +29,7 @@ class AssetFaceResponseDto:
         id (UUID): Face ID
         image_height (int): Image height in pixels
         image_width (int): Image width in pixels
-        person (None | PersonResponseDto): Person associated with face
+        person (None | PersonResponseDto):
         source_type (SourceType | Unset): Face detection source type
     """
 
@@ -44,7 +45,7 @@ class AssetFaceResponseDto:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.person_response_dto import PersonResponseDto
+        from ..models.person_response_dto import PersonResponseDto  # noqa: PLC0415
 
         bounding_box_x1 = self.bounding_box_x1
 
@@ -91,7 +92,7 @@ class AssetFaceResponseDto:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.person_response_dto import PersonResponseDto
+        from ..models.person_response_dto import PersonResponseDto  # noqa: PLC0415
 
         d = dict(src_dict)
         bounding_box_x1 = d.pop("boundingBoxX1")

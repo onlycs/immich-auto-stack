@@ -60,8 +60,8 @@ class SearchAlbumResponseDto:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.album_response_dto import AlbumResponseDto
-        from ..models.search_facet_response_dto import SearchFacetResponseDto
+        from ..models.album_response_dto import AlbumResponseDto  # noqa: PLC0415
+        from ..models.search_facet_response_dto import SearchFacetResponseDto  # noqa: PLC0415
 
         d = dict(src_dict)
         count = d.pop("count")

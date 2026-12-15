@@ -13,6 +13,7 @@ T = TypeVar("T", bound="ServerFeaturesDto")
 class ServerFeaturesDto:
     """
     Attributes:
+        backups (bool): Whether the backups feature is enabled
         config_file (bool): Whether config file is available
         duplicate_detection (bool): Whether duplicate detection is enabled
         email (bool): Whether email notifications are enabled
@@ -23,6 +24,7 @@ class ServerFeaturesDto:
         oauth_auto_launch (bool): Whether OAuth auto-launch is enabled
         ocr (bool): Whether OCR is enabled
         password_login (bool): Whether password login is enabled
+        realtime_transcoding (bool): Whether real-time transcoding is enabled
         reverse_geocoding (bool): Whether reverse geocoding is enabled
         search (bool): Whether search is enabled
         sidecar (bool): Whether sidecar files are supported
@@ -30,6 +32,7 @@ class ServerFeaturesDto:
         trash (bool): Whether trash feature is enabled
     """
 
+    backups: bool
     config_file: bool
     duplicate_detection: bool
     email: bool
@@ -40,6 +43,7 @@ class ServerFeaturesDto:
     oauth_auto_launch: bool
     ocr: bool
     password_login: bool
+    realtime_transcoding: bool
     reverse_geocoding: bool
     search: bool
     sidecar: bool
@@ -48,6 +52,8 @@ class ServerFeaturesDto:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        backups = self.backups
+
         config_file = self.config_file
 
         duplicate_detection = self.duplicate_detection
@@ -68,6 +74,8 @@ class ServerFeaturesDto:
 
         password_login = self.password_login
 
+        realtime_transcoding = self.realtime_transcoding
+
         reverse_geocoding = self.reverse_geocoding
 
         search = self.search
@@ -82,6 +90,7 @@ class ServerFeaturesDto:
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
+                "backups": backups,
                 "configFile": config_file,
                 "duplicateDetection": duplicate_detection,
                 "email": email,
@@ -92,6 +101,7 @@ class ServerFeaturesDto:
                 "oauthAutoLaunch": oauth_auto_launch,
                 "ocr": ocr,
                 "passwordLogin": password_login,
+                "realtimeTranscoding": realtime_transcoding,
                 "reverseGeocoding": reverse_geocoding,
                 "search": search,
                 "sidecar": sidecar,
@@ -105,6 +115,8 @@ class ServerFeaturesDto:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
+        backups = d.pop("backups")
+
         config_file = d.pop("configFile")
 
         duplicate_detection = d.pop("duplicateDetection")
@@ -125,6 +137,8 @@ class ServerFeaturesDto:
 
         password_login = d.pop("passwordLogin")
 
+        realtime_transcoding = d.pop("realtimeTranscoding")
+
         reverse_geocoding = d.pop("reverseGeocoding")
 
         search = d.pop("search")
@@ -136,6 +150,7 @@ class ServerFeaturesDto:
         trash = d.pop("trash")
 
         server_features_dto = cls(
+            backups=backups,
             config_file=config_file,
             duplicate_detection=duplicate_detection,
             email=email,
@@ -146,6 +161,7 @@ class ServerFeaturesDto:
             oauth_auto_launch=oauth_auto_launch,
             ocr=ocr,
             password_login=password_login,
+            realtime_transcoding=realtime_transcoding,
             reverse_geocoding=reverse_geocoding,
             search=search,
             sidecar=sidecar,

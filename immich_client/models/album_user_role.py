@@ -1,8 +1,9 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class AlbumUserRole(str, Enum):
+class AlbumUserRole(StrEnum):
     EDITOR = "editor"
+    OWNER = "owner"
     VIEWER = "viewer"
 
     def __str__(self) -> str:

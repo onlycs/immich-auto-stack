@@ -1,17 +1,16 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.plugin_trigger_type import PluginTriggerType
+from ..models.workflow_trigger import WorkflowTrigger
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.workflow_action_item_dto import WorkflowActionItemDto
-    from ..models.workflow_filter_item_dto import WorkflowFilterItemDto
+    from ..models.workflow_step_dto import WorkflowStepDto
 
 
 T = TypeVar("T", bound="WorkflowUpdateDto")
@@ -21,109 +20,119 @@ T = TypeVar("T", bound="WorkflowUpdateDto")
 class WorkflowUpdateDto:
     """
     Attributes:
-        actions (list[WorkflowActionItemDto] | Unset): Workflow actions
-        description (str | Unset): Workflow description
+        description (None | str | Unset): Workflow description
         enabled (bool | Unset): Workflow enabled
-        filters (list[WorkflowFilterItemDto] | Unset): Workflow filters
-        name (str | Unset): Workflow name
-        trigger_type (PluginTriggerType | Unset): Trigger type
+        logging (bool | Unset): Workflow logs run results
+        name (None | str | Unset): Workflow name
+        steps (list[WorkflowStepDto] | Unset):
+        trigger (WorkflowTrigger | Unset): Plugin trigger type
     """
 
-    actions: list[WorkflowActionItemDto] | Unset = UNSET
-    description: str | Unset = UNSET
+    description: None | str | Unset = UNSET
     enabled: bool | Unset = UNSET
-    filters: list[WorkflowFilterItemDto] | Unset = UNSET
-    name: str | Unset = UNSET
-    trigger_type: PluginTriggerType | Unset = UNSET
+    logging: bool | Unset = UNSET
+    name: None | str | Unset = UNSET
+    steps: list[WorkflowStepDto] | Unset = UNSET
+    trigger: WorkflowTrigger | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        actions: list[dict[str, Any]] | Unset = UNSET
-        if not isinstance(self.actions, Unset):
-            actions = []
-            for actions_item_data in self.actions:
-                actions_item = actions_item_data.to_dict()
-                actions.append(actions_item)
-
-        description = self.description
+        description: None | str | Unset
+        if isinstance(self.description, Unset):
+            description = UNSET
+        else:
+            description = self.description
 
         enabled = self.enabled
 
-        filters: list[dict[str, Any]] | Unset = UNSET
-        if not isinstance(self.filters, Unset):
-            filters = []
-            for filters_item_data in self.filters:
-                filters_item = filters_item_data.to_dict()
-                filters.append(filters_item)
+        logging = self.logging
 
-        name = self.name
+        name: None | str | Unset
+        if isinstance(self.name, Unset):
+            name = UNSET
+        else:
+            name = self.name
 
-        trigger_type: str | Unset = UNSET
-        if not isinstance(self.trigger_type, Unset):
-            trigger_type = self.trigger_type.value
+        steps: list[dict[str, Any]] | Unset = UNSET
+        if not isinstance(self.steps, Unset):
+            steps = []
+            for steps_item_data in self.steps:
+                steps_item = steps_item_data.to_dict()
+                steps.append(steps_item)
+
+        trigger: str | Unset = UNSET
+        if not isinstance(self.trigger, Unset):
+            trigger = self.trigger.value
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
-        if actions is not UNSET:
-            field_dict["actions"] = actions
         if description is not UNSET:
             field_dict["description"] = description
         if enabled is not UNSET:
             field_dict["enabled"] = enabled
-        if filters is not UNSET:
-            field_dict["filters"] = filters
+        if logging is not UNSET:
+            field_dict["logging"] = logging
         if name is not UNSET:
             field_dict["name"] = name
-        if trigger_type is not UNSET:
-            field_dict["triggerType"] = trigger_type
+        if steps is not UNSET:
+            field_dict["steps"] = steps
+        if trigger is not UNSET:
+            field_dict["trigger"] = trigger
 
         return field_dict
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.workflow_action_item_dto import WorkflowActionItemDto
-        from ..models.workflow_filter_item_dto import WorkflowFilterItemDto
+        from ..models.workflow_step_dto import WorkflowStepDto  # noqa: PLC0415
 
         d = dict(src_dict)
-        _actions = d.pop("actions", UNSET)
-        actions: list[WorkflowActionItemDto] | Unset = UNSET
-        if _actions is not UNSET:
-            actions = []
-            for actions_item_data in _actions:
-                actions_item = WorkflowActionItemDto.from_dict(actions_item_data)
 
-                actions.append(actions_item)
+        def _parse_description(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        description = d.pop("description", UNSET)
+        description = _parse_description(d.pop("description", UNSET))
 
         enabled = d.pop("enabled", UNSET)
 
-        _filters = d.pop("filters", UNSET)
-        filters: list[WorkflowFilterItemDto] | Unset = UNSET
-        if _filters is not UNSET:
-            filters = []
-            for filters_item_data in _filters:
-                filters_item = WorkflowFilterItemDto.from_dict(filters_item_data)
+        logging = d.pop("logging", UNSET)
 
-                filters.append(filters_item)
+        def _parse_name(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        name = d.pop("name", UNSET)
+        name = _parse_name(d.pop("name", UNSET))
 
-        _trigger_type = d.pop("triggerType", UNSET)
-        trigger_type: PluginTriggerType | Unset
-        if isinstance(_trigger_type, Unset):
-            trigger_type = UNSET
+        _steps = d.pop("steps", UNSET)
+        steps: list[WorkflowStepDto] | Unset = UNSET
+        if _steps is not UNSET:
+            steps = []
+            for steps_item_data in _steps:
+                steps_item = WorkflowStepDto.from_dict(steps_item_data)
+
+                steps.append(steps_item)
+
+        _trigger = d.pop("trigger", UNSET)
+        trigger: WorkflowTrigger | Unset
+        if isinstance(_trigger, Unset):
+            trigger = UNSET
         else:
-            trigger_type = PluginTriggerType(_trigger_type)
+            trigger = WorkflowTrigger(_trigger)
 
         workflow_update_dto = cls(
-            actions=actions,
             description=description,
             enabled=enabled,
-            filters=filters,
+            logging=logging,
             name=name,
-            trigger_type=trigger_type,
+            steps=steps,
+            trigger=trigger,
         )
 
         workflow_update_dto.additional_properties = d

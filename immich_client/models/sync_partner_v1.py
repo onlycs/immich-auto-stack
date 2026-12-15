@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 from typing import Any, TypeVar
+from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -14,21 +15,21 @@ class SyncPartnerV1:
     """
     Attributes:
         in_timeline (bool): In timeline
-        shared_by_id (str): Shared by ID
-        shared_with_id (str): Shared with ID
+        shared_by_id (UUID): Shared by ID
+        shared_with_id (UUID): Shared with ID
     """
 
     in_timeline: bool
-    shared_by_id: str
-    shared_with_id: str
+    shared_by_id: UUID
+    shared_with_id: UUID
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         in_timeline = self.in_timeline
 
-        shared_by_id = self.shared_by_id
+        shared_by_id = str(self.shared_by_id)
 
-        shared_with_id = self.shared_with_id
+        shared_with_id = str(self.shared_with_id)
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -47,9 +48,9 @@ class SyncPartnerV1:
         d = dict(src_dict)
         in_timeline = d.pop("inTimeline")
 
-        shared_by_id = d.pop("sharedById")
+        shared_by_id = UUID(d.pop("sharedById"))
 
-        shared_with_id = d.pop("sharedWithId")
+        shared_with_id = UUID(d.pop("sharedWithId"))
 
         sync_partner_v1 = cls(
             in_timeline=in_timeline,

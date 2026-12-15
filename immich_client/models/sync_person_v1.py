@@ -3,10 +3,10 @@ from __future__ import annotations
 import datetime
 from collections.abc import Mapping
 from typing import Any, TypeVar, cast
+from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 T = TypeVar("T", bound="SyncPersonV1")
 
@@ -15,27 +15,27 @@ T = TypeVar("T", bound="SyncPersonV1")
 class SyncPersonV1:
     """
     Attributes:
-        birth_date (datetime.datetime | None): Birth date
+        birth_date (datetime.datetime | None): Birth date Example: 2024-01-01T00:00:00.000Z.
         color (None | str): Color
-        created_at (datetime.datetime): Created at
+        created_at (datetime.datetime): Created at Example: 2024-01-01T00:00:00.000Z.
         face_asset_id (None | str): Face asset ID
-        id (str): Person ID
+        id (UUID): Person ID
         is_favorite (bool): Is favorite
         is_hidden (bool): Is hidden
         name (str): Person name
-        owner_id (str): Owner ID
-        updated_at (datetime.datetime): Updated at
+        owner_id (UUID): Owner ID
+        updated_at (datetime.datetime): Updated at Example: 2024-01-01T00:00:00.000Z.
     """
 
     birth_date: datetime.datetime | None
     color: None | str
     created_at: datetime.datetime
     face_asset_id: None | str
-    id: str
+    id: UUID
     is_favorite: bool
     is_hidden: bool
     name: str
-    owner_id: str
+    owner_id: UUID
     updated_at: datetime.datetime
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -54,7 +54,7 @@ class SyncPersonV1:
         face_asset_id: None | str
         face_asset_id = self.face_asset_id
 
-        id = self.id
+        id = str(self.id)
 
         is_favorite = self.is_favorite
 
@@ -62,7 +62,7 @@ class SyncPersonV1:
 
         name = self.name
 
-        owner_id = self.owner_id
+        owner_id = str(self.owner_id)
 
         updated_at = self.updated_at.isoformat()
 
@@ -95,7 +95,7 @@ class SyncPersonV1:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                birth_date_type_0 = isoparse(data)
+                birth_date_type_0 = datetime.datetime.fromisoformat(data)
 
                 return birth_date_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -111,7 +111,7 @@ class SyncPersonV1:
 
         color = _parse_color(d.pop("color"))
 
-        created_at = isoparse(d.pop("createdAt"))
+        created_at = datetime.datetime.fromisoformat(d.pop("createdAt"))
 
         def _parse_face_asset_id(data: object) -> None | str:
             if data is None:
@@ -120,7 +120,7 @@ class SyncPersonV1:
 
         face_asset_id = _parse_face_asset_id(d.pop("faceAssetId"))
 
-        id = d.pop("id")
+        id = UUID(d.pop("id"))
 
         is_favorite = d.pop("isFavorite")
 
@@ -128,9 +128,9 @@ class SyncPersonV1:
 
         name = d.pop("name")
 
-        owner_id = d.pop("ownerId")
+        owner_id = UUID(d.pop("ownerId"))
 
-        updated_at = isoparse(d.pop("updatedAt"))
+        updated_at = datetime.datetime.fromisoformat(d.pop("updatedAt"))
 
         sync_person_v1 = cls(
             birth_date=birth_date,

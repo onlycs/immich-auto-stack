@@ -16,7 +16,7 @@ T = TypeVar("T", bound="UserUpdateMeDto")
 class UserUpdateMeDto:
     """
     Attributes:
-        avatar_color (None | Unset | UserAvatarColor): Avatar color
+        avatar_color (None | Unset | UserAvatarColor):
         email (str | Unset): User email
         name (str | Unset): User name
         password (str | Unset): User password (deprecated, use change password endpoint)

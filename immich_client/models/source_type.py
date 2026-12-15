@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class SourceType(str, Enum):
+class SourceType(StrEnum):
     EXIF = "exif"
     MACHINE_LEARNING = "machine-learning"
     MANUAL = "manual"

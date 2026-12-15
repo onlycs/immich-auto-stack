@@ -2,17 +2,17 @@ from http import HTTPStatus
 from io import BytesIO
 from typing import Any
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
-from ...models.asset_ids_dto import AssetIdsDto
+from ...models.download_archive_dto import DownloadArchiveDto
 from ...types import UNSET, File, Response, Unset
 
 
 def _get_kwargs(
     *,
-    body: AssetIdsDto,
+    body: DownloadArchiveDto,
     key: str | Unset = UNSET,
     slug: str | Unset = UNSET,
 ) -> dict[str, Any]:
@@ -40,7 +40,7 @@ def _get_kwargs(
     return _kwargs
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> File | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> File | None:
     if response.status_code == 200:
         response_200 = File(payload=BytesIO(response.content))
 
@@ -52,7 +52,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[File]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[File]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -64,23 +64,23 @@ def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Res
 def sync_detailed(
     *,
     client: AuthenticatedClient,
-    body: AssetIdsDto,
+    body: DownloadArchiveDto,
     key: str | Unset = UNSET,
     slug: str | Unset = UNSET,
 ) -> Response[File]:
-    r"""Download asset archive
+    """Download asset archive
 
      Download a ZIP archive containing the specified assets. The assets must have been previously
-    requested via the \"getDownloadInfo\" endpoint.
+    requested via the "getDownloadInfo" endpoint.
 
     Args:
         key (str | Unset):
         slug (str | Unset):
-        body (AssetIdsDto):
+        body (DownloadArchiveDto):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[File]
@@ -102,23 +102,23 @@ def sync_detailed(
 def sync(
     *,
     client: AuthenticatedClient,
-    body: AssetIdsDto,
+    body: DownloadArchiveDto,
     key: str | Unset = UNSET,
     slug: str | Unset = UNSET,
 ) -> File | None:
-    r"""Download asset archive
+    """Download asset archive
 
      Download a ZIP archive containing the specified assets. The assets must have been previously
-    requested via the \"getDownloadInfo\" endpoint.
+    requested via the "getDownloadInfo" endpoint.
 
     Args:
         key (str | Unset):
         slug (str | Unset):
-        body (AssetIdsDto):
+        body (DownloadArchiveDto):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         File
@@ -135,23 +135,23 @@ def sync(
 async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
-    body: AssetIdsDto,
+    body: DownloadArchiveDto,
     key: str | Unset = UNSET,
     slug: str | Unset = UNSET,
 ) -> Response[File]:
-    r"""Download asset archive
+    """Download asset archive
 
      Download a ZIP archive containing the specified assets. The assets must have been previously
-    requested via the \"getDownloadInfo\" endpoint.
+    requested via the "getDownloadInfo" endpoint.
 
     Args:
         key (str | Unset):
         slug (str | Unset):
-        body (AssetIdsDto):
+        body (DownloadArchiveDto):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[File]
@@ -171,23 +171,23 @@ async def asyncio_detailed(
 async def asyncio(
     *,
     client: AuthenticatedClient,
-    body: AssetIdsDto,
+    body: DownloadArchiveDto,
     key: str | Unset = UNSET,
     slug: str | Unset = UNSET,
 ) -> File | None:
-    r"""Download asset archive
+    """Download asset archive
 
      Download a ZIP archive containing the specified assets. The assets must have been previously
-    requested via the \"getDownloadInfo\" endpoint.
+    requested via the "getDownloadInfo" endpoint.
 
     Args:
         key (str | Unset):
         slug (str | Unset):
-        body (AssetIdsDto):
+        body (DownloadArchiveDto):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         File

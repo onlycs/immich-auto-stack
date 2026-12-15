@@ -16,9 +16,11 @@ class TagUpdateDto:
     """
     Attributes:
         color (None | str | Unset): Tag color (hex)
+        name (str | Unset): Tag name
     """
 
     color: None | str | Unset = UNSET
+    name: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -28,11 +30,15 @@ class TagUpdateDto:
         else:
             color = self.color
 
+        name = self.name
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if color is not UNSET:
             field_dict["color"] = color
+        if name is not UNSET:
+            field_dict["name"] = name
 
         return field_dict
 
@@ -49,8 +55,11 @@ class TagUpdateDto:
 
         color = _parse_color(d.pop("color", UNSET))
 
+        name = d.pop("name", UNSET)
+
         tag_update_dto = cls(
             color=color,
+            name=name,
         )
 
         tag_update_dto.additional_properties = d

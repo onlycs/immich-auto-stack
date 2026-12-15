@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class Colorspace(str, Enum):
+class Colorspace(StrEnum):
     P3 = "p3"
     SRGB = "srgb"
 

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class SharedLinkType(str, Enum):
+class SharedLinkType(StrEnum):
     ALBUM = "ALBUM"
     INDIVIDUAL = "INDIVIDUAL"
 

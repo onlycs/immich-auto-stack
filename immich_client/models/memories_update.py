@@ -17,16 +17,20 @@ class MemoriesUpdate:
     Attributes:
         duration (int | Unset): Memory duration in seconds
         enabled (bool | Unset): Whether memories are enabled
+        sidebar_web (bool | Unset): Whether memories appear in web sidebar
     """
 
     duration: int | Unset = UNSET
     enabled: bool | Unset = UNSET
+    sidebar_web: bool | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         duration = self.duration
 
         enabled = self.enabled
+
+        sidebar_web = self.sidebar_web
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -35,6 +39,8 @@ class MemoriesUpdate:
             field_dict["duration"] = duration
         if enabled is not UNSET:
             field_dict["enabled"] = enabled
+        if sidebar_web is not UNSET:
+            field_dict["sidebarWeb"] = sidebar_web
 
         return field_dict
 
@@ -45,9 +51,12 @@ class MemoriesUpdate:
 
         enabled = d.pop("enabled", UNSET)
 
+        sidebar_web = d.pop("sidebarWeb", UNSET)
+
         memories_update = cls(
             duration=duration,
             enabled=enabled,
+            sidebar_web=sidebar_web,
         )
 
         memories_update.additional_properties = d

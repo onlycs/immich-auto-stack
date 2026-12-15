@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 from typing import Any, TypeVar
+from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -13,14 +14,14 @@ T = TypeVar("T", bound="SyncPersonDeleteV1")
 class SyncPersonDeleteV1:
     """
     Attributes:
-        person_id (str): Person ID
+        person_id (UUID): Person ID
     """
 
-    person_id: str
+    person_id: UUID
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        person_id = self.person_id
+        person_id = str(self.person_id)
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -35,7 +36,7 @@ class SyncPersonDeleteV1:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        person_id = d.pop("personId")
+        person_id = UUID(d.pop("personId"))
 
         sync_person_delete_v1 = cls(
             person_id=person_id,

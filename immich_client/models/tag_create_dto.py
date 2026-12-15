@@ -17,19 +17,23 @@ class TagCreateDto:
     """
     Attributes:
         name (str): Tag name
-        color (str | Unset): Tag color (hex)
+        color (None | str | Unset): Tag color (hex)
         parent_id (None | Unset | UUID): Parent tag ID
     """
 
     name: str
-    color: str | Unset = UNSET
+    color: None | str | Unset = UNSET
     parent_id: None | Unset | UUID = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         name = self.name
 
-        color = self.color
+        color: None | str | Unset
+        if isinstance(self.color, Unset):
+            color = UNSET
+        else:
+            color = self.color
 
         parent_id: None | str | Unset
         if isinstance(self.parent_id, Unset):
@@ -58,7 +62,14 @@ class TagCreateDto:
         d = dict(src_dict)
         name = d.pop("name")
 
-        color = d.pop("color", UNSET)
+        def _parse_color(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        color = _parse_color(d.pop("color", UNSET))
 
         def _parse_parent_id(data: object) -> None | Unset | UUID:
             if data is None:

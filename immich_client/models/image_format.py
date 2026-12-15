@@ -1,8 +1,9 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ImageFormat(str, Enum):
+class ImageFormat(StrEnum):
     JPEG = "jpeg"
+    JXL = "jxl"
     WEBP = "webp"
 
     def __str__(self) -> str:

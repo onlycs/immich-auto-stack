@@ -16,6 +16,7 @@ if TYPE_CHECKING:
     from ..models.people_response import PeopleResponse
     from ..models.purchase_response import PurchaseResponse
     from ..models.ratings_response import RatingsResponse
+    from ..models.recently_added_response import RecentlyAddedResponse
     from ..models.shared_links_response import SharedLinksResponse
     from ..models.tags_response import TagsResponse
 
@@ -36,6 +37,7 @@ class UserPreferencesResponseDto:
         people (PeopleResponse):
         purchase (PurchaseResponse):
         ratings (RatingsResponse):
+        recently_added (RecentlyAddedResponse):
         shared_links (SharedLinksResponse):
         tags (TagsResponse):
     """
@@ -49,6 +51,7 @@ class UserPreferencesResponseDto:
     people: PeopleResponse
     purchase: PurchaseResponse
     ratings: RatingsResponse
+    recently_added: RecentlyAddedResponse
     shared_links: SharedLinksResponse
     tags: TagsResponse
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -72,6 +75,8 @@ class UserPreferencesResponseDto:
 
         ratings = self.ratings.to_dict()
 
+        recently_added = self.recently_added.to_dict()
+
         shared_links = self.shared_links.to_dict()
 
         tags = self.tags.to_dict()
@@ -89,6 +94,7 @@ class UserPreferencesResponseDto:
                 "people": people,
                 "purchase": purchase,
                 "ratings": ratings,
+                "recentlyAdded": recently_added,
                 "sharedLinks": shared_links,
                 "tags": tags,
             }
@@ -98,17 +104,18 @@ class UserPreferencesResponseDto:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.albums_response import AlbumsResponse
-        from ..models.cast_response import CastResponse
-        from ..models.download_response import DownloadResponse
-        from ..models.email_notifications_response import EmailNotificationsResponse
-        from ..models.folders_response import FoldersResponse
-        from ..models.memories_response import MemoriesResponse
-        from ..models.people_response import PeopleResponse
-        from ..models.purchase_response import PurchaseResponse
-        from ..models.ratings_response import RatingsResponse
-        from ..models.shared_links_response import SharedLinksResponse
-        from ..models.tags_response import TagsResponse
+        from ..models.albums_response import AlbumsResponse  # noqa: PLC0415
+        from ..models.cast_response import CastResponse  # noqa: PLC0415
+        from ..models.download_response import DownloadResponse  # noqa: PLC0415
+        from ..models.email_notifications_response import EmailNotificationsResponse  # noqa: PLC0415
+        from ..models.folders_response import FoldersResponse  # noqa: PLC0415
+        from ..models.memories_response import MemoriesResponse  # noqa: PLC0415
+        from ..models.people_response import PeopleResponse  # noqa: PLC0415
+        from ..models.purchase_response import PurchaseResponse  # noqa: PLC0415
+        from ..models.ratings_response import RatingsResponse  # noqa: PLC0415
+        from ..models.recently_added_response import RecentlyAddedResponse  # noqa: PLC0415
+        from ..models.shared_links_response import SharedLinksResponse  # noqa: PLC0415
+        from ..models.tags_response import TagsResponse  # noqa: PLC0415
 
         d = dict(src_dict)
         albums = AlbumsResponse.from_dict(d.pop("albums"))
@@ -129,6 +136,8 @@ class UserPreferencesResponseDto:
 
         ratings = RatingsResponse.from_dict(d.pop("ratings"))
 
+        recently_added = RecentlyAddedResponse.from_dict(d.pop("recentlyAdded"))
+
         shared_links = SharedLinksResponse.from_dict(d.pop("sharedLinks"))
 
         tags = TagsResponse.from_dict(d.pop("tags"))
@@ -143,6 +152,7 @@ class UserPreferencesResponseDto:
             people=people,
             purchase=purchase,
             ratings=ratings,
+            recently_added=recently_added,
             shared_links=shared_links,
             tags=tags,
         )

@@ -14,11 +14,11 @@ class DownloadResponse:
     """
     Attributes:
         archive_size (int): Maximum archive size in bytes
-        include_embedded_videos (bool): Whether to include embedded videos in downloads Default: False.
+        include_embedded_videos (bool): Whether to include embedded videos in downloads
     """
 
     archive_size: int
-    include_embedded_videos: bool = False
+    include_embedded_videos: bool
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:

@@ -17,7 +17,7 @@ T = TypeVar("T", bound="DatabaseBackupListResponseDto")
 class DatabaseBackupListResponseDto:
     """
     Attributes:
-        backups (list[DatabaseBackupDto]):
+        backups (list[DatabaseBackupDto]): List of backups
     """
 
     backups: list[DatabaseBackupDto]
@@ -41,7 +41,7 @@ class DatabaseBackupListResponseDto:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.database_backup_dto import DatabaseBackupDto
+        from ..models.database_backup_dto import DatabaseBackupDto  # noqa: PLC0415
 
         d = dict(src_dict)
         backups = []

@@ -3,10 +3,10 @@ from __future__ import annotations
 import datetime
 from collections.abc import Mapping
 from typing import TYPE_CHECKING, Any, TypeVar, cast
+from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.reaction_type import ReactionType
 from ..types import UNSET, Unset
@@ -22,17 +22,17 @@ T = TypeVar("T", bound="ActivityResponseDto")
 class ActivityResponseDto:
     """
     Attributes:
-        asset_id (None | str): Asset ID (if activity is for an asset)
-        created_at (datetime.datetime): Creation date
-        id (str): Activity ID
-        type_ (ReactionType):
+        asset_id (None | UUID): Asset ID (if activity is for an asset)
+        created_at (datetime.datetime): Creation date Example: 2024-01-01T00:00:00.000Z.
+        id (UUID): Activity ID
+        type_ (ReactionType): Reaction type
         user (UserResponseDto):
         comment (None | str | Unset): Comment text (for comment activities)
     """
 
-    asset_id: None | str
+    asset_id: None | UUID
     created_at: datetime.datetime
-    id: str
+    id: UUID
     type_: ReactionType
     user: UserResponseDto
     comment: None | str | Unset = UNSET
@@ -40,11 +40,14 @@ class ActivityResponseDto:
 
     def to_dict(self) -> dict[str, Any]:
         asset_id: None | str
-        asset_id = self.asset_id
+        if isinstance(self.asset_id, UUID):
+            asset_id = str(self.asset_id)
+        else:
+            asset_id = self.asset_id
 
         created_at = self.created_at.isoformat()
 
-        id = self.id
+        id = str(self.id)
 
         type_ = self.type_.value
 
@@ -74,20 +77,28 @@ class ActivityResponseDto:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.user_response_dto import UserResponseDto
+        from ..models.user_response_dto import UserResponseDto  # noqa: PLC0415
 
         d = dict(src_dict)
 
-        def _parse_asset_id(data: object) -> None | str:
+        def _parse_asset_id(data: object) -> None | UUID:
             if data is None:
                 return data
-            return cast(None | str, data)
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                asset_id_type_0 = UUID(data)
+
+                return asset_id_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | UUID, data)
 
         asset_id = _parse_asset_id(d.pop("assetId"))
 
-        created_at = isoparse(d.pop("createdAt"))
+        created_at = datetime.datetime.fromisoformat(d.pop("createdAt"))
 
-        id = d.pop("id")
+        id = UUID(d.pop("id"))
 
         type_ = ReactionType(d.pop("type"))
 

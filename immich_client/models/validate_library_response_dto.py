@@ -43,7 +43,7 @@ class ValidateLibraryResponseDto:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.validate_library_import_path_response_dto import ValidateLibraryImportPathResponseDto
+        from ..models.validate_library_import_path_response_dto import ValidateLibraryImportPathResponseDto  # noqa: PLC0415
 
         d = dict(src_dict)
         _import_paths = d.pop("importPaths", UNSET)

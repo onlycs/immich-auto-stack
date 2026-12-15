@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class NotificationLevel(str, Enum):
+class NotificationLevel(StrEnum):
     ERROR = "error"
     INFO = "info"
     SUCCESS = "success"

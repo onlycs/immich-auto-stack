@@ -3,10 +3,10 @@ from __future__ import annotations
 import datetime
 from collections.abc import Mapping
 from typing import Any, TypeVar, cast
+from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.asset_type_enum import AssetTypeEnum
 from ..models.asset_visibility import AssetVisibility
@@ -19,19 +19,20 @@ class SyncAssetV1:
     """
     Attributes:
         checksum (str): Checksum
-        deleted_at (datetime.datetime | None): Deleted at
+        created_at (datetime.datetime | None): Uploaded to Immich at Example: 2024-01-01T00:00:00.000Z.
+        deleted_at (datetime.datetime | None): Deleted at Example: 2024-01-01T00:00:00.000Z.
         duration (None | str): Duration
-        file_created_at (datetime.datetime | None): File created at
-        file_modified_at (datetime.datetime | None): File modified at
+        file_created_at (datetime.datetime | None): File created at Example: 2024-01-01T00:00:00.000Z.
+        file_modified_at (datetime.datetime | None): File modified at Example: 2024-01-01T00:00:00.000Z.
         height (int | None): Asset height
-        id (str): Asset ID
+        id (UUID): Asset ID
         is_edited (bool): Is edited
         is_favorite (bool): Is favorite
         library_id (None | str): Library ID
         live_photo_video_id (None | str): Live photo video ID
-        local_date_time (datetime.datetime | None): Local date time
+        local_date_time (datetime.datetime | None): Local date time Example: 2024-01-01T00:00:00.000Z.
         original_file_name (str): Original file name
-        owner_id (str): Owner ID
+        owner_id (UUID): Owner ID
         stack_id (None | str): Stack ID
         thumbhash (None | str): Thumbhash
         type_ (AssetTypeEnum): Asset type
@@ -40,19 +41,20 @@ class SyncAssetV1:
     """
 
     checksum: str
+    created_at: datetime.datetime | None
     deleted_at: datetime.datetime | None
     duration: None | str
     file_created_at: datetime.datetime | None
     file_modified_at: datetime.datetime | None
     height: int | None
-    id: str
+    id: UUID
     is_edited: bool
     is_favorite: bool
     library_id: None | str
     live_photo_video_id: None | str
     local_date_time: datetime.datetime | None
     original_file_name: str
-    owner_id: str
+    owner_id: UUID
     stack_id: None | str
     thumbhash: None | str
     type_: AssetTypeEnum
@@ -62,6 +64,12 @@ class SyncAssetV1:
 
     def to_dict(self) -> dict[str, Any]:
         checksum = self.checksum
+
+        created_at: None | str
+        if isinstance(self.created_at, datetime.datetime):
+            created_at = self.created_at.isoformat()
+        else:
+            created_at = self.created_at
 
         deleted_at: None | str
         if isinstance(self.deleted_at, datetime.datetime):
@@ -87,7 +95,7 @@ class SyncAssetV1:
         height: int | None
         height = self.height
 
-        id = self.id
+        id = str(self.id)
 
         is_edited = self.is_edited
 
@@ -107,7 +115,7 @@ class SyncAssetV1:
 
         original_file_name = self.original_file_name
 
-        owner_id = self.owner_id
+        owner_id = str(self.owner_id)
 
         stack_id: None | str
         stack_id = self.stack_id
@@ -127,6 +135,7 @@ class SyncAssetV1:
         field_dict.update(
             {
                 "checksum": checksum,
+                "createdAt": created_at,
                 "deletedAt": deleted_at,
                 "duration": duration,
                 "fileCreatedAt": file_created_at,
@@ -155,13 +164,28 @@ class SyncAssetV1:
         d = dict(src_dict)
         checksum = d.pop("checksum")
 
+        def _parse_created_at(data: object) -> datetime.datetime | None:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                created_at_type_0 = datetime.datetime.fromisoformat(data)
+
+                return created_at_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(datetime.datetime | None, data)
+
+        created_at = _parse_created_at(d.pop("createdAt"))
+
         def _parse_deleted_at(data: object) -> datetime.datetime | None:
             if data is None:
                 return data
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                deleted_at_type_0 = isoparse(data)
+                deleted_at_type_0 = datetime.datetime.fromisoformat(data)
 
                 return deleted_at_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -183,7 +207,7 @@ class SyncAssetV1:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                file_created_at_type_0 = isoparse(data)
+                file_created_at_type_0 = datetime.datetime.fromisoformat(data)
 
                 return file_created_at_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -198,7 +222,7 @@ class SyncAssetV1:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                file_modified_at_type_0 = isoparse(data)
+                file_modified_at_type_0 = datetime.datetime.fromisoformat(data)
 
                 return file_modified_at_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -214,7 +238,7 @@ class SyncAssetV1:
 
         height = _parse_height(d.pop("height"))
 
-        id = d.pop("id")
+        id = UUID(d.pop("id"))
 
         is_edited = d.pop("isEdited")
 
@@ -240,7 +264,7 @@ class SyncAssetV1:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                local_date_time_type_0 = isoparse(data)
+                local_date_time_type_0 = datetime.datetime.fromisoformat(data)
 
                 return local_date_time_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -251,7 +275,7 @@ class SyncAssetV1:
 
         original_file_name = d.pop("originalFileName")
 
-        owner_id = d.pop("ownerId")
+        owner_id = UUID(d.pop("ownerId"))
 
         def _parse_stack_id(data: object) -> None | str:
             if data is None:
@@ -280,6 +304,7 @@ class SyncAssetV1:
 
         sync_asset_v1 = cls(
             checksum=checksum,
+            created_at=created_at,
             deleted_at=deleted_at,
             duration=duration,
             file_created_at=file_created_at,

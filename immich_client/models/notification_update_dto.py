@@ -6,7 +6,6 @@ from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..types import UNSET, Unset
 
@@ -17,7 +16,7 @@ T = TypeVar("T", bound="NotificationUpdateDto")
 class NotificationUpdateDto:
     """
     Attributes:
-        read_at (datetime.datetime | None | Unset): Date when notification was read
+        read_at (datetime.datetime | None | Unset): Date when notification was read Example: 2024-01-01T00:00:00.000Z.
     """
 
     read_at: datetime.datetime | None | Unset = UNSET
@@ -52,7 +51,7 @@ class NotificationUpdateDto:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                read_at_type_0 = isoparse(data)
+                read_at_type_0 = datetime.datetime.fromisoformat(data)
 
                 return read_at_type_0
             except (TypeError, ValueError, AttributeError, KeyError):

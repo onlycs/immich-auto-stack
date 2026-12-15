@@ -41,7 +41,7 @@ class AssetMetadataBulkUpsertDto:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.asset_metadata_bulk_upsert_item_dto import AssetMetadataBulkUpsertItemDto
+        from ..models.asset_metadata_bulk_upsert_item_dto import AssetMetadataBulkUpsertItemDto  # noqa: PLC0415
 
         d = dict(src_dict)
         items = []

@@ -41,7 +41,7 @@ class AssetMetadataBulkDeleteDto:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.asset_metadata_bulk_delete_item_dto import AssetMetadataBulkDeleteItemDto
+        from ..models.asset_metadata_bulk_delete_item_dto import AssetMetadataBulkDeleteItemDto  # noqa: PLC0415
 
         d = dict(src_dict)
         items = []

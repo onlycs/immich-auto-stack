@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 from typing import Any, TypeVar
+from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -14,21 +15,21 @@ class AssetStackResponseDto:
     """
     Attributes:
         asset_count (int): Number of assets in stack
-        id (str): Stack ID
-        primary_asset_id (str): Primary asset ID
+        id (UUID): Stack ID
+        primary_asset_id (UUID): Primary asset ID
     """
 
     asset_count: int
-    id: str
-    primary_asset_id: str
+    id: UUID
+    primary_asset_id: UUID
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         asset_count = self.asset_count
 
-        id = self.id
+        id = str(self.id)
 
-        primary_asset_id = self.primary_asset_id
+        primary_asset_id = str(self.primary_asset_id)
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -47,9 +48,9 @@ class AssetStackResponseDto:
         d = dict(src_dict)
         asset_count = d.pop("assetCount")
 
-        id = d.pop("id")
+        id = UUID(d.pop("id"))
 
-        primary_asset_id = d.pop("primaryAssetId")
+        primary_asset_id = UUID(d.pop("primaryAssetId"))
 
         asset_stack_response_dto = cls(
             asset_count=asset_count,

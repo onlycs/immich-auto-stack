@@ -15,13 +15,13 @@ T = TypeVar("T", bound="MaintenanceDetectInstallStorageFolderDto")
 class MaintenanceDetectInstallStorageFolderDto:
     """
     Attributes:
-        files (float): Number of files in the folder
+        files (int): Number of files in the folder
         folder (StorageFolder): Storage folder
         readable (bool): Whether the folder is readable
         writable (bool): Whether the folder is writable
     """
 
-    files: float
+    files: int
     folder: StorageFolder
     readable: bool
     writable: bool

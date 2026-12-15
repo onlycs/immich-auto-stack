@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class QueueJobStatus(str, Enum):
+class QueueJobStatus(StrEnum):
     ACTIVE = "active"
     COMPLETED = "completed"
     DELAYED = "delayed"

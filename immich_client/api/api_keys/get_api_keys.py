@@ -1,11 +1,11 @@
 from http import HTTPStatus
 from typing import Any
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
-from ...models.api_key_response_dto import APIKeyResponseDto
+from ...models.api_key_response_dto import ApiKeyResponseDto
 from ...types import Response
 
 
@@ -20,13 +20,13 @@ def _get_kwargs() -> dict[str, Any]:
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> list[APIKeyResponseDto] | None:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> list[ApiKeyResponseDto] | None:
     if response.status_code == 200:
         response_200 = []
         _response_200 = response.json()
         for response_200_item_data in _response_200:
-            response_200_item = APIKeyResponseDto.from_dict(response_200_item_data)
+            response_200_item = ApiKeyResponseDto.from_dict(response_200_item_data)
 
             response_200.append(response_200_item)
 
@@ -39,8 +39,8 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[list[APIKeyResponseDto]]:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Response[list[ApiKeyResponseDto]]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -52,17 +52,17 @@ def _build_response(
 def sync_detailed(
     *,
     client: AuthenticatedClient,
-) -> Response[list[APIKeyResponseDto]]:
+) -> Response[list[ApiKeyResponseDto]]:
     """List all API keys
 
      Retrieve all API keys of the current user.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[list[APIKeyResponseDto]]
+        Response[list[ApiKeyResponseDto]]
     """
 
     kwargs = _get_kwargs()
@@ -77,17 +77,17 @@ def sync_detailed(
 def sync(
     *,
     client: AuthenticatedClient,
-) -> list[APIKeyResponseDto] | None:
+) -> list[ApiKeyResponseDto] | None:
     """List all API keys
 
      Retrieve all API keys of the current user.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        list[APIKeyResponseDto]
+        list[ApiKeyResponseDto]
     """
 
     return sync_detailed(
@@ -98,17 +98,17 @@ def sync(
 async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
-) -> Response[list[APIKeyResponseDto]]:
+) -> Response[list[ApiKeyResponseDto]]:
     """List all API keys
 
      Retrieve all API keys of the current user.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[list[APIKeyResponseDto]]
+        Response[list[ApiKeyResponseDto]]
     """
 
     kwargs = _get_kwargs()
@@ -121,17 +121,17 @@ async def asyncio_detailed(
 async def asyncio(
     *,
     client: AuthenticatedClient,
-) -> list[APIKeyResponseDto] | None:
+) -> list[ApiKeyResponseDto] | None:
     """List all API keys
 
      Retrieve all API keys of the current user.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        list[APIKeyResponseDto]
+        list[ApiKeyResponseDto]
     """
 
     return (

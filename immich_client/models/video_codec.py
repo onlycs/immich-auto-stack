@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class VideoCodec(str, Enum):
+class VideoCodec(StrEnum):
     AV1 = "av1"
     H264 = "h264"
     HEVC = "hevc"

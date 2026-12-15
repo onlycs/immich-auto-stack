@@ -44,8 +44,8 @@ class QueueResponseLegacyDto:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.queue_statistics_dto import QueueStatisticsDto
-        from ..models.queue_status_legacy_dto import QueueStatusLegacyDto
+        from ..models.queue_statistics_dto import QueueStatisticsDto  # noqa: PLC0415
+        from ..models.queue_status_legacy_dto import QueueStatusLegacyDto  # noqa: PLC0415
 
         d = dict(src_dict)
         job_counts = QueueStatisticsDto.from_dict(d.pop("jobCounts"))

@@ -1,18 +1,18 @@
 from http import HTTPStatus
 from typing import Any
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
-from ...models.system_config_smtp_dto import SystemConfigSmtpDto
+from ...models.admin_config_smtp_dto import AdminConfigSmtpDto
 from ...models.test_email_response_dto import TestEmailResponseDto
 from ...types import Response
 
 
 def _get_kwargs(
     *,
-    body: SystemConfigSmtpDto,
+    body: AdminConfigSmtpDto,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
 
@@ -29,7 +29,7 @@ def _get_kwargs(
     return _kwargs
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> TestEmailResponseDto | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> TestEmailResponseDto | None:
     if response.status_code == 200:
         response_200 = TestEmailResponseDto.from_dict(response.json())
 
@@ -42,7 +42,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Response[TestEmailResponseDto]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -55,18 +55,18 @@ def _build_response(
 def sync_detailed(
     *,
     client: AuthenticatedClient,
-    body: SystemConfigSmtpDto,
+    body: AdminConfigSmtpDto,
 ) -> Response[TestEmailResponseDto]:
     """Send test email
 
      Send a test email using the provided SMTP configuration.
 
     Args:
-        body (SystemConfigSmtpDto):
+        body (AdminConfigSmtpDto):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[TestEmailResponseDto]
@@ -86,18 +86,18 @@ def sync_detailed(
 def sync(
     *,
     client: AuthenticatedClient,
-    body: SystemConfigSmtpDto,
+    body: AdminConfigSmtpDto,
 ) -> TestEmailResponseDto | None:
     """Send test email
 
      Send a test email using the provided SMTP configuration.
 
     Args:
-        body (SystemConfigSmtpDto):
+        body (AdminConfigSmtpDto):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         TestEmailResponseDto
@@ -112,18 +112,18 @@ def sync(
 async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
-    body: SystemConfigSmtpDto,
+    body: AdminConfigSmtpDto,
 ) -> Response[TestEmailResponseDto]:
     """Send test email
 
      Send a test email using the provided SMTP configuration.
 
     Args:
-        body (SystemConfigSmtpDto):
+        body (AdminConfigSmtpDto):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[TestEmailResponseDto]
@@ -141,18 +141,18 @@ async def asyncio_detailed(
 async def asyncio(
     *,
     client: AuthenticatedClient,
-    body: SystemConfigSmtpDto,
+    body: AdminConfigSmtpDto,
 ) -> TestEmailResponseDto | None:
     """Send test email
 
      Send a test email using the provided SMTP configuration.
 
     Args:
-        body (SystemConfigSmtpDto):
+        body (AdminConfigSmtpDto):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         TestEmailResponseDto

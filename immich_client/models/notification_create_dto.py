@@ -7,7 +7,6 @@ from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.notification_level import NotificationLevel
 from ..models.notification_type import NotificationType
@@ -28,9 +27,9 @@ class NotificationCreateDto:
         user_id (UUID): User ID to send notification to
         data (NotificationCreateDtoData | Unset): Additional notification data
         description (None | str | Unset): Notification description
-        level (NotificationLevel | Unset):
-        read_at (datetime.datetime | None | Unset): Date when notification was read
-        type_ (NotificationType | Unset):
+        level (NotificationLevel | Unset): Notification level
+        read_at (datetime.datetime | None | Unset): Date when notification was read Example: 2024-01-01T00:00:00.000Z.
+        type_ (NotificationType | Unset): Notification type
     """
 
     title: str
@@ -96,7 +95,7 @@ class NotificationCreateDto:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.notification_create_dto_data import NotificationCreateDtoData
+        from ..models.notification_create_dto_data import NotificationCreateDtoData  # noqa: PLC0415
 
         d = dict(src_dict)
         title = d.pop("title")
@@ -134,7 +133,7 @@ class NotificationCreateDto:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                read_at_type_0 = isoparse(data)
+                read_at_type_0 = datetime.datetime.fromisoformat(data)
 
                 return read_at_type_0
             except (TypeError, ValueError, AttributeError, KeyError):

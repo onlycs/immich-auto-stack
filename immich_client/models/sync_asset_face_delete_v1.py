@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 from typing import Any, TypeVar
+from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -13,14 +14,14 @@ T = TypeVar("T", bound="SyncAssetFaceDeleteV1")
 class SyncAssetFaceDeleteV1:
     """
     Attributes:
-        asset_face_id (str): Asset face ID
+        asset_face_id (UUID): Asset face ID
     """
 
-    asset_face_id: str
+    asset_face_id: UUID
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        asset_face_id = self.asset_face_id
+        asset_face_id = str(self.asset_face_id)
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -35,7 +36,7 @@ class SyncAssetFaceDeleteV1:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        asset_face_id = d.pop("assetFaceId")
+        asset_face_id = UUID(d.pop("assetFaceId"))
 
         sync_asset_face_delete_v1 = cls(
             asset_face_id=asset_face_id,

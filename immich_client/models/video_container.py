@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class VideoContainer(str, Enum):
+class VideoContainer(StrEnum):
     MOV = "mov"
     MP4 = "mp4"
     OGG = "ogg"

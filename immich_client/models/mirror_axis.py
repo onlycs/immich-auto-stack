@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class MirrorAxis(str, Enum):
+class MirrorAxis(StrEnum):
     HORIZONTAL = "horizontal"
     VERTICAL = "vertical"
 

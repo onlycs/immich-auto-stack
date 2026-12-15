@@ -1,10 +1,9 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class AssetMediaStatus(str, Enum):
+class AssetMediaStatus(StrEnum):
     CREATED = "created"
     DUPLICATE = "duplicate"
-    REPLACED = "replaced"
 
     def __str__(self) -> str:
         return str(self.value)

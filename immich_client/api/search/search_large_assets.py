@@ -3,7 +3,7 @@ from http import HTTPStatus
 from typing import Any
 from uuid import UUID
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
@@ -20,7 +20,6 @@ def _get_kwargs(
     country: None | str | Unset = UNSET,
     created_after: datetime.datetime | Unset = UNSET,
     created_before: datetime.datetime | Unset = UNSET,
-    device_id: str | Unset = UNSET,
     is_encoded: bool | Unset = UNSET,
     is_favorite: bool | Unset = UNSET,
     is_motion: bool | Unset = UNSET,
@@ -28,13 +27,13 @@ def _get_kwargs(
     is_offline: bool | Unset = UNSET,
     lens_model: None | str | Unset = UNSET,
     library_id: None | Unset | UUID = UNSET,
-    make: str | Unset = UNSET,
+    make: None | str | Unset = UNSET,
     min_file_size: int | Unset = UNSET,
     model: None | str | Unset = UNSET,
     ocr: str | Unset = UNSET,
     person_ids: list[UUID] | Unset = UNSET,
-    rating: float | Unset = UNSET,
-    size: float | Unset = UNSET,
+    rating: int | None | Unset = UNSET,
+    size: int | Unset = 250,
     state: None | str | Unset = UNSET,
     tag_ids: list[UUID] | None | Unset = UNSET,
     taken_after: datetime.datetime | Unset = UNSET,
@@ -84,8 +83,6 @@ def _get_kwargs(
         json_created_before = created_before.isoformat()
     params["createdBefore"] = json_created_before
 
-    params["deviceId"] = device_id
-
     params["isEncoded"] = is_encoded
 
     params["isFavorite"] = is_favorite
@@ -112,7 +109,12 @@ def _get_kwargs(
         json_library_id = library_id
     params["libraryId"] = json_library_id
 
-    params["make"] = make
+    json_make: None | str | Unset
+    if isinstance(make, Unset):
+        json_make = UNSET
+    else:
+        json_make = make
+    params["make"] = json_make
 
     params["minFileSize"] = min_file_size
 
@@ -134,7 +136,12 @@ def _get_kwargs(
 
     params["personIds"] = json_person_ids
 
-    params["rating"] = rating
+    json_rating: int | None | Unset
+    if isinstance(rating, Unset):
+        json_rating = UNSET
+    else:
+        json_rating = rating
+    params["rating"] = json_rating
 
     params["size"] = size
 
@@ -215,7 +222,9 @@ def _get_kwargs(
     return _kwargs
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> list[AssetResponseDto] | None:
+def _parse_response(
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> list[AssetResponseDto] | None:
     if response.status_code == 200:
         response_200 = []
         _response_200 = response.json()
@@ -233,7 +242,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Response[list[AssetResponseDto]]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -251,7 +260,6 @@ def sync_detailed(
     country: None | str | Unset = UNSET,
     created_after: datetime.datetime | Unset = UNSET,
     created_before: datetime.datetime | Unset = UNSET,
-    device_id: str | Unset = UNSET,
     is_encoded: bool | Unset = UNSET,
     is_favorite: bool | Unset = UNSET,
     is_motion: bool | Unset = UNSET,
@@ -259,13 +267,13 @@ def sync_detailed(
     is_offline: bool | Unset = UNSET,
     lens_model: None | str | Unset = UNSET,
     library_id: None | Unset | UUID = UNSET,
-    make: str | Unset = UNSET,
+    make: None | str | Unset = UNSET,
     min_file_size: int | Unset = UNSET,
     model: None | str | Unset = UNSET,
     ocr: str | Unset = UNSET,
     person_ids: list[UUID] | Unset = UNSET,
-    rating: float | Unset = UNSET,
-    size: float | Unset = UNSET,
+    rating: int | None | Unset = UNSET,
+    size: int | Unset = 250,
     state: None | str | Unset = UNSET,
     tag_ids: list[UUID] | None | Unset = UNSET,
     taken_after: datetime.datetime | Unset = UNSET,
@@ -287,9 +295,8 @@ def sync_detailed(
         album_ids (list[UUID] | Unset):
         city (None | str | Unset):
         country (None | str | Unset):
-        created_after (datetime.datetime | Unset):
-        created_before (datetime.datetime | Unset):
-        device_id (str | Unset):
+        created_after (datetime.datetime | Unset):  Example: 2024-01-01T00:00:00.000Z.
+        created_before (datetime.datetime | Unset):  Example: 2024-01-01T00:00:00.000Z.
         is_encoded (bool | Unset):
         is_favorite (bool | Unset):
         is_motion (bool | Unset):
@@ -297,29 +304,29 @@ def sync_detailed(
         is_offline (bool | Unset):
         lens_model (None | str | Unset):
         library_id (None | Unset | UUID):
-        make (str | Unset):
+        make (None | str | Unset):
         min_file_size (int | Unset):
         model (None | str | Unset):
         ocr (str | Unset):
         person_ids (list[UUID] | Unset):
-        rating (float | Unset):
-        size (float | Unset):
+        rating (int | None | Unset):
+        size (int | Unset):  Default: 250.
         state (None | str | Unset):
         tag_ids (list[UUID] | None | Unset):
-        taken_after (datetime.datetime | Unset):
-        taken_before (datetime.datetime | Unset):
-        trashed_after (datetime.datetime | Unset):
-        trashed_before (datetime.datetime | Unset):
+        taken_after (datetime.datetime | Unset):  Example: 2024-01-01T00:00:00.000Z.
+        taken_before (datetime.datetime | Unset):  Example: 2024-01-01T00:00:00.000Z.
+        trashed_after (datetime.datetime | Unset):  Example: 2024-01-01T00:00:00.000Z.
+        trashed_before (datetime.datetime | Unset):  Example: 2024-01-01T00:00:00.000Z.
         type_ (AssetTypeEnum | Unset): Asset type
-        updated_after (datetime.datetime | Unset):
-        updated_before (datetime.datetime | Unset):
+        updated_after (datetime.datetime | Unset):  Example: 2024-01-01T00:00:00.000Z.
+        updated_before (datetime.datetime | Unset):  Example: 2024-01-01T00:00:00.000Z.
         visibility (AssetVisibility | Unset): Asset visibility
         with_deleted (bool | Unset):
         with_exif (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[list[AssetResponseDto]]
@@ -331,7 +338,6 @@ def sync_detailed(
         country=country,
         created_after=created_after,
         created_before=created_before,
-        device_id=device_id,
         is_encoded=is_encoded,
         is_favorite=is_favorite,
         is_motion=is_motion,
@@ -375,7 +381,6 @@ def sync(
     country: None | str | Unset = UNSET,
     created_after: datetime.datetime | Unset = UNSET,
     created_before: datetime.datetime | Unset = UNSET,
-    device_id: str | Unset = UNSET,
     is_encoded: bool | Unset = UNSET,
     is_favorite: bool | Unset = UNSET,
     is_motion: bool | Unset = UNSET,
@@ -383,13 +388,13 @@ def sync(
     is_offline: bool | Unset = UNSET,
     lens_model: None | str | Unset = UNSET,
     library_id: None | Unset | UUID = UNSET,
-    make: str | Unset = UNSET,
+    make: None | str | Unset = UNSET,
     min_file_size: int | Unset = UNSET,
     model: None | str | Unset = UNSET,
     ocr: str | Unset = UNSET,
     person_ids: list[UUID] | Unset = UNSET,
-    rating: float | Unset = UNSET,
-    size: float | Unset = UNSET,
+    rating: int | None | Unset = UNSET,
+    size: int | Unset = 250,
     state: None | str | Unset = UNSET,
     tag_ids: list[UUID] | None | Unset = UNSET,
     taken_after: datetime.datetime | Unset = UNSET,
@@ -411,9 +416,8 @@ def sync(
         album_ids (list[UUID] | Unset):
         city (None | str | Unset):
         country (None | str | Unset):
-        created_after (datetime.datetime | Unset):
-        created_before (datetime.datetime | Unset):
-        device_id (str | Unset):
+        created_after (datetime.datetime | Unset):  Example: 2024-01-01T00:00:00.000Z.
+        created_before (datetime.datetime | Unset):  Example: 2024-01-01T00:00:00.000Z.
         is_encoded (bool | Unset):
         is_favorite (bool | Unset):
         is_motion (bool | Unset):
@@ -421,29 +425,29 @@ def sync(
         is_offline (bool | Unset):
         lens_model (None | str | Unset):
         library_id (None | Unset | UUID):
-        make (str | Unset):
+        make (None | str | Unset):
         min_file_size (int | Unset):
         model (None | str | Unset):
         ocr (str | Unset):
         person_ids (list[UUID] | Unset):
-        rating (float | Unset):
-        size (float | Unset):
+        rating (int | None | Unset):
+        size (int | Unset):  Default: 250.
         state (None | str | Unset):
         tag_ids (list[UUID] | None | Unset):
-        taken_after (datetime.datetime | Unset):
-        taken_before (datetime.datetime | Unset):
-        trashed_after (datetime.datetime | Unset):
-        trashed_before (datetime.datetime | Unset):
+        taken_after (datetime.datetime | Unset):  Example: 2024-01-01T00:00:00.000Z.
+        taken_before (datetime.datetime | Unset):  Example: 2024-01-01T00:00:00.000Z.
+        trashed_after (datetime.datetime | Unset):  Example: 2024-01-01T00:00:00.000Z.
+        trashed_before (datetime.datetime | Unset):  Example: 2024-01-01T00:00:00.000Z.
         type_ (AssetTypeEnum | Unset): Asset type
-        updated_after (datetime.datetime | Unset):
-        updated_before (datetime.datetime | Unset):
+        updated_after (datetime.datetime | Unset):  Example: 2024-01-01T00:00:00.000Z.
+        updated_before (datetime.datetime | Unset):  Example: 2024-01-01T00:00:00.000Z.
         visibility (AssetVisibility | Unset): Asset visibility
         with_deleted (bool | Unset):
         with_exif (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         list[AssetResponseDto]
@@ -456,7 +460,6 @@ def sync(
         country=country,
         created_after=created_after,
         created_before=created_before,
-        device_id=device_id,
         is_encoded=is_encoded,
         is_favorite=is_favorite,
         is_motion=is_motion,
@@ -494,7 +497,6 @@ async def asyncio_detailed(
     country: None | str | Unset = UNSET,
     created_after: datetime.datetime | Unset = UNSET,
     created_before: datetime.datetime | Unset = UNSET,
-    device_id: str | Unset = UNSET,
     is_encoded: bool | Unset = UNSET,
     is_favorite: bool | Unset = UNSET,
     is_motion: bool | Unset = UNSET,
@@ -502,13 +504,13 @@ async def asyncio_detailed(
     is_offline: bool | Unset = UNSET,
     lens_model: None | str | Unset = UNSET,
     library_id: None | Unset | UUID = UNSET,
-    make: str | Unset = UNSET,
+    make: None | str | Unset = UNSET,
     min_file_size: int | Unset = UNSET,
     model: None | str | Unset = UNSET,
     ocr: str | Unset = UNSET,
     person_ids: list[UUID] | Unset = UNSET,
-    rating: float | Unset = UNSET,
-    size: float | Unset = UNSET,
+    rating: int | None | Unset = UNSET,
+    size: int | Unset = 250,
     state: None | str | Unset = UNSET,
     tag_ids: list[UUID] | None | Unset = UNSET,
     taken_after: datetime.datetime | Unset = UNSET,
@@ -530,9 +532,8 @@ async def asyncio_detailed(
         album_ids (list[UUID] | Unset):
         city (None | str | Unset):
         country (None | str | Unset):
-        created_after (datetime.datetime | Unset):
-        created_before (datetime.datetime | Unset):
-        device_id (str | Unset):
+        created_after (datetime.datetime | Unset):  Example: 2024-01-01T00:00:00.000Z.
+        created_before (datetime.datetime | Unset):  Example: 2024-01-01T00:00:00.000Z.
         is_encoded (bool | Unset):
         is_favorite (bool | Unset):
         is_motion (bool | Unset):
@@ -540,29 +541,29 @@ async def asyncio_detailed(
         is_offline (bool | Unset):
         lens_model (None | str | Unset):
         library_id (None | Unset | UUID):
-        make (str | Unset):
+        make (None | str | Unset):
         min_file_size (int | Unset):
         model (None | str | Unset):
         ocr (str | Unset):
         person_ids (list[UUID] | Unset):
-        rating (float | Unset):
-        size (float | Unset):
+        rating (int | None | Unset):
+        size (int | Unset):  Default: 250.
         state (None | str | Unset):
         tag_ids (list[UUID] | None | Unset):
-        taken_after (datetime.datetime | Unset):
-        taken_before (datetime.datetime | Unset):
-        trashed_after (datetime.datetime | Unset):
-        trashed_before (datetime.datetime | Unset):
+        taken_after (datetime.datetime | Unset):  Example: 2024-01-01T00:00:00.000Z.
+        taken_before (datetime.datetime | Unset):  Example: 2024-01-01T00:00:00.000Z.
+        trashed_after (datetime.datetime | Unset):  Example: 2024-01-01T00:00:00.000Z.
+        trashed_before (datetime.datetime | Unset):  Example: 2024-01-01T00:00:00.000Z.
         type_ (AssetTypeEnum | Unset): Asset type
-        updated_after (datetime.datetime | Unset):
-        updated_before (datetime.datetime | Unset):
+        updated_after (datetime.datetime | Unset):  Example: 2024-01-01T00:00:00.000Z.
+        updated_before (datetime.datetime | Unset):  Example: 2024-01-01T00:00:00.000Z.
         visibility (AssetVisibility | Unset): Asset visibility
         with_deleted (bool | Unset):
         with_exif (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[list[AssetResponseDto]]
@@ -574,7 +575,6 @@ async def asyncio_detailed(
         country=country,
         created_after=created_after,
         created_before=created_before,
-        device_id=device_id,
         is_encoded=is_encoded,
         is_favorite=is_favorite,
         is_motion=is_motion,
@@ -616,7 +616,6 @@ async def asyncio(
     country: None | str | Unset = UNSET,
     created_after: datetime.datetime | Unset = UNSET,
     created_before: datetime.datetime | Unset = UNSET,
-    device_id: str | Unset = UNSET,
     is_encoded: bool | Unset = UNSET,
     is_favorite: bool | Unset = UNSET,
     is_motion: bool | Unset = UNSET,
@@ -624,13 +623,13 @@ async def asyncio(
     is_offline: bool | Unset = UNSET,
     lens_model: None | str | Unset = UNSET,
     library_id: None | Unset | UUID = UNSET,
-    make: str | Unset = UNSET,
+    make: None | str | Unset = UNSET,
     min_file_size: int | Unset = UNSET,
     model: None | str | Unset = UNSET,
     ocr: str | Unset = UNSET,
     person_ids: list[UUID] | Unset = UNSET,
-    rating: float | Unset = UNSET,
-    size: float | Unset = UNSET,
+    rating: int | None | Unset = UNSET,
+    size: int | Unset = 250,
     state: None | str | Unset = UNSET,
     tag_ids: list[UUID] | None | Unset = UNSET,
     taken_after: datetime.datetime | Unset = UNSET,
@@ -652,9 +651,8 @@ async def asyncio(
         album_ids (list[UUID] | Unset):
         city (None | str | Unset):
         country (None | str | Unset):
-        created_after (datetime.datetime | Unset):
-        created_before (datetime.datetime | Unset):
-        device_id (str | Unset):
+        created_after (datetime.datetime | Unset):  Example: 2024-01-01T00:00:00.000Z.
+        created_before (datetime.datetime | Unset):  Example: 2024-01-01T00:00:00.000Z.
         is_encoded (bool | Unset):
         is_favorite (bool | Unset):
         is_motion (bool | Unset):
@@ -662,29 +660,29 @@ async def asyncio(
         is_offline (bool | Unset):
         lens_model (None | str | Unset):
         library_id (None | Unset | UUID):
-        make (str | Unset):
+        make (None | str | Unset):
         min_file_size (int | Unset):
         model (None | str | Unset):
         ocr (str | Unset):
         person_ids (list[UUID] | Unset):
-        rating (float | Unset):
-        size (float | Unset):
+        rating (int | None | Unset):
+        size (int | Unset):  Default: 250.
         state (None | str | Unset):
         tag_ids (list[UUID] | None | Unset):
-        taken_after (datetime.datetime | Unset):
-        taken_before (datetime.datetime | Unset):
-        trashed_after (datetime.datetime | Unset):
-        trashed_before (datetime.datetime | Unset):
+        taken_after (datetime.datetime | Unset):  Example: 2024-01-01T00:00:00.000Z.
+        taken_before (datetime.datetime | Unset):  Example: 2024-01-01T00:00:00.000Z.
+        trashed_after (datetime.datetime | Unset):  Example: 2024-01-01T00:00:00.000Z.
+        trashed_before (datetime.datetime | Unset):  Example: 2024-01-01T00:00:00.000Z.
         type_ (AssetTypeEnum | Unset): Asset type
-        updated_after (datetime.datetime | Unset):
-        updated_before (datetime.datetime | Unset):
+        updated_after (datetime.datetime | Unset):  Example: 2024-01-01T00:00:00.000Z.
+        updated_before (datetime.datetime | Unset):  Example: 2024-01-01T00:00:00.000Z.
         visibility (AssetVisibility | Unset): Asset visibility
         with_deleted (bool | Unset):
         with_exif (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         list[AssetResponseDto]
@@ -698,7 +696,6 @@ async def asyncio(
             country=country,
             created_after=created_after,
             created_before=created_before,
-            device_id=device_id,
             is_encoded=is_encoded,
             is_favorite=is_favorite,
             is_motion=is_motion,

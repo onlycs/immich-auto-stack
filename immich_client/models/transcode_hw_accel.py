@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class TranscodeHWAccel(str, Enum):
+class TranscodeHWAccel(StrEnum):
     DISABLED = "disabled"
     NVENC = "nvenc"
     QSV = "qsv"

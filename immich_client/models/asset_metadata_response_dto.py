@@ -6,7 +6,6 @@ from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 if TYPE_CHECKING:
     from ..models.asset_metadata_response_dto_value import AssetMetadataResponseDtoValue
@@ -20,7 +19,7 @@ class AssetMetadataResponseDto:
     """
     Attributes:
         key (str): Metadata key
-        updated_at (datetime.datetime): Last update date
+        updated_at (datetime.datetime): Last update date Example: 2024-01-01T00:00:00.000Z.
         value (AssetMetadataResponseDtoValue): Metadata value (object)
     """
 
@@ -50,12 +49,12 @@ class AssetMetadataResponseDto:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.asset_metadata_response_dto_value import AssetMetadataResponseDtoValue
+        from ..models.asset_metadata_response_dto_value import AssetMetadataResponseDtoValue  # noqa: PLC0415
 
         d = dict(src_dict)
         key = d.pop("key")
 
-        updated_at = isoparse(d.pop("updatedAt"))
+        updated_at = datetime.datetime.fromisoformat(d.pop("updatedAt"))
 
         value = AssetMetadataResponseDtoValue.from_dict(d.pop("value"))
 

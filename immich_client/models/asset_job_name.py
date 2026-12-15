@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class AssetJobName(str, Enum):
+class AssetJobName(StrEnum):
     REFRESH_FACES = "refresh-faces"
     REFRESH_METADATA = "refresh-metadata"
     REGENERATE_THUMBNAIL = "regenerate-thumbnail"

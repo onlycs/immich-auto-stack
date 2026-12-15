@@ -13,12 +13,12 @@ T = TypeVar("T", bound="TagsResponse")
 class TagsResponse:
     """
     Attributes:
-        enabled (bool): Whether tags are enabled Default: True.
-        sidebar_web (bool): Whether tags appear in web sidebar Default: True.
+        enabled (bool): Whether tags are enabled
+        sidebar_web (bool): Whether tags appear in web sidebar
     """
 
-    enabled: bool = True
-    sidebar_web: bool = True
+    enabled: bool
+    sidebar_web: bool
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:

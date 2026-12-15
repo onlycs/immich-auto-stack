@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -19,14 +19,14 @@ class UpdateAlbumDto:
     Attributes:
         album_name (str | Unset): Album name
         album_thumbnail_asset_id (UUID | Unset): Album thumbnail asset ID
-        description (str | Unset): Album description
+        description (None | str | Unset): Album description
         is_activity_enabled (bool | Unset): Enable activity feed
         order (AssetOrder | Unset): Asset sort order
     """
 
     album_name: str | Unset = UNSET
     album_thumbnail_asset_id: UUID | Unset = UNSET
-    description: str | Unset = UNSET
+    description: None | str | Unset = UNSET
     is_activity_enabled: bool | Unset = UNSET
     order: AssetOrder | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -38,7 +38,11 @@ class UpdateAlbumDto:
         if not isinstance(self.album_thumbnail_asset_id, Unset):
             album_thumbnail_asset_id = str(self.album_thumbnail_asset_id)
 
-        description = self.description
+        description: None | str | Unset
+        if isinstance(self.description, Unset):
+            description = UNSET
+        else:
+            description = self.description
 
         is_activity_enabled = self.is_activity_enabled
 
@@ -74,7 +78,14 @@ class UpdateAlbumDto:
         else:
             album_thumbnail_asset_id = UUID(_album_thumbnail_asset_id)
 
-        description = d.pop("description", UNSET)
+        def _parse_description(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        description = _parse_description(d.pop("description", UNSET))
 
         is_activity_enabled = d.pop("isActivityEnabled", UNSET)
 

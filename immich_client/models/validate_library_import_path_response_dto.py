@@ -16,12 +16,12 @@ class ValidateLibraryImportPathResponseDto:
     """
     Attributes:
         import_path (str): Import path
-        is_valid (bool): Is valid Default: False.
+        is_valid (bool): Is valid
         message (str | Unset): Validation message
     """
 
     import_path: str
-    is_valid: bool = False
+    is_valid: bool
     message: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 

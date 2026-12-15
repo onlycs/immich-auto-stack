@@ -17,12 +17,12 @@ class SessionCreateDto:
     Attributes:
         device_os (str | Unset): Device OS
         device_type (str | Unset): Device type
-        duration (float | Unset): Session duration in seconds
+        duration (int | Unset): Session duration in seconds
     """
 
     device_os: str | Unset = UNSET
     device_type: str | Unset = UNSET
-    duration: float | Unset = UNSET
+    duration: int | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:

@@ -1,17 +1,16 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.plugin_trigger_type import PluginTriggerType
+from ..models.workflow_trigger import WorkflowTrigger
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.workflow_action_item_dto import WorkflowActionItemDto
-    from ..models.workflow_filter_item_dto import WorkflowFilterItemDto
+    from ..models.workflow_step_dto import WorkflowStepDto
 
 
 T = TypeVar("T", bound="WorkflowCreateDto")
@@ -21,93 +20,113 @@ T = TypeVar("T", bound="WorkflowCreateDto")
 class WorkflowCreateDto:
     """
     Attributes:
-        actions (list[WorkflowActionItemDto]): Workflow actions
-        filters (list[WorkflowFilterItemDto]): Workflow filters
-        name (str): Workflow name
-        trigger_type (PluginTriggerType): Trigger type
-        description (str | Unset): Workflow description
+        trigger (WorkflowTrigger): Plugin trigger type
+        description (None | str | Unset): Workflow description
         enabled (bool | Unset): Workflow enabled
+        logging (bool | Unset): Workflow logs run results
+        name (None | str | Unset): Workflow name
+        steps (list[WorkflowStepDto] | Unset):
     """
 
-    actions: list[WorkflowActionItemDto]
-    filters: list[WorkflowFilterItemDto]
-    name: str
-    trigger_type: PluginTriggerType
-    description: str | Unset = UNSET
+    trigger: WorkflowTrigger
+    description: None | str | Unset = UNSET
     enabled: bool | Unset = UNSET
+    logging: bool | Unset = UNSET
+    name: None | str | Unset = UNSET
+    steps: list[WorkflowStepDto] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        actions = []
-        for actions_item_data in self.actions:
-            actions_item = actions_item_data.to_dict()
-            actions.append(actions_item)
+        trigger = self.trigger.value
 
-        filters = []
-        for filters_item_data in self.filters:
-            filters_item = filters_item_data.to_dict()
-            filters.append(filters_item)
-
-        name = self.name
-
-        trigger_type = self.trigger_type.value
-
-        description = self.description
+        description: None | str | Unset
+        if isinstance(self.description, Unset):
+            description = UNSET
+        else:
+            description = self.description
 
         enabled = self.enabled
+
+        logging = self.logging
+
+        name: None | str | Unset
+        if isinstance(self.name, Unset):
+            name = UNSET
+        else:
+            name = self.name
+
+        steps: list[dict[str, Any]] | Unset = UNSET
+        if not isinstance(self.steps, Unset):
+            steps = []
+            for steps_item_data in self.steps:
+                steps_item = steps_item_data.to_dict()
+                steps.append(steps_item)
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
-                "actions": actions,
-                "filters": filters,
-                "name": name,
-                "triggerType": trigger_type,
+                "trigger": trigger,
             }
         )
         if description is not UNSET:
             field_dict["description"] = description
         if enabled is not UNSET:
             field_dict["enabled"] = enabled
+        if logging is not UNSET:
+            field_dict["logging"] = logging
+        if name is not UNSET:
+            field_dict["name"] = name
+        if steps is not UNSET:
+            field_dict["steps"] = steps
 
         return field_dict
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.workflow_action_item_dto import WorkflowActionItemDto
-        from ..models.workflow_filter_item_dto import WorkflowFilterItemDto
+        from ..models.workflow_step_dto import WorkflowStepDto  # noqa: PLC0415
 
         d = dict(src_dict)
-        actions = []
-        _actions = d.pop("actions")
-        for actions_item_data in _actions:
-            actions_item = WorkflowActionItemDto.from_dict(actions_item_data)
+        trigger = WorkflowTrigger(d.pop("trigger"))
 
-            actions.append(actions_item)
+        def _parse_description(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        filters = []
-        _filters = d.pop("filters")
-        for filters_item_data in _filters:
-            filters_item = WorkflowFilterItemDto.from_dict(filters_item_data)
-
-            filters.append(filters_item)
-
-        name = d.pop("name")
-
-        trigger_type = PluginTriggerType(d.pop("triggerType"))
-
-        description = d.pop("description", UNSET)
+        description = _parse_description(d.pop("description", UNSET))
 
         enabled = d.pop("enabled", UNSET)
 
+        logging = d.pop("logging", UNSET)
+
+        def _parse_name(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        name = _parse_name(d.pop("name", UNSET))
+
+        _steps = d.pop("steps", UNSET)
+        steps: list[WorkflowStepDto] | Unset = UNSET
+        if _steps is not UNSET:
+            steps = []
+            for steps_item_data in _steps:
+                steps_item = WorkflowStepDto.from_dict(steps_item_data)
+
+                steps.append(steps_item)
+
         workflow_create_dto = cls(
-            actions=actions,
-            filters=filters,
-            name=name,
-            trigger_type=trigger_type,
+            trigger=trigger,
             description=description,
             enabled=enabled,
+            logging=logging,
+            name=name,
+            steps=steps,
         )
 
         workflow_create_dto.additional_properties = d

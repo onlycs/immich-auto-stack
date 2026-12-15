@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 from typing import Any, TypeVar
+from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -14,17 +15,17 @@ class ContributorCountResponseDto:
     """
     Attributes:
         asset_count (int): Number of assets contributed
-        user_id (str): User ID
+        user_id (UUID): User ID
     """
 
     asset_count: int
-    user_id: str
+    user_id: UUID
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         asset_count = self.asset_count
 
-        user_id = self.user_id
+        user_id = str(self.user_id)
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -42,7 +43,7 @@ class ContributorCountResponseDto:
         d = dict(src_dict)
         asset_count = d.pop("assetCount")
 
-        user_id = d.pop("userId")
+        user_id = UUID(d.pop("userId"))
 
         contributor_count_response_dto = cls(
             asset_count=asset_count,

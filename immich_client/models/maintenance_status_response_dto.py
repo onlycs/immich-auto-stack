@@ -19,14 +19,16 @@ class MaintenanceStatusResponseDto:
         action (MaintenanceAction): Maintenance action
         active (bool):
         error (str | Unset):
-        progress (float | Unset):
+        futo_backups_job_id (str | Unset): FUTO Backups job ID
+        progress (int | Unset):
         task (str | Unset):
     """
 
     action: MaintenanceAction
     active: bool
     error: str | Unset = UNSET
-    progress: float | Unset = UNSET
+    futo_backups_job_id: str | Unset = UNSET
+    progress: int | Unset = UNSET
     task: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -36,6 +38,8 @@ class MaintenanceStatusResponseDto:
         active = self.active
 
         error = self.error
+
+        futo_backups_job_id = self.futo_backups_job_id
 
         progress = self.progress
 
@@ -51,6 +55,8 @@ class MaintenanceStatusResponseDto:
         )
         if error is not UNSET:
             field_dict["error"] = error
+        if futo_backups_job_id is not UNSET:
+            field_dict["futoBackupsJobId"] = futo_backups_job_id
         if progress is not UNSET:
             field_dict["progress"] = progress
         if task is not UNSET:
@@ -67,6 +73,8 @@ class MaintenanceStatusResponseDto:
 
         error = d.pop("error", UNSET)
 
+        futo_backups_job_id = d.pop("futoBackupsJobId", UNSET)
+
         progress = d.pop("progress", UNSET)
 
         task = d.pop("task", UNSET)
@@ -75,6 +83,7 @@ class MaintenanceStatusResponseDto:
             action=action,
             active=active,
             error=error,
+            futo_backups_job_id=futo_backups_job_id,
             progress=progress,
             task=task,
         )

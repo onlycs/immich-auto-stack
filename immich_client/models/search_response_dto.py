@@ -44,8 +44,8 @@ class SearchResponseDto:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.search_album_response_dto import SearchAlbumResponseDto
-        from ..models.search_asset_response_dto import SearchAssetResponseDto
+        from ..models.search_album_response_dto import SearchAlbumResponseDto  # noqa: PLC0415
+        from ..models.search_asset_response_dto import SearchAssetResponseDto  # noqa: PLC0415
 
         d = dict(src_dict)
         albums = SearchAlbumResponseDto.from_dict(d.pop("albums"))

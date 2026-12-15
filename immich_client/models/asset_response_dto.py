@@ -7,17 +7,15 @@ from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.asset_type_enum import AssetTypeEnum
 from ..models.asset_visibility import AssetVisibility
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.asset_face_without_person_response_dto import AssetFaceWithoutPersonResponseDto
     from ..models.asset_stack_response_dto import AssetStackResponseDto
     from ..models.exif_response_dto import ExifResponseDto
-    from ..models.person_with_faces_response_dto import PersonWithFacesResponseDto
+    from ..models.person_response_dto import PersonResponseDto
     from ..models.tag_response_dto import TagResponseDto
     from ..models.user_response_dto import UserResponseDto
 
@@ -30,21 +28,17 @@ class AssetResponseDto:
     """
     Attributes:
         checksum (str): Base64 encoded SHA1 hash
-        created_at (datetime.datetime): The UTC timestamp when the asset was originally uploaded to Immich. Example:
-            2024-01-15T20:30:00.000Z.
-        device_asset_id (str): Device asset ID
-        device_id (str): Device ID
-        duration (str): Video duration (for videos)
+        created_at (datetime.datetime): The UTC timestamp when the asset was originally uploaded to Immich.
+        duration (int | None): Video/gif duration in milliseconds (null for static images)
         file_created_at (datetime.datetime): The actual UTC timestamp when the file was created/captured, preserving
             timezone information. This is the authoritative timestamp for chronological sorting within timeline groups.
-            Combined with timezone data, this can be used to determine the exact moment the photo was taken. Example:
-            2024-01-15T19:30:00.000Z.
+            Combined with timezone data, this can be used to determine the exact moment the photo was taken.
         file_modified_at (datetime.datetime): The UTC timestamp when the file was last modified on the filesystem. This
             reflects the last time the physical file was changed, which may be different from when the photo was originally
-            taken. Example: 2024-01-16T10:15:00.000Z.
+            taken.
         has_metadata (bool): Whether asset has metadata
-        height (float | None): Asset height
-        id (str): Asset ID
+        height (int | None): Asset height
+        id (UUID): Asset ID
         is_archived (bool): Is archived
         is_edited (bool): Is edited
         is_favorite (bool): Is favorite
@@ -52,40 +46,37 @@ class AssetResponseDto:
         is_trashed (bool): Is trashed
         local_date_time (datetime.datetime): The local date and time when the photo/video was taken, derived from EXIF
             metadata. This represents the photographer's local time regardless of timezone, stored as a timezone-agnostic
-            timestamp. Used for timeline grouping by "local" days and months. Example: 2024-01-15T14:30:00.000Z.
+            timestamp. Used for timeline grouping by "local" days and months.
         original_file_name (str): Original file name
         original_path (str): Original file path
-        owner_id (str): Owner user ID
-        thumbhash (None | str): Thumbhash for thumbnail generation
+        owner_id (UUID): Owner user ID
+        thumbhash (None | str): Thumbhash for thumbnail generation (base64) also used as the c query param for thumbnail
+            cache busting.
         type_ (AssetTypeEnum): Asset type
         updated_at (datetime.datetime): The UTC timestamp when the asset record was last updated in the database. This
-            is automatically maintained by the database and reflects when any field in the asset was last modified. Example:
-            2024-01-16T12:45:30.000Z.
+            is automatically maintained by the database and reflects when any field in the asset was last modified.
         visibility (AssetVisibility): Asset visibility
-        width (float | None): Asset width
-        duplicate_id (None | str | Unset): Duplicate group ID
-        exif_info (ExifResponseDto | Unset):
+        width (int | None): Asset width
+        duplicate_id (None | Unset | UUID): Duplicate group ID
+        exif_info (ExifResponseDto | Unset): EXIF response
         library_id (None | Unset | UUID): Library ID
         live_photo_video_id (None | str | Unset): Live photo video ID
         original_mime_type (str | Unset): Original MIME type
         owner (UserResponseDto | Unset):
-        people (list[PersonWithFacesResponseDto] | Unset):
+        people (list[PersonResponseDto] | Unset):
         resized (bool | Unset): Is resized
         stack (AssetStackResponseDto | None | Unset):
         tags (list[TagResponseDto] | Unset):
-        unassigned_faces (list[AssetFaceWithoutPersonResponseDto] | Unset):
     """
 
     checksum: str
     created_at: datetime.datetime
-    device_asset_id: str
-    device_id: str
-    duration: str
+    duration: int | None
     file_created_at: datetime.datetime
     file_modified_at: datetime.datetime
     has_metadata: bool
-    height: float | None
-    id: str
+    height: int | None
+    id: UUID
     is_archived: bool
     is_edited: bool
     is_favorite: bool
@@ -94,36 +85,32 @@ class AssetResponseDto:
     local_date_time: datetime.datetime
     original_file_name: str
     original_path: str
-    owner_id: str
+    owner_id: UUID
     thumbhash: None | str
     type_: AssetTypeEnum
     updated_at: datetime.datetime
     visibility: AssetVisibility
-    width: float | None
-    duplicate_id: None | str | Unset = UNSET
+    width: int | None
+    duplicate_id: None | Unset | UUID = UNSET
     exif_info: ExifResponseDto | Unset = UNSET
     library_id: None | Unset | UUID = UNSET
     live_photo_video_id: None | str | Unset = UNSET
     original_mime_type: str | Unset = UNSET
     owner: UserResponseDto | Unset = UNSET
-    people: list[PersonWithFacesResponseDto] | Unset = UNSET
+    people: list[PersonResponseDto] | Unset = UNSET
     resized: bool | Unset = UNSET
     stack: AssetStackResponseDto | None | Unset = UNSET
     tags: list[TagResponseDto] | Unset = UNSET
-    unassigned_faces: list[AssetFaceWithoutPersonResponseDto] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.asset_stack_response_dto import AssetStackResponseDto
+        from ..models.asset_stack_response_dto import AssetStackResponseDto  # noqa: PLC0415
 
         checksum = self.checksum
 
         created_at = self.created_at.isoformat()
 
-        device_asset_id = self.device_asset_id
-
-        device_id = self.device_id
-
+        duration: int | None
         duration = self.duration
 
         file_created_at = self.file_created_at.isoformat()
@@ -132,10 +119,10 @@ class AssetResponseDto:
 
         has_metadata = self.has_metadata
 
-        height: float | None
+        height: int | None
         height = self.height
 
-        id = self.id
+        id = str(self.id)
 
         is_archived = self.is_archived
 
@@ -153,7 +140,7 @@ class AssetResponseDto:
 
         original_path = self.original_path
 
-        owner_id = self.owner_id
+        owner_id = str(self.owner_id)
 
         thumbhash: None | str
         thumbhash = self.thumbhash
@@ -164,12 +151,14 @@ class AssetResponseDto:
 
         visibility = self.visibility.value
 
-        width: float | None
+        width: int | None
         width = self.width
 
         duplicate_id: None | str | Unset
         if isinstance(self.duplicate_id, Unset):
             duplicate_id = UNSET
+        elif isinstance(self.duplicate_id, UUID):
+            duplicate_id = str(self.duplicate_id)
         else:
             duplicate_id = self.duplicate_id
 
@@ -221,21 +210,12 @@ class AssetResponseDto:
                 tags_item = tags_item_data.to_dict()
                 tags.append(tags_item)
 
-        unassigned_faces: list[dict[str, Any]] | Unset = UNSET
-        if not isinstance(self.unassigned_faces, Unset):
-            unassigned_faces = []
-            for unassigned_faces_item_data in self.unassigned_faces:
-                unassigned_faces_item = unassigned_faces_item_data.to_dict()
-                unassigned_faces.append(unassigned_faces_item)
-
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
                 "checksum": checksum,
                 "createdAt": created_at,
-                "deviceAssetId": device_asset_id,
-                "deviceId": device_id,
                 "duration": duration,
                 "fileCreatedAt": file_created_at,
                 "fileModifiedAt": file_modified_at,
@@ -278,45 +258,43 @@ class AssetResponseDto:
             field_dict["stack"] = stack
         if tags is not UNSET:
             field_dict["tags"] = tags
-        if unassigned_faces is not UNSET:
-            field_dict["unassignedFaces"] = unassigned_faces
 
         return field_dict
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.asset_face_without_person_response_dto import AssetFaceWithoutPersonResponseDto
-        from ..models.asset_stack_response_dto import AssetStackResponseDto
-        from ..models.exif_response_dto import ExifResponseDto
-        from ..models.person_with_faces_response_dto import PersonWithFacesResponseDto
-        from ..models.tag_response_dto import TagResponseDto
-        from ..models.user_response_dto import UserResponseDto
+        from ..models.asset_stack_response_dto import AssetStackResponseDto  # noqa: PLC0415
+        from ..models.exif_response_dto import ExifResponseDto  # noqa: PLC0415
+        from ..models.person_response_dto import PersonResponseDto  # noqa: PLC0415
+        from ..models.tag_response_dto import TagResponseDto  # noqa: PLC0415
+        from ..models.user_response_dto import UserResponseDto  # noqa: PLC0415
 
         d = dict(src_dict)
         checksum = d.pop("checksum")
 
-        created_at = isoparse(d.pop("createdAt"))
+        created_at = datetime.datetime.fromisoformat(d.pop("createdAt"))
 
-        device_asset_id = d.pop("deviceAssetId")
+        def _parse_duration(data: object) -> int | None:
+            if data is None:
+                return data
+            return cast(int | None, data)
 
-        device_id = d.pop("deviceId")
+        duration = _parse_duration(d.pop("duration"))
 
-        duration = d.pop("duration")
+        file_created_at = datetime.datetime.fromisoformat(d.pop("fileCreatedAt"))
 
-        file_created_at = isoparse(d.pop("fileCreatedAt"))
-
-        file_modified_at = isoparse(d.pop("fileModifiedAt"))
+        file_modified_at = datetime.datetime.fromisoformat(d.pop("fileModifiedAt"))
 
         has_metadata = d.pop("hasMetadata")
 
-        def _parse_height(data: object) -> float | None:
+        def _parse_height(data: object) -> int | None:
             if data is None:
                 return data
-            return cast(float | None, data)
+            return cast(int | None, data)
 
         height = _parse_height(d.pop("height"))
 
-        id = d.pop("id")
+        id = UUID(d.pop("id"))
 
         is_archived = d.pop("isArchived")
 
@@ -328,13 +306,13 @@ class AssetResponseDto:
 
         is_trashed = d.pop("isTrashed")
 
-        local_date_time = isoparse(d.pop("localDateTime"))
+        local_date_time = datetime.datetime.fromisoformat(d.pop("localDateTime"))
 
         original_file_name = d.pop("originalFileName")
 
         original_path = d.pop("originalPath")
 
-        owner_id = d.pop("ownerId")
+        owner_id = UUID(d.pop("ownerId"))
 
         def _parse_thumbhash(data: object) -> None | str:
             if data is None:
@@ -345,23 +323,31 @@ class AssetResponseDto:
 
         type_ = AssetTypeEnum(d.pop("type"))
 
-        updated_at = isoparse(d.pop("updatedAt"))
+        updated_at = datetime.datetime.fromisoformat(d.pop("updatedAt"))
 
         visibility = AssetVisibility(d.pop("visibility"))
 
-        def _parse_width(data: object) -> float | None:
+        def _parse_width(data: object) -> int | None:
             if data is None:
                 return data
-            return cast(float | None, data)
+            return cast(int | None, data)
 
         width = _parse_width(d.pop("width"))
 
-        def _parse_duplicate_id(data: object) -> None | str | Unset:
+        def _parse_duplicate_id(data: object) -> None | Unset | UUID:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(None | str | Unset, data)
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                duplicate_id_type_0 = UUID(data)
+
+                return duplicate_id_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | UUID, data)
 
         duplicate_id = _parse_duplicate_id(d.pop("duplicateId", UNSET))
 
@@ -408,11 +394,11 @@ class AssetResponseDto:
             owner = UserResponseDto.from_dict(_owner)
 
         _people = d.pop("people", UNSET)
-        people: list[PersonWithFacesResponseDto] | Unset = UNSET
+        people: list[PersonResponseDto] | Unset = UNSET
         if _people is not UNSET:
             people = []
             for people_item_data in _people:
-                people_item = PersonWithFacesResponseDto.from_dict(people_item_data)
+                people_item = PersonResponseDto.from_dict(people_item_data)
 
                 people.append(people_item)
 
@@ -444,20 +430,9 @@ class AssetResponseDto:
 
                 tags.append(tags_item)
 
-        _unassigned_faces = d.pop("unassignedFaces", UNSET)
-        unassigned_faces: list[AssetFaceWithoutPersonResponseDto] | Unset = UNSET
-        if _unassigned_faces is not UNSET:
-            unassigned_faces = []
-            for unassigned_faces_item_data in _unassigned_faces:
-                unassigned_faces_item = AssetFaceWithoutPersonResponseDto.from_dict(unassigned_faces_item_data)
-
-                unassigned_faces.append(unassigned_faces_item)
-
         asset_response_dto = cls(
             checksum=checksum,
             created_at=created_at,
-            device_asset_id=device_asset_id,
-            device_id=device_id,
             duration=duration,
             file_created_at=file_created_at,
             file_modified_at=file_modified_at,
@@ -488,7 +463,6 @@ class AssetResponseDto:
             resized=resized,
             stack=stack,
             tags=tags,
-            unassigned_faces=unassigned_faces,
         )
 
         asset_response_dto.additional_properties = d

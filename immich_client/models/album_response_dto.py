@@ -3,19 +3,17 @@ from __future__ import annotations
 import datetime
 from collections.abc import Mapping
 from typing import TYPE_CHECKING, Any, TypeVar, cast
+from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.asset_order import AssetOrder
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.album_user_response_dto import AlbumUserResponseDto
-    from ..models.asset_response_dto import AssetResponseDto
     from ..models.contributor_count_response_dto import ContributorCountResponseDto
-    from ..models.user_response_dto import UserResponseDto
 
 
 T = TypeVar("T", bound="AlbumResponseDto")
@@ -26,38 +24,33 @@ class AlbumResponseDto:
     """
     Attributes:
         album_name (str): Album name
-        album_thumbnail_asset_id (None | str): Thumbnail asset ID
-        album_users (list[AlbumUserResponseDto]):
+        album_thumbnail_asset_id (None | UUID): Thumbnail asset ID
+        album_users (list[AlbumUserResponseDto]): First entry is always the album owner. Second entry is the auth user,
+            if it differs from the owner. The rest are ordered alphabetically.
         asset_count (int): Number of assets
-        assets (list[AssetResponseDto]):
         created_at (datetime.datetime): Creation date
         description (str): Album description
         has_shared_link (bool): Has shared link
-        id (str): Album ID
+        id (UUID): Album ID
         is_activity_enabled (bool): Activity feed enabled
-        owner (UserResponseDto):
-        owner_id (str): Owner user ID
         shared (bool): Is shared album
         updated_at (datetime.datetime): Last update date
         contributor_counts (list[ContributorCountResponseDto] | Unset):
-        end_date (datetime.datetime | Unset): End date (latest asset)
+        end_date (datetime.datetime | Unset): UTC representation of (local) end date (latest asset)
         last_modified_asset_timestamp (datetime.datetime | Unset): Last modified asset timestamp
         order (AssetOrder | Unset): Asset sort order
-        start_date (datetime.datetime | Unset): Start date (earliest asset)
+        start_date (datetime.datetime | Unset): UTC representation of (local) start date (earliest asset)
     """
 
     album_name: str
-    album_thumbnail_asset_id: None | str
+    album_thumbnail_asset_id: None | UUID
     album_users: list[AlbumUserResponseDto]
     asset_count: int
-    assets: list[AssetResponseDto]
     created_at: datetime.datetime
     description: str
     has_shared_link: bool
-    id: str
+    id: UUID
     is_activity_enabled: bool
-    owner: UserResponseDto
-    owner_id: str
     shared: bool
     updated_at: datetime.datetime
     contributor_counts: list[ContributorCountResponseDto] | Unset = UNSET
@@ -71,7 +64,10 @@ class AlbumResponseDto:
         album_name = self.album_name
 
         album_thumbnail_asset_id: None | str
-        album_thumbnail_asset_id = self.album_thumbnail_asset_id
+        if isinstance(self.album_thumbnail_asset_id, UUID):
+            album_thumbnail_asset_id = str(self.album_thumbnail_asset_id)
+        else:
+            album_thumbnail_asset_id = self.album_thumbnail_asset_id
 
         album_users = []
         for album_users_item_data in self.album_users:
@@ -80,24 +76,15 @@ class AlbumResponseDto:
 
         asset_count = self.asset_count
 
-        assets = []
-        for assets_item_data in self.assets:
-            assets_item = assets_item_data.to_dict()
-            assets.append(assets_item)
-
         created_at = self.created_at.isoformat()
 
         description = self.description
 
         has_shared_link = self.has_shared_link
 
-        id = self.id
+        id = str(self.id)
 
         is_activity_enabled = self.is_activity_enabled
-
-        owner = self.owner.to_dict()
-
-        owner_id = self.owner_id
 
         shared = self.shared
 
@@ -134,14 +121,11 @@ class AlbumResponseDto:
                 "albumThumbnailAssetId": album_thumbnail_asset_id,
                 "albumUsers": album_users,
                 "assetCount": asset_count,
-                "assets": assets,
                 "createdAt": created_at,
                 "description": description,
                 "hasSharedLink": has_shared_link,
                 "id": id,
                 "isActivityEnabled": is_activity_enabled,
-                "owner": owner,
-                "ownerId": owner_id,
                 "shared": shared,
                 "updatedAt": updated_at,
             }
@@ -161,18 +145,24 @@ class AlbumResponseDto:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.album_user_response_dto import AlbumUserResponseDto
-        from ..models.asset_response_dto import AssetResponseDto
-        from ..models.contributor_count_response_dto import ContributorCountResponseDto
-        from ..models.user_response_dto import UserResponseDto
+        from ..models.album_user_response_dto import AlbumUserResponseDto  # noqa: PLC0415
+        from ..models.contributor_count_response_dto import ContributorCountResponseDto  # noqa: PLC0415
 
         d = dict(src_dict)
         album_name = d.pop("albumName")
 
-        def _parse_album_thumbnail_asset_id(data: object) -> None | str:
+        def _parse_album_thumbnail_asset_id(data: object) -> None | UUID:
             if data is None:
                 return data
-            return cast(None | str, data)
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                album_thumbnail_asset_id_type_0 = UUID(data)
+
+                return album_thumbnail_asset_id_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | UUID, data)
 
         album_thumbnail_asset_id = _parse_album_thumbnail_asset_id(d.pop("albumThumbnailAssetId"))
 
@@ -185,30 +175,19 @@ class AlbumResponseDto:
 
         asset_count = d.pop("assetCount")
 
-        assets = []
-        _assets = d.pop("assets")
-        for assets_item_data in _assets:
-            assets_item = AssetResponseDto.from_dict(assets_item_data)
-
-            assets.append(assets_item)
-
-        created_at = isoparse(d.pop("createdAt"))
+        created_at = datetime.datetime.fromisoformat(d.pop("createdAt"))
 
         description = d.pop("description")
 
         has_shared_link = d.pop("hasSharedLink")
 
-        id = d.pop("id")
+        id = UUID(d.pop("id"))
 
         is_activity_enabled = d.pop("isActivityEnabled")
 
-        owner = UserResponseDto.from_dict(d.pop("owner"))
-
-        owner_id = d.pop("ownerId")
-
         shared = d.pop("shared")
 
-        updated_at = isoparse(d.pop("updatedAt"))
+        updated_at = datetime.datetime.fromisoformat(d.pop("updatedAt"))
 
         _contributor_counts = d.pop("contributorCounts", UNSET)
         contributor_counts: list[ContributorCountResponseDto] | Unset = UNSET
@@ -224,14 +203,14 @@ class AlbumResponseDto:
         if isinstance(_end_date, Unset):
             end_date = UNSET
         else:
-            end_date = isoparse(_end_date)
+            end_date = datetime.datetime.fromisoformat(_end_date)
 
         _last_modified_asset_timestamp = d.pop("lastModifiedAssetTimestamp", UNSET)
         last_modified_asset_timestamp: datetime.datetime | Unset
         if isinstance(_last_modified_asset_timestamp, Unset):
             last_modified_asset_timestamp = UNSET
         else:
-            last_modified_asset_timestamp = isoparse(_last_modified_asset_timestamp)
+            last_modified_asset_timestamp = datetime.datetime.fromisoformat(_last_modified_asset_timestamp)
 
         _order = d.pop("order", UNSET)
         order: AssetOrder | Unset
@@ -245,21 +224,18 @@ class AlbumResponseDto:
         if isinstance(_start_date, Unset):
             start_date = UNSET
         else:
-            start_date = isoparse(_start_date)
+            start_date = datetime.datetime.fromisoformat(_start_date)
 
         album_response_dto = cls(
             album_name=album_name,
             album_thumbnail_asset_id=album_thumbnail_asset_id,
             album_users=album_users,
             asset_count=asset_count,
-            assets=assets,
             created_at=created_at,
             description=description,
             has_shared_link=has_shared_link,
             id=id,
             is_activity_enabled=is_activity_enabled,
-            owner=owner,
-            owner_id=owner_id,
             shared=shared,
             updated_at=updated_at,
             contributor_counts=contributor_counts,

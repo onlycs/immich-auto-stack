@@ -3,12 +3,13 @@ from __future__ import annotations
 import datetime
 from collections.abc import Mapping
 from typing import Any, TypeVar, cast
+from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.user_avatar_color import UserAvatarColor
+from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="SyncAuthUserV1")
 
@@ -17,26 +18,25 @@ T = TypeVar("T", bound="SyncAuthUserV1")
 class SyncAuthUserV1:
     """
     Attributes:
-        avatar_color (None | UserAvatarColor): User avatar color
-        deleted_at (datetime.datetime | None): User deleted at
+        deleted_at (datetime.datetime | None): User deleted at Example: 2024-01-01T00:00:00.000Z.
         email (str): User email
         has_profile_image (bool): User has profile image
-        id (str): User ID
+        id (UUID): User ID
         is_admin (bool): User is admin
         name (str): User name
         oauth_id (str): User OAuth ID
         pin_code (None | str): User pin code
-        profile_changed_at (datetime.datetime): User profile changed at
-        quota_size_in_bytes (int | None):
-        quota_usage_in_bytes (int):
+        profile_changed_at (datetime.datetime): User profile changed at Example: 2024-01-01T00:00:00.000Z.
+        quota_size_in_bytes (int | None): Quota size in bytes
+        quota_usage_in_bytes (int): Quota usage in bytes
         storage_label (None | str): User storage label
+        avatar_color (None | Unset | UserAvatarColor):
     """
 
-    avatar_color: None | UserAvatarColor
     deleted_at: datetime.datetime | None
     email: str
     has_profile_image: bool
-    id: str
+    id: UUID
     is_admin: bool
     name: str
     oauth_id: str
@@ -45,15 +45,10 @@ class SyncAuthUserV1:
     quota_size_in_bytes: int | None
     quota_usage_in_bytes: int
     storage_label: None | str
+    avatar_color: None | Unset | UserAvatarColor = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        avatar_color: None | str
-        if isinstance(self.avatar_color, UserAvatarColor):
-            avatar_color = self.avatar_color.value
-        else:
-            avatar_color = self.avatar_color
-
         deleted_at: None | str
         if isinstance(self.deleted_at, datetime.datetime):
             deleted_at = self.deleted_at.isoformat()
@@ -64,7 +59,7 @@ class SyncAuthUserV1:
 
         has_profile_image = self.has_profile_image
 
-        id = self.id
+        id = str(self.id)
 
         is_admin = self.is_admin
 
@@ -85,11 +80,18 @@ class SyncAuthUserV1:
         storage_label: None | str
         storage_label = self.storage_label
 
+        avatar_color: None | str | Unset
+        if isinstance(self.avatar_color, Unset):
+            avatar_color = UNSET
+        elif isinstance(self.avatar_color, UserAvatarColor):
+            avatar_color = self.avatar_color.value
+        else:
+            avatar_color = self.avatar_color
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
-                "avatarColor": avatar_color,
                 "deletedAt": deleted_at,
                 "email": email,
                 "hasProfileImage": has_profile_image,
@@ -104,6 +106,8 @@ class SyncAuthUserV1:
                 "storageLabel": storage_label,
             }
         )
+        if avatar_color is not UNSET:
+            field_dict["avatarColor"] = avatar_color
 
         return field_dict
 
@@ -111,28 +115,13 @@ class SyncAuthUserV1:
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
 
-        def _parse_avatar_color(data: object) -> None | UserAvatarColor:
-            if data is None:
-                return data
-            try:
-                if not isinstance(data, str):
-                    raise TypeError()
-                avatar_color_type_1 = UserAvatarColor(data)
-
-                return avatar_color_type_1
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            return cast(None | UserAvatarColor, data)
-
-        avatar_color = _parse_avatar_color(d.pop("avatarColor"))
-
         def _parse_deleted_at(data: object) -> datetime.datetime | None:
             if data is None:
                 return data
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                deleted_at_type_0 = isoparse(data)
+                deleted_at_type_0 = datetime.datetime.fromisoformat(data)
 
                 return deleted_at_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -145,7 +134,7 @@ class SyncAuthUserV1:
 
         has_profile_image = d.pop("hasProfileImage")
 
-        id = d.pop("id")
+        id = UUID(d.pop("id"))
 
         is_admin = d.pop("isAdmin")
 
@@ -160,7 +149,7 @@ class SyncAuthUserV1:
 
         pin_code = _parse_pin_code(d.pop("pinCode"))
 
-        profile_changed_at = isoparse(d.pop("profileChangedAt"))
+        profile_changed_at = datetime.datetime.fromisoformat(d.pop("profileChangedAt"))
 
         def _parse_quota_size_in_bytes(data: object) -> int | None:
             if data is None:
@@ -178,8 +167,24 @@ class SyncAuthUserV1:
 
         storage_label = _parse_storage_label(d.pop("storageLabel"))
 
+        def _parse_avatar_color(data: object) -> None | Unset | UserAvatarColor:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                avatar_color_type_1 = UserAvatarColor(data)
+
+                return avatar_color_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | UserAvatarColor, data)
+
+        avatar_color = _parse_avatar_color(d.pop("avatarColor", UNSET))
+
         sync_auth_user_v1 = cls(
-            avatar_color=avatar_color,
             deleted_at=deleted_at,
             email=email,
             has_profile_image=has_profile_image,
@@ -192,6 +197,7 @@ class SyncAuthUserV1:
             quota_size_in_bytes=quota_size_in_bytes,
             quota_usage_in_bytes=quota_usage_in_bytes,
             storage_label=storage_label,
+            avatar_color=avatar_color,
         )
 
         sync_auth_user_v1.additional_properties = d

@@ -3,12 +3,12 @@ from __future__ import annotations
 import datetime
 from collections.abc import Mapping
 from typing import TYPE_CHECKING, Any, TypeVar, cast
+from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
-from ..models.memory_type import MemoryType
+from ..models.memory_type_v1 import MemoryTypeV1
 
 if TYPE_CHECKING:
     from ..models.sync_memory_v1_data import SyncMemoryV1Data
@@ -21,31 +21,31 @@ T = TypeVar("T", bound="SyncMemoryV1")
 class SyncMemoryV1:
     """
     Attributes:
-        created_at (datetime.datetime): Created at
+        created_at (datetime.datetime): Created at Example: 2024-01-01T00:00:00.000Z.
         data (SyncMemoryV1Data): Data
-        deleted_at (datetime.datetime | None): Deleted at
-        hide_at (datetime.datetime | None): Hide at
-        id (str): Memory ID
+        deleted_at (datetime.datetime | None): Deleted at Example: 2024-01-01T00:00:00.000Z.
+        hide_at (datetime.datetime | None): Hide at Example: 2024-01-01T00:00:00.000Z.
+        id (UUID): Memory ID
         is_saved (bool): Is saved
-        memory_at (datetime.datetime): Memory at
-        owner_id (str): Owner ID
-        seen_at (datetime.datetime | None): Seen at
-        show_at (datetime.datetime | None): Show at
-        type_ (MemoryType):
-        updated_at (datetime.datetime): Updated at
+        memory_at (datetime.datetime): Memory at Example: 2024-01-01T00:00:00.000Z.
+        owner_id (UUID): Owner ID
+        seen_at (datetime.datetime | None): Seen at Example: 2024-01-01T00:00:00.000Z.
+        show_at (datetime.datetime | None): Show at Example: 2024-01-01T00:00:00.000Z.
+        type_ (MemoryTypeV1):
+        updated_at (datetime.datetime): Updated at Example: 2024-01-01T00:00:00.000Z.
     """
 
     created_at: datetime.datetime
     data: SyncMemoryV1Data
     deleted_at: datetime.datetime | None
     hide_at: datetime.datetime | None
-    id: str
+    id: UUID
     is_saved: bool
     memory_at: datetime.datetime
-    owner_id: str
+    owner_id: UUID
     seen_at: datetime.datetime | None
     show_at: datetime.datetime | None
-    type_: MemoryType
+    type_: MemoryTypeV1
     updated_at: datetime.datetime
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -66,13 +66,13 @@ class SyncMemoryV1:
         else:
             hide_at = self.hide_at
 
-        id = self.id
+        id = str(self.id)
 
         is_saved = self.is_saved
 
         memory_at = self.memory_at.isoformat()
 
-        owner_id = self.owner_id
+        owner_id = str(self.owner_id)
 
         seen_at: None | str
         if isinstance(self.seen_at, datetime.datetime):
@@ -113,10 +113,10 @@ class SyncMemoryV1:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.sync_memory_v1_data import SyncMemoryV1Data
+        from ..models.sync_memory_v1_data import SyncMemoryV1Data  # noqa: PLC0415
 
         d = dict(src_dict)
-        created_at = isoparse(d.pop("createdAt"))
+        created_at = datetime.datetime.fromisoformat(d.pop("createdAt"))
 
         data = SyncMemoryV1Data.from_dict(d.pop("data"))
 
@@ -126,7 +126,7 @@ class SyncMemoryV1:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                deleted_at_type_0 = isoparse(data)
+                deleted_at_type_0 = datetime.datetime.fromisoformat(data)
 
                 return deleted_at_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -141,7 +141,7 @@ class SyncMemoryV1:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                hide_at_type_0 = isoparse(data)
+                hide_at_type_0 = datetime.datetime.fromisoformat(data)
 
                 return hide_at_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -150,13 +150,13 @@ class SyncMemoryV1:
 
         hide_at = _parse_hide_at(d.pop("hideAt"))
 
-        id = d.pop("id")
+        id = UUID(d.pop("id"))
 
         is_saved = d.pop("isSaved")
 
-        memory_at = isoparse(d.pop("memoryAt"))
+        memory_at = datetime.datetime.fromisoformat(d.pop("memoryAt"))
 
-        owner_id = d.pop("ownerId")
+        owner_id = UUID(d.pop("ownerId"))
 
         def _parse_seen_at(data: object) -> datetime.datetime | None:
             if data is None:
@@ -164,7 +164,7 @@ class SyncMemoryV1:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                seen_at_type_0 = isoparse(data)
+                seen_at_type_0 = datetime.datetime.fromisoformat(data)
 
                 return seen_at_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -179,7 +179,7 @@ class SyncMemoryV1:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                show_at_type_0 = isoparse(data)
+                show_at_type_0 = datetime.datetime.fromisoformat(data)
 
                 return show_at_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -188,9 +188,9 @@ class SyncMemoryV1:
 
         show_at = _parse_show_at(d.pop("showAt"))
 
-        type_ = MemoryType(d.pop("type"))
+        type_ = MemoryTypeV1(d.pop("type"))
 
-        updated_at = isoparse(d.pop("updatedAt"))
+        updated_at = datetime.datetime.fromisoformat(d.pop("updatedAt"))
 
         sync_memory_v1 = cls(
             created_at=created_at,

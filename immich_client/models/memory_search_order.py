@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class MemorySearchOrder(str, Enum):
+class MemorySearchOrder(StrEnum):
     ASC = "asc"
     DESC = "desc"
     RANDOM = "random"

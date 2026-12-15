@@ -13,10 +13,10 @@ T = TypeVar("T", bound="RatingsResponse")
 class RatingsResponse:
     """
     Attributes:
-        enabled (bool): Whether ratings are enabled Default: False.
+        enabled (bool): Whether ratings are enabled
     """
 
-    enabled: bool = False
+    enabled: bool
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:

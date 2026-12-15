@@ -19,7 +19,7 @@ class UserAdminCreateDto:
         email (str): User email
         name (str): User name
         password (str): User password
-        avatar_color (None | Unset | UserAvatarColor): Avatar color
+        avatar_color (None | Unset | UserAvatarColor):
         is_admin (bool | Unset): Grant admin privileges
         notify (bool | Unset): Send notification email
         pin_code (None | str | Unset): PIN code Example: 123456.

@@ -7,7 +7,6 @@ from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..types import UNSET, Unset
 
@@ -18,26 +17,28 @@ T = TypeVar("T", bound="PeopleUpdateItem")
 class PeopleUpdateItem:
     """
     Attributes:
-        id (str): Person ID
+        id (UUID): Person ID
         birth_date (datetime.date | None | Unset): Person date of birth
         color (None | str | Unset): Person color (hex)
         feature_face_asset_id (UUID | Unset): Asset ID used for feature face thumbnail
         is_favorite (bool | Unset): Mark as favorite
         is_hidden (bool | Unset): Person visibility (hidden)
         name (str | Unset): Person name
+        user_id (UUID | Unset): Restrict the update to the person record of this User ID
     """
 
-    id: str
+    id: UUID
     birth_date: datetime.date | None | Unset = UNSET
     color: None | str | Unset = UNSET
     feature_face_asset_id: UUID | Unset = UNSET
     is_favorite: bool | Unset = UNSET
     is_hidden: bool | Unset = UNSET
     name: str | Unset = UNSET
+    user_id: UUID | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        id = self.id
+        id = str(self.id)
 
         birth_date: None | str | Unset
         if isinstance(self.birth_date, Unset):
@@ -63,6 +64,10 @@ class PeopleUpdateItem:
 
         name = self.name
 
+        user_id: str | Unset = UNSET
+        if not isinstance(self.user_id, Unset):
+            user_id = str(self.user_id)
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -82,13 +87,15 @@ class PeopleUpdateItem:
             field_dict["isHidden"] = is_hidden
         if name is not UNSET:
             field_dict["name"] = name
+        if user_id is not UNSET:
+            field_dict["userId"] = user_id
 
         return field_dict
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        id = d.pop("id")
+        id = UUID(d.pop("id"))
 
         def _parse_birth_date(data: object) -> datetime.date | None | Unset:
             if data is None:
@@ -98,7 +105,7 @@ class PeopleUpdateItem:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                birth_date_type_0 = isoparse(data).date()
+                birth_date_type_0 = datetime.date.fromisoformat(data)
 
                 return birth_date_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -129,6 +136,13 @@ class PeopleUpdateItem:
 
         name = d.pop("name", UNSET)
 
+        _user_id = d.pop("userId", UNSET)
+        user_id: UUID | Unset
+        if isinstance(_user_id, Unset):
+            user_id = UNSET
+        else:
+            user_id = UUID(_user_id)
+
         people_update_item = cls(
             id=id,
             birth_date=birth_date,
@@ -137,6 +151,7 @@ class PeopleUpdateItem:
             is_favorite=is_favorite,
             is_hidden=is_hidden,
             name=name,
+            user_id=user_id,
         )
 
         people_update_item.additional_properties = d

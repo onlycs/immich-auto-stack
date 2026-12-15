@@ -3,10 +3,10 @@ from __future__ import annotations
 import datetime
 from collections.abc import Mapping
 from typing import Any, TypeVar
+from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 T = TypeVar("T", bound="CreateProfileImageResponseDto")
 
@@ -15,14 +15,14 @@ T = TypeVar("T", bound="CreateProfileImageResponseDto")
 class CreateProfileImageResponseDto:
     """
     Attributes:
-        profile_changed_at (datetime.datetime): Profile image change date
+        profile_changed_at (datetime.datetime): Profile image change date Example: 2024-01-01T00:00:00.000Z.
         profile_image_path (str): Profile image file path
-        user_id (str): User ID
+        user_id (UUID): User ID
     """
 
     profile_changed_at: datetime.datetime
     profile_image_path: str
-    user_id: str
+    user_id: UUID
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -30,7 +30,7 @@ class CreateProfileImageResponseDto:
 
         profile_image_path = self.profile_image_path
 
-        user_id = self.user_id
+        user_id = str(self.user_id)
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -47,11 +47,11 @@ class CreateProfileImageResponseDto:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        profile_changed_at = isoparse(d.pop("profileChangedAt"))
+        profile_changed_at = datetime.datetime.fromisoformat(d.pop("profileChangedAt"))
 
         profile_image_path = d.pop("profileImagePath")
 
-        user_id = d.pop("userId")
+        user_id = UUID(d.pop("userId"))
 
         create_profile_image_response_dto = cls(
             profile_changed_at=profile_changed_at,

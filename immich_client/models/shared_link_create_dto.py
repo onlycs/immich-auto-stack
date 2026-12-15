@@ -7,7 +7,6 @@ from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.shared_link_type import SharedLinkType
 from ..types import UNSET, Unset
@@ -25,7 +24,7 @@ class SharedLinkCreateDto:
         allow_upload (bool | Unset): Allow uploads
         asset_ids (list[UUID] | Unset): Asset IDs (for individual assets)
         description (None | str | Unset): Link description
-        expires_at (datetime.datetime | None | Unset): Expiration date
+        expires_at (datetime.datetime | None | Unset): Expiration date Example: 2024-01-01T00:00:00.000Z.
         password (None | str | Unset): Link password
         show_metadata (bool | Unset): Show metadata Default: True.
         slug (None | str | Unset): Custom URL slug
@@ -159,7 +158,7 @@ class SharedLinkCreateDto:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                expires_at_type_0 = isoparse(data)
+                expires_at_type_0 = datetime.datetime.fromisoformat(data)
 
                 return expires_at_type_0
             except (TypeError, ValueError, AttributeError, KeyError):

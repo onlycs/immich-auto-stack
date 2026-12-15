@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 from typing import Any, TypeVar, cast
+from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -20,7 +21,7 @@ class SessionResponseDto:
         current (bool): Is current session
         device_os (str): Device OS
         device_type (str): Device type
-        id (str): Session ID
+        id (UUID): Session ID
         is_pending_sync_reset (bool): Is pending sync reset
         updated_at (str): Last update date
         expires_at (str | Unset): Expiration date
@@ -31,7 +32,7 @@ class SessionResponseDto:
     current: bool
     device_os: str
     device_type: str
-    id: str
+    id: UUID
     is_pending_sync_reset: bool
     updated_at: str
     expires_at: str | Unset = UNSET
@@ -49,7 +50,7 @@ class SessionResponseDto:
 
         device_type = self.device_type
 
-        id = self.id
+        id = str(self.id)
 
         is_pending_sync_reset = self.is_pending_sync_reset
 
@@ -95,7 +96,7 @@ class SessionResponseDto:
 
         device_type = d.pop("deviceType")
 
-        id = d.pop("id")
+        id = UUID(d.pop("id"))
 
         is_pending_sync_reset = d.pop("isPendingSyncReset")
 

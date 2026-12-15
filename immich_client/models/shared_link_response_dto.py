@@ -3,10 +3,10 @@ from __future__ import annotations
 import datetime
 from collections.abc import Mapping
 from typing import TYPE_CHECKING, Any, TypeVar, cast
+from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.shared_link_type import SharedLinkType
 from ..types import UNSET, Unset
@@ -21,23 +21,23 @@ T = TypeVar("T", bound="SharedLinkResponseDto")
 
 @_attrs_define
 class SharedLinkResponseDto:
-    """
+    """Shared link response
+
     Attributes:
         allow_download (bool): Allow downloads
         allow_upload (bool): Allow uploads
         assets (list[AssetResponseDto]):
-        created_at (datetime.datetime): Creation date
+        created_at (datetime.datetime): Creation date Example: 2024-01-01T00:00:00.000Z.
         description (None | str): Link description
-        expires_at (datetime.datetime | None): Expiration date
-        id (str): Shared link ID
+        expires_at (datetime.datetime | None): Expiration date Example: 2024-01-01T00:00:00.000Z.
+        id (UUID): Shared link ID
         key (str): Encryption key (base64url)
         password (None | str): Has password
         show_metadata (bool): Show metadata
         slug (None | str): Custom URL slug
         type_ (SharedLinkType): Shared link type
-        user_id (str): Owner user ID
+        user_id (UUID): Owner user ID
         album (AlbumResponseDto | Unset):
-        token (None | str | Unset): Access token
     """
 
     allow_download: bool
@@ -46,15 +46,14 @@ class SharedLinkResponseDto:
     created_at: datetime.datetime
     description: None | str
     expires_at: datetime.datetime | None
-    id: str
+    id: UUID
     key: str
     password: None | str
     show_metadata: bool
     slug: None | str
     type_: SharedLinkType
-    user_id: str
+    user_id: UUID
     album: AlbumResponseDto | Unset = UNSET
-    token: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -78,7 +77,7 @@ class SharedLinkResponseDto:
         else:
             expires_at = self.expires_at
 
-        id = self.id
+        id = str(self.id)
 
         key = self.key
 
@@ -92,17 +91,11 @@ class SharedLinkResponseDto:
 
         type_ = self.type_.value
 
-        user_id = self.user_id
+        user_id = str(self.user_id)
 
         album: dict[str, Any] | Unset = UNSET
         if not isinstance(self.album, Unset):
             album = self.album.to_dict()
-
-        token: None | str | Unset
-        if isinstance(self.token, Unset):
-            token = UNSET
-        else:
-            token = self.token
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -125,15 +118,13 @@ class SharedLinkResponseDto:
         )
         if album is not UNSET:
             field_dict["album"] = album
-        if token is not UNSET:
-            field_dict["token"] = token
 
         return field_dict
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.album_response_dto import AlbumResponseDto
-        from ..models.asset_response_dto import AssetResponseDto
+        from ..models.album_response_dto import AlbumResponseDto  # noqa: PLC0415
+        from ..models.asset_response_dto import AssetResponseDto  # noqa: PLC0415
 
         d = dict(src_dict)
         allow_download = d.pop("allowDownload")
@@ -147,7 +138,7 @@ class SharedLinkResponseDto:
 
             assets.append(assets_item)
 
-        created_at = isoparse(d.pop("createdAt"))
+        created_at = datetime.datetime.fromisoformat(d.pop("createdAt"))
 
         def _parse_description(data: object) -> None | str:
             if data is None:
@@ -162,7 +153,7 @@ class SharedLinkResponseDto:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                expires_at_type_0 = isoparse(data)
+                expires_at_type_0 = datetime.datetime.fromisoformat(data)
 
                 return expires_at_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -171,7 +162,7 @@ class SharedLinkResponseDto:
 
         expires_at = _parse_expires_at(d.pop("expiresAt"))
 
-        id = d.pop("id")
+        id = UUID(d.pop("id"))
 
         key = d.pop("key")
 
@@ -193,7 +184,7 @@ class SharedLinkResponseDto:
 
         type_ = SharedLinkType(d.pop("type"))
 
-        user_id = d.pop("userId")
+        user_id = UUID(d.pop("userId"))
 
         _album = d.pop("album", UNSET)
         album: AlbumResponseDto | Unset
@@ -201,15 +192,6 @@ class SharedLinkResponseDto:
             album = UNSET
         else:
             album = AlbumResponseDto.from_dict(_album)
-
-        def _parse_token(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
-
-        token = _parse_token(d.pop("token", UNSET))
 
         shared_link_response_dto = cls(
             allow_download=allow_download,
@@ -226,7 +208,6 @@ class SharedLinkResponseDto:
             type_=type_,
             user_id=user_id,
             album=album,
-            token=token,
         )
 
         shared_link_response_dto.additional_properties = d

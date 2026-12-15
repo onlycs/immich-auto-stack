@@ -3,10 +3,10 @@ from __future__ import annotations
 import datetime
 from collections.abc import Mapping
 from typing import Any, TypeVar
+from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..types import UNSET, Unset
 
@@ -18,7 +18,7 @@ class TagResponseDto:
     """
     Attributes:
         created_at (datetime.datetime): Creation date
-        id (str): Tag ID
+        id (UUID): Tag ID
         name (str): Tag name
         updated_at (datetime.datetime): Last update date
         value (str): Tag value (full path)
@@ -27,7 +27,7 @@ class TagResponseDto:
     """
 
     created_at: datetime.datetime
-    id: str
+    id: UUID
     name: str
     updated_at: datetime.datetime
     value: str
@@ -38,7 +38,7 @@ class TagResponseDto:
     def to_dict(self) -> dict[str, Any]:
         created_at = self.created_at.isoformat()
 
-        id = self.id
+        id = str(self.id)
 
         name = self.name
 
@@ -71,13 +71,13 @@ class TagResponseDto:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        created_at = isoparse(d.pop("createdAt"))
+        created_at = datetime.datetime.fromisoformat(d.pop("createdAt"))
 
-        id = d.pop("id")
+        id = UUID(d.pop("id"))
 
         name = d.pop("name")
 
-        updated_at = isoparse(d.pop("updatedAt"))
+        updated_at = datetime.datetime.fromisoformat(d.pop("updatedAt"))
 
         value = d.pop("value")
 

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -23,13 +23,13 @@ class CreateAlbumDto:
         album_name (str): Album name
         album_users (list[AlbumUserCreateDto] | Unset): Album users
         asset_ids (list[UUID] | Unset): Initial asset IDs
-        description (str | Unset): Album description
+        description (None | str | Unset): Album description
     """
 
     album_name: str
     album_users: list[AlbumUserCreateDto] | Unset = UNSET
     asset_ids: list[UUID] | Unset = UNSET
-    description: str | Unset = UNSET
+    description: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -49,7 +49,11 @@ class CreateAlbumDto:
                 asset_ids_item = str(asset_ids_item_data)
                 asset_ids.append(asset_ids_item)
 
-        description = self.description
+        description: None | str | Unset
+        if isinstance(self.description, Unset):
+            description = UNSET
+        else:
+            description = self.description
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -69,7 +73,7 @@ class CreateAlbumDto:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.album_user_create_dto import AlbumUserCreateDto
+        from ..models.album_user_create_dto import AlbumUserCreateDto  # noqa: PLC0415
 
         d = dict(src_dict)
         album_name = d.pop("albumName")
@@ -92,7 +96,14 @@ class CreateAlbumDto:
 
                 asset_ids.append(asset_ids_item)
 
-        description = d.pop("description", UNSET)
+        def _parse_description(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        description = _parse_description(d.pop("description", UNSET))
 
         create_album_dto = cls(
             album_name=album_name,

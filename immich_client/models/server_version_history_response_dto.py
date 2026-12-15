@@ -3,10 +3,10 @@ from __future__ import annotations
 import datetime
 from collections.abc import Mapping
 from typing import Any, TypeVar
+from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 T = TypeVar("T", bound="ServerVersionHistoryResponseDto")
 
@@ -15,20 +15,20 @@ T = TypeVar("T", bound="ServerVersionHistoryResponseDto")
 class ServerVersionHistoryResponseDto:
     """
     Attributes:
-        created_at (datetime.datetime): When this version was first seen
-        id (str): Version history entry ID
+        created_at (datetime.datetime): When this version was first seen Example: 2024-01-01T00:00:00.000Z.
+        id (UUID): Version history entry ID
         version (str): Version string
     """
 
     created_at: datetime.datetime
-    id: str
+    id: UUID
     version: str
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         created_at = self.created_at.isoformat()
 
-        id = self.id
+        id = str(self.id)
 
         version = self.version
 
@@ -47,9 +47,9 @@ class ServerVersionHistoryResponseDto:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        created_at = isoparse(d.pop("createdAt"))
+        created_at = datetime.datetime.fromisoformat(d.pop("createdAt"))
 
-        id = d.pop("id")
+        id = UUID(d.pop("id"))
 
         version = d.pop("version")
 

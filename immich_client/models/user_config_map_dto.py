@@ -1,0 +1,77 @@
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
+
+from attrs import define as _attrs_define
+from attrs import field as _attrs_field
+
+T = TypeVar("T", bound="UserConfigMapDto")
+
+
+@_attrs_define
+class UserConfigMapDto:
+    """
+    Attributes:
+        dark_style (str): Dark map style URL
+        enabled (bool): Enabled
+        light_style (str): Light map style URL
+    """
+
+    dark_style: str
+    enabled: bool
+    light_style: str
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
+
+    def to_dict(self) -> dict[str, Any]:
+        dark_style = self.dark_style
+
+        enabled = self.enabled
+
+        light_style = self.light_style
+
+        field_dict: dict[str, Any] = {}
+        field_dict.update(self.additional_properties)
+        field_dict.update(
+            {
+                "darkStyle": dark_style,
+                "enabled": enabled,
+                "lightStyle": light_style,
+            }
+        )
+
+        return field_dict
+
+    @classmethod
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        d = dict(src_dict)
+        dark_style = d.pop("darkStyle")
+
+        enabled = d.pop("enabled")
+
+        light_style = d.pop("lightStyle")
+
+        user_config_map_dto = cls(
+            dark_style=dark_style,
+            enabled=enabled,
+            light_style=light_style,
+        )
+
+        user_config_map_dto.additional_properties = d
+        return user_config_map_dto
+
+    @property
+    def additional_keys(self) -> list[str]:
+        return list(self.additional_properties.keys())
+
+    def __getitem__(self, key: str) -> Any:
+        return self.additional_properties[key]
+
+    def __setitem__(self, key: str, value: Any) -> None:
+        self.additional_properties[key] = value
+
+    def __delitem__(self, key: str) -> None:
+        del self.additional_properties[key]
+
+    def __contains__(self, key: str) -> bool:
+        return key in self.additional_properties

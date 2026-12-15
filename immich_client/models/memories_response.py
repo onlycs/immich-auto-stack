@@ -13,12 +13,14 @@ T = TypeVar("T", bound="MemoriesResponse")
 class MemoriesResponse:
     """
     Attributes:
-        duration (int): Memory duration in seconds Default: 5.
-        enabled (bool): Whether memories are enabled Default: True.
+        duration (int): Memory duration in seconds
+        enabled (bool): Whether memories are enabled
+        sidebar_web (bool): Whether memories appear in web sidebar
     """
 
-    duration: int = 5
-    enabled: bool = True
+    duration: int
+    enabled: bool
+    sidebar_web: bool
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -26,12 +28,15 @@ class MemoriesResponse:
 
         enabled = self.enabled
 
+        sidebar_web = self.sidebar_web
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
                 "duration": duration,
                 "enabled": enabled,
+                "sidebarWeb": sidebar_web,
             }
         )
 
@@ -44,9 +49,12 @@ class MemoriesResponse:
 
         enabled = d.pop("enabled")
 
+        sidebar_web = d.pop("sidebarWeb")
+
         memories_response = cls(
             duration=duration,
             enabled=enabled,
+            sidebar_web=sidebar_web,
         )
 
         memories_response.additional_properties = d

@@ -3,10 +3,10 @@ from __future__ import annotations
 import datetime
 from collections.abc import Mapping
 from typing import TYPE_CHECKING, Any, TypeVar
+from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.notification_level import NotificationLevel
 from ..models.notification_type import NotificationType
@@ -23,18 +23,18 @@ T = TypeVar("T", bound="NotificationDto")
 class NotificationDto:
     """
     Attributes:
-        created_at (datetime.datetime): Creation date
-        id (str): Notification ID
-        level (NotificationLevel):
+        created_at (datetime.datetime): Creation date Example: 2024-01-01T00:00:00.000Z.
+        id (UUID): Notification ID
+        level (NotificationLevel): Notification level
         title (str): Notification title
-        type_ (NotificationType):
+        type_ (NotificationType): Notification type
         data (NotificationDtoData | Unset): Additional notification data
         description (str | Unset): Notification description
-        read_at (datetime.datetime | Unset): Date when notification was read
+        read_at (datetime.datetime | Unset): Date when notification was read Example: 2024-01-01T00:00:00.000Z.
     """
 
     created_at: datetime.datetime
-    id: str
+    id: UUID
     level: NotificationLevel
     title: str
     type_: NotificationType
@@ -46,7 +46,7 @@ class NotificationDto:
     def to_dict(self) -> dict[str, Any]:
         created_at = self.created_at.isoformat()
 
-        id = self.id
+        id = str(self.id)
 
         level = self.level.value
 
@@ -86,12 +86,12 @@ class NotificationDto:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.notification_dto_data import NotificationDtoData
+        from ..models.notification_dto_data import NotificationDtoData  # noqa: PLC0415
 
         d = dict(src_dict)
-        created_at = isoparse(d.pop("createdAt"))
+        created_at = datetime.datetime.fromisoformat(d.pop("createdAt"))
 
-        id = d.pop("id")
+        id = UUID(d.pop("id"))
 
         level = NotificationLevel(d.pop("level"))
 
@@ -113,7 +113,7 @@ class NotificationDto:
         if isinstance(_read_at, Unset):
             read_at = UNSET
         else:
-            read_at = isoparse(_read_at)
+            read_at = datetime.datetime.fromisoformat(_read_at)
 
         notification_dto = cls(
             created_at=created_at,

@@ -1,9 +1,10 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class MaintenanceAction(str, Enum):
+class MaintenanceAction(StrEnum):
     END = "end"
     RESTORE_DATABASE = "restore_database"
+    ROLLBACK = "rollback"
     SELECT_DATABASE_RESTORE = "select_database_restore"
     START = "start"
 

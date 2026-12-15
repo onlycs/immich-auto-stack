@@ -6,7 +6,6 @@ from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..types import UNSET, Unset
 
@@ -19,11 +18,8 @@ class SharedLinkEditDto:
     Attributes:
         allow_download (bool | Unset): Allow downloads
         allow_upload (bool | Unset): Allow uploads
-        change_expiry_time (bool | Unset): Whether to change the expiry time. Few clients cannot send null to set the
-            expiryTime to never. Setting this flag and not sending expiryAt is considered as null instead. Clients that can
-            send null values can ignore this.
         description (None | str | Unset): Link description
-        expires_at (datetime.datetime | None | Unset): Expiration date
+        expires_at (datetime.datetime | None | Unset): Expiration date Example: 2024-01-01T00:00:00.000Z.
         password (None | str | Unset): Link password
         show_metadata (bool | Unset): Show metadata
         slug (None | str | Unset): Custom URL slug
@@ -31,7 +27,6 @@ class SharedLinkEditDto:
 
     allow_download: bool | Unset = UNSET
     allow_upload: bool | Unset = UNSET
-    change_expiry_time: bool | Unset = UNSET
     description: None | str | Unset = UNSET
     expires_at: datetime.datetime | None | Unset = UNSET
     password: None | str | Unset = UNSET
@@ -43,8 +38,6 @@ class SharedLinkEditDto:
         allow_download = self.allow_download
 
         allow_upload = self.allow_upload
-
-        change_expiry_time = self.change_expiry_time
 
         description: None | str | Unset
         if isinstance(self.description, Unset):
@@ -81,8 +74,6 @@ class SharedLinkEditDto:
             field_dict["allowDownload"] = allow_download
         if allow_upload is not UNSET:
             field_dict["allowUpload"] = allow_upload
-        if change_expiry_time is not UNSET:
-            field_dict["changeExpiryTime"] = change_expiry_time
         if description is not UNSET:
             field_dict["description"] = description
         if expires_at is not UNSET:
@@ -103,8 +94,6 @@ class SharedLinkEditDto:
 
         allow_upload = d.pop("allowUpload", UNSET)
 
-        change_expiry_time = d.pop("changeExpiryTime", UNSET)
-
         def _parse_description(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -122,7 +111,7 @@ class SharedLinkEditDto:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                expires_at_type_0 = isoparse(data)
+                expires_at_type_0 = datetime.datetime.fromisoformat(data)
 
                 return expires_at_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -154,7 +143,6 @@ class SharedLinkEditDto:
         shared_link_edit_dto = cls(
             allow_download=allow_download,
             allow_upload=allow_upload,
-            change_expiry_time=change_expiry_time,
             description=description,
             expires_at=expires_at,
             password=password,

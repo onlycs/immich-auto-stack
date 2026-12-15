@@ -9,11 +9,11 @@ from attrs import field as _attrs_field
 from ..models.permission import Permission
 from ..types import UNSET, Unset
 
-T = TypeVar("T", bound="APIKeyUpdateDto")
+T = TypeVar("T", bound="ApiKeyUpdateDto")
 
 
 @_attrs_define
-class APIKeyUpdateDto:
+class ApiKeyUpdateDto:
     """
     Attributes:
         name (str | Unset): API key name

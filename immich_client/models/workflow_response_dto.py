@@ -2,15 +2,15 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 from typing import TYPE_CHECKING, Any, TypeVar, cast
+from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.plugin_trigger_type import PluginTriggerType
+from ..models.workflow_trigger import WorkflowTrigger
 
 if TYPE_CHECKING:
-    from ..models.workflow_action_response_dto import WorkflowActionResponseDto
-    from ..models.workflow_filter_response_dto import WorkflowFilterResponseDto
+    from ..models.workflow_step_dto import WorkflowStepDto
 
 
 T = TypeVar("T", bound="WorkflowResponseDto")
@@ -20,67 +20,65 @@ T = TypeVar("T", bound="WorkflowResponseDto")
 class WorkflowResponseDto:
     """
     Attributes:
-        actions (list[WorkflowActionResponseDto]): Workflow actions
         created_at (str): Creation date
-        description (str): Workflow description
+        description (None | str): Workflow description
         enabled (bool): Workflow enabled
-        filters (list[WorkflowFilterResponseDto]): Workflow filters
-        id (str): Workflow ID
+        id (UUID): Workflow ID
+        logging (bool): Workflow logs run results
         name (None | str): Workflow name
-        owner_id (str): Owner user ID
-        trigger_type (PluginTriggerType): Trigger type
+        steps (list[WorkflowStepDto]): Workflow steps
+        trigger (WorkflowTrigger): Plugin trigger type
+        updated_at (str): Update date
     """
 
-    actions: list[WorkflowActionResponseDto]
     created_at: str
-    description: str
+    description: None | str
     enabled: bool
-    filters: list[WorkflowFilterResponseDto]
-    id: str
+    id: UUID
+    logging: bool
     name: None | str
-    owner_id: str
-    trigger_type: PluginTriggerType
+    steps: list[WorkflowStepDto]
+    trigger: WorkflowTrigger
+    updated_at: str
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        actions = []
-        for actions_item_data in self.actions:
-            actions_item = actions_item_data.to_dict()
-            actions.append(actions_item)
-
         created_at = self.created_at
 
+        description: None | str
         description = self.description
 
         enabled = self.enabled
 
-        filters = []
-        for filters_item_data in self.filters:
-            filters_item = filters_item_data.to_dict()
-            filters.append(filters_item)
+        id = str(self.id)
 
-        id = self.id
+        logging = self.logging
 
         name: None | str
         name = self.name
 
-        owner_id = self.owner_id
+        steps = []
+        for steps_item_data in self.steps:
+            steps_item = steps_item_data.to_dict()
+            steps.append(steps_item)
 
-        trigger_type = self.trigger_type.value
+        trigger = self.trigger.value
+
+        updated_at = self.updated_at
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
-                "actions": actions,
                 "createdAt": created_at,
                 "description": description,
                 "enabled": enabled,
-                "filters": filters,
                 "id": id,
+                "logging": logging,
                 "name": name,
-                "ownerId": owner_id,
-                "triggerType": trigger_type,
+                "steps": steps,
+                "trigger": trigger,
+                "updatedAt": updated_at,
             }
         )
 
@@ -88,31 +86,23 @@ class WorkflowResponseDto:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.workflow_action_response_dto import WorkflowActionResponseDto
-        from ..models.workflow_filter_response_dto import WorkflowFilterResponseDto
+        from ..models.workflow_step_dto import WorkflowStepDto  # noqa: PLC0415
 
         d = dict(src_dict)
-        actions = []
-        _actions = d.pop("actions")
-        for actions_item_data in _actions:
-            actions_item = WorkflowActionResponseDto.from_dict(actions_item_data)
-
-            actions.append(actions_item)
-
         created_at = d.pop("createdAt")
 
-        description = d.pop("description")
+        def _parse_description(data: object) -> None | str:
+            if data is None:
+                return data
+            return cast(None | str, data)
+
+        description = _parse_description(d.pop("description"))
 
         enabled = d.pop("enabled")
 
-        filters = []
-        _filters = d.pop("filters")
-        for filters_item_data in _filters:
-            filters_item = WorkflowFilterResponseDto.from_dict(filters_item_data)
+        id = UUID(d.pop("id"))
 
-            filters.append(filters_item)
-
-        id = d.pop("id")
+        logging = d.pop("logging")
 
         def _parse_name(data: object) -> None | str:
             if data is None:
@@ -121,20 +111,27 @@ class WorkflowResponseDto:
 
         name = _parse_name(d.pop("name"))
 
-        owner_id = d.pop("ownerId")
+        steps = []
+        _steps = d.pop("steps")
+        for steps_item_data in _steps:
+            steps_item = WorkflowStepDto.from_dict(steps_item_data)
 
-        trigger_type = PluginTriggerType(d.pop("triggerType"))
+            steps.append(steps_item)
+
+        trigger = WorkflowTrigger(d.pop("trigger"))
+
+        updated_at = d.pop("updatedAt")
 
         workflow_response_dto = cls(
-            actions=actions,
             created_at=created_at,
             description=description,
             enabled=enabled,
-            filters=filters,
             id=id,
+            logging=logging,
             name=name,
-            owner_id=owner_id,
-            trigger_type=trigger_type,
+            steps=steps,
+            trigger=trigger,
+            updated_at=updated_at,
         )
 
         workflow_response_dto.additional_properties = d

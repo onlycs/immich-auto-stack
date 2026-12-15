@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 from typing import Any, TypeVar, cast
+from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -18,7 +19,7 @@ class UsageByUserDto:
         usage (int): Total storage usage in bytes
         usage_photos (int): Storage usage for photos in bytes
         usage_videos (int): Storage usage for videos in bytes
-        user_id (str): User ID
+        user_id (UUID): User ID
         user_name (str): User name
         videos (int): Number of videos
     """
@@ -28,7 +29,7 @@ class UsageByUserDto:
     usage: int
     usage_photos: int
     usage_videos: int
-    user_id: str
+    user_id: UUID
     user_name: str
     videos: int
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -45,7 +46,7 @@ class UsageByUserDto:
 
         usage_videos = self.usage_videos
 
-        user_id = self.user_id
+        user_id = str(self.user_id)
 
         user_name = self.user_name
 
@@ -86,7 +87,7 @@ class UsageByUserDto:
 
         usage_videos = d.pop("usageVideos")
 
-        user_id = d.pop("userId")
+        user_id = UUID(d.pop("userId"))
 
         user_name = d.pop("userName")
 

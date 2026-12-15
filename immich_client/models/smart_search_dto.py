@@ -2,16 +2,19 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.asset_type_enum import AssetTypeEnum
 from ..models.asset_visibility import AssetVisibility
 from ..types import UNSET, Unset
+
+if TYPE_CHECKING:
+    from ..models.search_filter import SearchFilter
+
 
 T = TypeVar("T", bound="SmartSearchDto")
 
@@ -23,9 +26,9 @@ class SmartSearchDto:
         album_ids (list[UUID] | Unset): Filter by album IDs
         city (None | str | Unset): Filter by city name
         country (None | str | Unset): Filter by country name
-        created_after (datetime.datetime | Unset): Filter by creation date (after)
-        created_before (datetime.datetime | Unset): Filter by creation date (before)
-        device_id (str | Unset): Device ID to filter by
+        created_after (datetime.datetime | Unset): Filter by creation date (after) Example: 2024-01-01T00:00:00.000Z.
+        created_before (datetime.datetime | Unset): Filter by creation date (before) Example: 2024-01-01T00:00:00.000Z.
+        filter_ (SearchFilter | Unset):
         is_encoded (bool | Unset): Filter by encoded status
         is_favorite (bool | Unset): Filter by favorite status
         is_motion (bool | Unset): Filter by motion photo status
@@ -34,24 +37,24 @@ class SmartSearchDto:
         language (str | Unset): Search language code
         lens_model (None | str | Unset): Filter by lens model
         library_id (None | Unset | UUID): Library ID to filter by
-        make (str | Unset): Filter by camera make
+        make (None | str | Unset): Filter by camera make
         model (None | str | Unset): Filter by camera model
         ocr (str | Unset): Filter by OCR text content
-        page (float | Unset): Page number
+        page (int | Unset): Page number
         person_ids (list[UUID] | Unset): Filter by person IDs
         query (str | Unset): Natural language search query
         query_asset_id (UUID | Unset): Asset ID to use as search reference
-        rating (float | Unset): Filter by rating
-        size (float | Unset): Number of results to return
+        rating (int | None | Unset): Filter by rating [1-5], or null for unrated
+        size (int | Unset): Number of results to return Default: 100.
         state (None | str | Unset): Filter by state/province name
         tag_ids (list[UUID] | None | Unset): Filter by tag IDs
-        taken_after (datetime.datetime | Unset): Filter by taken date (after)
-        taken_before (datetime.datetime | Unset): Filter by taken date (before)
-        trashed_after (datetime.datetime | Unset): Filter by trash date (after)
-        trashed_before (datetime.datetime | Unset): Filter by trash date (before)
+        taken_after (datetime.datetime | Unset): Filter by taken date (after) Example: 2024-01-01T00:00:00.000Z.
+        taken_before (datetime.datetime | Unset): Filter by taken date (before) Example: 2024-01-01T00:00:00.000Z.
+        trashed_after (datetime.datetime | Unset): Filter by trash date (after) Example: 2024-01-01T00:00:00.000Z.
+        trashed_before (datetime.datetime | Unset): Filter by trash date (before) Example: 2024-01-01T00:00:00.000Z.
         type_ (AssetTypeEnum | Unset): Asset type
-        updated_after (datetime.datetime | Unset): Filter by update date (after)
-        updated_before (datetime.datetime | Unset): Filter by update date (before)
+        updated_after (datetime.datetime | Unset): Filter by update date (after) Example: 2024-01-01T00:00:00.000Z.
+        updated_before (datetime.datetime | Unset): Filter by update date (before) Example: 2024-01-01T00:00:00.000Z.
         visibility (AssetVisibility | Unset): Asset visibility
         with_deleted (bool | Unset): Include deleted assets
         with_exif (bool | Unset): Include EXIF data in response
@@ -62,7 +65,7 @@ class SmartSearchDto:
     country: None | str | Unset = UNSET
     created_after: datetime.datetime | Unset = UNSET
     created_before: datetime.datetime | Unset = UNSET
-    device_id: str | Unset = UNSET
+    filter_: SearchFilter | Unset = UNSET
     is_encoded: bool | Unset = UNSET
     is_favorite: bool | Unset = UNSET
     is_motion: bool | Unset = UNSET
@@ -71,15 +74,15 @@ class SmartSearchDto:
     language: str | Unset = UNSET
     lens_model: None | str | Unset = UNSET
     library_id: None | Unset | UUID = UNSET
-    make: str | Unset = UNSET
+    make: None | str | Unset = UNSET
     model: None | str | Unset = UNSET
     ocr: str | Unset = UNSET
-    page: float | Unset = UNSET
+    page: int | Unset = UNSET
     person_ids: list[UUID] | Unset = UNSET
     query: str | Unset = UNSET
     query_asset_id: UUID | Unset = UNSET
-    rating: float | Unset = UNSET
-    size: float | Unset = UNSET
+    rating: int | None | Unset = UNSET
+    size: int | Unset = 100
     state: None | str | Unset = UNSET
     tag_ids: list[UUID] | None | Unset = UNSET
     taken_after: datetime.datetime | Unset = UNSET
@@ -122,7 +125,9 @@ class SmartSearchDto:
         if not isinstance(self.created_before, Unset):
             created_before = self.created_before.isoformat()
 
-        device_id = self.device_id
+        filter_: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.filter_, Unset):
+            filter_ = self.filter_.to_dict()
 
         is_encoded = self.is_encoded
 
@@ -150,7 +155,11 @@ class SmartSearchDto:
         else:
             library_id = self.library_id
 
-        make = self.make
+        make: None | str | Unset
+        if isinstance(self.make, Unset):
+            make = UNSET
+        else:
+            make = self.make
 
         model: None | str | Unset
         if isinstance(self.model, Unset):
@@ -175,7 +184,11 @@ class SmartSearchDto:
         if not isinstance(self.query_asset_id, Unset):
             query_asset_id = str(self.query_asset_id)
 
-        rating = self.rating
+        rating: int | None | Unset
+        if isinstance(self.rating, Unset):
+            rating = UNSET
+        else:
+            rating = self.rating
 
         size = self.size
 
@@ -246,8 +259,8 @@ class SmartSearchDto:
             field_dict["createdAfter"] = created_after
         if created_before is not UNSET:
             field_dict["createdBefore"] = created_before
-        if device_id is not UNSET:
-            field_dict["deviceId"] = device_id
+        if filter_ is not UNSET:
+            field_dict["filter"] = filter_
         if is_encoded is not UNSET:
             field_dict["isEncoded"] = is_encoded
         if is_favorite is not UNSET:
@@ -311,6 +324,8 @@ class SmartSearchDto:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.search_filter import SearchFilter  # noqa: PLC0415
+
         d = dict(src_dict)
         _album_ids = d.pop("albumIds", UNSET)
         album_ids: list[UUID] | Unset = UNSET
@@ -344,16 +359,21 @@ class SmartSearchDto:
         if isinstance(_created_after, Unset):
             created_after = UNSET
         else:
-            created_after = isoparse(_created_after)
+            created_after = datetime.datetime.fromisoformat(_created_after)
 
         _created_before = d.pop("createdBefore", UNSET)
         created_before: datetime.datetime | Unset
         if isinstance(_created_before, Unset):
             created_before = UNSET
         else:
-            created_before = isoparse(_created_before)
+            created_before = datetime.datetime.fromisoformat(_created_before)
 
-        device_id = d.pop("deviceId", UNSET)
+        _filter_ = d.pop("filter", UNSET)
+        filter_: SearchFilter | Unset
+        if isinstance(_filter_, Unset):
+            filter_ = UNSET
+        else:
+            filter_ = SearchFilter.from_dict(_filter_)
 
         is_encoded = d.pop("isEncoded", UNSET)
 
@@ -393,7 +413,14 @@ class SmartSearchDto:
 
         library_id = _parse_library_id(d.pop("libraryId", UNSET))
 
-        make = d.pop("make", UNSET)
+        def _parse_make(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        make = _parse_make(d.pop("make", UNSET))
 
         def _parse_model(data: object) -> None | str | Unset:
             if data is None:
@@ -426,7 +453,14 @@ class SmartSearchDto:
         else:
             query_asset_id = UUID(_query_asset_id)
 
-        rating = d.pop("rating", UNSET)
+        def _parse_rating(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        rating = _parse_rating(d.pop("rating", UNSET))
 
         size = d.pop("size", UNSET)
 
@@ -466,28 +500,28 @@ class SmartSearchDto:
         if isinstance(_taken_after, Unset):
             taken_after = UNSET
         else:
-            taken_after = isoparse(_taken_after)
+            taken_after = datetime.datetime.fromisoformat(_taken_after)
 
         _taken_before = d.pop("takenBefore", UNSET)
         taken_before: datetime.datetime | Unset
         if isinstance(_taken_before, Unset):
             taken_before = UNSET
         else:
-            taken_before = isoparse(_taken_before)
+            taken_before = datetime.datetime.fromisoformat(_taken_before)
 
         _trashed_after = d.pop("trashedAfter", UNSET)
         trashed_after: datetime.datetime | Unset
         if isinstance(_trashed_after, Unset):
             trashed_after = UNSET
         else:
-            trashed_after = isoparse(_trashed_after)
+            trashed_after = datetime.datetime.fromisoformat(_trashed_after)
 
         _trashed_before = d.pop("trashedBefore", UNSET)
         trashed_before: datetime.datetime | Unset
         if isinstance(_trashed_before, Unset):
             trashed_before = UNSET
         else:
-            trashed_before = isoparse(_trashed_before)
+            trashed_before = datetime.datetime.fromisoformat(_trashed_before)
 
         _type_ = d.pop("type", UNSET)
         type_: AssetTypeEnum | Unset
@@ -501,14 +535,14 @@ class SmartSearchDto:
         if isinstance(_updated_after, Unset):
             updated_after = UNSET
         else:
-            updated_after = isoparse(_updated_after)
+            updated_after = datetime.datetime.fromisoformat(_updated_after)
 
         _updated_before = d.pop("updatedBefore", UNSET)
         updated_before: datetime.datetime | Unset
         if isinstance(_updated_before, Unset):
             updated_before = UNSET
         else:
-            updated_before = isoparse(_updated_before)
+            updated_before = datetime.datetime.fromisoformat(_updated_before)
 
         _visibility = d.pop("visibility", UNSET)
         visibility: AssetVisibility | Unset
@@ -527,7 +561,7 @@ class SmartSearchDto:
             country=country,
             created_after=created_after,
             created_before=created_before,
-            device_id=device_id,
+            filter_=filter_,
             is_encoded=is_encoded,
             is_favorite=is_favorite,
             is_motion=is_motion,

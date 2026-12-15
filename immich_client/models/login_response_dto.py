@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 from typing import Any, TypeVar
+from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -20,7 +21,7 @@ class LoginResponseDto:
         profile_image_path (str): Profile image path
         should_change_password (bool): Should change password
         user_email (str): User email
-        user_id (str): User ID
+        user_id (UUID): User ID
     """
 
     access_token: str
@@ -30,7 +31,7 @@ class LoginResponseDto:
     profile_image_path: str
     should_change_password: bool
     user_email: str
-    user_id: str
+    user_id: UUID
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -48,7 +49,7 @@ class LoginResponseDto:
 
         user_email = self.user_email
 
-        user_id = self.user_id
+        user_id = str(self.user_id)
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -84,7 +85,7 @@ class LoginResponseDto:
 
         user_email = d.pop("userEmail")
 
-        user_id = d.pop("userId")
+        user_id = UUID(d.pop("userId"))
 
         login_response_dto = cls(
             access_token=access_token,

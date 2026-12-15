@@ -3,29 +3,29 @@ from __future__ import annotations
 import datetime
 from collections.abc import Mapping
 from typing import Any, TypeVar
+from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.permission import Permission
 
-T = TypeVar("T", bound="APIKeyResponseDto")
+T = TypeVar("T", bound="ApiKeyResponseDto")
 
 
 @_attrs_define
-class APIKeyResponseDto:
+class ApiKeyResponseDto:
     """
     Attributes:
-        created_at (datetime.datetime): Creation date
-        id (str): API key ID
+        created_at (datetime.datetime): Creation date Example: 2024-01-01T00:00:00.000Z.
+        id (UUID): API key ID
         name (str): API key name
         permissions (list[Permission]): List of permissions
-        updated_at (datetime.datetime): Last update date
+        updated_at (datetime.datetime): Last update date Example: 2024-01-01T00:00:00.000Z.
     """
 
     created_at: datetime.datetime
-    id: str
+    id: UUID
     name: str
     permissions: list[Permission]
     updated_at: datetime.datetime
@@ -34,7 +34,7 @@ class APIKeyResponseDto:
     def to_dict(self) -> dict[str, Any]:
         created_at = self.created_at.isoformat()
 
-        id = self.id
+        id = str(self.id)
 
         name = self.name
 
@@ -62,9 +62,9 @@ class APIKeyResponseDto:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        created_at = isoparse(d.pop("createdAt"))
+        created_at = datetime.datetime.fromisoformat(d.pop("createdAt"))
 
-        id = d.pop("id")
+        id = UUID(d.pop("id"))
 
         name = d.pop("name")
 
@@ -75,7 +75,7 @@ class APIKeyResponseDto:
 
             permissions.append(permissions_item)
 
-        updated_at = isoparse(d.pop("updatedAt"))
+        updated_at = datetime.datetime.fromisoformat(d.pop("updatedAt"))
 
         api_key_response_dto = cls(
             created_at=created_at,

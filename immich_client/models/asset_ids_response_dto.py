@@ -2,11 +2,12 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 from typing import Any, TypeVar
+from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.asset_ids_response_dto_error import AssetIdsResponseDtoError
+from ..models.asset_id_error_reason import AssetIdErrorReason
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="AssetIdsResponseDto")
@@ -16,18 +17,18 @@ T = TypeVar("T", bound="AssetIdsResponseDto")
 class AssetIdsResponseDto:
     """
     Attributes:
-        asset_id (str): Asset ID
+        asset_id (UUID): Asset ID
         success (bool): Whether operation succeeded
-        error (AssetIdsResponseDtoError | Unset): Error reason if failed
+        error (AssetIdErrorReason | Unset): Error reason if failed
     """
 
-    asset_id: str
+    asset_id: UUID
     success: bool
-    error: AssetIdsResponseDtoError | Unset = UNSET
+    error: AssetIdErrorReason | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        asset_id = self.asset_id
+        asset_id = str(self.asset_id)
 
         success = self.success
 
@@ -51,16 +52,16 @@ class AssetIdsResponseDto:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        asset_id = d.pop("assetId")
+        asset_id = UUID(d.pop("assetId"))
 
         success = d.pop("success")
 
         _error = d.pop("error", UNSET)
-        error: AssetIdsResponseDtoError | Unset
+        error: AssetIdErrorReason | Unset
         if isinstance(_error, Unset):
             error = UNSET
         else:
-            error = AssetIdsResponseDtoError(_error)
+            error = AssetIdErrorReason(_error)
 
         asset_ids_response_dto = cls(
             asset_id=asset_id,

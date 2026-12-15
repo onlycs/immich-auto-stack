@@ -17,21 +17,20 @@ T = TypeVar("T", bound="ServerStatsResponseDto")
 class ServerStatsResponseDto:
     """
     Attributes:
-        photos (int): Total number of photos Default: 0.
-        usage (int): Total storage usage in bytes Default: 0.
-        usage_by_user (list[UsageByUserDto]):  Example: [{'photos': 1, 'videos': 1, 'diskUsageRaw': 2, 'usagePhotos': 1,
-            'usageVideos': 1}].
-        usage_photos (int): Storage usage for photos in bytes Default: 0.
-        usage_videos (int): Storage usage for videos in bytes Default: 0.
-        videos (int): Total number of videos Default: 0.
+        photos (int): Total number of photos
+        usage (int): Total storage usage in bytes
+        usage_by_user (list[UsageByUserDto]): Array of usage for each user
+        usage_photos (int): Storage usage for photos in bytes
+        usage_videos (int): Storage usage for videos in bytes
+        videos (int): Total number of videos
     """
 
+    photos: int
+    usage: int
     usage_by_user: list[UsageByUserDto]
-    photos: int = 0
-    usage: int = 0
-    usage_photos: int = 0
-    usage_videos: int = 0
-    videos: int = 0
+    usage_photos: int
+    usage_videos: int
+    videos: int
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -67,7 +66,7 @@ class ServerStatsResponseDto:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.usage_by_user_dto import UsageByUserDto
+        from ..models.usage_by_user_dto import UsageByUserDto  # noqa: PLC0415
 
         d = dict(src_dict)
         photos = d.pop("photos")

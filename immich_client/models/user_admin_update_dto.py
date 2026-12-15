@@ -16,7 +16,7 @@ T = TypeVar("T", bound="UserAdminUpdateDto")
 class UserAdminUpdateDto:
     """
     Attributes:
-        avatar_color (None | Unset | UserAvatarColor): Avatar color
+        avatar_color (None | Unset | UserAvatarColor):
         email (str | Unset): User email
         is_admin (bool | Unset): Grant admin privileges
         name (str | Unset): User name

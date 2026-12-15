@@ -2,7 +2,7 @@ from http import HTTPStatus
 from typing import Any
 from uuid import UUID
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
@@ -13,7 +13,10 @@ from ...types import UNSET, Response, Unset
 def _get_kwargs(
     *,
     asset_id: UUID | Unset = UNSET,
-    shared: bool | Unset = UNSET,
+    id: UUID | Unset = UNSET,
+    is_owned: bool | Unset = UNSET,
+    is_shared: bool | Unset = UNSET,
+    name: str | Unset = UNSET,
 ) -> dict[str, Any]:
 
     params: dict[str, Any] = {}
@@ -23,7 +26,16 @@ def _get_kwargs(
         json_asset_id = str(asset_id)
     params["assetId"] = json_asset_id
 
-    params["shared"] = shared
+    json_id: str | Unset = UNSET
+    if not isinstance(id, Unset):
+        json_id = str(id)
+    params["id"] = json_id
+
+    params["isOwned"] = is_owned
+
+    params["isShared"] = is_shared
+
+    params["name"] = name
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
@@ -36,7 +48,9 @@ def _get_kwargs(
     return _kwargs
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> list[AlbumResponseDto] | None:
+def _parse_response(
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> list[AlbumResponseDto] | None:
     if response.status_code == 200:
         response_200 = []
         _response_200 = response.json()
@@ -54,7 +68,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Response[list[AlbumResponseDto]]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -68,7 +82,10 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     asset_id: UUID | Unset = UNSET,
-    shared: bool | Unset = UNSET,
+    id: UUID | Unset = UNSET,
+    is_owned: bool | Unset = UNSET,
+    is_shared: bool | Unset = UNSET,
+    name: str | Unset = UNSET,
 ) -> Response[list[AlbumResponseDto]]:
     """List all albums
 
@@ -76,11 +93,14 @@ def sync_detailed(
 
     Args:
         asset_id (UUID | Unset):
-        shared (bool | Unset):
+        id (UUID | Unset):
+        is_owned (bool | Unset):
+        is_shared (bool | Unset):
+        name (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[list[AlbumResponseDto]]
@@ -88,7 +108,10 @@ def sync_detailed(
 
     kwargs = _get_kwargs(
         asset_id=asset_id,
-        shared=shared,
+        id=id,
+        is_owned=is_owned,
+        is_shared=is_shared,
+        name=name,
     )
 
     response = client.get_httpx_client().request(
@@ -102,7 +125,10 @@ def sync(
     *,
     client: AuthenticatedClient,
     asset_id: UUID | Unset = UNSET,
-    shared: bool | Unset = UNSET,
+    id: UUID | Unset = UNSET,
+    is_owned: bool | Unset = UNSET,
+    is_shared: bool | Unset = UNSET,
+    name: str | Unset = UNSET,
 ) -> list[AlbumResponseDto] | None:
     """List all albums
 
@@ -110,11 +136,14 @@ def sync(
 
     Args:
         asset_id (UUID | Unset):
-        shared (bool | Unset):
+        id (UUID | Unset):
+        is_owned (bool | Unset):
+        is_shared (bool | Unset):
+        name (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         list[AlbumResponseDto]
@@ -123,7 +152,10 @@ def sync(
     return sync_detailed(
         client=client,
         asset_id=asset_id,
-        shared=shared,
+        id=id,
+        is_owned=is_owned,
+        is_shared=is_shared,
+        name=name,
     ).parsed
 
 
@@ -131,7 +163,10 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     asset_id: UUID | Unset = UNSET,
-    shared: bool | Unset = UNSET,
+    id: UUID | Unset = UNSET,
+    is_owned: bool | Unset = UNSET,
+    is_shared: bool | Unset = UNSET,
+    name: str | Unset = UNSET,
 ) -> Response[list[AlbumResponseDto]]:
     """List all albums
 
@@ -139,11 +174,14 @@ async def asyncio_detailed(
 
     Args:
         asset_id (UUID | Unset):
-        shared (bool | Unset):
+        id (UUID | Unset):
+        is_owned (bool | Unset):
+        is_shared (bool | Unset):
+        name (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[list[AlbumResponseDto]]
@@ -151,7 +189,10 @@ async def asyncio_detailed(
 
     kwargs = _get_kwargs(
         asset_id=asset_id,
-        shared=shared,
+        id=id,
+        is_owned=is_owned,
+        is_shared=is_shared,
+        name=name,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -163,7 +204,10 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     asset_id: UUID | Unset = UNSET,
-    shared: bool | Unset = UNSET,
+    id: UUID | Unset = UNSET,
+    is_owned: bool | Unset = UNSET,
+    is_shared: bool | Unset = UNSET,
+    name: str | Unset = UNSET,
 ) -> list[AlbumResponseDto] | None:
     """List all albums
 
@@ -171,11 +215,14 @@ async def asyncio(
 
     Args:
         asset_id (UUID | Unset):
-        shared (bool | Unset):
+        id (UUID | Unset):
+        is_owned (bool | Unset):
+        is_shared (bool | Unset):
+        name (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         list[AlbumResponseDto]
@@ -185,6 +232,9 @@ async def asyncio(
         await asyncio_detailed(
             client=client,
             asset_id=asset_id,
-            shared=shared,
+            id=id,
+            is_owned=is_owned,
+            is_shared=is_shared,
+            name=name,
         )
     ).parsed

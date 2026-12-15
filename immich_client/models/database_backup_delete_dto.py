@@ -13,7 +13,7 @@ T = TypeVar("T", bound="DatabaseBackupDeleteDto")
 class DatabaseBackupDeleteDto:
     """
     Attributes:
-        backups (list[str]):
+        backups (list[str]): Backup filenames to delete
     """
 
     backups: list[str]

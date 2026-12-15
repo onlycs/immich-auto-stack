@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ReactionLevel(str, Enum):
+class ReactionLevel(StrEnum):
     ALBUM = "album"
     ASSET = "asset"
 

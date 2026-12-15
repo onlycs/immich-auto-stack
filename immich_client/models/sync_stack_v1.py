@@ -3,10 +3,10 @@ from __future__ import annotations
 import datetime
 from collections.abc import Mapping
 from typing import Any, TypeVar
+from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 T = TypeVar("T", bound="SyncStackV1")
 
@@ -15,28 +15,28 @@ T = TypeVar("T", bound="SyncStackV1")
 class SyncStackV1:
     """
     Attributes:
-        created_at (datetime.datetime): Created at
-        id (str): Stack ID
-        owner_id (str): Owner ID
-        primary_asset_id (str): Primary asset ID
-        updated_at (datetime.datetime): Updated at
+        created_at (datetime.datetime): Created at Example: 2024-01-01T00:00:00.000Z.
+        id (UUID): Stack ID
+        owner_id (UUID): Owner ID
+        primary_asset_id (UUID): Primary asset ID
+        updated_at (datetime.datetime): Updated at Example: 2024-01-01T00:00:00.000Z.
     """
 
     created_at: datetime.datetime
-    id: str
-    owner_id: str
-    primary_asset_id: str
+    id: UUID
+    owner_id: UUID
+    primary_asset_id: UUID
     updated_at: datetime.datetime
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         created_at = self.created_at.isoformat()
 
-        id = self.id
+        id = str(self.id)
 
-        owner_id = self.owner_id
+        owner_id = str(self.owner_id)
 
-        primary_asset_id = self.primary_asset_id
+        primary_asset_id = str(self.primary_asset_id)
 
         updated_at = self.updated_at.isoformat()
 
@@ -57,15 +57,15 @@ class SyncStackV1:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        created_at = isoparse(d.pop("createdAt"))
+        created_at = datetime.datetime.fromisoformat(d.pop("createdAt"))
 
-        id = d.pop("id")
+        id = UUID(d.pop("id"))
 
-        owner_id = d.pop("ownerId")
+        owner_id = UUID(d.pop("ownerId"))
 
-        primary_asset_id = d.pop("primaryAssetId")
+        primary_asset_id = UUID(d.pop("primaryAssetId"))
 
-        updated_at = isoparse(d.pop("updatedAt"))
+        updated_at = datetime.datetime.fromisoformat(d.pop("updatedAt"))
 
         sync_stack_v1 = cls(
             created_at=created_at,

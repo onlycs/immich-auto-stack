@@ -13,16 +13,16 @@ T = TypeVar("T", bound="CropParameters")
 class CropParameters:
     """
     Attributes:
-        height (float): Height of the crop
-        width (float): Width of the crop
-        x (float): Top-Left X coordinate of crop
-        y (float): Top-Left Y coordinate of crop
+        height (int): Height of the crop
+        width (int): Width of the crop
+        x (int): Top-Left X coordinate of crop
+        y (int): Top-Left Y coordinate of crop
     """
 
-    height: float
-    width: float
-    x: float
-    y: float
+    height: int
+    width: int
+    x: int
+    y: int
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:

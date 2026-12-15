@@ -15,10 +15,10 @@ T = TypeVar("T", bound="AlbumsResponse")
 class AlbumsResponse:
     """
     Attributes:
-        default_asset_order (AssetOrder): Asset sort order Default: AssetOrder.DESC.
+        default_asset_order (AssetOrder): Asset sort order
     """
 
-    default_asset_order: AssetOrder = AssetOrder.DESC
+    default_asset_order: AssetOrder
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:

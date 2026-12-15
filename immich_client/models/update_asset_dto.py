@@ -23,7 +23,7 @@ class UpdateAssetDto:
         latitude (float | Unset): Latitude coordinate
         live_photo_video_id (None | Unset | UUID): Live photo video ID
         longitude (float | Unset): Longitude coordinate
-        rating (float | Unset): Rating
+        rating (int | None | Unset): Rating in range [1-5] (starred), -1 (rejected), or null (unrated)
         visibility (AssetVisibility | Unset): Asset visibility
     """
 
@@ -33,7 +33,7 @@ class UpdateAssetDto:
     latitude: float | Unset = UNSET
     live_photo_video_id: None | Unset | UUID = UNSET
     longitude: float | Unset = UNSET
-    rating: float | Unset = UNSET
+    rating: int | None | Unset = UNSET
     visibility: AssetVisibility | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -56,7 +56,11 @@ class UpdateAssetDto:
 
         longitude = self.longitude
 
-        rating = self.rating
+        rating: int | None | Unset
+        if isinstance(self.rating, Unset):
+            rating = UNSET
+        else:
+            rating = self.rating
 
         visibility: str | Unset = UNSET
         if not isinstance(self.visibility, Unset):
@@ -114,7 +118,14 @@ class UpdateAssetDto:
 
         longitude = d.pop("longitude", UNSET)
 
-        rating = d.pop("rating", UNSET)
+        def _parse_rating(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        rating = _parse_rating(d.pop("rating", UNSET))
 
         _visibility = d.pop("visibility", UNSET)
         visibility: AssetVisibility | Unset

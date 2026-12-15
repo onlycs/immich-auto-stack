@@ -21,6 +21,7 @@ class SearchAssetResponseDto:
         count (int): Number of assets in this page
         facets (list[SearchFacetResponseDto]):
         items (list[AssetResponseDto]):
+        next_cursor (None | str): Cursor for the next page of results
         next_page (None | str): Next page token
         total (int): Total number of matching assets
     """
@@ -28,6 +29,7 @@ class SearchAssetResponseDto:
     count: int
     facets: list[SearchFacetResponseDto]
     items: list[AssetResponseDto]
+    next_cursor: None | str
     next_page: None | str
     total: int
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -45,6 +47,9 @@ class SearchAssetResponseDto:
             items_item = items_item_data.to_dict()
             items.append(items_item)
 
+        next_cursor: None | str
+        next_cursor = self.next_cursor
+
         next_page: None | str
         next_page = self.next_page
 
@@ -57,6 +62,7 @@ class SearchAssetResponseDto:
                 "count": count,
                 "facets": facets,
                 "items": items,
+                "nextCursor": next_cursor,
                 "nextPage": next_page,
                 "total": total,
             }
@@ -66,8 +72,8 @@ class SearchAssetResponseDto:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.asset_response_dto import AssetResponseDto
-        from ..models.search_facet_response_dto import SearchFacetResponseDto
+        from ..models.asset_response_dto import AssetResponseDto  # noqa: PLC0415
+        from ..models.search_facet_response_dto import SearchFacetResponseDto  # noqa: PLC0415
 
         d = dict(src_dict)
         count = d.pop("count")
@@ -86,6 +92,13 @@ class SearchAssetResponseDto:
 
             items.append(items_item)
 
+        def _parse_next_cursor(data: object) -> None | str:
+            if data is None:
+                return data
+            return cast(None | str, data)
+
+        next_cursor = _parse_next_cursor(d.pop("nextCursor"))
+
         def _parse_next_page(data: object) -> None | str:
             if data is None:
                 return data
@@ -99,6 +112,7 @@ class SearchAssetResponseDto:
             count=count,
             facets=facets,
             items=items,
+            next_cursor=next_cursor,
             next_page=next_page,
             total=total,
         )

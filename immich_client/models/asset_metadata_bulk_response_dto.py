@@ -3,10 +3,10 @@ from __future__ import annotations
 import datetime
 from collections.abc import Mapping
 from typing import TYPE_CHECKING, Any, TypeVar
+from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 if TYPE_CHECKING:
     from ..models.asset_metadata_bulk_response_dto_value import AssetMetadataBulkResponseDtoValue
@@ -19,20 +19,20 @@ T = TypeVar("T", bound="AssetMetadataBulkResponseDto")
 class AssetMetadataBulkResponseDto:
     """
     Attributes:
-        asset_id (str): Asset ID
+        asset_id (UUID): Asset ID
         key (str): Metadata key
-        updated_at (datetime.datetime): Last update date
+        updated_at (datetime.datetime): Last update date Example: 2024-01-01T00:00:00.000Z.
         value (AssetMetadataBulkResponseDtoValue): Metadata value (object)
     """
 
-    asset_id: str
+    asset_id: UUID
     key: str
     updated_at: datetime.datetime
     value: AssetMetadataBulkResponseDtoValue
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        asset_id = self.asset_id
+        asset_id = str(self.asset_id)
 
         key = self.key
 
@@ -55,14 +55,14 @@ class AssetMetadataBulkResponseDto:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.asset_metadata_bulk_response_dto_value import AssetMetadataBulkResponseDtoValue
+        from ..models.asset_metadata_bulk_response_dto_value import AssetMetadataBulkResponseDtoValue  # noqa: PLC0415
 
         d = dict(src_dict)
-        asset_id = d.pop("assetId")
+        asset_id = UUID(d.pop("assetId"))
 
         key = d.pop("key")
 
-        updated_at = isoparse(d.pop("updatedAt"))
+        updated_at = datetime.datetime.fromisoformat(d.pop("updatedAt"))
 
         value = AssetMetadataBulkResponseDtoValue.from_dict(d.pop("value"))
 

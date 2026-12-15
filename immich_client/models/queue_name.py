@@ -1,13 +1,14 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class QueueName(str, Enum):
+class QueueName(StrEnum):
     BACKGROUNDTASK = "backgroundTask"
     BACKUPDATABASE = "backupDatabase"
     DUPLICATEDETECTION = "duplicateDetection"
     EDITOR = "editor"
     FACEDETECTION = "faceDetection"
     FACIALRECOGNITION = "facialRecognition"
+    INTEGRITYCHECK = "integrityCheck"
     LIBRARY = "library"
     METADATAEXTRACTION = "metadataExtraction"
     MIGRATION = "migration"

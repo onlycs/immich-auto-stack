@@ -13,12 +13,14 @@ T = TypeVar("T", bound="DatabaseBackupDto")
 class DatabaseBackupDto:
     """
     Attributes:
-        filename (str):
-        filesize (float):
+        filename (str): Backup filename
+        filesize (int): Backup file size
+        timezone (str): Backup timezone
     """
 
     filename: str
-    filesize: float
+    filesize: int
+    timezone: str
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -26,12 +28,15 @@ class DatabaseBackupDto:
 
         filesize = self.filesize
 
+        timezone = self.timezone
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
                 "filename": filename,
                 "filesize": filesize,
+                "timezone": timezone,
             }
         )
 
@@ -44,9 +49,12 @@ class DatabaseBackupDto:
 
         filesize = d.pop("filesize")
 
+        timezone = d.pop("timezone")
+
         database_backup_dto = cls(
             filename=filename,
             filesize=filesize,
+            timezone=timezone,
         )
 
         database_backup_dto.additional_properties = d

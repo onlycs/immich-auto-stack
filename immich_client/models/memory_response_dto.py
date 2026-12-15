@@ -3,17 +3,17 @@ from __future__ import annotations
 import datetime
 from collections.abc import Mapping
 from typing import TYPE_CHECKING, Any, TypeVar
+from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.memory_type import MemoryType
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.asset_response_dto import AssetResponseDto
-    from ..models.on_this_day_dto import OnThisDayDto
+    from ..models.memory_data_dto import MemoryDataDto
 
 
 T = TypeVar("T", bound="MemoryResponseDto")
@@ -24,27 +24,27 @@ class MemoryResponseDto:
     """
     Attributes:
         assets (list[AssetResponseDto]):
-        created_at (datetime.datetime): Creation date
-        data (OnThisDayDto):
-        id (str): Memory ID
+        created_at (datetime.datetime): Creation date Example: 2024-01-01T00:00:00.000Z.
+        data (MemoryDataDto):
+        id (UUID): Memory ID
         is_saved (bool): Is memory saved
-        memory_at (datetime.datetime): Memory date
-        owner_id (str): Owner user ID
-        type_ (MemoryType):
-        updated_at (datetime.datetime): Last update date
-        deleted_at (datetime.datetime | Unset): Deletion date
-        hide_at (datetime.datetime | Unset): Date when memory should be hidden
-        seen_at (datetime.datetime | Unset): Date when memory was seen
-        show_at (datetime.datetime | Unset): Date when memory should be shown
+        memory_at (datetime.datetime): Memory date Example: 2024-01-01T00:00:00.000Z.
+        owner_id (UUID): Owner user ID
+        type_ (MemoryType): Memory type
+        updated_at (datetime.datetime): Last update date Example: 2024-01-01T00:00:00.000Z.
+        deleted_at (datetime.datetime | Unset): Deletion date Example: 2024-01-01T00:00:00.000Z.
+        hide_at (datetime.datetime | Unset): Date when memory should be hidden Example: 2024-01-01T00:00:00.000Z.
+        seen_at (datetime.datetime | Unset): Date when memory was seen Example: 2024-01-01T00:00:00.000Z.
+        show_at (datetime.datetime | Unset): Date when memory should be shown Example: 2024-01-01T00:00:00.000Z.
     """
 
     assets: list[AssetResponseDto]
     created_at: datetime.datetime
-    data: OnThisDayDto
-    id: str
+    data: MemoryDataDto
+    id: UUID
     is_saved: bool
     memory_at: datetime.datetime
-    owner_id: str
+    owner_id: UUID
     type_: MemoryType
     updated_at: datetime.datetime
     deleted_at: datetime.datetime | Unset = UNSET
@@ -63,13 +63,13 @@ class MemoryResponseDto:
 
         data = self.data.to_dict()
 
-        id = self.id
+        id = str(self.id)
 
         is_saved = self.is_saved
 
         memory_at = self.memory_at.isoformat()
 
-        owner_id = self.owner_id
+        owner_id = str(self.owner_id)
 
         type_ = self.type_.value
 
@@ -119,8 +119,8 @@ class MemoryResponseDto:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.asset_response_dto import AssetResponseDto
-        from ..models.on_this_day_dto import OnThisDayDto
+        from ..models.asset_response_dto import AssetResponseDto  # noqa: PLC0415
+        from ..models.memory_data_dto import MemoryDataDto  # noqa: PLC0415
 
         d = dict(src_dict)
         assets = []
@@ -130,49 +130,49 @@ class MemoryResponseDto:
 
             assets.append(assets_item)
 
-        created_at = isoparse(d.pop("createdAt"))
+        created_at = datetime.datetime.fromisoformat(d.pop("createdAt"))
 
-        data = OnThisDayDto.from_dict(d.pop("data"))
+        data = MemoryDataDto.from_dict(d.pop("data"))
 
-        id = d.pop("id")
+        id = UUID(d.pop("id"))
 
         is_saved = d.pop("isSaved")
 
-        memory_at = isoparse(d.pop("memoryAt"))
+        memory_at = datetime.datetime.fromisoformat(d.pop("memoryAt"))
 
-        owner_id = d.pop("ownerId")
+        owner_id = UUID(d.pop("ownerId"))
 
         type_ = MemoryType(d.pop("type"))
 
-        updated_at = isoparse(d.pop("updatedAt"))
+        updated_at = datetime.datetime.fromisoformat(d.pop("updatedAt"))
 
         _deleted_at = d.pop("deletedAt", UNSET)
         deleted_at: datetime.datetime | Unset
         if isinstance(_deleted_at, Unset):
             deleted_at = UNSET
         else:
-            deleted_at = isoparse(_deleted_at)
+            deleted_at = datetime.datetime.fromisoformat(_deleted_at)
 
         _hide_at = d.pop("hideAt", UNSET)
         hide_at: datetime.datetime | Unset
         if isinstance(_hide_at, Unset):
             hide_at = UNSET
         else:
-            hide_at = isoparse(_hide_at)
+            hide_at = datetime.datetime.fromisoformat(_hide_at)
 
         _seen_at = d.pop("seenAt", UNSET)
         seen_at: datetime.datetime | Unset
         if isinstance(_seen_at, Unset):
             seen_at = UNSET
         else:
-            seen_at = isoparse(_seen_at)
+            seen_at = datetime.datetime.fromisoformat(_seen_at)
 
         _show_at = d.pop("showAt", UNSET)
         show_at: datetime.datetime | Unset
         if isinstance(_show_at, Unset):
             show_at = UNSET
         else:
-            show_at = isoparse(_show_at)
+            show_at = datetime.datetime.fromisoformat(_show_at)
 
         memory_response_dto = cls(
             assets=assets,

@@ -6,7 +6,6 @@ from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..types import UNSET, Unset
 
@@ -18,8 +17,8 @@ class MemoryUpdateDto:
     """
     Attributes:
         is_saved (bool | Unset): Is memory saved
-        memory_at (datetime.datetime | Unset): Memory date
-        seen_at (datetime.datetime | Unset): Date when memory was seen
+        memory_at (datetime.datetime | Unset): Memory date Example: 2024-01-01T00:00:00.000Z.
+        seen_at (datetime.datetime | Unset): Date when memory was seen Example: 2024-01-01T00:00:00.000Z.
     """
 
     is_saved: bool | Unset = UNSET
@@ -60,14 +59,14 @@ class MemoryUpdateDto:
         if isinstance(_memory_at, Unset):
             memory_at = UNSET
         else:
-            memory_at = isoparse(_memory_at)
+            memory_at = datetime.datetime.fromisoformat(_memory_at)
 
         _seen_at = d.pop("seenAt", UNSET)
         seen_at: datetime.datetime | Unset
         if isinstance(_seen_at, Unset):
             seen_at = UNSET
         else:
-            seen_at = isoparse(_seen_at)
+            seen_at = datetime.datetime.fromisoformat(_seen_at)
 
         memory_update_dto = cls(
             is_saved=is_saved,

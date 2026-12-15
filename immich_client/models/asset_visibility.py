@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class AssetVisibility(str, Enum):
+class AssetVisibility(StrEnum):
     ARCHIVE = "archive"
     HIDDEN = "hidden"
     LOCKED = "locked"

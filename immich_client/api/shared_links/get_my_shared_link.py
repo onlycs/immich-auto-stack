@@ -1,7 +1,7 @@
 from http import HTTPStatus
 from typing import Any
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
@@ -12,20 +12,14 @@ from ...types import UNSET, Response, Unset
 def _get_kwargs(
     *,
     key: str | Unset = UNSET,
-    password: str | Unset = UNSET,
     slug: str | Unset = UNSET,
-    token: str | Unset = UNSET,
 ) -> dict[str, Any]:
 
     params: dict[str, Any] = {}
 
     params["key"] = key
 
-    params["password"] = password
-
     params["slug"] = slug
-
-    params["token"] = token
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
@@ -38,7 +32,7 @@ def _get_kwargs(
     return _kwargs
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> SharedLinkResponseDto | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> SharedLinkResponseDto | None:
     if response.status_code == 200:
         response_200 = SharedLinkResponseDto.from_dict(response.json())
 
@@ -51,7 +45,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Response[SharedLinkResponseDto]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -65,9 +59,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     key: str | Unset = UNSET,
-    password: str | Unset = UNSET,
     slug: str | Unset = UNSET,
-    token: str | Unset = UNSET,
 ) -> Response[SharedLinkResponseDto]:
     """Retrieve current shared link
 
@@ -75,13 +67,11 @@ def sync_detailed(
 
     Args:
         key (str | Unset):
-        password (str | Unset):  Example: password.
         slug (str | Unset):
-        token (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[SharedLinkResponseDto]
@@ -89,9 +79,7 @@ def sync_detailed(
 
     kwargs = _get_kwargs(
         key=key,
-        password=password,
         slug=slug,
-        token=token,
     )
 
     response = client.get_httpx_client().request(
@@ -105,9 +93,7 @@ def sync(
     *,
     client: AuthenticatedClient,
     key: str | Unset = UNSET,
-    password: str | Unset = UNSET,
     slug: str | Unset = UNSET,
-    token: str | Unset = UNSET,
 ) -> SharedLinkResponseDto | None:
     """Retrieve current shared link
 
@@ -115,13 +101,11 @@ def sync(
 
     Args:
         key (str | Unset):
-        password (str | Unset):  Example: password.
         slug (str | Unset):
-        token (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         SharedLinkResponseDto
@@ -130,9 +114,7 @@ def sync(
     return sync_detailed(
         client=client,
         key=key,
-        password=password,
         slug=slug,
-        token=token,
     ).parsed
 
 
@@ -140,9 +122,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     key: str | Unset = UNSET,
-    password: str | Unset = UNSET,
     slug: str | Unset = UNSET,
-    token: str | Unset = UNSET,
 ) -> Response[SharedLinkResponseDto]:
     """Retrieve current shared link
 
@@ -150,13 +130,11 @@ async def asyncio_detailed(
 
     Args:
         key (str | Unset):
-        password (str | Unset):  Example: password.
         slug (str | Unset):
-        token (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[SharedLinkResponseDto]
@@ -164,9 +142,7 @@ async def asyncio_detailed(
 
     kwargs = _get_kwargs(
         key=key,
-        password=password,
         slug=slug,
-        token=token,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -178,9 +154,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     key: str | Unset = UNSET,
-    password: str | Unset = UNSET,
     slug: str | Unset = UNSET,
-    token: str | Unset = UNSET,
 ) -> SharedLinkResponseDto | None:
     """Retrieve current shared link
 
@@ -188,13 +162,11 @@ async def asyncio(
 
     Args:
         key (str | Unset):
-        password (str | Unset):  Example: password.
         slug (str | Unset):
-        token (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         SharedLinkResponseDto
@@ -204,8 +176,6 @@ async def asyncio(
         await asyncio_detailed(
             client=client,
             key=key,
-            password=password,
             slug=slug,
-            token=token,
         )
     ).parsed

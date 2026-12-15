@@ -1,7 +1,8 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class MemoryType(str, Enum):
+class MemoryType(StrEnum):
+    BIRTHDAY = "birthday"
     ON_THIS_DAY = "on_this_day"
 
     def __str__(self) -> str:

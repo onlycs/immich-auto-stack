@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 from typing import TYPE_CHECKING, Any, TypeVar
+from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -20,19 +21,19 @@ class SyncUserMetadataV1:
     """
     Attributes:
         key (UserMetadataKey): User metadata key
-        user_id (str): User ID
+        user_id (UUID): User ID
         value (SyncUserMetadataV1Value): User metadata value
     """
 
     key: UserMetadataKey
-    user_id: str
+    user_id: UUID
     value: SyncUserMetadataV1Value
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         key = self.key.value
 
-        user_id = self.user_id
+        user_id = str(self.user_id)
 
         value = self.value.to_dict()
 
@@ -50,12 +51,12 @@ class SyncUserMetadataV1:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.sync_user_metadata_v1_value import SyncUserMetadataV1Value
+        from ..models.sync_user_metadata_v1_value import SyncUserMetadataV1Value  # noqa: PLC0415
 
         d = dict(src_dict)
         key = UserMetadataKey(d.pop("key"))
 
-        user_id = d.pop("userId")
+        user_id = UUID(d.pop("userId"))
 
         value = SyncUserMetadataV1Value.from_dict(d.pop("value"))
 

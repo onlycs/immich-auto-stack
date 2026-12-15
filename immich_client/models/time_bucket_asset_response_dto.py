@@ -16,9 +16,8 @@ T = TypeVar("T", bound="TimeBucketAssetResponseDto")
 class TimeBucketAssetResponseDto:
     """
     Attributes:
-        city (list[None | str]): Array of city names extracted from EXIF GPS data
-        country (list[None | str]): Array of country names extracted from EXIF GPS data
-        duration (list[None | str]): Array of video durations in HH:MM:SS format (null for images)
+        created_at (list[str]): Array of UTC timestamps when each asset was originally uploaded to Immich
+        duration (list[int | None]): Array of video/gif durations in milliseconds (null for static images)
         file_created_at (list[str]): Array of file creation timestamps in UTC
         id (list[str]): Array of asset IDs in the time bucket
         is_favorite (list[bool]): Array indicating whether each asset is favorited
@@ -36,15 +35,16 @@ class TimeBucketAssetResponseDto:
         thumbhash (list[None | str]): Array of BlurHash strings for generating asset previews (base64 encoded)
         visibility (list[AssetVisibility]): Array of visibility statuses for each asset (e.g., ARCHIVE, TIMELINE,
             HIDDEN, LOCKED)
+        city (list[None | str] | Unset): Array of city names extracted from EXIF GPS data
+        country (list[None | str] | Unset): Array of country names extracted from EXIF GPS data
         latitude (list[float | None] | Unset): Array of latitude coordinates extracted from EXIF GPS data
         longitude (list[float | None] | Unset): Array of longitude coordinates extracted from EXIF GPS data
         stack (list[list[str] | None] | Unset): Array of stack information as [stackId, assetCount] tuples (null for
             non-stacked assets)
     """
 
-    city: list[None | str]
-    country: list[None | str]
-    duration: list[None | str]
+    created_at: list[str]
+    duration: list[int | None]
     file_created_at: list[str]
     id: list[str]
     is_favorite: list[bool]
@@ -57,27 +57,19 @@ class TimeBucketAssetResponseDto:
     ratio: list[float]
     thumbhash: list[None | str]
     visibility: list[AssetVisibility]
+    city: list[None | str] | Unset = UNSET
+    country: list[None | str] | Unset = UNSET
     latitude: list[float | None] | Unset = UNSET
     longitude: list[float | None] | Unset = UNSET
     stack: list[list[str] | None] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        city = []
-        for city_item_data in self.city:
-            city_item: None | str
-            city_item = city_item_data
-            city.append(city_item)
-
-        country = []
-        for country_item_data in self.country:
-            country_item: None | str
-            country_item = country_item_data
-            country.append(country_item)
+        created_at = self.created_at
 
         duration = []
         for duration_item_data in self.duration:
-            duration_item: None | str
+            duration_item: int | None
             duration_item = duration_item_data
             duration.append(duration_item)
 
@@ -120,6 +112,22 @@ class TimeBucketAssetResponseDto:
             visibility_item = visibility_item_data.value
             visibility.append(visibility_item)
 
+        city: list[None | str] | Unset = UNSET
+        if not isinstance(self.city, Unset):
+            city = []
+            for city_item_data in self.city:
+                city_item: None | str
+                city_item = city_item_data
+                city.append(city_item)
+
+        country: list[None | str] | Unset = UNSET
+        if not isinstance(self.country, Unset):
+            country = []
+            for country_item_data in self.country:
+                country_item: None | str
+                country_item = country_item_data
+                country.append(country_item)
+
         latitude: list[float | None] | Unset = UNSET
         if not isinstance(self.latitude, Unset):
             latitude = []
@@ -152,8 +160,7 @@ class TimeBucketAssetResponseDto:
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
-                "city": city,
-                "country": country,
+                "createdAt": created_at,
                 "duration": duration,
                 "fileCreatedAt": file_created_at,
                 "id": id,
@@ -169,6 +176,10 @@ class TimeBucketAssetResponseDto:
                 "visibility": visibility,
             }
         )
+        if city is not UNSET:
+            field_dict["city"] = city
+        if country is not UNSET:
+            field_dict["country"] = country
         if latitude is not UNSET:
             field_dict["latitude"] = latitude
         if longitude is not UNSET:
@@ -181,40 +192,16 @@ class TimeBucketAssetResponseDto:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        city = []
-        _city = d.pop("city")
-        for city_item_data in _city:
-
-            def _parse_city_item(data: object) -> None | str:
-                if data is None:
-                    return data
-                return cast(None | str, data)
-
-            city_item = _parse_city_item(city_item_data)
-
-            city.append(city_item)
-
-        country = []
-        _country = d.pop("country")
-        for country_item_data in _country:
-
-            def _parse_country_item(data: object) -> None | str:
-                if data is None:
-                    return data
-                return cast(None | str, data)
-
-            country_item = _parse_country_item(country_item_data)
-
-            country.append(country_item)
+        created_at = cast(list[str], d.pop("createdAt"))
 
         duration = []
         _duration = d.pop("duration")
         for duration_item_data in _duration:
 
-            def _parse_duration_item(data: object) -> None | str:
+            def _parse_duration_item(data: object) -> int | None:
                 if data is None:
                     return data
-                return cast(None | str, data)
+                return cast(int | None, data)
 
             duration_item = _parse_duration_item(duration_item_data)
 
@@ -282,6 +269,36 @@ class TimeBucketAssetResponseDto:
 
             visibility.append(visibility_item)
 
+        _city = d.pop("city", UNSET)
+        city: list[None | str] | Unset = UNSET
+        if _city is not UNSET:
+            city = []
+            for city_item_data in _city:
+
+                def _parse_city_item(data: object) -> None | str:
+                    if data is None:
+                        return data
+                    return cast(None | str, data)
+
+                city_item = _parse_city_item(city_item_data)
+
+                city.append(city_item)
+
+        _country = d.pop("country", UNSET)
+        country: list[None | str] | Unset = UNSET
+        if _country is not UNSET:
+            country = []
+            for country_item_data in _country:
+
+                def _parse_country_item(data: object) -> None | str:
+                    if data is None:
+                        return data
+                    return cast(None | str, data)
+
+                country_item = _parse_country_item(country_item_data)
+
+                country.append(country_item)
+
         _latitude = d.pop("latitude", UNSET)
         latitude: list[float | None] | Unset = UNSET
         if _latitude is not UNSET:
@@ -336,8 +353,7 @@ class TimeBucketAssetResponseDto:
                 stack.append(stack_item)
 
         time_bucket_asset_response_dto = cls(
-            city=city,
-            country=country,
+            created_at=created_at,
             duration=duration,
             file_created_at=file_created_at,
             id=id,
@@ -351,6 +367,8 @@ class TimeBucketAssetResponseDto:
             ratio=ratio,
             thumbhash=thumbhash,
             visibility=visibility,
+            city=city,
+            country=country,
             latitude=latitude,
             longitude=longitude,
             stack=stack,

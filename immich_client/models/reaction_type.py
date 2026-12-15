@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ReactionType(str, Enum):
+class ReactionType(StrEnum):
     COMMENT = "comment"
     LIKE = "like"
 

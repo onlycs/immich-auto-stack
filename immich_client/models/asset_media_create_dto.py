@@ -9,7 +9,6 @@ from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from .. import types
 from ..models.asset_visibility import AssetVisibility
@@ -27,11 +26,9 @@ class AssetMediaCreateDto:
     """
     Attributes:
         asset_data (File): Asset file data
-        device_asset_id (str): Device asset ID
-        device_id (str): Device ID
-        file_created_at (datetime.datetime): File creation date
-        file_modified_at (datetime.datetime): File modification date
-        duration (str | Unset): Duration (for videos)
+        file_created_at (datetime.datetime): File creation date Example: 2024-01-01T00:00:00.000Z.
+        file_modified_at (datetime.datetime): File modification date Example: 2024-01-01T00:00:00.000Z.
+        duration (int | Unset): Duration in milliseconds (for videos)
         filename (str | Unset): Filename
         is_favorite (bool | Unset): Mark as favorite
         live_photo_video_id (UUID | Unset): Live photo video ID
@@ -41,11 +38,9 @@ class AssetMediaCreateDto:
     """
 
     asset_data: File
-    device_asset_id: str
-    device_id: str
     file_created_at: datetime.datetime
     file_modified_at: datetime.datetime
-    duration: str | Unset = UNSET
+    duration: int | Unset = UNSET
     filename: str | Unset = UNSET
     is_favorite: bool | Unset = UNSET
     live_photo_video_id: UUID | Unset = UNSET
@@ -56,10 +51,6 @@ class AssetMediaCreateDto:
 
     def to_dict(self) -> dict[str, Any]:
         asset_data = self.asset_data.to_tuple()
-
-        device_asset_id = self.device_asset_id
-
-        device_id = self.device_id
 
         file_created_at = self.file_created_at.isoformat()
 
@@ -95,8 +86,6 @@ class AssetMediaCreateDto:
         field_dict.update(
             {
                 "assetData": asset_data,
-                "deviceAssetId": device_asset_id,
-                "deviceId": device_id,
                 "fileCreatedAt": file_created_at,
                 "fileModifiedAt": file_modified_at,
             }
@@ -122,10 +111,6 @@ class AssetMediaCreateDto:
         files: types.RequestFiles = []
 
         files.append(("assetData", self.asset_data.to_tuple()))
-
-        files.append(("deviceAssetId", (None, str(self.device_asset_id).encode(), "text/plain")))
-
-        files.append(("deviceId", (None, str(self.device_id).encode(), "text/plain")))
 
         files.append(("fileCreatedAt", (None, self.file_created_at.isoformat().encode(), "text/plain")))
 
@@ -162,18 +147,14 @@ class AssetMediaCreateDto:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.asset_metadata_upsert_item_dto import AssetMetadataUpsertItemDto
+        from ..models.asset_metadata_upsert_item_dto import AssetMetadataUpsertItemDto  # noqa: PLC0415
 
         d = dict(src_dict)
         asset_data = File(payload=BytesIO(d.pop("assetData")))
 
-        device_asset_id = d.pop("deviceAssetId")
+        file_created_at = datetime.datetime.fromisoformat(d.pop("fileCreatedAt"))
 
-        device_id = d.pop("deviceId")
-
-        file_created_at = isoparse(d.pop("fileCreatedAt"))
-
-        file_modified_at = isoparse(d.pop("fileModifiedAt"))
+        file_modified_at = datetime.datetime.fromisoformat(d.pop("fileModifiedAt"))
 
         duration = d.pop("duration", UNSET)
 
@@ -213,8 +194,6 @@ class AssetMediaCreateDto:
 
         asset_media_create_dto = cls(
             asset_data=asset_data,
-            device_asset_id=device_asset_id,
-            device_id=device_id,
             file_created_at=file_created_at,
             file_modified_at=file_modified_at,
             duration=duration,

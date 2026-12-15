@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class QueueCommand(str, Enum):
+class QueueCommand(StrEnum):
     CLEAR_FAILED = "clear-failed"
     EMPTY = "empty"
     PAUSE = "pause"

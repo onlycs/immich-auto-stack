@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class UserAvatarColor(str, Enum):
+class UserAvatarColor(StrEnum):
     AMBER = "amber"
     BLUE = "blue"
     GRAY = "gray"

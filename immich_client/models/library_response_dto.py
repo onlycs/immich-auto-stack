@@ -3,10 +3,10 @@ from __future__ import annotations
 import datetime
 from collections.abc import Mapping
 from typing import Any, TypeVar, cast
+from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 T = TypeVar("T", bound="LibraryResponseDto")
 
@@ -16,23 +16,23 @@ class LibraryResponseDto:
     """
     Attributes:
         asset_count (int): Number of assets
-        created_at (datetime.datetime): Creation date
+        created_at (datetime.datetime): Creation date Example: 2024-01-01T00:00:00.000Z.
         exclusion_patterns (list[str]): Exclusion patterns
-        id (str): Library ID
+        id (UUID): Library ID
         import_paths (list[str]): Import paths
         name (str): Library name
-        owner_id (str): Owner user ID
-        refreshed_at (datetime.datetime | None): Last refresh date
-        updated_at (datetime.datetime): Last update date
+        owner_id (UUID): Owner user ID
+        refreshed_at (datetime.datetime | None): Last refresh date Example: 2024-01-01T00:00:00.000Z.
+        updated_at (datetime.datetime): Last update date Example: 2024-01-01T00:00:00.000Z.
     """
 
     asset_count: int
     created_at: datetime.datetime
     exclusion_patterns: list[str]
-    id: str
+    id: UUID
     import_paths: list[str]
     name: str
-    owner_id: str
+    owner_id: UUID
     refreshed_at: datetime.datetime | None
     updated_at: datetime.datetime
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -44,13 +44,13 @@ class LibraryResponseDto:
 
         exclusion_patterns = self.exclusion_patterns
 
-        id = self.id
+        id = str(self.id)
 
         import_paths = self.import_paths
 
         name = self.name
 
-        owner_id = self.owner_id
+        owner_id = str(self.owner_id)
 
         refreshed_at: None | str
         if isinstance(self.refreshed_at, datetime.datetime):
@@ -83,17 +83,17 @@ class LibraryResponseDto:
         d = dict(src_dict)
         asset_count = d.pop("assetCount")
 
-        created_at = isoparse(d.pop("createdAt"))
+        created_at = datetime.datetime.fromisoformat(d.pop("createdAt"))
 
         exclusion_patterns = cast(list[str], d.pop("exclusionPatterns"))
 
-        id = d.pop("id")
+        id = UUID(d.pop("id"))
 
         import_paths = cast(list[str], d.pop("importPaths"))
 
         name = d.pop("name")
 
-        owner_id = d.pop("ownerId")
+        owner_id = UUID(d.pop("ownerId"))
 
         def _parse_refreshed_at(data: object) -> datetime.datetime | None:
             if data is None:
@@ -101,7 +101,7 @@ class LibraryResponseDto:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                refreshed_at_type_0 = isoparse(data)
+                refreshed_at_type_0 = datetime.datetime.fromisoformat(data)
 
                 return refreshed_at_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -110,7 +110,7 @@ class LibraryResponseDto:
 
         refreshed_at = _parse_refreshed_at(d.pop("refreshedAt"))
 
-        updated_at = isoparse(d.pop("updatedAt"))
+        updated_at = datetime.datetime.fromisoformat(d.pop("updatedAt"))
 
         library_response_dto = cls(
             asset_count=asset_count,

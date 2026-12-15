@@ -6,6 +6,9 @@ from typing import Any, TypeVar
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
+from ..models.person_update_strategy import PersonUpdateStrategy
+from ..types import UNSET, Unset
+
 T = TypeVar("T", bound="PeopleResponse")
 
 
@@ -13,12 +16,16 @@ T = TypeVar("T", bound="PeopleResponse")
 class PeopleResponse:
     """
     Attributes:
-        enabled (bool): Whether people are enabled Default: True.
-        sidebar_web (bool): Whether people appear in web sidebar Default: False.
+        enabled (bool): Whether people are enabled
+        sidebar_web (bool): Whether people appear in web sidebar
+        update_strategy (PersonUpdateStrategy): Which person records to update when editing a person
+        minimum_faces (int | Unset): People face threshold
     """
 
-    enabled: bool = True
-    sidebar_web: bool = False
+    enabled: bool
+    sidebar_web: bool
+    update_strategy: PersonUpdateStrategy
+    minimum_faces: int | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -26,14 +33,21 @@ class PeopleResponse:
 
         sidebar_web = self.sidebar_web
 
+        update_strategy = self.update_strategy.value
+
+        minimum_faces = self.minimum_faces
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
                 "enabled": enabled,
                 "sidebarWeb": sidebar_web,
+                "updateStrategy": update_strategy,
             }
         )
+        if minimum_faces is not UNSET:
+            field_dict["minimumFaces"] = minimum_faces
 
         return field_dict
 
@@ -44,9 +58,15 @@ class PeopleResponse:
 
         sidebar_web = d.pop("sidebarWeb")
 
+        update_strategy = PersonUpdateStrategy(d.pop("updateStrategy"))
+
+        minimum_faces = d.pop("minimumFaces", UNSET)
+
         people_response = cls(
             enabled=enabled,
             sidebar_web=sidebar_web,
+            update_strategy=update_strategy,
+            minimum_faces=minimum_faces,
         )
 
         people_response.additional_properties = d

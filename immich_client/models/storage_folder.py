@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class StorageFolder(str, Enum):
+class StorageFolder(StrEnum):
     BACKUPS = "backups"
     ENCODED_VIDEO = "encoded-video"
     LIBRARY = "library"

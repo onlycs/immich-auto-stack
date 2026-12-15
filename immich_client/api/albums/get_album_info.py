@@ -3,7 +3,7 @@ from typing import Any
 from urllib.parse import quote
 from uuid import UUID
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
@@ -16,7 +16,6 @@ def _get_kwargs(
     *,
     key: str | Unset = UNSET,
     slug: str | Unset = UNSET,
-    without_assets: bool | Unset = UNSET,
 ) -> dict[str, Any]:
 
     params: dict[str, Any] = {}
@@ -24,8 +23,6 @@ def _get_kwargs(
     params["key"] = key
 
     params["slug"] = slug
-
-    params["withoutAssets"] = without_assets
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
@@ -40,7 +37,7 @@ def _get_kwargs(
     return _kwargs
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> AlbumResponseDto | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> AlbumResponseDto | None:
     if response.status_code == 200:
         response_200 = AlbumResponseDto.from_dict(response.json())
 
@@ -52,7 +49,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[AlbumResponseDto]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[AlbumResponseDto]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -67,7 +64,6 @@ def sync_detailed(
     client: AuthenticatedClient,
     key: str | Unset = UNSET,
     slug: str | Unset = UNSET,
-    without_assets: bool | Unset = UNSET,
 ) -> Response[AlbumResponseDto]:
     """Retrieve an album
 
@@ -77,11 +73,10 @@ def sync_detailed(
         id (UUID):
         key (str | Unset):
         slug (str | Unset):
-        without_assets (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[AlbumResponseDto]
@@ -91,7 +86,6 @@ def sync_detailed(
         id=id,
         key=key,
         slug=slug,
-        without_assets=without_assets,
     )
 
     response = client.get_httpx_client().request(
@@ -107,7 +101,6 @@ def sync(
     client: AuthenticatedClient,
     key: str | Unset = UNSET,
     slug: str | Unset = UNSET,
-    without_assets: bool | Unset = UNSET,
 ) -> AlbumResponseDto | None:
     """Retrieve an album
 
@@ -117,11 +110,10 @@ def sync(
         id (UUID):
         key (str | Unset):
         slug (str | Unset):
-        without_assets (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         AlbumResponseDto
@@ -132,7 +124,6 @@ def sync(
         client=client,
         key=key,
         slug=slug,
-        without_assets=without_assets,
     ).parsed
 
 
@@ -142,7 +133,6 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     key: str | Unset = UNSET,
     slug: str | Unset = UNSET,
-    without_assets: bool | Unset = UNSET,
 ) -> Response[AlbumResponseDto]:
     """Retrieve an album
 
@@ -152,11 +142,10 @@ async def asyncio_detailed(
         id (UUID):
         key (str | Unset):
         slug (str | Unset):
-        without_assets (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[AlbumResponseDto]
@@ -166,7 +155,6 @@ async def asyncio_detailed(
         id=id,
         key=key,
         slug=slug,
-        without_assets=without_assets,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -180,7 +168,6 @@ async def asyncio(
     client: AuthenticatedClient,
     key: str | Unset = UNSET,
     slug: str | Unset = UNSET,
-    without_assets: bool | Unset = UNSET,
 ) -> AlbumResponseDto | None:
     """Retrieve an album
 
@@ -190,11 +177,10 @@ async def asyncio(
         id (UUID):
         key (str | Unset):
         slug (str | Unset):
-        without_assets (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         AlbumResponseDto
@@ -206,6 +192,5 @@ async def asyncio(
             client=client,
             key=key,
             slug=slug,
-            without_assets=without_assets,
         )
     ).parsed

@@ -46,7 +46,7 @@ class DownloadResponseDto:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.download_archive_info import DownloadArchiveInfo
+        from ..models.download_archive_info import DownloadArchiveInfo  # noqa: PLC0415
 
         d = dict(src_dict)
         archives = []

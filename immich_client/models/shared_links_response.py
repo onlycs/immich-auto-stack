@@ -13,12 +13,12 @@ T = TypeVar("T", bound="SharedLinksResponse")
 class SharedLinksResponse:
     """
     Attributes:
-        enabled (bool): Whether shared links are enabled Default: True.
-        sidebar_web (bool): Whether shared links appear in web sidebar Default: False.
+        enabled (bool): Whether shared links are enabled
+        sidebar_web (bool): Whether shared links appear in web sidebar
     """
 
-    enabled: bool = True
-    sidebar_web: bool = False
+    enabled: bool
+    sidebar_web: bool
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
