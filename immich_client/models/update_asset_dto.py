@@ -18,7 +18,7 @@ class UpdateAssetDto:
     """
     Attributes:
         date_time_original (str | Unset): Original date and time
-        description (str | Unset): Asset description
+        description (None | str | Unset): Asset description
         is_favorite (bool | Unset): Mark as favorite
         latitude (float | Unset): Latitude coordinate
         live_photo_video_id (None | Unset | UUID): Live photo video ID
@@ -28,7 +28,7 @@ class UpdateAssetDto:
     """
 
     date_time_original: str | Unset = UNSET
-    description: str | Unset = UNSET
+    description: None | str | Unset = UNSET
     is_favorite: bool | Unset = UNSET
     latitude: float | Unset = UNSET
     live_photo_video_id: None | Unset | UUID = UNSET
@@ -40,7 +40,11 @@ class UpdateAssetDto:
     def to_dict(self) -> dict[str, Any]:
         date_time_original = self.date_time_original
 
-        description = self.description
+        description: None | str | Unset
+        if isinstance(self.description, Unset):
+            description = UNSET
+        else:
+            description = self.description
 
         is_favorite = self.is_favorite
 
@@ -93,7 +97,14 @@ class UpdateAssetDto:
         d = dict(src_dict)
         date_time_original = d.pop("dateTimeOriginal", UNSET)
 
-        description = d.pop("description", UNSET)
+        def _parse_description(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        description = _parse_description(d.pop("description", UNSET))
 
         is_favorite = d.pop("isFavorite", UNSET)
 

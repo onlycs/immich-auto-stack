@@ -115,9 +115,9 @@ class AssetFaceResponseDto:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                person_type_1 = PersonResponseDto.from_dict(data)
+                person_type_0 = PersonResponseDto.from_dict(data)
 
-                return person_type_1
+                return person_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             return cast(None | PersonResponseDto, data)

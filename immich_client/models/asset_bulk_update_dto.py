@@ -20,7 +20,7 @@ class AssetBulkUpdateDto:
         ids (list[UUID]): Asset IDs to update
         date_time_original (str | Unset): Original date and time
         date_time_relative (int | Unset): Relative time offset in minutes
-        description (str | Unset): Asset description
+        description (None | str | Unset): Asset description
         duplicate_id (None | str | Unset): Duplicate ID
         is_favorite (bool | Unset): Mark as favorite
         latitude (float | Unset): Latitude coordinate
@@ -33,7 +33,7 @@ class AssetBulkUpdateDto:
     ids: list[UUID]
     date_time_original: str | Unset = UNSET
     date_time_relative: int | Unset = UNSET
-    description: str | Unset = UNSET
+    description: None | str | Unset = UNSET
     duplicate_id: None | str | Unset = UNSET
     is_favorite: bool | Unset = UNSET
     latitude: float | Unset = UNSET
@@ -53,7 +53,11 @@ class AssetBulkUpdateDto:
 
         date_time_relative = self.date_time_relative
 
-        description = self.description
+        description: None | str | Unset
+        if isinstance(self.description, Unset):
+            description = UNSET
+        else:
+            description = self.description
 
         duplicate_id: None | str | Unset
         if isinstance(self.duplicate_id, Unset):
@@ -123,7 +127,14 @@ class AssetBulkUpdateDto:
 
         date_time_relative = d.pop("dateTimeRelative", UNSET)
 
-        description = d.pop("description", UNSET)
+        def _parse_description(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        description = _parse_description(d.pop("description", UNSET))
 
         def _parse_duplicate_id(data: object) -> None | str | Unset:
             if data is None:

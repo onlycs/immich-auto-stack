@@ -22,7 +22,7 @@ class PersonUpdateDto:
         feature_face_asset_id (UUID | Unset): Asset ID used for feature face thumbnail
         is_favorite (bool | Unset): Mark as favorite
         is_hidden (bool | Unset): Person visibility (hidden)
-        name (str | Unset): Person name
+        name (None | str | Unset): Person name
         user_id (UUID | Unset): Restrict the update to the person record of this User ID
     """
 
@@ -31,7 +31,7 @@ class PersonUpdateDto:
     feature_face_asset_id: UUID | Unset = UNSET
     is_favorite: bool | Unset = UNSET
     is_hidden: bool | Unset = UNSET
-    name: str | Unset = UNSET
+    name: None | str | Unset = UNSET
     user_id: UUID | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -58,7 +58,11 @@ class PersonUpdateDto:
 
         is_hidden = self.is_hidden
 
-        name = self.name
+        name: None | str | Unset
+        if isinstance(self.name, Unset):
+            name = UNSET
+        else:
+            name = self.name
 
         user_id: str | Unset = UNSET
         if not isinstance(self.user_id, Unset):
@@ -125,7 +129,14 @@ class PersonUpdateDto:
 
         is_hidden = d.pop("isHidden", UNSET)
 
-        name = d.pop("name", UNSET)
+        def _parse_name(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        name = _parse_name(d.pop("name", UNSET))
 
         _user_id = d.pop("userId", UNSET)
         user_id: UUID | Unset

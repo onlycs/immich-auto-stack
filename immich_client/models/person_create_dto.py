@@ -20,14 +20,14 @@ class PersonCreateDto:
         color (None | str | Unset): Person color (hex)
         is_favorite (bool | Unset): Mark as favorite
         is_hidden (bool | Unset): Person visibility (hidden)
-        name (str | Unset): Person name
+        name (None | str | Unset): Person name
     """
 
     birth_date: datetime.date | None | Unset = UNSET
     color: None | str | Unset = UNSET
     is_favorite: bool | Unset = UNSET
     is_hidden: bool | Unset = UNSET
-    name: str | Unset = UNSET
+    name: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -49,7 +49,11 @@ class PersonCreateDto:
 
         is_hidden = self.is_hidden
 
-        name = self.name
+        name: None | str | Unset
+        if isinstance(self.name, Unset):
+            name = UNSET
+        else:
+            name = self.name
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -101,7 +105,14 @@ class PersonCreateDto:
 
         is_hidden = d.pop("isHidden", UNSET)
 
-        name = d.pop("name", UNSET)
+        def _parse_name(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        name = _parse_name(d.pop("name", UNSET))
 
         person_create_dto = cls(
             birth_date=birth_date,

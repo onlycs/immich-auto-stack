@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -14,18 +14,19 @@ class SignUpDto:
     """
     Attributes:
         email (str): User email Example: testuser@email.com.
-        name (str): User name Example: Admin.
+        name (None | str): User name Example: Admin.
         password (str): User password Example: password.
     """
 
     email: str
-    name: str
+    name: None | str
     password: str
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         email = self.email
 
+        name: None | str
         name = self.name
 
         password = self.password
@@ -47,7 +48,12 @@ class SignUpDto:
         d = dict(src_dict)
         email = d.pop("email")
 
-        name = d.pop("name")
+        def _parse_name(data: object) -> None | str:
+            if data is None:
+                return data
+            return cast(None | str, data)
+
+        name = _parse_name(d.pop("name"))
 
         password = d.pop("password")
 

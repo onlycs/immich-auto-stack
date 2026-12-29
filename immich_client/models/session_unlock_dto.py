@@ -16,7 +16,7 @@ class SessionUnlockDto:
     """
     Attributes:
         password (str | Unset): User password (required if PIN code is not provided) Example: password.
-        pin_code (str | Unset): New PIN code (4-6 digits) Example: 123456.
+        pin_code (str | Unset): New PIN code (6 digits) Example: 123456.
     """
 
     password: str | Unset = UNSET

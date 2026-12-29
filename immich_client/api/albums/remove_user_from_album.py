@@ -12,7 +12,7 @@ from ...types import Response
 
 def _get_kwargs(
     id: UUID,
-    user_id: str,
+    user_id: UUID,
 ) -> dict[str, Any]:
 
     _kwargs: dict[str, Any] = {
@@ -47,7 +47,7 @@ def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 
 def sync_detailed(
     id: UUID,
-    user_id: str,
+    user_id: UUID,
     *,
     client: AuthenticatedClient,
 ) -> Response[Any]:
@@ -57,7 +57,7 @@ def sync_detailed(
 
     Args:
         id (UUID):
-        user_id (str):
+        user_id (UUID):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -81,7 +81,7 @@ def sync_detailed(
 
 async def asyncio_detailed(
     id: UUID,
-    user_id: str,
+    user_id: UUID,
     *,
     client: AuthenticatedClient,
 ) -> Response[Any]:
@@ -91,7 +91,7 @@ async def asyncio_detailed(
 
     Args:
         id (UUID):
-        user_id (str):
+        user_id (UUID):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

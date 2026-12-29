@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -21,18 +21,18 @@ class PeopleUserResponseDto:
         avatar_color (UserAvatarColor): User avatar color
         email (str): User email
         id (UUID): User ID
-        name (str): User name
+        name (None | str): User name
         profile_changed_at (datetime.datetime): Profile change date
-        profile_image_path (str): Profile image path
+        profile_image_path (None | str): Profile image path
         role (PersonUserRole): Levels of access for managing people resources on behalf of another user.
     """
 
     avatar_color: UserAvatarColor
     email: str
     id: UUID
-    name: str
+    name: None | str
     profile_changed_at: datetime.datetime
-    profile_image_path: str
+    profile_image_path: None | str
     role: PersonUserRole
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -43,10 +43,12 @@ class PeopleUserResponseDto:
 
         id = str(self.id)
 
+        name: None | str
         name = self.name
 
         profile_changed_at = self.profile_changed_at.isoformat()
 
+        profile_image_path: None | str
         profile_image_path = self.profile_image_path
 
         role = self.role.value
@@ -76,11 +78,21 @@ class PeopleUserResponseDto:
 
         id = UUID(d.pop("id"))
 
-        name = d.pop("name")
+        def _parse_name(data: object) -> None | str:
+            if data is None:
+                return data
+            return cast(None | str, data)
+
+        name = _parse_name(d.pop("name"))
 
         profile_changed_at = datetime.datetime.fromisoformat(d.pop("profileChangedAt"))
 
-        profile_image_path = d.pop("profileImagePath")
+        def _parse_profile_image_path(data: object) -> None | str:
+            if data is None:
+                return data
+            return cast(None | str, data)
+
+        profile_image_path = _parse_profile_image_path(d.pop("profileImagePath"))
 
         role = PersonUserRole(d.pop("role"))
 

@@ -10,6 +10,7 @@ from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.albums_update import AlbumsUpdate
+    from ..models.apprise_notifications_update import AppriseNotificationsUpdate
     from ..models.avatar_update import AvatarUpdate
     from ..models.cast_update import CastUpdate
     from ..models.download_update import DownloadUpdate
@@ -32,6 +33,7 @@ class UserPreferencesUpdateDto:
     """
     Attributes:
         albums (AlbumsUpdate | Unset): Album preferences
+        apprise_notifications (AppriseNotificationsUpdate | Unset):
         avatar (AvatarUpdate | Unset):
         cast (CastUpdate | Unset):
         download (DownloadUpdate | Unset):
@@ -47,6 +49,7 @@ class UserPreferencesUpdateDto:
     """
 
     albums: AlbumsUpdate | Unset = UNSET
+    apprise_notifications: AppriseNotificationsUpdate | Unset = UNSET
     avatar: AvatarUpdate | Unset = UNSET
     cast: CastUpdate | Unset = UNSET
     download: DownloadUpdate | Unset = UNSET
@@ -65,6 +68,10 @@ class UserPreferencesUpdateDto:
         albums: dict[str, Any] | Unset = UNSET
         if not isinstance(self.albums, Unset):
             albums = self.albums.to_dict()
+
+        apprise_notifications: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.apprise_notifications, Unset):
+            apprise_notifications = self.apprise_notifications.to_dict()
 
         avatar: dict[str, Any] | Unset = UNSET
         if not isinstance(self.avatar, Unset):
@@ -119,6 +126,8 @@ class UserPreferencesUpdateDto:
         field_dict.update({})
         if albums is not UNSET:
             field_dict["albums"] = albums
+        if apprise_notifications is not UNSET:
+            field_dict["appriseNotifications"] = apprise_notifications
         if avatar is not UNSET:
             field_dict["avatar"] = avatar
         if cast is not UNSET:
@@ -149,6 +158,7 @@ class UserPreferencesUpdateDto:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.albums_update import AlbumsUpdate  # noqa: PLC0415
+        from ..models.apprise_notifications_update import AppriseNotificationsUpdate  # noqa: PLC0415
         from ..models.avatar_update import AvatarUpdate  # noqa: PLC0415
         from ..models.cast_update import CastUpdate  # noqa: PLC0415
         from ..models.download_update import DownloadUpdate  # noqa: PLC0415
@@ -169,6 +179,13 @@ class UserPreferencesUpdateDto:
             albums = UNSET
         else:
             albums = AlbumsUpdate.from_dict(_albums)
+
+        _apprise_notifications = d.pop("appriseNotifications", UNSET)
+        apprise_notifications: AppriseNotificationsUpdate | Unset
+        if isinstance(_apprise_notifications, Unset):
+            apprise_notifications = UNSET
+        else:
+            apprise_notifications = AppriseNotificationsUpdate.from_dict(_apprise_notifications)
 
         _avatar = d.pop("avatar", UNSET)
         avatar: AvatarUpdate | Unset
@@ -256,6 +273,7 @@ class UserPreferencesUpdateDto:
 
         user_preferences_update_dto = cls(
             albums=albums,
+            apprise_notifications=apprise_notifications,
             avatar=avatar,
             cast=cast,
             download=download,

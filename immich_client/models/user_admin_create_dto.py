@@ -17,11 +17,11 @@ class UserAdminCreateDto:
     """
     Attributes:
         email (str): User email
-        name (str): User name
-        password (str): User password
+        name (None | str): User name
         avatar_color (None | Unset | UserAvatarColor):
         is_admin (bool | Unset): Grant admin privileges
         notify (bool | Unset): Send notification email
+        password (str | Unset): User password (required unless OAuth is enabled)
         pin_code (None | str | Unset): PIN code Example: 123456.
         quota_size_in_bytes (int | None | Unset): Storage quota in bytes
         should_change_password (bool | Unset): Require password change on next login
@@ -29,11 +29,11 @@ class UserAdminCreateDto:
     """
 
     email: str
-    name: str
-    password: str
+    name: None | str
     avatar_color: None | Unset | UserAvatarColor = UNSET
     is_admin: bool | Unset = UNSET
     notify: bool | Unset = UNSET
+    password: str | Unset = UNSET
     pin_code: None | str | Unset = UNSET
     quota_size_in_bytes: int | None | Unset = UNSET
     should_change_password: bool | Unset = UNSET
@@ -43,9 +43,8 @@ class UserAdminCreateDto:
     def to_dict(self) -> dict[str, Any]:
         email = self.email
 
+        name: None | str
         name = self.name
-
-        password = self.password
 
         avatar_color: None | str | Unset
         if isinstance(self.avatar_color, Unset):
@@ -58,6 +57,8 @@ class UserAdminCreateDto:
         is_admin = self.is_admin
 
         notify = self.notify
+
+        password = self.password
 
         pin_code: None | str | Unset
         if isinstance(self.pin_code, Unset):
@@ -85,7 +86,6 @@ class UserAdminCreateDto:
             {
                 "email": email,
                 "name": name,
-                "password": password,
             }
         )
         if avatar_color is not UNSET:
@@ -94,6 +94,8 @@ class UserAdminCreateDto:
             field_dict["isAdmin"] = is_admin
         if notify is not UNSET:
             field_dict["notify"] = notify
+        if password is not UNSET:
+            field_dict["password"] = password
         if pin_code is not UNSET:
             field_dict["pinCode"] = pin_code
         if quota_size_in_bytes is not UNSET:
@@ -110,9 +112,12 @@ class UserAdminCreateDto:
         d = dict(src_dict)
         email = d.pop("email")
 
-        name = d.pop("name")
+        def _parse_name(data: object) -> None | str:
+            if data is None:
+                return data
+            return cast(None | str, data)
 
-        password = d.pop("password")
+        name = _parse_name(d.pop("name"))
 
         def _parse_avatar_color(data: object) -> None | Unset | UserAvatarColor:
             if data is None:
@@ -122,9 +127,9 @@ class UserAdminCreateDto:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                avatar_color_type_1 = UserAvatarColor(data)
+                avatar_color_type_0 = UserAvatarColor(data)
 
-                return avatar_color_type_1
+                return avatar_color_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             return cast(None | Unset | UserAvatarColor, data)
@@ -134,6 +139,8 @@ class UserAdminCreateDto:
         is_admin = d.pop("isAdmin", UNSET)
 
         notify = d.pop("notify", UNSET)
+
+        password = d.pop("password", UNSET)
 
         def _parse_pin_code(data: object) -> None | str | Unset:
             if data is None:
@@ -167,10 +174,10 @@ class UserAdminCreateDto:
         user_admin_create_dto = cls(
             email=email,
             name=name,
-            password=password,
             avatar_color=avatar_color,
             is_admin=is_admin,
             notify=notify,
+            password=password,
             pin_code=pin_code,
             quota_size_in_bytes=quota_size_in_bytes,
             should_change_password=should_change_password,

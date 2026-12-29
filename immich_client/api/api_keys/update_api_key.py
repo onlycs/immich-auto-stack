@@ -20,7 +20,7 @@ def _get_kwargs(
     headers: dict[str, Any] = {}
 
     _kwargs: dict[str, Any] = {
-        "method": "put",
+        "method": "patch",
         "url": "/api-keys/{id}".format(
             id=quote(str(id), safe=""),
         ),

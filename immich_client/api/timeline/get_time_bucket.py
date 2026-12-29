@@ -17,6 +17,7 @@ def _get_kwargs(
     *,
     album_id: UUID | Unset = UNSET,
     bbox: str | Unset = UNSET,
+    has_coordinates: bool | Unset = UNSET,
     is_favorite: bool | Unset = UNSET,
     is_trashed: bool | Unset = UNSET,
     key: str | Unset = UNSET,
@@ -41,6 +42,8 @@ def _get_kwargs(
     params["albumId"] = json_album_id
 
     params["bbox"] = bbox
+
+    params["hasCoordinates"] = has_coordinates
 
     params["isFavorite"] = is_favorite
 
@@ -132,6 +135,7 @@ def sync_detailed(
     client: AuthenticatedClient,
     album_id: UUID | Unset = UNSET,
     bbox: str | Unset = UNSET,
+    has_coordinates: bool | Unset = UNSET,
     is_favorite: bool | Unset = UNSET,
     is_trashed: bool | Unset = UNSET,
     key: str | Unset = UNSET,
@@ -154,6 +158,7 @@ def sync_detailed(
     Args:
         album_id (UUID | Unset):
         bbox (str | Unset):  Example: 11.075683,49.416711,11.117589,49.454875.
+        has_coordinates (bool | Unset):
         is_favorite (bool | Unset):
         is_trashed (bool | Unset):
         key (str | Unset):
@@ -180,6 +185,7 @@ def sync_detailed(
     kwargs = _get_kwargs(
         album_id=album_id,
         bbox=bbox,
+        has_coordinates=has_coordinates,
         is_favorite=is_favorite,
         is_trashed=is_trashed,
         key=key,
@@ -208,6 +214,7 @@ def sync(
     client: AuthenticatedClient,
     album_id: UUID | Unset = UNSET,
     bbox: str | Unset = UNSET,
+    has_coordinates: bool | Unset = UNSET,
     is_favorite: bool | Unset = UNSET,
     is_trashed: bool | Unset = UNSET,
     key: str | Unset = UNSET,
@@ -230,6 +237,7 @@ def sync(
     Args:
         album_id (UUID | Unset):
         bbox (str | Unset):  Example: 11.075683,49.416711,11.117589,49.454875.
+        has_coordinates (bool | Unset):
         is_favorite (bool | Unset):
         is_trashed (bool | Unset):
         key (str | Unset):
@@ -257,6 +265,7 @@ def sync(
         client=client,
         album_id=album_id,
         bbox=bbox,
+        has_coordinates=has_coordinates,
         is_favorite=is_favorite,
         is_trashed=is_trashed,
         key=key,
@@ -279,6 +288,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     album_id: UUID | Unset = UNSET,
     bbox: str | Unset = UNSET,
+    has_coordinates: bool | Unset = UNSET,
     is_favorite: bool | Unset = UNSET,
     is_trashed: bool | Unset = UNSET,
     key: str | Unset = UNSET,
@@ -301,6 +311,7 @@ async def asyncio_detailed(
     Args:
         album_id (UUID | Unset):
         bbox (str | Unset):  Example: 11.075683,49.416711,11.117589,49.454875.
+        has_coordinates (bool | Unset):
         is_favorite (bool | Unset):
         is_trashed (bool | Unset):
         key (str | Unset):
@@ -327,6 +338,7 @@ async def asyncio_detailed(
     kwargs = _get_kwargs(
         album_id=album_id,
         bbox=bbox,
+        has_coordinates=has_coordinates,
         is_favorite=is_favorite,
         is_trashed=is_trashed,
         key=key,
@@ -353,6 +365,7 @@ async def asyncio(
     client: AuthenticatedClient,
     album_id: UUID | Unset = UNSET,
     bbox: str | Unset = UNSET,
+    has_coordinates: bool | Unset = UNSET,
     is_favorite: bool | Unset = UNSET,
     is_trashed: bool | Unset = UNSET,
     key: str | Unset = UNSET,
@@ -375,6 +388,7 @@ async def asyncio(
     Args:
         album_id (UUID | Unset):
         bbox (str | Unset):  Example: 11.075683,49.416711,11.117589,49.454875.
+        has_coordinates (bool | Unset):
         is_favorite (bool | Unset):
         is_trashed (bool | Unset):
         key (str | Unset):
@@ -403,6 +417,7 @@ async def asyncio(
             client=client,
             album_id=album_id,
             bbox=bbox,
+            has_coordinates=has_coordinates,
             is_favorite=is_favorite,
             is_trashed=is_trashed,
             key=key,

@@ -8,6 +8,7 @@ from attrs import field as _attrs_field
 
 if TYPE_CHECKING:
     from ..models.albums_response import AlbumsResponse
+    from ..models.apprise_notifications_response import AppriseNotificationsResponse
     from ..models.cast_response import CastResponse
     from ..models.download_response import DownloadResponse
     from ..models.email_notifications_response import EmailNotificationsResponse
@@ -29,6 +30,7 @@ class UserPreferencesResponseDto:
     """
     Attributes:
         albums (AlbumsResponse):
+        apprise_notifications (AppriseNotificationsResponse):
         cast (CastResponse):
         download (DownloadResponse):
         email_notifications (EmailNotificationsResponse):
@@ -43,6 +45,7 @@ class UserPreferencesResponseDto:
     """
 
     albums: AlbumsResponse
+    apprise_notifications: AppriseNotificationsResponse
     cast: CastResponse
     download: DownloadResponse
     email_notifications: EmailNotificationsResponse
@@ -58,6 +61,8 @@ class UserPreferencesResponseDto:
 
     def to_dict(self) -> dict[str, Any]:
         albums = self.albums.to_dict()
+
+        apprise_notifications = self.apprise_notifications.to_dict()
 
         cast = self.cast.to_dict()
 
@@ -86,6 +91,7 @@ class UserPreferencesResponseDto:
         field_dict.update(
             {
                 "albums": albums,
+                "appriseNotifications": apprise_notifications,
                 "cast": cast,
                 "download": download,
                 "emailNotifications": email_notifications,
@@ -105,6 +111,7 @@ class UserPreferencesResponseDto:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.albums_response import AlbumsResponse  # noqa: PLC0415
+        from ..models.apprise_notifications_response import AppriseNotificationsResponse  # noqa: PLC0415
         from ..models.cast_response import CastResponse  # noqa: PLC0415
         from ..models.download_response import DownloadResponse  # noqa: PLC0415
         from ..models.email_notifications_response import EmailNotificationsResponse  # noqa: PLC0415
@@ -119,6 +126,8 @@ class UserPreferencesResponseDto:
 
         d = dict(src_dict)
         albums = AlbumsResponse.from_dict(d.pop("albums"))
+
+        apprise_notifications = AppriseNotificationsResponse.from_dict(d.pop("appriseNotifications"))
 
         cast = CastResponse.from_dict(d.pop("cast"))
 
@@ -144,6 +153,7 @@ class UserPreferencesResponseDto:
 
         user_preferences_response_dto = cls(
             albums=albums,
+            apprise_notifications=apprise_notifications,
             cast=cast,
             download=download,
             email_notifications=email_notifications,

@@ -21,6 +21,7 @@ class UpdateAlbumDto:
         album_thumbnail_asset_id (UUID | Unset): Album thumbnail asset ID
         description (None | str | Unset): Album description
         is_activity_enabled (bool | Unset): Enable activity feed
+        is_pinned (bool | Unset): Is album pinned
         order (AssetOrder | Unset): Asset sort order
     """
 
@@ -28,6 +29,7 @@ class UpdateAlbumDto:
     album_thumbnail_asset_id: UUID | Unset = UNSET
     description: None | str | Unset = UNSET
     is_activity_enabled: bool | Unset = UNSET
+    is_pinned: bool | Unset = UNSET
     order: AssetOrder | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -46,6 +48,8 @@ class UpdateAlbumDto:
 
         is_activity_enabled = self.is_activity_enabled
 
+        is_pinned = self.is_pinned
+
         order: str | Unset = UNSET
         if not isinstance(self.order, Unset):
             order = self.order.value
@@ -61,6 +65,8 @@ class UpdateAlbumDto:
             field_dict["description"] = description
         if is_activity_enabled is not UNSET:
             field_dict["isActivityEnabled"] = is_activity_enabled
+        if is_pinned is not UNSET:
+            field_dict["isPinned"] = is_pinned
         if order is not UNSET:
             field_dict["order"] = order
 
@@ -89,6 +95,8 @@ class UpdateAlbumDto:
 
         is_activity_enabled = d.pop("isActivityEnabled", UNSET)
 
+        is_pinned = d.pop("isPinned", UNSET)
+
         _order = d.pop("order", UNSET)
         order: AssetOrder | Unset
         if isinstance(_order, Unset):
@@ -101,6 +109,7 @@ class UpdateAlbumDto:
             album_thumbnail_asset_id=album_thumbnail_asset_id,
             description=description,
             is_activity_enabled=is_activity_enabled,
+            is_pinned=is_pinned,
             order=order,
         )
 

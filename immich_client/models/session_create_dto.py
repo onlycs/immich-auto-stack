@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -15,20 +15,28 @@ T = TypeVar("T", bound="SessionCreateDto")
 class SessionCreateDto:
     """
     Attributes:
-        device_os (str | Unset): Device OS
-        device_type (str | Unset): Device type
+        device_os (None | str | Unset): Device OS
+        device_type (None | str | Unset): Device type
         duration (int | Unset): Session duration in seconds
     """
 
-    device_os: str | Unset = UNSET
-    device_type: str | Unset = UNSET
+    device_os: None | str | Unset = UNSET
+    device_type: None | str | Unset = UNSET
     duration: int | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        device_os = self.device_os
+        device_os: None | str | Unset
+        if isinstance(self.device_os, Unset):
+            device_os = UNSET
+        else:
+            device_os = self.device_os
 
-        device_type = self.device_type
+        device_type: None | str | Unset
+        if isinstance(self.device_type, Unset):
+            device_type = UNSET
+        else:
+            device_type = self.device_type
 
         duration = self.duration
 
@@ -47,9 +55,24 @@ class SessionCreateDto:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        device_os = d.pop("deviceOS", UNSET)
 
-        device_type = d.pop("deviceType", UNSET)
+        def _parse_device_os(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        device_os = _parse_device_os(d.pop("deviceOS", UNSET))
+
+        def _parse_device_type(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        device_type = _parse_device_type(d.pop("deviceType", UNSET))
 
         duration = d.pop("duration", UNSET)
 

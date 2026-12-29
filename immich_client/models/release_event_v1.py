@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -23,14 +23,14 @@ class ReleaseEventV1:
         is_available (bool): Whether a new version is available
         release_version (ServerVersionResponseDto):
         server_version (ServerVersionResponseDto):
-        type_ (ReleaseType):
+        type_ (None | ReleaseType): Release type
     """
 
     checked_at: str
     is_available: bool
     release_version: ServerVersionResponseDto
     server_version: ServerVersionResponseDto
-    type_: ReleaseType
+    type_: None | ReleaseType
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -42,7 +42,11 @@ class ReleaseEventV1:
 
         server_version = self.server_version.to_dict()
 
-        type_ = self.type_.value
+        type_: None | str
+        if isinstance(self.type_, ReleaseType):
+            type_ = self.type_.value
+        else:
+            type_ = self.type_
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -71,7 +75,20 @@ class ReleaseEventV1:
 
         server_version = ServerVersionResponseDto.from_dict(d.pop("serverVersion"))
 
-        type_ = ReleaseType(d.pop("type"))
+        def _parse_type_(data: object) -> None | ReleaseType:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                type_type_0 = ReleaseType(data)
+
+                return type_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | ReleaseType, data)
+
+        type_ = _parse_type_(d.pop("type"))
 
         release_event_v1 = cls(
             checked_at=checked_at,

@@ -25,11 +25,11 @@ class PersonResponseDto:
         birth_date (datetime.date | None): Person date of birth
         id (UUID): Person ID
         is_hidden (bool): Is hidden
-        name (str): Person name
+        name (None | str): Person name
         other_people (list[PersonOtherResponseDto]):
         shared_by (list[PeopleUserResponseDto]): Users that gave the current user access to this person
         shared_with (list[PeopleUserResponseDto]): Users the current user gave access to this person
-        thumbnail_path (str): Thumbnail path
+        thumbnail_path (None | str): Thumbnail path
         color (str | Unset): Person color (hex)
         is_favorite (bool | Unset): Is favorite
         updated_at (datetime.datetime | Unset): Last update date
@@ -38,11 +38,11 @@ class PersonResponseDto:
     birth_date: datetime.date | None
     id: UUID
     is_hidden: bool
-    name: str
+    name: None | str
     other_people: list[PersonOtherResponseDto]
     shared_by: list[PeopleUserResponseDto]
     shared_with: list[PeopleUserResponseDto]
-    thumbnail_path: str
+    thumbnail_path: None | str
     color: str | Unset = UNSET
     is_favorite: bool | Unset = UNSET
     updated_at: datetime.datetime | Unset = UNSET
@@ -59,6 +59,7 @@ class PersonResponseDto:
 
         is_hidden = self.is_hidden
 
+        name: None | str
         name = self.name
 
         other_people = []
@@ -76,6 +77,7 @@ class PersonResponseDto:
             shared_with_item = shared_with_item_data.to_dict()
             shared_with.append(shared_with_item)
 
+        thumbnail_path: None | str
         thumbnail_path = self.thumbnail_path
 
         color = self.color
@@ -135,7 +137,12 @@ class PersonResponseDto:
 
         is_hidden = d.pop("isHidden")
 
-        name = d.pop("name")
+        def _parse_name(data: object) -> None | str:
+            if data is None:
+                return data
+            return cast(None | str, data)
+
+        name = _parse_name(d.pop("name"))
 
         other_people = []
         _other_people = d.pop("otherPeople")
@@ -158,7 +165,12 @@ class PersonResponseDto:
 
             shared_with.append(shared_with_item)
 
-        thumbnail_path = d.pop("thumbnailPath")
+        def _parse_thumbnail_path(data: object) -> None | str:
+            if data is None:
+                return data
+            return cast(None | str, data)
+
+        thumbnail_path = _parse_thumbnail_path(d.pop("thumbnailPath"))
 
         color = d.pop("color", UNSET)
 

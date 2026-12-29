@@ -7,38 +7,38 @@ from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 if TYPE_CHECKING:
-    from ..models.search_facet_count_response_dto import SearchFacetCountResponseDto
+    from ..models.validation_issue_dto import ValidationIssueDto
 
 
-T = TypeVar("T", bound="SearchFacetResponseDto")
+T = TypeVar("T", bound="ValidationErrorResponseDto")
 
 
 @_attrs_define
-class SearchFacetResponseDto:
+class ValidationErrorResponseDto:
     """
     Attributes:
-        counts (list[SearchFacetCountResponseDto]):
-        field_name (str): Facet field name
+        errors (list[ValidationIssueDto]): Validation issues
+        message (str): Error message
     """
 
-    counts: list[SearchFacetCountResponseDto]
-    field_name: str
+    errors: list[ValidationIssueDto]
+    message: str
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        counts = []
-        for counts_item_data in self.counts:
-            counts_item = counts_item_data.to_dict()
-            counts.append(counts_item)
+        errors = []
+        for errors_item_data in self.errors:
+            errors_item = errors_item_data.to_dict()
+            errors.append(errors_item)
 
-        field_name = self.field_name
+        message = self.message
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
-                "counts": counts,
-                "fieldName": field_name,
+                "errors": errors,
+                "message": message,
             }
         )
 
@@ -46,25 +46,25 @@ class SearchFacetResponseDto:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.search_facet_count_response_dto import SearchFacetCountResponseDto  # noqa: PLC0415
+        from ..models.validation_issue_dto import ValidationIssueDto  # noqa: PLC0415
 
         d = dict(src_dict)
-        counts = []
-        _counts = d.pop("counts")
-        for counts_item_data in _counts:
-            counts_item = SearchFacetCountResponseDto.from_dict(counts_item_data)
+        errors = []
+        _errors = d.pop("errors")
+        for errors_item_data in _errors:
+            errors_item = ValidationIssueDto.from_dict(errors_item_data)
 
-            counts.append(counts_item)
+            errors.append(errors_item)
 
-        field_name = d.pop("fieldName")
+        message = d.pop("message")
 
-        search_facet_response_dto = cls(
-            counts=counts,
-            field_name=field_name,
+        validation_error_response_dto = cls(
+            errors=errors,
+            message=message,
         )
 
-        search_facet_response_dto.additional_properties = d
-        return search_facet_response_dto
+        validation_error_response_dto.additional_properties = d
+        return validation_error_response_dto
 
     @property
     def additional_keys(self) -> list[str]:

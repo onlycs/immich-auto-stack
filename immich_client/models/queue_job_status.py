@@ -6,7 +6,6 @@ class QueueJobStatus(StrEnum):
     COMPLETED = "completed"
     DELAYED = "delayed"
     FAILED = "failed"
-    PAUSED = "paused"
     WAITING = "waiting"
 
     def __str__(self) -> str:

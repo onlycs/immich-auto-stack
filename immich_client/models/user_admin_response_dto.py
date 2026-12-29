@@ -30,10 +30,10 @@ class UserAdminResponseDto:
         id (UUID): User ID
         is_admin (bool): Is admin user
         license_ (None | UserLicense):
-        name (str): User name
-        oauth_id (str): OAuth ID
+        name (None | str): User name
+        oauth_id (None | str): OAuth ID
         profile_changed_at (datetime.datetime): Profile change date
-        profile_image_path (str): Profile image path
+        profile_image_path (None | str): Profile image path
         quota_size_in_bytes (int | None): Storage quota in bytes
         quota_usage_in_bytes (int | None): Storage usage in bytes
         should_change_password (bool): Require password change on next login
@@ -50,10 +50,10 @@ class UserAdminResponseDto:
     id: UUID
     is_admin: bool
     license_: None | UserLicense
-    name: str
-    oauth_id: str
+    name: None | str
+    oauth_id: None | str
     profile_changed_at: datetime.datetime
-    profile_image_path: str
+    profile_image_path: None | str
     quota_size_in_bytes: int | None
     quota_usage_in_bytes: int | None
     should_change_password: bool
@@ -89,12 +89,15 @@ class UserAdminResponseDto:
         else:
             license_ = self.license_
 
+        name: None | str
         name = self.name
 
+        oauth_id: None | str
         oauth_id = self.oauth_id
 
         profile_changed_at = self.profile_changed_at.isoformat()
 
+        profile_image_path: None | str
         profile_image_path = self.profile_image_path
 
         quota_size_in_bytes: int | None
@@ -177,22 +180,37 @@ class UserAdminResponseDto:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                license_type_1 = UserLicense.from_dict(data)
+                license_type_0 = UserLicense.from_dict(data)
 
-                return license_type_1
+                return license_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             return cast(None | UserLicense, data)
 
         license_ = _parse_license_(d.pop("license"))
 
-        name = d.pop("name")
+        def _parse_name(data: object) -> None | str:
+            if data is None:
+                return data
+            return cast(None | str, data)
 
-        oauth_id = d.pop("oauthId")
+        name = _parse_name(d.pop("name"))
+
+        def _parse_oauth_id(data: object) -> None | str:
+            if data is None:
+                return data
+            return cast(None | str, data)
+
+        oauth_id = _parse_oauth_id(d.pop("oauthId"))
 
         profile_changed_at = datetime.datetime.fromisoformat(d.pop("profileChangedAt"))
 
-        profile_image_path = d.pop("profileImagePath")
+        def _parse_profile_image_path(data: object) -> None | str:
+            if data is None:
+                return data
+            return cast(None | str, data)
+
+        profile_image_path = _parse_profile_image_path(d.pop("profileImagePath"))
 
         def _parse_quota_size_in_bytes(data: object) -> int | None:
             if data is None:

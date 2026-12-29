@@ -17,6 +17,7 @@ class AdminConfigNightlyTasksDto:
         database_cleanup (bool): Database cleanup
         generate_memories (bool): Generate memories
         missing_thumbnails (bool): Missing thumbnails
+        remove_stale_uploads (bool): Remove stale uploads
         start_time (str): Start time (HH:MM)
         sync_quota_usage (bool): Sync quota usage
     """
@@ -25,6 +26,7 @@ class AdminConfigNightlyTasksDto:
     database_cleanup: bool
     generate_memories: bool
     missing_thumbnails: bool
+    remove_stale_uploads: bool
     start_time: str
     sync_quota_usage: bool
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -38,6 +40,8 @@ class AdminConfigNightlyTasksDto:
 
         missing_thumbnails = self.missing_thumbnails
 
+        remove_stale_uploads = self.remove_stale_uploads
+
         start_time = self.start_time
 
         sync_quota_usage = self.sync_quota_usage
@@ -50,6 +54,7 @@ class AdminConfigNightlyTasksDto:
                 "databaseCleanup": database_cleanup,
                 "generateMemories": generate_memories,
                 "missingThumbnails": missing_thumbnails,
+                "removeStaleUploads": remove_stale_uploads,
                 "startTime": start_time,
                 "syncQuotaUsage": sync_quota_usage,
             }
@@ -68,6 +73,8 @@ class AdminConfigNightlyTasksDto:
 
         missing_thumbnails = d.pop("missingThumbnails")
 
+        remove_stale_uploads = d.pop("removeStaleUploads")
+
         start_time = d.pop("startTime")
 
         sync_quota_usage = d.pop("syncQuotaUsage")
@@ -77,6 +84,7 @@ class AdminConfigNightlyTasksDto:
             database_cleanup=database_cleanup,
             generate_memories=generate_memories,
             missing_thumbnails=missing_thumbnails,
+            remove_stale_uploads=remove_stale_uploads,
             start_time=start_time,
             sync_quota_usage=sync_quota_usage,
         )

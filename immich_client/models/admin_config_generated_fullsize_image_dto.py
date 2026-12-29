@@ -6,6 +6,7 @@ from typing import Any, TypeVar
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
+from ..models.image_effort import ImageEffort
 from ..models.image_format import ImageFormat
 from ..types import UNSET, Unset
 
@@ -16,12 +17,14 @@ T = TypeVar("T", bound="AdminConfigGeneratedFullsizeImageDto")
 class AdminConfigGeneratedFullsizeImageDto:
     """
     Attributes:
+        effort (ImageEffort): Image effort
         enabled (bool): Enabled
         format_ (ImageFormat): Image format
         quality (int): Quality
         progressive (bool | Unset): Progressive
     """
 
+    effort: ImageEffort
     enabled: bool
     format_: ImageFormat
     quality: int
@@ -29,6 +32,8 @@ class AdminConfigGeneratedFullsizeImageDto:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        effort = self.effort.value
+
         enabled = self.enabled
 
         format_ = self.format_.value
@@ -41,6 +46,7 @@ class AdminConfigGeneratedFullsizeImageDto:
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
+                "effort": effort,
                 "enabled": enabled,
                 "format": format_,
                 "quality": quality,
@@ -54,6 +60,8 @@ class AdminConfigGeneratedFullsizeImageDto:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
+        effort = ImageEffort(d.pop("effort"))
+
         enabled = d.pop("enabled")
 
         format_ = ImageFormat(d.pop("format"))
@@ -63,6 +71,7 @@ class AdminConfigGeneratedFullsizeImageDto:
         progressive = d.pop("progressive", UNSET)
 
         admin_config_generated_fullsize_image_dto = cls(
+            effort=effort,
             enabled=enabled,
             format_=format_,
             quality=quality,

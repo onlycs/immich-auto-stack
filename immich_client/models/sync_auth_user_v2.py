@@ -181,9 +181,9 @@ class SyncAuthUserV2:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                avatar_color_type_1 = UserAvatarColor(data)
+                avatar_color_type_0 = UserAvatarColor(data)
 
-                return avatar_color_type_1
+                return avatar_color_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             return cast(None | Unset | UserAvatarColor, data)

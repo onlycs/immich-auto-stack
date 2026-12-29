@@ -21,7 +21,7 @@ class SharedLinkCreateDto:
         type_ (SharedLinkType): Shared link type
         album_id (UUID | Unset): Album ID (for album sharing)
         allow_download (bool | Unset): Allow downloads Default: True.
-        allow_upload (bool | Unset): Allow uploads
+        allow_upload (bool | Unset): Allow uploads Default: False.
         asset_ids (list[UUID] | Unset): Asset IDs (for individual assets)
         description (None | str | Unset): Link description
         expires_at (datetime.datetime | None | Unset): Expiration date Example: 2024-01-01T00:00:00.000Z.
@@ -33,7 +33,7 @@ class SharedLinkCreateDto:
     type_: SharedLinkType
     album_id: UUID | Unset = UNSET
     allow_download: bool | Unset = True
-    allow_upload: bool | Unset = UNSET
+    allow_upload: bool | Unset = False
     asset_ids: list[UUID] | Unset = UNSET
     description: None | str | Unset = UNSET
     expires_at: datetime.datetime | None | Unset = UNSET

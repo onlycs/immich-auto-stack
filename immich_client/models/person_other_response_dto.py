@@ -17,13 +17,13 @@ class PersonOtherResponseDto:
     """
     Attributes:
         birth_date (None | str):
-        name (str):
+        name (None | str):
         role (PersonUserRole): Levels of access for managing people resources on behalf of another user.
         shared_by_id (UUID):
     """
 
     birth_date: None | str
-    name: str
+    name: None | str
     role: PersonUserRole
     shared_by_id: UUID
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -32,6 +32,7 @@ class PersonOtherResponseDto:
         birth_date: None | str
         birth_date = self.birth_date
 
+        name: None | str
         name = self.name
 
         role = self.role.value
@@ -62,7 +63,12 @@ class PersonOtherResponseDto:
 
         birth_date = _parse_birth_date(d.pop("birthDate"))
 
-        name = d.pop("name")
+        def _parse_name(data: object) -> None | str:
+            if data is None:
+                return data
+            return cast(None | str, data)
+
+        name = _parse_name(d.pop("name"))
 
         role = PersonUserRole(d.pop("role"))
 

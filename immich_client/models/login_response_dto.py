@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -17,8 +17,8 @@ class LoginResponseDto:
         access_token (str): Access token
         is_admin (bool): Is admin user
         is_onboarded (bool): Is onboarded
-        name (str): User name
-        profile_image_path (str): Profile image path
+        name (None | str): User name
+        profile_image_path (None | str): Profile image path
         should_change_password (bool): Should change password
         user_email (str): User email
         user_id (UUID): User ID
@@ -27,8 +27,8 @@ class LoginResponseDto:
     access_token: str
     is_admin: bool
     is_onboarded: bool
-    name: str
-    profile_image_path: str
+    name: None | str
+    profile_image_path: None | str
     should_change_password: bool
     user_email: str
     user_id: UUID
@@ -41,8 +41,10 @@ class LoginResponseDto:
 
         is_onboarded = self.is_onboarded
 
+        name: None | str
         name = self.name
 
+        profile_image_path: None | str
         profile_image_path = self.profile_image_path
 
         should_change_password = self.should_change_password
@@ -77,9 +79,19 @@ class LoginResponseDto:
 
         is_onboarded = d.pop("isOnboarded")
 
-        name = d.pop("name")
+        def _parse_name(data: object) -> None | str:
+            if data is None:
+                return data
+            return cast(None | str, data)
 
-        profile_image_path = d.pop("profileImagePath")
+        name = _parse_name(d.pop("name"))
+
+        def _parse_profile_image_path(data: object) -> None | str:
+            if data is None:
+                return data
+            return cast(None | str, data)
+
+        profile_image_path = _parse_profile_image_path(d.pop("profileImagePath"))
 
         should_change_password = d.pop("shouldChangePassword")
 

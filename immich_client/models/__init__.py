@@ -4,6 +4,7 @@ from .activity_create_dto import ActivityCreateDto
 from .activity_response_dto import ActivityResponseDto
 from .activity_statistics_response_dto import ActivityStatisticsResponseDto
 from .add_users_dto import AddUsersDto
+from .admin_config_apprise_dto import AdminConfigAppriseDto
 from .admin_config_backups_dto import AdminConfigBackupsDto
 from .admin_config_clip_dto import AdminConfigClipDto
 from .admin_config_database_backup_dto import AdminConfigDatabaseBackupDto
@@ -13,6 +14,8 @@ from .admin_config_f_fmpeg_dto import AdminConfigFFmpegDto
 from .admin_config_f_fmpeg_realtime_dto import AdminConfigFFmpegRealtimeDto
 from .admin_config_faces_dto import AdminConfigFacesDto
 from .admin_config_facial_recognition_dto import AdminConfigFacialRecognitionDto
+from .admin_config_field_dto import AdminConfigFieldDto
+from .admin_config_field_source_dto import AdminConfigFieldSourceDto
 from .admin_config_generated_fullsize_image_dto import AdminConfigGeneratedFullsizeImageDto
 from .admin_config_generated_image_dto import AdminConfigGeneratedImageDto
 from .admin_config_image_dto import AdminConfigImageDto
@@ -45,8 +48,10 @@ from .admin_config_template_emails_dto import AdminConfigTemplateEmailsDto
 from .admin_config_templates_dto import AdminConfigTemplatesDto
 from .admin_config_theme_dto import AdminConfigThemeDto
 from .admin_config_trash_dto import AdminConfigTrashDto
+from .admin_config_upload_dto import AdminConfigUploadDto
 from .admin_config_user_dto import AdminConfigUserDto
 from .admin_onboarding_update_dto import AdminOnboardingUpdateDto
+from .album_contribution_response_dto import AlbumContributionResponseDto
 from .album_response_dto import AlbumResponseDto
 from .album_statistics_response_dto import AlbumStatisticsResponseDto
 from .album_user_add_dto import AlbumUserAddDto
@@ -61,6 +66,9 @@ from .api_key_create_dto import ApiKeyCreateDto
 from .api_key_create_response_dto import ApiKeyCreateResponseDto
 from .api_key_response_dto import ApiKeyResponseDto
 from .api_key_update_dto import ApiKeyUpdateDto
+from .apprise_notifications_response import AppriseNotificationsResponse
+from .apprise_notifications_update import AppriseNotificationsUpdate
+from .apprise_tags_response_dto import AppriseTagsResponseDto
 from .asset_bulk_delete_dto import AssetBulkDeleteDto
 from .asset_bulk_update_dto import AssetBulkUpdateDto
 from .asset_bulk_upload_check_dto import AssetBulkUploadCheckDto
@@ -112,6 +120,9 @@ from .asset_type_enum import AssetTypeEnum
 from .asset_upload_action import AssetUploadAction
 from .asset_visibility import AssetVisibility
 from .audio_codec import AudioCodec
+from .auth_code_create_dto import AuthCodeCreateDto
+from .auth_code_exchange_dto import AuthCodeExchangeDto
+from .auth_code_response_dto import AuthCodeResponseDto
 from .auth_status_response_dto import AuthStatusResponseDto
 from .avatar_update import AvatarUpdate
 from .bool_filter import BoolFilter
@@ -127,6 +138,7 @@ from .change_password_dto import ChangePasswordDto
 from .cluster_group_request_create_dto import ClusterGroupRequestCreateDto
 from .cluster_group_request_response_dto import ClusterGroupRequestResponseDto
 from .colorspace import Colorspace
+from .config_source import ConfigSource
 from .contributor_count_response_dto import ContributorCountResponseDto
 from .cq_mode import CQMode
 from .create_album_dto import CreateAlbumDto
@@ -151,6 +163,7 @@ from .duplicate_resolve_group_dto import DuplicateResolveGroupDto
 from .duplicate_response_dto import DuplicateResponseDto
 from .email_notifications_response import EmailNotificationsResponse
 from .email_notifications_update import EmailNotificationsUpdate
+from .email_template import EmailTemplate
 from .enum_filter_asset_type import EnumFilterAssetType
 from .enum_filter_asset_visibility import EnumFilterAssetVisibility
 from .exif_response_dto import ExifResponseDto
@@ -161,6 +174,7 @@ from .hls_video_resolution import HlsVideoResolution
 from .id_filter import IdFilter
 from .id_filter_nullable import IdFilterNullable
 from .ids_filter import IdsFilter
+from .image_effort import ImageEffort
 from .image_format import ImageFormat
 from .integrity_report import IntegrityReport
 from .integrity_report_response_dto import IntegrityReportResponseDto
@@ -292,14 +306,12 @@ from .recently_added_update import RecentlyAddedUpdate
 from .release_channel import ReleaseChannel
 from .release_event_v1 import ReleaseEventV1
 from .release_type import ReleaseType
+from .resume_upload_upload_complete import ResumeUploadUploadComplete
 from .reverse_geocoding_state_response_dto import ReverseGeocodingStateResponseDto
 from .rotate_parameters import RotateParameters
-from .search_album_response_dto import SearchAlbumResponseDto
 from .search_asset_response_dto import SearchAssetResponseDto
 from .search_explore_item import SearchExploreItem
 from .search_explore_response_dto import SearchExploreResponseDto
-from .search_facet_count_response_dto import SearchFacetCountResponseDto
-from .search_facet_response_dto import SearchFacetResponseDto
 from .search_filter import SearchFilter
 from .search_filter_branch import SearchFilterBranch
 from .search_order import SearchOrder
@@ -338,8 +350,13 @@ from .source_type import SourceType
 from .stack_create_dto import StackCreateDto
 from .stack_response_dto import StackResponseDto
 from .stack_update_dto import StackUpdateDto
+from .start_upload_upload_complete import StartUploadUploadComplete
 from .statistics_search_dto import StatisticsSearchDto
 from .storage_folder import StorageFolder
+from .storage_template_options_response_dto import StorageTemplateOptionsResponseDto
+from .storage_template_preset_dto import StorageTemplatePresetDto
+from .storage_template_preview_dto import StorageTemplatePreviewDto
+from .storage_template_preview_response_dto import StorageTemplatePreviewResponseDto
 from .string_filter import StringFilter
 from .string_filter_nullable import StringFilterNullable
 from .string_pattern_filter import StringPatternFilter
@@ -355,6 +372,7 @@ from .sync_album_user_delete_v1 import SyncAlbumUserDeleteV1
 from .sync_album_user_v1 import SyncAlbumUserV1
 from .sync_album_v1 import SyncAlbumV1
 from .sync_album_v2 import SyncAlbumV2
+from .sync_album_v3 import SyncAlbumV3
 from .sync_asset_delete_v1 import SyncAssetDeleteV1
 from .sync_asset_edit_delete_v1 import SyncAssetEditDeleteV1
 from .sync_asset_edit_v1 import SyncAssetEditV1
@@ -383,6 +401,7 @@ from .sync_memory_v2 import SyncMemoryV2
 from .sync_memory_v2_data import SyncMemoryV2Data
 from .sync_partner_delete_v1 import SyncPartnerDeleteV1
 from .sync_partner_v1 import SyncPartnerV1
+from .sync_pending_reset_v1 import SyncPendingResetV1
 from .sync_person_delete_v1 import SyncPersonDeleteV1
 from .sync_person_v1 import SyncPersonV1
 from .sync_request_type import SyncRequestType
@@ -402,6 +421,8 @@ from .tag_create_dto import TagCreateDto
 from .tag_response_dto import TagResponseDto
 from .tag_update_dto import TagUpdateDto
 from .tag_upsert_dto import TagUpsertDto
+from .tags_for_assets_dto import TagsForAssetsDto
+from .tags_for_assets_response_dto import TagsForAssetsResponseDto
 from .tags_response import TagsResponse
 from .tags_update import TagsUpdate
 from .template_dto import TemplateDto
@@ -417,12 +438,14 @@ from .update_album_dto import UpdateAlbumDto
 from .update_album_user_dto import UpdateAlbumUserDto
 from .update_asset_dto import UpdateAssetDto
 from .update_library_dto import UpdateLibraryDto
+from .upload_asset_data import UploadAssetData
 from .usage_by_user_dto import UsageByUserDto
 from .user_admin_create_dto import UserAdminCreateDto
 from .user_admin_delete_dto import UserAdminDeleteDto
 from .user_admin_response_dto import UserAdminResponseDto
 from .user_admin_update_dto import UserAdminUpdateDto
 from .user_avatar_color import UserAvatarColor
+from .user_config_apprise_dto import UserConfigAppriseDto
 from .user_config_clip_dto import UserConfigClipDto
 from .user_config_dto import UserConfigDto
 from .user_config_duplicate_detection_dto import UserConfigDuplicateDetectionDto
@@ -455,6 +478,10 @@ from .validate_access_token_response_dto import ValidateAccessTokenResponseDto
 from .validate_library_dto import ValidateLibraryDto
 from .validate_library_import_path_response_dto import ValidateLibraryImportPathResponseDto
 from .validate_library_response_dto import ValidateLibraryResponseDto
+from .validation_error_response_dto import ValidationErrorResponseDto
+from .validation_format import ValidationFormat
+from .validation_issue_code import ValidationIssueCode
+from .validation_issue_dto import ValidationIssueDto
 from .version_check_state_response_dto import VersionCheckStateResponseDto
 from .video_codec import VideoCodec
 from .video_container import VideoContainer
@@ -478,6 +505,7 @@ __all__ = (
     "ActivityResponseDto",
     "ActivityStatisticsResponseDto",
     "AddUsersDto",
+    "AdminConfigAppriseDto",
     "AdminConfigBackupsDto",
     "AdminConfigClipDto",
     "AdminConfigDatabaseBackupDto",
@@ -487,6 +515,8 @@ __all__ = (
     "AdminConfigFacialRecognitionDto",
     "AdminConfigFFmpegDto",
     "AdminConfigFFmpegRealtimeDto",
+    "AdminConfigFieldDto",
+    "AdminConfigFieldSourceDto",
     "AdminConfigGeneratedFullsizeImageDto",
     "AdminConfigGeneratedImageDto",
     "AdminConfigImageDto",
@@ -519,8 +549,10 @@ __all__ = (
     "AdminConfigTemplatesDto",
     "AdminConfigThemeDto",
     "AdminConfigTrashDto",
+    "AdminConfigUploadDto",
     "AdminConfigUserDto",
     "AdminOnboardingUpdateDto",
+    "AlbumContributionResponseDto",
     "AlbumResponseDto",
     "AlbumsAddAssetsDto",
     "AlbumsAddAssetsResponseDto",
@@ -535,6 +567,9 @@ __all__ = (
     "ApiKeyCreateResponseDto",
     "ApiKeyResponseDto",
     "ApiKeyUpdateDto",
+    "AppriseNotificationsResponse",
+    "AppriseNotificationsUpdate",
+    "AppriseTagsResponseDto",
     "AssetBulkDeleteDto",
     "AssetBulkUpdateDto",
     "AssetBulkUploadCheckDto",
@@ -586,6 +621,9 @@ __all__ = (
     "AssetUploadAction",
     "AssetVisibility",
     "AudioCodec",
+    "AuthCodeCreateDto",
+    "AuthCodeExchangeDto",
+    "AuthCodeResponseDto",
     "AuthStatusResponseDto",
     "AvatarUpdate",
     "BoolFilter",
@@ -601,6 +639,7 @@ __all__ = (
     "ClusterGroupRequestCreateDto",
     "ClusterGroupRequestResponseDto",
     "Colorspace",
+    "ConfigSource",
     "ContributorCountResponseDto",
     "CQMode",
     "CreateAlbumDto",
@@ -625,6 +664,7 @@ __all__ = (
     "DuplicateResponseDto",
     "EmailNotificationsResponse",
     "EmailNotificationsUpdate",
+    "EmailTemplate",
     "EnumFilterAssetType",
     "EnumFilterAssetVisibility",
     "ExifResponseDto",
@@ -635,6 +675,7 @@ __all__ = (
     "IdFilter",
     "IdFilterNullable",
     "IdsFilter",
+    "ImageEffort",
     "ImageFormat",
     "IntegrityReport",
     "IntegrityReportResponseDto",
@@ -766,14 +807,12 @@ __all__ = (
     "ReleaseChannel",
     "ReleaseEventV1",
     "ReleaseType",
+    "ResumeUploadUploadComplete",
     "ReverseGeocodingStateResponseDto",
     "RotateParameters",
-    "SearchAlbumResponseDto",
     "SearchAssetResponseDto",
     "SearchExploreItem",
     "SearchExploreResponseDto",
-    "SearchFacetCountResponseDto",
-    "SearchFacetResponseDto",
     "SearchFilter",
     "SearchFilterBranch",
     "SearchOrder",
@@ -812,8 +851,13 @@ __all__ = (
     "StackCreateDto",
     "StackResponseDto",
     "StackUpdateDto",
+    "StartUploadUploadComplete",
     "StatisticsSearchDto",
     "StorageFolder",
+    "StorageTemplateOptionsResponseDto",
+    "StorageTemplatePresetDto",
+    "StorageTemplatePreviewDto",
+    "StorageTemplatePreviewResponseDto",
     "StringFilter",
     "StringFilterNullable",
     "StringPatternFilter",
@@ -829,6 +873,7 @@ __all__ = (
     "SyncAlbumUserV1",
     "SyncAlbumV1",
     "SyncAlbumV2",
+    "SyncAlbumV3",
     "SyncAssetDeleteV1",
     "SyncAssetEditDeleteV1",
     "SyncAssetEditV1",
@@ -857,6 +902,7 @@ __all__ = (
     "SyncMemoryV2Data",
     "SyncPartnerDeleteV1",
     "SyncPartnerV1",
+    "SyncPendingResetV1",
     "SyncPersonDeleteV1",
     "SyncPersonV1",
     "SyncRequestType",
@@ -874,6 +920,8 @@ __all__ = (
     "TagBulkAssetsResponseDto",
     "TagCreateDto",
     "TagResponseDto",
+    "TagsForAssetsDto",
+    "TagsForAssetsResponseDto",
     "TagsResponse",
     "TagsUpdate",
     "TagUpdateDto",
@@ -891,12 +939,14 @@ __all__ = (
     "UpdateAlbumUserDto",
     "UpdateAssetDto",
     "UpdateLibraryDto",
+    "UploadAssetData",
     "UsageByUserDto",
     "UserAdminCreateDto",
     "UserAdminDeleteDto",
     "UserAdminResponseDto",
     "UserAdminUpdateDto",
     "UserAvatarColor",
+    "UserConfigAppriseDto",
     "UserConfigClipDto",
     "UserConfigDto",
     "UserConfigDuplicateDetectionDto",
@@ -929,6 +979,10 @@ __all__ = (
     "ValidateLibraryDto",
     "ValidateLibraryImportPathResponseDto",
     "ValidateLibraryResponseDto",
+    "ValidationErrorResponseDto",
+    "ValidationFormat",
+    "ValidationIssueCode",
+    "ValidationIssueDto",
     "VersionCheckStateResponseDto",
     "VideoCodec",
     "VideoContainer",

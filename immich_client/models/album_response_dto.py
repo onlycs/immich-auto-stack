@@ -29,13 +29,15 @@ class AlbumResponseDto:
             if it differs from the owner. The rest are ordered alphabetically.
         asset_count (int): Number of assets
         created_at (datetime.datetime): Creation date
-        description (str): Album description
+        description (None | str): Album description
         has_shared_link (bool): Has shared link
         id (UUID): Album ID
         is_activity_enabled (bool): Activity feed enabled
+        is_pinned (bool): Is album pinned
         shared (bool): Is shared album
         updated_at (datetime.datetime): Last update date
-        contributor_counts (list[ContributorCountResponseDto] | Unset):
+        contributor_counts (list[ContributorCountResponseDto] | Unset): Only returned when retrieving a single album.
+            Use the album contributions endpoint instead.
         end_date (datetime.datetime | Unset): UTC representation of (local) end date (latest asset)
         last_modified_asset_timestamp (datetime.datetime | Unset): Last modified asset timestamp
         order (AssetOrder | Unset): Asset sort order
@@ -47,10 +49,11 @@ class AlbumResponseDto:
     album_users: list[AlbumUserResponseDto]
     asset_count: int
     created_at: datetime.datetime
-    description: str
+    description: None | str
     has_shared_link: bool
     id: UUID
     is_activity_enabled: bool
+    is_pinned: bool
     shared: bool
     updated_at: datetime.datetime
     contributor_counts: list[ContributorCountResponseDto] | Unset = UNSET
@@ -78,6 +81,7 @@ class AlbumResponseDto:
 
         created_at = self.created_at.isoformat()
 
+        description: None | str
         description = self.description
 
         has_shared_link = self.has_shared_link
@@ -85,6 +89,8 @@ class AlbumResponseDto:
         id = str(self.id)
 
         is_activity_enabled = self.is_activity_enabled
+
+        is_pinned = self.is_pinned
 
         shared = self.shared
 
@@ -126,6 +132,7 @@ class AlbumResponseDto:
                 "hasSharedLink": has_shared_link,
                 "id": id,
                 "isActivityEnabled": is_activity_enabled,
+                "isPinned": is_pinned,
                 "shared": shared,
                 "updatedAt": updated_at,
             }
@@ -177,13 +184,20 @@ class AlbumResponseDto:
 
         created_at = datetime.datetime.fromisoformat(d.pop("createdAt"))
 
-        description = d.pop("description")
+        def _parse_description(data: object) -> None | str:
+            if data is None:
+                return data
+            return cast(None | str, data)
+
+        description = _parse_description(d.pop("description"))
 
         has_shared_link = d.pop("hasSharedLink")
 
         id = UUID(d.pop("id"))
 
         is_activity_enabled = d.pop("isActivityEnabled")
+
+        is_pinned = d.pop("isPinned")
 
         shared = d.pop("shared")
 
@@ -236,6 +250,7 @@ class AlbumResponseDto:
             has_shared_link=has_shared_link,
             id=id,
             is_activity_enabled=is_activity_enabled,
+            is_pinned=is_pinned,
             shared=shared,
             updated_at=updated_at,
             contributor_counts=contributor_counts,

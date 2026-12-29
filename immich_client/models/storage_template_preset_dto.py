@@ -6,32 +6,32 @@ from typing import Any, TypeVar
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-T = TypeVar("T", bound="SearchFacetCountResponseDto")
+T = TypeVar("T", bound="StorageTemplatePresetDto")
 
 
 @_attrs_define
-class SearchFacetCountResponseDto:
+class StorageTemplatePresetDto:
     """
     Attributes:
-        count (int): Number of assets with this facet value
-        value (str): Facet value
+        preview (str): Example path rendered from the preset
+        template (str): Preset storage template
     """
 
-    count: int
-    value: str
+    preview: str
+    template: str
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        count = self.count
+        preview = self.preview
 
-        value = self.value
+        template = self.template
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
-                "count": count,
-                "value": value,
+                "preview": preview,
+                "template": template,
             }
         )
 
@@ -40,17 +40,17 @@ class SearchFacetCountResponseDto:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        count = d.pop("count")
+        preview = d.pop("preview")
 
-        value = d.pop("value")
+        template = d.pop("template")
 
-        search_facet_count_response_dto = cls(
-            count=count,
-            value=value,
+        storage_template_preset_dto = cls(
+            preview=preview,
+            template=template,
         )
 
-        search_facet_count_response_dto.additional_properties = d
-        return search_facet_count_response_dto
+        storage_template_preset_dto.additional_properties = d
+        return storage_template_preset_dto
 
     @property
     def additional_keys(self) -> list[str]:

@@ -18,14 +18,12 @@ class UserUpdateMeDto:
     Attributes:
         avatar_color (None | Unset | UserAvatarColor):
         email (str | Unset): User email
-        name (str | Unset): User name
-        password (str | Unset): User password (deprecated, use change password endpoint)
+        name (None | str | Unset): User name
     """
 
     avatar_color: None | Unset | UserAvatarColor = UNSET
     email: str | Unset = UNSET
-    name: str | Unset = UNSET
-    password: str | Unset = UNSET
+    name: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -39,9 +37,11 @@ class UserUpdateMeDto:
 
         email = self.email
 
-        name = self.name
-
-        password = self.password
+        name: None | str | Unset
+        if isinstance(self.name, Unset):
+            name = UNSET
+        else:
+            name = self.name
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -52,8 +52,6 @@ class UserUpdateMeDto:
             field_dict["email"] = email
         if name is not UNSET:
             field_dict["name"] = name
-        if password is not UNSET:
-            field_dict["password"] = password
 
         return field_dict
 
@@ -69,9 +67,9 @@ class UserUpdateMeDto:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                avatar_color_type_1 = UserAvatarColor(data)
+                avatar_color_type_0 = UserAvatarColor(data)
 
-                return avatar_color_type_1
+                return avatar_color_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             return cast(None | Unset | UserAvatarColor, data)
@@ -80,15 +78,19 @@ class UserUpdateMeDto:
 
         email = d.pop("email", UNSET)
 
-        name = d.pop("name", UNSET)
+        def _parse_name(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        password = d.pop("password", UNSET)
+        name = _parse_name(d.pop("name", UNSET))
 
         user_update_me_dto = cls(
             avatar_color=avatar_color,
             email=email,
             name=name,
-            password=password,
         )
 
         user_update_me_dto.additional_properties = d

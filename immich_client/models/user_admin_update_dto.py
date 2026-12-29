@@ -19,7 +19,7 @@ class UserAdminUpdateDto:
         avatar_color (None | Unset | UserAvatarColor):
         email (str | Unset): User email
         is_admin (bool | Unset): Grant admin privileges
-        name (str | Unset): User name
+        name (None | str | Unset): User name
         password (str | Unset): User password
         pin_code (None | str | Unset): PIN code Example: 123456.
         quota_size_in_bytes (int | None | Unset): Storage quota in bytes
@@ -30,7 +30,7 @@ class UserAdminUpdateDto:
     avatar_color: None | Unset | UserAvatarColor = UNSET
     email: str | Unset = UNSET
     is_admin: bool | Unset = UNSET
-    name: str | Unset = UNSET
+    name: None | str | Unset = UNSET
     password: str | Unset = UNSET
     pin_code: None | str | Unset = UNSET
     quota_size_in_bytes: int | None | Unset = UNSET
@@ -51,7 +51,11 @@ class UserAdminUpdateDto:
 
         is_admin = self.is_admin
 
-        name = self.name
+        name: None | str | Unset
+        if isinstance(self.name, Unset):
+            name = UNSET
+        else:
+            name = self.name
 
         password = self.password
 
@@ -111,9 +115,9 @@ class UserAdminUpdateDto:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                avatar_color_type_1 = UserAvatarColor(data)
+                avatar_color_type_0 = UserAvatarColor(data)
 
-                return avatar_color_type_1
+                return avatar_color_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             return cast(None | Unset | UserAvatarColor, data)
@@ -124,7 +128,14 @@ class UserAdminUpdateDto:
 
         is_admin = d.pop("isAdmin", UNSET)
 
-        name = d.pop("name", UNSET)
+        def _parse_name(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        name = _parse_name(d.pop("name", UNSET))
 
         password = d.pop("password", UNSET)
 

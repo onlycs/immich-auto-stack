@@ -1,35 +1,41 @@
 from http import HTTPStatus
 from typing import Any
-from urllib.parse import quote
-from uuid import UUID
 
 import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
-from ...models.partner_response_dto import PartnerResponseDto
+from ...models.tag_bulk_assets_dto import TagBulkAssetsDto
+from ...models.tag_bulk_assets_response_dto import TagBulkAssetsResponseDto
 from ...types import Response
 
 
 def _get_kwargs(
-    id: UUID,
+    *,
+    body: TagBulkAssetsDto,
 ) -> dict[str, Any]:
+    headers: dict[str, Any] = {}
 
     _kwargs: dict[str, Any] = {
-        "method": "post",
-        "url": "/partners/{id}".format(
-            id=quote(str(id), safe=""),
-        ),
+        "method": "delete",
+        "url": "/tags/assets",
     }
 
+    _kwargs["json"] = body.to_dict()
+
+    headers["Content-Type"] = "application/json"
+
+    _kwargs["headers"] = headers
     return _kwargs
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> PartnerResponseDto | None:
-    if response.status_code == 201:
-        response_201 = PartnerResponseDto.from_dict(response.json())
+def _parse_response(
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> TagBulkAssetsResponseDto | None:
+    if response.status_code == 200:
+        response_200 = TagBulkAssetsResponseDto.from_dict(response.json())
 
-        return response_201
+        return response_200
 
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
@@ -37,7 +43,9 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[PartnerResponseDto]:
+def _build_response(
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Response[TagBulkAssetsResponseDto]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -47,27 +55,27 @@ def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 
 
 def sync_detailed(
-    id: UUID,
     *,
     client: AuthenticatedClient,
-) -> Response[PartnerResponseDto]:
-    """Create a partner
+    body: TagBulkAssetsDto,
+) -> Response[TagBulkAssetsResponseDto]:
+    """Untag assets
 
-     Create a new partner to share assets with.
+     Remove multiple tags from multiple assets in a single request.
 
     Args:
-        id (UUID):
+        body (TagBulkAssetsDto):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[PartnerResponseDto]
+        Response[TagBulkAssetsResponseDto]
     """
 
     kwargs = _get_kwargs(
-        id=id,
+        body=body,
     )
 
     response = client.get_httpx_client().request(
@@ -78,53 +86,53 @@ def sync_detailed(
 
 
 def sync(
-    id: UUID,
     *,
     client: AuthenticatedClient,
-) -> PartnerResponseDto | None:
-    """Create a partner
+    body: TagBulkAssetsDto,
+) -> TagBulkAssetsResponseDto | None:
+    """Untag assets
 
-     Create a new partner to share assets with.
+     Remove multiple tags from multiple assets in a single request.
 
     Args:
-        id (UUID):
+        body (TagBulkAssetsDto):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        PartnerResponseDto
+        TagBulkAssetsResponseDto
     """
 
     return sync_detailed(
-        id=id,
         client=client,
+        body=body,
     ).parsed
 
 
 async def asyncio_detailed(
-    id: UUID,
     *,
     client: AuthenticatedClient,
-) -> Response[PartnerResponseDto]:
-    """Create a partner
+    body: TagBulkAssetsDto,
+) -> Response[TagBulkAssetsResponseDto]:
+    """Untag assets
 
-     Create a new partner to share assets with.
+     Remove multiple tags from multiple assets in a single request.
 
     Args:
-        id (UUID):
+        body (TagBulkAssetsDto):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[PartnerResponseDto]
+        Response[TagBulkAssetsResponseDto]
     """
 
     kwargs = _get_kwargs(
-        id=id,
+        body=body,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -133,28 +141,28 @@ async def asyncio_detailed(
 
 
 async def asyncio(
-    id: UUID,
     *,
     client: AuthenticatedClient,
-) -> PartnerResponseDto | None:
-    """Create a partner
+    body: TagBulkAssetsDto,
+) -> TagBulkAssetsResponseDto | None:
+    """Untag assets
 
-     Create a new partner to share assets with.
+     Remove multiple tags from multiple assets in a single request.
 
     Args:
-        id (UUID):
+        body (TagBulkAssetsDto):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        PartnerResponseDto
+        TagBulkAssetsResponseDto
     """
 
     return (
         await asyncio_detailed(
-            id=id,
             client=client,
+            body=body,
         )
     ).parsed

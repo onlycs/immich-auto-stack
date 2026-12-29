@@ -64,7 +64,6 @@ class AssetResponseDto:
         original_mime_type (str | Unset): Original MIME type
         owner (UserResponseDto | Unset):
         people (list[PersonResponseDto] | Unset):
-        resized (bool | Unset): Is resized
         stack (AssetStackResponseDto | None | Unset):
         tags (list[TagResponseDto] | Unset):
     """
@@ -98,7 +97,6 @@ class AssetResponseDto:
     original_mime_type: str | Unset = UNSET
     owner: UserResponseDto | Unset = UNSET
     people: list[PersonResponseDto] | Unset = UNSET
-    resized: bool | Unset = UNSET
     stack: AssetStackResponseDto | None | Unset = UNSET
     tags: list[TagResponseDto] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -193,8 +191,6 @@ class AssetResponseDto:
                 people_item = people_item_data.to_dict()
                 people.append(people_item)
 
-        resized = self.resized
-
         stack: dict[str, Any] | None | Unset
         if isinstance(self.stack, Unset):
             stack = UNSET
@@ -252,8 +248,6 @@ class AssetResponseDto:
             field_dict["owner"] = owner
         if people is not UNSET:
             field_dict["people"] = people
-        if resized is not UNSET:
-            field_dict["resized"] = resized
         if stack is not UNSET:
             field_dict["stack"] = stack
         if tags is not UNSET:
@@ -402,8 +396,6 @@ class AssetResponseDto:
 
                 people.append(people_item)
 
-        resized = d.pop("resized", UNSET)
-
         def _parse_stack(data: object) -> AssetStackResponseDto | None | Unset:
             if data is None:
                 return data
@@ -412,9 +404,9 @@ class AssetResponseDto:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                stack_type_1 = AssetStackResponseDto.from_dict(data)
+                stack_type_0 = AssetStackResponseDto.from_dict(data)
 
-                return stack_type_1
+                return stack_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             return cast(AssetStackResponseDto | None | Unset, data)
@@ -460,7 +452,6 @@ class AssetResponseDto:
             original_mime_type=original_mime_type,
             owner=owner,
             people=people,
-            resized=resized,
             stack=stack,
             tags=tags,
         )

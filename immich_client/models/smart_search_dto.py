@@ -28,6 +28,7 @@ class SmartSearchDto:
         country (None | str | Unset): Filter by country name
         created_after (datetime.datetime | Unset): Filter by creation date (after) Example: 2024-01-01T00:00:00.000Z.
         created_before (datetime.datetime | Unset): Filter by creation date (before) Example: 2024-01-01T00:00:00.000Z.
+        cursor (str | Unset): Cursor for the next page of results
         filter_ (SearchFilter | Unset):
         is_encoded (bool | Unset): Filter by encoded status
         is_favorite (bool | Unset): Filter by favorite status
@@ -65,6 +66,7 @@ class SmartSearchDto:
     country: None | str | Unset = UNSET
     created_after: datetime.datetime | Unset = UNSET
     created_before: datetime.datetime | Unset = UNSET
+    cursor: str | Unset = UNSET
     filter_: SearchFilter | Unset = UNSET
     is_encoded: bool | Unset = UNSET
     is_favorite: bool | Unset = UNSET
@@ -124,6 +126,8 @@ class SmartSearchDto:
         created_before: str | Unset = UNSET
         if not isinstance(self.created_before, Unset):
             created_before = self.created_before.isoformat()
+
+        cursor = self.cursor
 
         filter_: dict[str, Any] | Unset = UNSET
         if not isinstance(self.filter_, Unset):
@@ -259,6 +263,8 @@ class SmartSearchDto:
             field_dict["createdAfter"] = created_after
         if created_before is not UNSET:
             field_dict["createdBefore"] = created_before
+        if cursor is not UNSET:
+            field_dict["cursor"] = cursor
         if filter_ is not UNSET:
             field_dict["filter"] = filter_
         if is_encoded is not UNSET:
@@ -367,6 +373,8 @@ class SmartSearchDto:
             created_before = UNSET
         else:
             created_before = datetime.datetime.fromisoformat(_created_before)
+
+        cursor = d.pop("cursor", UNSET)
 
         _filter_ = d.pop("filter", UNSET)
         filter_: SearchFilter | Unset
@@ -561,6 +569,7 @@ class SmartSearchDto:
             country=country,
             created_after=created_after,
             created_before=created_before,
+            cursor=cursor,
             filter_=filter_,
             is_encoded=is_encoded,
             is_favorite=is_favorite,

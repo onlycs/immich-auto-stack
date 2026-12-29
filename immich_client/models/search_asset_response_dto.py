@@ -8,7 +8,6 @@ from attrs import field as _attrs_field
 
 if TYPE_CHECKING:
     from ..models.asset_response_dto import AssetResponseDto
-    from ..models.search_facet_response_dto import SearchFacetResponseDto
 
 
 T = TypeVar("T", bound="SearchAssetResponseDto")
@@ -19,28 +18,19 @@ class SearchAssetResponseDto:
     """
     Attributes:
         count (int): Number of assets in this page
-        facets (list[SearchFacetResponseDto]):
         items (list[AssetResponseDto]):
         next_cursor (None | str): Cursor for the next page of results
         next_page (None | str): Next page token
-        total (int): Total number of matching assets
     """
 
     count: int
-    facets: list[SearchFacetResponseDto]
     items: list[AssetResponseDto]
     next_cursor: None | str
     next_page: None | str
-    total: int
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         count = self.count
-
-        facets = []
-        for facets_item_data in self.facets:
-            facets_item = facets_item_data.to_dict()
-            facets.append(facets_item)
 
         items = []
         for items_item_data in self.items:
@@ -53,18 +43,14 @@ class SearchAssetResponseDto:
         next_page: None | str
         next_page = self.next_page
 
-        total = self.total
-
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
                 "count": count,
-                "facets": facets,
                 "items": items,
                 "nextCursor": next_cursor,
                 "nextPage": next_page,
-                "total": total,
             }
         )
 
@@ -73,17 +59,9 @@ class SearchAssetResponseDto:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.asset_response_dto import AssetResponseDto  # noqa: PLC0415
-        from ..models.search_facet_response_dto import SearchFacetResponseDto  # noqa: PLC0415
 
         d = dict(src_dict)
         count = d.pop("count")
-
-        facets = []
-        _facets = d.pop("facets")
-        for facets_item_data in _facets:
-            facets_item = SearchFacetResponseDto.from_dict(facets_item_data)
-
-            facets.append(facets_item)
 
         items = []
         _items = d.pop("items")
@@ -106,15 +84,11 @@ class SearchAssetResponseDto:
 
         next_page = _parse_next_page(d.pop("nextPage"))
 
-        total = d.pop("total")
-
         search_asset_response_dto = cls(
             count=count,
-            facets=facets,
             items=items,
             next_cursor=next_cursor,
             next_page=next_page,
-            total=total,
         )
 
         search_asset_response_dto.additional_properties = d

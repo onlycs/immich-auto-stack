@@ -19,8 +19,8 @@ class SessionResponseDto:
         app_version (None | str): App version
         created_at (str): Creation date
         current (bool): Is current session
-        device_os (str): Device OS
-        device_type (str): Device type
+        device_os (None | str): Device OS
+        device_type (None | str): Device type
         id (UUID): Session ID
         is_pending_sync_reset (bool): Is pending sync reset
         updated_at (str): Last update date
@@ -30,8 +30,8 @@ class SessionResponseDto:
     app_version: None | str
     created_at: str
     current: bool
-    device_os: str
-    device_type: str
+    device_os: None | str
+    device_type: None | str
     id: UUID
     is_pending_sync_reset: bool
     updated_at: str
@@ -46,8 +46,10 @@ class SessionResponseDto:
 
         current = self.current
 
+        device_os: None | str
         device_os = self.device_os
 
+        device_type: None | str
         device_type = self.device_type
 
         id = str(self.id)
@@ -92,9 +94,19 @@ class SessionResponseDto:
 
         current = d.pop("current")
 
-        device_os = d.pop("deviceOS")
+        def _parse_device_os(data: object) -> None | str:
+            if data is None:
+                return data
+            return cast(None | str, data)
 
-        device_type = d.pop("deviceType")
+        device_os = _parse_device_os(d.pop("deviceOS"))
+
+        def _parse_device_type(data: object) -> None | str:
+            if data is None:
+                return data
+            return cast(None | str, data)
+
+        device_type = _parse_device_type(d.pop("deviceType"))
 
         id = UUID(d.pop("id"))
 

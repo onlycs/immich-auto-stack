@@ -7,7 +7,6 @@ from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 if TYPE_CHECKING:
-    from ..models.search_album_response_dto import SearchAlbumResponseDto
     from ..models.search_asset_response_dto import SearchAssetResponseDto
 
 
@@ -18,24 +17,19 @@ T = TypeVar("T", bound="SearchResponseDto")
 class SearchResponseDto:
     """
     Attributes:
-        albums (SearchAlbumResponseDto):
         assets (SearchAssetResponseDto):
     """
 
-    albums: SearchAlbumResponseDto
     assets: SearchAssetResponseDto
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        albums = self.albums.to_dict()
-
         assets = self.assets.to_dict()
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
-                "albums": albums,
                 "assets": assets,
             }
         )
@@ -44,16 +38,12 @@ class SearchResponseDto:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.search_album_response_dto import SearchAlbumResponseDto  # noqa: PLC0415
         from ..models.search_asset_response_dto import SearchAssetResponseDto  # noqa: PLC0415
 
         d = dict(src_dict)
-        albums = SearchAlbumResponseDto.from_dict(d.pop("albums"))
-
         assets = SearchAssetResponseDto.from_dict(d.pop("assets"))
 
         search_response_dto = cls(
-            albums=albums,
             assets=assets,
         )
 

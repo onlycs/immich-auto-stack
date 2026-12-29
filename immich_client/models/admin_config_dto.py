@@ -29,6 +29,7 @@ if TYPE_CHECKING:
     from ..models.admin_config_templates_dto import AdminConfigTemplatesDto
     from ..models.admin_config_theme_dto import AdminConfigThemeDto
     from ..models.admin_config_trash_dto import AdminConfigTrashDto
+    from ..models.admin_config_upload_dto import AdminConfigUploadDto
     from ..models.admin_config_user_dto import AdminConfigUserDto
 
 
@@ -62,6 +63,7 @@ class AdminConfigDto:
         templates (AdminConfigTemplatesDto):
         theme (AdminConfigThemeDto):
         trash (AdminConfigTrashDto):
+        upload (AdminConfigUploadDto):
         user (AdminConfigUserDto):
     """
 
@@ -87,6 +89,7 @@ class AdminConfigDto:
     templates: AdminConfigTemplatesDto
     theme: AdminConfigThemeDto
     trash: AdminConfigTrashDto
+    upload: AdminConfigUploadDto
     user: AdminConfigUserDto
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -135,6 +138,8 @@ class AdminConfigDto:
 
         trash = self.trash.to_dict()
 
+        upload = self.upload.to_dict()
+
         user = self.user.to_dict()
 
         field_dict: dict[str, Any] = {}
@@ -163,6 +168,7 @@ class AdminConfigDto:
                 "templates": templates,
                 "theme": theme,
                 "trash": trash,
+                "upload": upload,
                 "user": user,
             }
         )
@@ -193,6 +199,7 @@ class AdminConfigDto:
         from ..models.admin_config_templates_dto import AdminConfigTemplatesDto  # noqa: PLC0415
         from ..models.admin_config_theme_dto import AdminConfigThemeDto  # noqa: PLC0415
         from ..models.admin_config_trash_dto import AdminConfigTrashDto  # noqa: PLC0415
+        from ..models.admin_config_upload_dto import AdminConfigUploadDto  # noqa: PLC0415
         from ..models.admin_config_user_dto import AdminConfigUserDto  # noqa: PLC0415
 
         d = dict(src_dict)
@@ -240,6 +247,8 @@ class AdminConfigDto:
 
         trash = AdminConfigTrashDto.from_dict(d.pop("trash"))
 
+        upload = AdminConfigUploadDto.from_dict(d.pop("upload"))
+
         user = AdminConfigUserDto.from_dict(d.pop("user"))
 
         admin_config_dto = cls(
@@ -265,6 +274,7 @@ class AdminConfigDto:
             templates=templates,
             theme=theme,
             trash=trash,
+            upload=upload,
             user=user,
         )
 
